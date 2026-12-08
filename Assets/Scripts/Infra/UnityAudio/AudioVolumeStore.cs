@@ -15,8 +15,8 @@ namespace Infra.UnityAudio
     /// </summary>
     public sealed class AudioVolumeStore
     {
-        public const string VolumeKey = "volume";
-        public const string MuteKey = "isMute";
+        private const string VolumeKey = "volume";
+        private const string MuteKey = "isMute";
         public const string VersionKey = "audioSettingsVersion";
 
         private const int DebounceMilliseconds = 500;
@@ -81,9 +81,8 @@ namespace Infra.UnityAudio
             // The marker is written on every save: a stored volume now means "chosen", not "absent".
             player.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
 
-            // SaveData persists the whole session JSON locally, so these three calls are idempotent.
-            await _storage.SaveData(VolumeKey, (double)player.volume);
-            await _storage.SaveData(MuteKey, player.isMute);
+            // SaveData persists the whole session JSON locally and ignores the key, so one call is
+            // enough for volume, mute and marker (design D2: one flush per save).
             await _storage.SaveData(VersionKey, (long)AudioVolumeMath.CurrentSettingsVersion);
         }
     }
