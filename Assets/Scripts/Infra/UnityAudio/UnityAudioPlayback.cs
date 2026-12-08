@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Infra.UnityAudio
@@ -16,10 +17,18 @@ namespace Infra.UnityAudio
     [DisallowMultipleComponent]
     public sealed class UnityAudioPlayback : MonoBehaviour
     {
+        private const float DefaultCooldown = 0.04f;
+        private const float BounceCooldown = 0.03f;
+        private const float CriticalCooldown = 0.9f;
+        private const float DeadlineCooldown = 0.25f;
+
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
         [SerializeField] private AudioClip[] musicClips;
         [SerializeField] private AudioClip[] sfxClips;
+
+        /// <summary>Per-ID gate so three simultaneous balls do not stack into clipping (D3).</summary>
+        private readonly Dictionary<string, float> nextPlayAt = new Dictionary<string, float>();
 
         public AudioSource MusicSource => musicSource;
         public AudioSource SfxSource => sfxSource;
@@ -57,21 +66,53 @@ namespace Infra.UnityAudio
 
             musicSource.Stop();
             musicSource.clip = clip;
-            // S1b decides looping from AudioCatalog; the legacy behaviour for now is music loops.
-            musicSource.loop = true;
+            // Catalog IDs decide looping (design §Catálogo). Legacy names are not in the catalog
+            // and keep their historical loop so the menu does not fall silent during S1b.
+            musicSource.loop = !AudioCatalog.IsKnown(musicId) || AudioCatalog.IsLooping(musicId);
             musicSource.Play();
         }
 
         public void PlaySfx(string sfxId)
         {
-            var clip = Resolve(sfxId);
+            if (string.IsNullOrEmpty(sfxId)) return;
+
+            // Catalog IDs may fan out to variants; legacy names resolve one-to-one until the swap.
+            var variants = AudioCatalog.VariantsOf(sfxId);
+            var clipName = variants.Count > 0 ? variants[Random.Range(0, variants.Count)] : sfxId;
+            var clip = Resolve(clipName);
             if (clip == null) return;
+            if (!ConsumeCooldown(sfxId)) return;
+
             sfxSource.PlayOneShot(clip);
         }
 
         public void StopMusic()
         {
             musicSource.Stop();
+        }
+
+        /// <summary>
+        /// True once per window. The gate is consumed only when a clip actually plays, so a burst
+        /// of simultaneous calls collapses into one sound instead of clipping the bus.
+        /// </summary>
+        private bool ConsumeCooldown(string id)
+        {
+            var now = Time.unscaledTime;
+            if (nextPlayAt.TryGetValue(id, out var next) && now < next) return false;
+
+            nextPlayAt[id] = now + CooldownFor(id);
+            return true;
+        }
+
+        private static float CooldownFor(string id)
+        {
+            switch (id)
+            {
+                case AudioCatalog.SfxBallBounce: return BounceCooldown;
+                case AudioCatalog.SfxBalanceCritical: return CriticalCooldown;
+                case AudioCatalog.SfxDeadlineTick: return DeadlineCooldown;
+                default: return DefaultCooldown;
+            }
         }
 
         /// <summary>Resolves by clip name (the current contract). Missing clips warn, never throw.</summary>
