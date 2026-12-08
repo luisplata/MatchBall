@@ -11,6 +11,7 @@ using Infra.EventBus;
 using Infra.Persistence;
 using Infra.Reward;
 using Infra.UnityAdapters;
+using Infra.UnityAudio;
 using Infra.UnityConfiguration;
 using Infra.WebAdapter;
 using Infrastructure.UnityEconomy;
@@ -60,6 +61,13 @@ namespace Bootstrap
             ServiceLocator.Instance.RegisterService<ILoginUseCase>(new LoginUseCase(webAdapter, adModAdapter));
             ServiceLocator.Instance.RegisterService<IAdModUseCase>(new AdModUseCase(adModAdapter));
             ServiceLocator.Instance.RegisterService<IWebAdapter>(webAdapter);
+
+            // Audio: the store persists volume/isMute/audioSettingsVersion through IStorageData.
+            // It is resolved by ConfigAudio and by AudioSettingsApplier's legacy migration.
+            var audioVolumeStore = new AudioVolumeStore(
+                ServiceLocator.Instance.GetService<IStorageData>(),
+                ServiceLocator.Instance.GetService<IPlayerSessionService>());
+            ServiceLocator.Instance.RegisterService(audioVolumeStore);
         }
     }
 }

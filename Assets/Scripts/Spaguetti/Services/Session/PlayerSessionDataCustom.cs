@@ -23,6 +23,12 @@ public class PlayerSessionDataCustom
     public string language;
     public bool isMute;
     public float volume;
+
+    /// <summary>
+    /// Audio-settings marker (design D2). 0 = legacy/absent record; 1 = a stored volume (even 0) is a
+    /// real choice. Kept beside isMute/volume so the migration can tell "no field" from "chose silence".
+    /// </summary>
+    public int audioSettingsVersion;
     public string powerups_json;
 
     public List<PowerUpData> GetPowerUpsDummy()
@@ -61,6 +67,7 @@ public class PlayerSessionDataCustom
             { "language", language },
             { "isMute", isMute },
             { "volume", volume },
+            { "audioSettingsVersion", audioSettingsVersion },
             { "powerups_json", powerups_json }
         };
     }
@@ -102,6 +109,9 @@ public class PlayerSessionDataCustom
                     break;
                 case "volume":
                     volume = result.Value.Value.GetAs<float>();
+                    break;
+                case "audioSettingsVersion":
+                    audioSettingsVersion = result.Value.Value.GetAs<int>();
                     break;
                 case "powerups_json":
                     powerups_json = result.Value.Value.GetAsString();

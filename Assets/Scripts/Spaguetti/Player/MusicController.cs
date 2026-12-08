@@ -1,9 +1,14 @@
-﻿using UnityEngine;
+﻿using Infra.UnityAudio;
+using UnityEngine;
 
+/// <summary>
+/// Legacy façade kept for the existing call sites (design D4). It is the single registered
+/// <see cref="IMusicController"/> and owns the duplicate guard and <c>DontDestroyOnLoad</c>.
+/// All playback is delegated to <see cref="UnityAudioPlayback"/>; this class holds no audio state.
+/// </summary>
 public class MusicController : MonoBehaviour, IMusicController
 {
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip[] clips;
+    [SerializeField] private UnityAudioPlayback playback;
 
     private void Awake()
     {
@@ -13,6 +18,8 @@ public class MusicController : MonoBehaviour, IMusicController
             return;
         }
 
+        if (playback == null) playback = GetComponent<UnityAudioPlayback>();
+
         if (ServiceLocator.Instance.RegisterService<IMusicController>(this))
         {
             DontDestroyOnLoad(gameObject);
@@ -21,34 +28,17 @@ public class MusicController : MonoBehaviour, IMusicController
 
     public void PlayMusic(string musicName)
     {
-        if(audioSource.clip && audioSource.clip.name == musicName) return;
-        StopMusic();
-        audioSource.clip = SearchClip(musicName);
-        audioSource.loop = true;
-        audioSource.Play();
-    }
-
-    private AudioClip SearchClip(string musicName)
-    {
-        foreach (var clip in clips)
-        {
-            if (clip.name == musicName)
-            {
-                return clip;
-            }
-        }
-
-        throw new System.Exception("Clip not found");
+        if (playback != null) playback.PlayMusic(musicName);
     }
 
     public void PlaySfx(string sfName)
     {
-        audioSource.PlayOneShot(SearchClip(sfName));
+        if (playback != null) playback.PlaySfx(sfName);
     }
 
     public void StopMusic()
     {
-        audioSource.Stop();
+        if (playback != null) playback.StopMusic();
     }
 }
 

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Bootstrap;
+using UnityEngine;
 
 public abstract class SfxController : MonoBehaviour
 {
@@ -6,6 +7,9 @@ public abstract class SfxController : MonoBehaviour
 
     protected void PlaySfx()
     {
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx(sfxName);
+        // A scene without the persistent Music prefab has no controller. That is accepted
+        // degradation (design D9): stay silent, never throw from ServiceLocator.
+        if (ServiceLocator.Instance.TryGetService<IMusicController>(out var music) && music != null)
+            music.PlaySfx(sfxName);
     }
 }
