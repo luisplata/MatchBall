@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatchBallance — conceptos de estilo</title>
 <style>
   :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
@@ -20,13 +21,13 @@
 </head>
 <body>
   <h1>Conceptos generados con el LoRA de estilo</h1>
-  <p class="lead">Modelo entrenado con 16 imágenes · 4 pantallas · 150.2 CU acumulados</p>
+  <p class="lead">Modelo entrenado con 16 imágenes · 4 pantallas · 150.2 CU acumulados<br><span style="color:#6f6478">Preview temporal · tocá una imagen para verla completa</span></p>
   <div class="grid">
-    <figure><img src="01-menu.jpg" alt="menu"><figcaption><b>MENU <span class="ok">✓</span></b>Jerarquía correcta. Lettering garbled: se reemplaza con TMP.</figcaption></figure>
-    <figure><img src="02-game.jpg" alt="game"><figcaption><b>GAME <span class="ok">✓</span></b>On-brand, pero la composición no es la del juego (cuentas en vez de postes).</figcaption></figure>
-    <figure><img src="03-results.jpg" alt="results"><figcaption><b>RESULTS <span class="ok">✓</span></b>Banner con muescas + ilustración circular + fila de recompensas.</figcaption></figure>
-    <figure><img src="04-ballpass.jpg" alt="ballpass"><figcaption><b>BALLPASS <span class="bad">✗</span></b>Dibujó un teléfono dentro de la pantalla: confundió el brief.</figcaption></figure>
-    <figure class="wide"><img src="06-prueba-lora.png" alt="prueba lora"><figcaption><b>Prueba del modelo a weight 0.6</b>Dos de cuatro fondos limpios; el resto mete mascota (contaminación por captions nulas).</figcaption></figure>
+    <figure><a href="01-menu.jpg" target="_blank"><img src="01-menu.jpg" alt="01-menu.jpg" loading="lazy"></a><figcaption><b>MENU <span class="ok">✓</span></b>Jerarquía correcta. Lettering garbled: se reemplaza con TMP.</figcaption></figure>
+    <figure><a href="02-game.jpg" target="_blank"><img src="02-game.jpg" alt="02-game.jpg" loading="lazy"></a><figcaption><b>GAME <span class="ok">✓</span></b>On-brand, pero la composición no es la del juego (cuentas en vez de postes).</figcaption></figure>
+    <figure><a href="03-results.jpg" target="_blank"><img src="03-results.jpg" alt="03-results.jpg" loading="lazy"></a><figcaption><b>RESULTS <span class="ok">✓</span></b>Banner con muescas + ilustración circular + fila de recompensas.</figcaption></figure>
+    <figure><a href="04-ballpass.jpg" target="_blank"><img src="04-ballpass.jpg" alt="04-ballpass.jpg" loading="lazy"></a><figcaption><b>BALLPASS <span class="bad">✗</span></b>Dibujó un teléfono dentro de la pantalla: confundió el brief.</figcaption></figure>
+    <figure class="wide"><a href="06-prueba-lora.png" target="_blank"><img src="06-prueba-lora.png" alt="06-prueba-lora.png" loading="lazy"></a><figcaption><b>Prueba del modelo a weight 0.6</b>Dos de cuatro fondos limpios; el resto mete mascota (contaminación por captions nulas).</figcaption></figure>
   </div>
 </body>
 </html>
