@@ -6,13 +6,12 @@ using UnityEngine;
 namespace Infra.UnityAudio
 {
     /// <summary>
-    /// Debounced writer for the three audio keys in the existing session store (design D2).
-    /// It only ever writes <c>volume</c>, <c>isMute</c> and <c>audioSettingsVersion</c> through
-    /// <see cref="IStorageData.SaveData"/>, the single live path to Cloud Save. It never uses
-    /// <c>PlayerPrefs</c> and never calls <see cref="IStorageData.UpdatePlayerData"/>, whose
-    /// persistence loop is dead (see PlayerSession.cs).
-    /// The in-memory <see cref="PlayerSessionDataCustom"/> is updated immediately so a save failure
-    /// cannot roll the live value back.
+    /// Debounced writer for the audio settings (design D2). It only ever touches
+    /// <c>volume</c>, <c>isMute</c> and <c>audioSettingsVersion</c> through
+    /// <see cref="IStorageData.SaveData"/>, which is purely local persistence (offline).
+    /// It never uses a second store and never calls <see cref="IStorageData.UpdatePlayerData"/>,
+    /// whose persistence loop is dead (see PlayerSession.cs). The in-memory
+    /// <see cref="PlayerSessionDataCustom"/> is updated immediately, so the live value never regresses.
     /// </summary>
     public sealed class AudioVolumeStore
     {
@@ -25,7 +24,6 @@ namespace Infra.UnityAudio
         private readonly IStorageData _storage;
         private readonly IPlayerSessionService _session;
         private CancellationTokenSource _debounce;
-        private bool _dirty;
 
         public AudioVolumeStore(IStorageData storage, IPlayerSessionService session)
         {
@@ -51,18 +49,16 @@ namespace Infra.UnityAudio
 
         /// <summary>
         /// Writes the staged values now, without debounce. Called when the configuration panel closes
-        /// and when the app is paused. A failed write stays dirty and is retried on the next call.
+        /// and when the app is paused. Local and idempotent: there is no network to fail.
         /// </summary>
         public void Flush()
         {
             _debounce?.Cancel();
-            if (!_dirty) return;
             PersistAsync().Forget();
         }
 
         private void Stage()
         {
-            _dirty = true;
             _debounce?.Cancel();
             _debounce?.Dispose();
             _debounce = new CancellationTokenSource();
@@ -79,25 +75,16 @@ namespace Infra.UnityAudio
 
         private async UniTask PersistAsync()
         {
-            if (!_dirty) return;
             var player = _session.GetPlayerSessionData();
             if (player == null) return;
 
-            // The marker is written on every successful save: a stored volume now means "chosen".
+            // The marker is written on every save: a stored volume now means "chosen", not "absent".
             player.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
 
-            try
-            {
-                await _storage.SaveData(VolumeKey, (double)player.volume);
-                await _storage.SaveData(MuteKey, player.isMute);
-                await _storage.SaveData(VersionKey, (long)AudioVolumeMath.CurrentSettingsVersion);
-                _dirty = false;
-            }
-            catch (Exception exception)
-            {
-                _dirty = true;
-                Debug.LogWarning($"[AudioVolumeStore] Could not persist audio settings, will retry: {exception.Message}");
-            }
+            // SaveData persists the whole session JSON locally, so these three calls are idempotent.
+            await _storage.SaveData(VolumeKey, (double)player.volume);
+            await _storage.SaveData(MuteKey, player.isMute);
+            await _storage.SaveData(VersionKey, (long)AudioVolumeMath.CurrentSettingsVersion);
         }
     }
 }

@@ -8,7 +8,6 @@ using App.UseCase.PowerUps;
 using Cysharp.Threading.Tasks;
 using Presentation.Game;
 using Unity.Services.Authentication;
-using Unity.Services.CloudSave;
 using Unity.Services.Core;
 using Unity.Services.Core.Environments;
 using Unity.Services.Economy;
@@ -396,10 +395,20 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
     }
 
 
-    public async UniTask SaveData(string key, object value)
+    /// <summary>
+    /// Legacy name: today this is purely local session persistence. The boot path
+    /// (HasSavedSessionData) reads PlayerPrefs["playerSessionData"], so that local copy is the source
+    /// of truth. Audio must work fully offline: no CloudSave, no network, no real await.
+    /// </summary>
+    public UniTask SaveData(string key, object value)
     {
-        var data = new Dictionary<string, object> { { key, value } };
-        await CloudSaveService.Instance.Data.Player.SaveAsync(data);
+        if (_playerSessionData != null)
+        {
+            PlayerPrefs.SetString("playerSessionData", JsonUtility.ToJson(_playerSessionData));
+            PlayerPrefs.Save();
+        }
+
+        return UniTask.CompletedTask;
     }
 
     public int GetExperienceToWin()
