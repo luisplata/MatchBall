@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MatchBallance — conceptos de estilo</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:28px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 24px; color:#9c8fa3; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:10px 12px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .ok { color:#5ac97a; } .bad { color:#e2564b; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>Conceptos generados con el LoRA de estilo</h1>
+  <p class="lead">Modelo entrenado con 16 imágenes · 4 pantallas · 150.2 CU acumulados</p>
+  <div class="grid">
+    <figure><img src="01-menu.jpg" alt="menu"><figcaption><b>MENU <span class="ok">✓</span></b>Jerarquía correcta. Lettering garbled: se reemplaza con TMP.</figcaption></figure>
+    <figure><img src="02-game.jpg" alt="game"><figcaption><b>GAME <span class="ok">✓</span></b>On-brand, pero la composición no es la del juego (cuentas en vez de postes).</figcaption></figure>
+    <figure><img src="03-results.jpg" alt="results"><figcaption><b>RESULTS <span class="ok">✓</span></b>Banner con muescas + ilustración circular + fila de recompensas.</figcaption></figure>
+    <figure><img src="04-ballpass.jpg" alt="ballpass"><figcaption><b>BALLPASS <span class="bad">✗</span></b>Dibujó un teléfono dentro de la pantalla: confundió el brief.</figcaption></figure>
+    <figure class="wide"><img src="06-prueba-lora.png" alt="prueba lora"><figcaption><b>Prueba del modelo a weight 0.6</b>Dos de cuatro fondos limpios; el resto mete mascota (contaminación por captions nulas).</figcaption></figure>
+  </div>
+</body>
+</html>
