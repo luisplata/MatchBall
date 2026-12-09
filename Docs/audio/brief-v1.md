@@ -165,3 +165,74 @@ Criterio operativo:
 
 **Estado: G1 parcial — aprobado por el dueño del producto, pendiente de cliente.** La decisión Layer-vs-compositor bloquea S2b.
 
+---
+
+## S2b-1 — producción de los 31 assets restantes (2026-12-08)
+
+Generado con `audio.music` sobre `lyria-3-pro` (4 pistas nuevas, 2.4 CU cada una) y `audio.sfx` sobre
+`eleven-labs-sound-effects-v3` (27 archivos, 0.144 CU por clip de 0.5 s). Total: **16.92 CU**
+(incluye **un reintento** de `music_lose`).
+
+### Cambios de procedimiento respecto de S2a (todos medidos, no preferencias)
+
+1. **La música se entrega en `ogg` (Vorbis), no en `mp3`.** Con mp3 el decoder de Unity antepone
+   padding: `music_menu.mp3` medía 52.700 s en disco y **52.7674 s en el motor** (+67 ms); lo mismo
+   en las otras cinco (+54 a +75 ms). Con Vorbis el largo en el motor es exacto
+   (`music_menu.ogg` = 52.7000 s). Ese padding caía justo en el empalme de cada loop: era un hueco
+   de ~60 ms por vuelta. Formato de import sin cambios: Vorbis calidad 70, `Streaming`,
+   `preloadAudioData = 0` (D7 permite Vorbis para música).
+
+2. **Se recorta el silencio inicial que deja Lyria** (40-90 ms según pista). Sin ese recorte el loop
+   arranca con un hueco y los stings llegan tarde.
+
+3. **El corte del loop se elige por medición**, no por oído: se busca el punto donde la ventana de
+   150 ms de cola cae a ≤5 dB del cuerpo del archivo, y el de cabeza con el mismo criterio. Con eso
+   las cuatro pistas con loop empalman **directo, sin crossfade**.
+
+4. **SFX: pico normalizado a −3 dBFS por evento.** El generador varía hasta ~27 dB entre eventos del
+   mismo encargo (`sfx_powerup_spawn` −21.9 dBFS de pico vs `sfx_ball_freeze` −12.2). Se alinea el pico
+   para que ningún evento quede inaudible; el RMS queda registrado en provenance porque el balance
+   fino (objetivo −14 LUFS por evento) es del pase de mezcla 7.5, no de la producción de assets.
+
+### Cortes aplicados
+
+| id | corte en el crudo | final | loop |
+|---|---|---|---|
+| `music_menu` | 8.60 → 61.30 | 52.700 s | sí, directo |
+| `music_game` | 0.042 → 57.00 | 56.958 s | sí, directo |
+| `music_pass` | 4.190 → 70.78 | 66.590 s | sí, directo |
+| `music_matching` | 0.051 → 38.00 | 37.949 s | sí, directo |
+| `music_win` | 0.089 → 6.20 (+fade 120 ms) | 6.111 s | no |
+| `music_lose` | 0.089 → 6.50 (+fade 120 ms) | 6.411 s | no |
+
+`music_menu` queda en 52.7 s: la pista no tiene 60 s de groove a nivel pleno (el outro entra a los
+61 s), así que se priorizó el loop sin hueco sobre el rango 60-90 s del catálogo.
+
+### SFX
+
+Los 27 archivos se generan a `duration_seconds` 0.5-1.5 s (el mínimo del modelo es 0.5 s) y se
+recortan a la duración del catálogo con `atrim`, con `afade` de salida de 12-15 ms. El ataque queda
+en el primer 0.3 % del clip (medido en el motor con `AudioClip.GetData`, no en disco). Se entregan
+como **WAV PCM 16-bit mono** decodificado con ffmpeg (regla D7), nunca mp3.
+
+Comando de la música:
+
+```
+ffmpeg -i <crudo>.mp3 -af "atrim=<inicio>:<fin>,asetpts=N/SR/TB" -c:a libvorbis -q:a 6 <id>.ogg
+```
+
+Comando del SFX:
+
+```
+ffmpeg -i <crudo>.mp3 -ac 1 -ar 48000 -f f32le -   # a numpy: recorte + fade + normalización de pico
+```
+
+### Estado
+
+El validador corre en modo WARN (`AudioCatalog.CatalogPending = true`). A1 (catálogo completo),
+A6 (provenance) y A7 (política de import) quedan en **cero hallazgos**; A2/A3/A4/A5/A8 siguen
+abiertos porque el swap de strings y el cableado del prefab son la corrida siguiente.
+
+**Pendiente**: escucha manual del empalme de las cuatro pistas con loop en el build (el spec pide
+verificación a oído, y esta corrida sólo puede medirla).
+
