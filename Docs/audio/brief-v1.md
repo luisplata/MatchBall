@@ -128,10 +128,22 @@ Lyria entrega todas las pistas al mismo nivel, con picos a escala completa; el n
 
 Las pistas v1 commiteadas traen el fade-in y el fade-out que agrega Lyria. Las versiones aprobadas son esas mismas pistas **recortadas antes del fade**, así que **no se commitean**: se derivan de la v1 con el comando de abajo, que es la receta auditable.
 
-| pista | v1 cabeza | v1 cola | Δ | recorte aplicado | v2 cabeza | v2 cola | Δ |
-|---|---|---|---|---|---|---|---|
-| `music_menu` | −57.9 dB | −62.0 dB | 14 dB | `atrim=4.0:67.5` → 63.5 s | −21.9 dB | −26.2 dB | 4.3 dB |
-| `music_game` | −14.0 dB | −54.2 dB | 14 dB | `atrim=0:56.6` → 56.6 s | −14.0 dB | −17.5 dB | 3.5 dB |
+### v1 — como las entrega el modelo
+
+| pista | cabeza | cola | cuerpo | costura Δ | cola vs cuerpo |
+|---|---|---|---|---|---|
+| `music_menu` | −57.9 | −62.0 | −14.3 | 4.1 | **47.7** |
+| `music_game` | −14.0 | −54.2 | −14.3 | 40.2 | **39.9** |
+
+### v2 — recortadas antes del fade
+
+| pista | cabeza | cola | cuerpo | costura Δ | cola vs cuerpo |
+|---|---|---|---|---|---|
+| `music_menu` | −21.9 | −26.2 | −13.9 | 4.3 | **12.3** |
+| `music_game` | −14.0 | −17.5 | −14.1 | 3.5 | **3.4** |
+
+Medición con `volumedetect` en ventanas de 150 ms; `cuerpo` = media del archivo completo. Todo en dBFS.
+Recortes aplicados: `music_menu` `atrim=4.0:67.5` → 63.5 s · `music_game` `atrim=0:56.6` → 56.6 s.
 
 Comando exacto usado:
 
@@ -139,11 +151,17 @@ Comando exacto usado:
 ffmpeg -i <v1>.mp3 -af "atrim=<inicio>:<fin>,asetpts=N/SR/TB" -c:a libmp3lame -q:a 2 <v2>.mp3
 ```
 
-`lyria-3-pro` no expone parámetro de loop (sólo `audio.sfx`), así que devuelve fade-in y fade-out.
-El loop se prepara recortando **antes** del fade y verificando cabeza contra cola con `volumedetect`.
-Criterio: Δ ≤ 4-5 dB es empalmable; Δ > 10 dB no. Un crossfade de 400 ms sobre las versiones recortadas midió peor y no se adoptó.
+**La costura Δ sola no decide nada.** En v1 el menú tiene una costura Δ de 4.1 dB —parece buena— pero sus dos extremos están **47.7 dB por debajo del cuerpo**: eso no es un empalme, es un hueco. Lo que manda es **cola vs cuerpo**.
 
-*Nota de auditoría: el Δ de la columna v1 no sale de restar cabeza y cola (daría 4.1 dB en `music_menu` y 40.2 dB en `music_game`). El criterio operativo es el Δ de v2, que sí es `|cabeza − cola|` en las dos filas.*
+`lyria-3-pro` no expone parámetro de loop (sólo `audio.sfx`), así que devuelve fade-in y fade-out; el loop se prepara recortando **antes** del fade y midiendo cabeza, cola y cuerpo con `volumedetect`. Un crossfade de 400 ms sobre las versiones recortadas midió peor y no se adoptó.
+
+Criterio operativo:
+
+- `cola vs cuerpo ≤ 5 dB` → empalme directo, sin crossfade.
+- `5 < cola vs cuerpo ≤ 15 dB` → empalmable con crossfade corto, verificar a oído.
+- `> 20 dB` → el track viene con outro: recortar antes del fade o regenerar.
+
+**Estado de las dos pistas**: `music_game` v2 queda en **3.4 dB → empalme directo**. `music_menu` v2 baja a **12.3 dB → necesita crossfade corto o un recorte más agresivo antes del minuto 67**. Mejoró (47.7 → 12.3) pero **no está cerrado**.
 
 **Estado: G1 parcial — aprobado por el dueño del producto, pendiente de cliente.** La decisión Layer-vs-compositor bloquea S2b.
 
