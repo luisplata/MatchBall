@@ -21,7 +21,7 @@ public class Login : MonoBehaviour
     {
         loginButton.gameObject.SetActive(true);
         openingCinematic.gameObject.SetActive(false);
-        ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("Mystery");
+        ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_menu");
     }
 
     private async void LoginGoogle()

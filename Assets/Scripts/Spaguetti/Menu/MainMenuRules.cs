@@ -34,7 +34,7 @@ public class MainMenuRules : MonoBehaviour
         
         //move panel from left 0 to right -1000 with dotween
         helpPanel.transform.position = new Vector3(-2000, helpPanel.transform.position.y, helpPanel.transform.position.z);
-        ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("Mystery");
+        ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_menu");
         
     }
 

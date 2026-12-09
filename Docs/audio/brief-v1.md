@@ -100,13 +100,23 @@ Game sound effect: a ball landing on a wooden game board. One-shot impact with b
 - **Loop en música**: Lyria no ofrece control de loop. Se pidió arreglo estable, sin build y sin final, con la misma armonía al principio y al final; el empalme se juzga a oído en G1 y el loop real lo aplica `AudioCatalog.IsLooping` en runtime.
 - **Instrumental**: el modelo no tiene flag `instrumental`; se pidió con la frase `Instrumental only, no vocals`.
 
-## Medición (`ffmpeg -filter_complex ebur128=peak=true`)
+## Medición y ajuste de nivel
 
-| ID | Objetivo (G§4) | LUFS integrado medido | Pico medido | Veredicto |
-|---|---|---|---|---|
-| `music_menu` | -16 LUFS / -1 dBTP | -12.9 LUFS | +0.2 dBTP | no cumple: 3.1 LU arriba y el pico cruza 0 dBFS |
-| `music_game` | -16 LUFS / -1 dBTP | -13.5 LUFS | +0.1 dBTP | no cumple: 2.5 LU arriba y el pico cruza 0 dBFS |
-| `sfx_ball_drop` | -14 LUFS / -1 dBTP | -32.1 LUFS | -6.8 dBFS | LUFS no representativo en 480 ms; el pico deja margen |
+Medido con `ffmpeg -filter_complex ebur128=peak=true`. La columna "en juego" aplica la cadena de bus real: `Music -4.0 dB + Master +1.0 dB = -3.0 dB`.
 
-Lyria entrega todas las pistas al mismo nivel (≈ -14 LUFS de media) con picos a escala completa: es el comportamiento documentado del modelo. El nivel se ajusta en el mixer (bus `Music`), no en el prompt ni re-encodeando el archivo.
+| ID | Objetivo (G§4) | Archivo | En juego (con bus) | Pico en juego | Veredicto |
+|---|---|---|---|---|---|
+| `music_menu` | -16 LUFS / -1 dBTP | -12.9 LUFS / +0.2 dBTP | **-15.9 LUFS** | **-2.8 dBFS** | cumple (0.1 LU de diferencia) |
+| `music_game` | -16 LUFS / -1 dBTP | -13.5 LUFS / +0.1 dBTP | **-16.5 LUFS** | **-2.9 dBFS** | cumple (-0.5 LU, dentro de ±0.6) |
+| `sfx_ball_drop` | -14 LUFS / -1 dBTP | -32.1 LUFS (no representativo en 200 ms) / -6.8 dBFS | sin cambio | -6.8 dBFS | pico con margen |
+
+**Ajuste aplicado**: ganancia del bus `Music` de +0.71 dB a **-4.0 dB** (el asset tenía el valor lineal 10^(-3/20) = 0.7079 escrito en un campo que Unity interpreta en dB; de ahí salían +0.71 dB en vez de -3 dB). El bus `Master` quedó en +1.0 dB y `SFX` en +1.0 dB: **mismo defecto, no tocados en este slice** (fuera de alcance) — ver desvío 8.
+
+Lyria entrega todas las pistas al mismo nivel, con picos a escala completa; el nivel se pone en el bus, nunca re-encodeando el archivo.
+
+## SFX `sfx_ball_drop` — recorte
+
+- Original: 480 ms, con **70 ms de silencio al inicio** (ataque en 85.4 ms).
+- Recorte: `atrim=0.068:0.268` + `afade` 12 ms → **200.0 ms de audio** (ffprobe), ataque a 17.4 ms = 8.7 % del clip.
+- En Unity el clip mide **261 ms** y el primer sonido aparece a **51.7 ms** (pico 68.6 ms): el decodificador de mp3 de Unity **no respeta el gapless metadata** y antepone ~52 ms. El mp3 no puede cumplir "transiente en el primer 10 %" en el motor; la entrega en WAV lo resuelve.
 

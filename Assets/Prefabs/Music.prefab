@@ -260,6 +260,8 @@ MonoBehaviour:
   musicClips:
   - {fileID: 8300000, guid: bea93a38b71b64b598109b3a3b1a0048, type: 3}
   - {fileID: 8300000, guid: 458dd8822518c4f37bc3edba9b6c57d9, type: 3}
+  - {fileID: 8300000, guid: b2b81ba48d1f84d438386ee9ff054e42, type: 3}
+  - {fileID: 8300000, guid: b934e4e19b9e8d44a8613000a96efdf0, type: 3}
   sfxClips:
   - {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}
   - {fileID: 8300000, guid: 3bf7456d585adae47bc74f1af5e7cb18, type: 3}
@@ -283,6 +285,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 79180f511d89441b9aa23ccae1992fe0, type: 3}
   - {fileID: 8300000, guid: 19f89c6e740e7447f9e12a8310d3e973, type: 3}
   - {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
+  - {fileID: 8300000, guid: ed6935b6e7aaa17489be40c3502a1fa0, type: 3}
 --- !u!114 &937309826143187032
 MonoBehaviour:
   m_ObjectHideFlags: 0
