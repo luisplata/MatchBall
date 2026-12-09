@@ -27,7 +27,7 @@ namespace Spaguetti.Balance.Rules
                     {
                         path.RemoveBall(index);
                         path.RemoveBall(index + 2);
-                        _music?.PlaySfx("pop");
+                        _music?.PlaySfx("sfx_match_pop");
                         await path.MoveBallsDownByIndexAsc(2, index);
                         await _delay.DelaySeconds(.5f);
                         balance.AwardMatchPoints(2);

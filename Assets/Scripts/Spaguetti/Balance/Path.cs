@@ -42,7 +42,7 @@ public class Path : MonoBehaviour, IPointerClickHandler
         if (this == null || ball == null) return;
 
         await ball.MoveBall(ball.transform.position, pathPoints[indexToWhile].transform.position, ball.ShootVfx);
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("CollisionBalls");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_ball_bounce");
         callback?.Invoke();
         ball.OnFinishedMove();
     }

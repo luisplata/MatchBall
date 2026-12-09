@@ -139,7 +139,7 @@ namespace Spaguetti.Balance.Rules
                 otherPath.RemoveBall(i);
             }
 
-            _music?.PlaySfx("pop");
+            _music?.PlaySfx("sfx_match_pop");
 
             var verticalCount = indices.Count;
             var verticalDiff = 2 * verticalCount; // según especificación del usuario

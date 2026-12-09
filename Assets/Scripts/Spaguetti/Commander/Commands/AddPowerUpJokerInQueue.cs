@@ -28,7 +28,7 @@ namespace Commander.Commands
 
             //add the power up in the first position
             _ballZone.SetBall(0, _powerup.GetBall());
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("PowerUpJoker");
+            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_ball_joker");
             await _powerup.GetBall().MoveBall(_powerup.GetBall().transform.position,
                 _ballZone.GetBallPositionGameObject(0).transform.position);
         }

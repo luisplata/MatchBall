@@ -1315,7 +1315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!224 &98294574
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1587,7 +1587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_back
 --- !u!224 &7700000102
 RectTransform:
   m_ObjectHideFlags: 0

@@ -34,7 +34,7 @@ public class BallZone : MonoBehaviour, IBallZone
     {
         _player = player;
         _gameManager = gameManager;
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("Feed3Balls");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_match_start");
         StartFill();
         switchBalls.OnSwitchClicked += OnSwitchClicked;
         powerUpFactory.Configure(powerUps, _player.GetPlayer());
@@ -121,7 +121,7 @@ public class BallZone : MonoBehaviour, IBallZone
         _balls[0] = null;
         MoveBallsIndex();
         _ballIndex--;
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("FeedOneBall");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_ball_drop");
         StartFill();
         if (ball.IsPowerUp())
         {

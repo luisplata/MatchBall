@@ -262,13 +262,13 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         if (playerWon)
         {
             youWinPanel.SetActive(true);
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("Win");
+            ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_win");
             if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(true).Forget();
         }
         else
         {
             gameOverPanel.SetActive(true);
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("Lose");
+            ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_lose");
             if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(false).Forget();
         }
 

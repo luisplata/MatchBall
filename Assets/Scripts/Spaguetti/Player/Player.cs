@@ -170,7 +170,7 @@ public class Player : MonoBehaviour, IMediatorBalance, IMediatorBallZone, IPlaye
         ) return;
         //TODO validar aqui que pueda crear powerups o que tenga para crear
         _countOfPoints = 0;
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("FeedPowerUp");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_powerup_spawn");
         ballZone.CreatePowerUp();
     }
 

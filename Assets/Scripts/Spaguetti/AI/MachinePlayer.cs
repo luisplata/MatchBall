@@ -41,7 +41,7 @@ internal class MachinePlayer : IPlayer, IMediatorBalance, IMediatorBallZone
         if (_countOfPoints < ServiceLocator.Instance.GetService<IGameConfigurationUseCase>().GetConfig()
                 .how_much_match_to_get_power_up || !_ballZone.CanCreatePowerUp()) return;
         _countOfPoints = 0;
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("FeedPowerUp");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_powerup_spawn");
         _ballZone.CreatePowerUp();
     }
 

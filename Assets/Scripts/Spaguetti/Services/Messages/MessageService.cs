@@ -88,7 +88,7 @@ public class MessageService : MonoBehaviour, IMessageService
             }
 
             //Debug.Log("Showing message");
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("notification_up");
+            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_panel_open");
             await EnableComponents(data.message, data.duration);
             if (!_isMoving && _isShowing && _messageQueue.Count == 0)
             {

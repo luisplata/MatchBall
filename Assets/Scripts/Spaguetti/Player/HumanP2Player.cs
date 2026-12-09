@@ -217,7 +217,7 @@ public sealed class HumanP2Player : IPlayer, IMediatorBalance, IMediatorBallZone
             || GetPowerUps().Count <= 0
         ) return;
         _countOfPoints = 0;
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("FeedPowerUp");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_powerup_spawn");
         _ballZone.CreatePowerUp();
     }
 }

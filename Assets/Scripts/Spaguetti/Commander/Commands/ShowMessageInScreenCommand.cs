@@ -15,7 +15,7 @@ namespace Commander.Commands
 
         public async UniTask Execute()
         {
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("PowerUpIce");
+            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_ball_freeze");
             _gameManager.ShowMessage(_message);
             await UniTask.Delay(2000);
             _gameManager.HideMessage();

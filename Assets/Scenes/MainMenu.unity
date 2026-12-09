@@ -677,7 +677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &98294576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -868,7 +868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!114 &103128444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1018,7 +1018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &134241398
 GameObject:
   m_ObjectHideFlags: 0
@@ -1244,7 +1244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &144397352
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,7 +2044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_back
 --- !u!1 &193579648
 GameObject:
   m_ObjectHideFlags: 0
@@ -2179,7 +2179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_back
 --- !u!1 &201602899
 GameObject:
   m_ObjectHideFlags: 0
@@ -2389,7 +2389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &206345209
 GameObject:
   m_ObjectHideFlags: 0
@@ -2498,7 +2498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!114 &206345215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2650,7 +2650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &218447754
 GameObject:
   m_ObjectHideFlags: 0
@@ -3060,7 +3060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &246381209
 GameObject:
   m_ObjectHideFlags: 0
@@ -3702,7 +3702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &341092183
 GameObject:
   m_ObjectHideFlags: 0
@@ -4073,7 +4073,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &374502210
 GameObject:
   m_ObjectHideFlags: 0
@@ -5015,7 +5015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: Tick
+  sfxName: sfx_ui_tap
 --- !u!1 &495751038
 GameObject:
   m_ObjectHideFlags: 0
@@ -5149,7 +5149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &509647932
 GameObject:
   m_ObjectHideFlags: 0
@@ -5443,7 +5443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &550532079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7063,7 +7063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &697806330
 GameObject:
   m_ObjectHideFlags: 0
@@ -8159,7 +8159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &833807412
 GameObject:
   m_ObjectHideFlags: 0
@@ -9907,7 +9907,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1 &985724682
 GameObject:
   m_ObjectHideFlags: 0
@@ -10628,7 +10628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!114 &1075823804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11108,7 +11108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!114 &1120369560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11363,7 +11363,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_back
 --- !u!114 &1174561616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12156,7 +12156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &1234136659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12539,7 +12539,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &1298978048
 GameObject:
   m_ObjectHideFlags: 0
@@ -12729,7 +12729,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &1299254317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13713,7 +13713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc1bd809a0b4426b342f21759819cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: Tick
+  sfxName: sfx_ui_tap
 --- !u!1 &1446600203
 GameObject:
   m_ObjectHideFlags: 0
@@ -17868,7 +17868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &1820442321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18306,7 +18306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_back
 --- !u!114 &1864346202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19504,7 +19504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &2005384090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19764,7 +19764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_back
 --- !u!114 &2026725274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20327,7 +20327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &2064233253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20951,7 +20951,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!114 &2117098449
 MonoBehaviour:
   m_ObjectHideFlags: 0

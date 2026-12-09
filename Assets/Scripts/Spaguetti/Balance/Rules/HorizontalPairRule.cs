@@ -22,7 +22,7 @@ namespace Spaguetti.Balance.Rules
                 {
                     balance.GetLeftPath().RemoveBall(index);
                     balance.GetRightPath().RemoveBall(index);
-                    _music?.PlaySfx("pop");
+                    _music?.PlaySfx("sfx_match_pop");
                     await balance.MoveBallsDownByIndexAsc(2, index);
                     await _delay.DelaySeconds(.5f);
                     balance.AwardMatchPoints(2);

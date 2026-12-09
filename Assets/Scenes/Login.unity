@@ -1223,7 +1223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop
+  sfxName: sfx_ui_tap
 --- !u!1001 &1230957289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1415,7 +1415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sfxName: pop2
+  sfxName: sfx_ui_tap
 --- !u!1 &1840646343
 GameObject:
   m_ObjectHideFlags: 0

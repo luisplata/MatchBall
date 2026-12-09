@@ -22,7 +22,7 @@ namespace Spaguetti.Balance.Rules
                 if (ballLeftHs.GetId() == "himself")
                 {
                     leftPath.RemoveBall(index);
-                    _music?.PlaySfx("pop");
+                    _music?.PlaySfx("sfx_match_pop");
                     await leftPath.MoveBallsDownByIndexAsc(1, index);
                     await _delay.DelaySeconds(.5f);
                     balance.AwardMatchPoints(1);
@@ -37,7 +37,7 @@ namespace Spaguetti.Balance.Rules
                 if (ballRightHs.GetId() == "himself")
                 {
                     rightPath.RemoveBall(index);
-                    _music?.PlaySfx("pop");
+                    _music?.PlaySfx("sfx_match_pop");
                     await rightPath.MoveBallsDownByIndexAsc(1, index);
                     await _delay.DelaySeconds(.5f);
                     balance.AwardMatchPoints(1);

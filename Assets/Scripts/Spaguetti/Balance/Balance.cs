@@ -107,7 +107,7 @@ public class Balance : MonoBehaviour, IBalance
 
     public async UniTask DeleteColor(string colorToDelete, GameObject vfxToDestroyBalls)
     {
-        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("PowerUpRay");
+        ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_powerup_use");
         await UniTask.WhenAll(leftPath.DeleteColor(colorToDelete, vfxToDestroyBalls),
             rightPath.DeleteColor(colorToDelete, vfxToDestroyBalls));
         await BalanceBothPaths();
