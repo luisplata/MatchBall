@@ -83,7 +83,7 @@ namespace Infra.UnityAudio
         /// <c>true</c> makes the validator's failure branches unreachable and Unity reports
         /// CS0162. Flipping this one line is still the whole change S2b needs.
         /// </remarks>
-        public static readonly bool CatalogPending = true;
+        public static readonly bool CatalogPending = false;
 
         /// <summary>True when a track loops seamlessly (design §Catálogo: 4 of 6 music IDs).</summary>
         public static bool IsLooping(string id)
