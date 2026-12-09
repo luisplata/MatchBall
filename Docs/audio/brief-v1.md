@@ -118,5 +118,9 @@ Lyria entrega todas las pistas al mismo nivel, con picos a escala completa; el n
 
 - Original: 480 ms, con **70 ms de silencio al inicio** (ataque en 85.4 ms).
 - Recorte: `atrim=0.068:0.268` + `afade` 12 ms → **200.0 ms de audio** (ffprobe), ataque a 17.4 ms = 8.7 % del clip.
-- En Unity el clip mide **261 ms** y el primer sonido aparece a **51.7 ms** (pico 68.6 ms): el decodificador de mp3 de Unity **no respeta el gapless metadata** y antepone ~52 ms. El mp3 no puede cumplir "transiente en el primer 10 %" en el motor; la entrega en WAV lo resuelve.
+- **Entregado como WAV** (`sfx_ball_drop.wav`, PCM 16-bit mono, 48 kHz en disco), decodificado con ffmpeg desde el mp3 del proveedor: ffmpeg sí respeta el gapless y recorta el padding.
+- En el motor: **0.200 s / 8820 muestras / 1 canal**, primer sample con energía a **0.02 ms** y pico a **17.4 ms (8.7 %)**. El padding de ~52 ms del decodificador mp3 desapareció.
+- Unity decodifica a 44.1 kHz porque es la tasa del proyecto; el archivo en disco es 48 kHz.
+
+**Regla para S2b**: todo SFX generado por `audio.sfx` se entrega como **WAV decodificado localmente**, nunca mp3. La música puede quedar en mp3/vorbis (Streaming, el padding es irrelevante).
 
