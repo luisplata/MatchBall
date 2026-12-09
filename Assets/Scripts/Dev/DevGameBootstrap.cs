@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using System;
 using System.Linq;
 using App.Ports;
@@ -8,7 +7,9 @@ using Bootstrap;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 
 namespace Dev
 {
@@ -150,6 +151,7 @@ namespace Dev
 
         private static void BackupInventoryOnce()
         {
+#if UNITY_EDITOR
             if (EditorPrefs.HasKey(BackupExistedKey))
             {
                 return;
@@ -158,8 +160,10 @@ namespace Dev
             var existed = PlayerPrefs.HasKey(InventoryKey);
             EditorPrefs.SetBool(BackupExistedKey, existed);
             EditorPrefs.SetString(BackupJsonKey, existed ? PlayerPrefs.GetString(InventoryKey) : string.Empty);
+#endif
         }
 
+#if UNITY_EDITOR
         /// <summary>
         /// Restores the pre-seed PlayerInventory snapshot taken by the first seeding run.
         /// Used by the Tools/MatchBall/Dev/Reset Seeded Inventory menu.
@@ -189,6 +193,6 @@ namespace Dev
             EditorPrefs.DeleteKey(BackupJsonKey);
             return message;
         }
+#endif
     }
 }
-#endif
