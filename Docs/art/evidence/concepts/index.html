@@ -7,76 +7,91 @@
 <style>
   :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:28px; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
   h1 { font-size:20px; margin:0 0 4px; color:#fff; }
-  p.lead { margin:0 0 24px; color:#9c8fa3; font-size:13px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+  h2 { font-size:17px; margin:34px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
   figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
   figure img { display:block; width:100%; height:auto; }
-  figcaption { padding:10px 12px; font-size:13px; }
+  figcaption { padding:9px 11px; font-size:13px; }
   figcaption b { color:#fff; display:block; margin-bottom:2px; }
-  .ok { color:#5ac97a; } .bad { color:#e2564b; }
   .wide { grid-column:1 / -1; }
+  .ok { color:#5ac97a; } .bad { color:#e2564b; }
 </style>
 </head>
 <body>
-  <h1>Conceptos generados con el LoRA de estilo</h1>
-  <p class="lead">Modelo entrenado con 16 imágenes · 4 pantallas · 150.2 CU acumulados<br><span style="color:#6f6478">Preview temporal · tocá una imagen para verla completa</span></p>
-
-  <h2 style="font-size:17px;margin:6px 0 2px;color:#fff">v6 — personaje fijado (ojos del 4)</h2>
-  <p class="lead" style="margin-bottom:16px">Mismo diseño que la referencia aprobada: ya no cambia de cuernos ni de ojos entre poses.</p>
+  <h1>MatchBallance — conceptos de estilo</h1>
+  <p class="lead">Modelo entrenado con 16 imágenes · 7 versiones · tocá una imagen para verla completa<br>
+  <span style="color:#6f6478">Preview temporal</span></p>
+  <h2>v7 — sin pico: cuatro narices</h2>
+  <p class="lead">Mismos ojos ámbar y mismos cuernos. Se quitó el pico de pájaro; cuatro opciones de nariz.</p>
   <div class="grid">
-    <figure><a href="v6/p1.jpg?v=5" target="_blank"><img src="v6/p1.jpg?v=5" alt="De pie"></a><figcaption><b>De pie</b>Manos libres, mirada al frente. Base para el menú.</figcaption></figure>
-    <figure><a href="v6/p2.jpg?v=5" target="_blank"><img src="v6/p2.jpg?v=5" alt="Festejando"></a><figcaption><b>Festejando</b>Puños arriba. Sirve para victoria y logros.</figcaption></figure>
+    <figure><a href="v7/n1.jpg?v=9" target="_blank"><img src="v7/n1.jpg?v=9" alt="Nariz triangular" loading="lazy"></a><figcaption><b>Nariz triangular</b>Pequeña y oscura, tipo peluche. La más simple de leer a tamaño chico.</figcaption></figure>
+    <figure><a href="v7/n2.jpg?v=9" target="_blank"><img src="v7/n2.jpg?v=9" alt="Hocico con fosas" loading="lazy"></a><figcaption><b>Hocico con fosas</b>Nariz corta con dos fosas, tipo monstruo chico.</figcaption></figure>
+    <figure><a href="v7/n3.jpg?v=9" target="_blank"><img src="v7/n3.jpg?v=9" alt="Nariz de botón" loading="lazy"></a><figcaption><b>Nariz de botón</b>Redonda y clara, con brillo. La más amable.</figcaption></figure>
+    <figure><a href="v7/n4.jpg?v=9" target="_blank"><img src="v7/n4.jpg?v=9" alt="Nariz ancha" loading="lazy"></a><figcaption><b>Nariz ancha</b>Ancha y plana, tipo duende. La más caricaturesca.</figcaption></figure>
   </div>
-
-  <h2 style="font-size:17px;margin:32px 0 2px;color:#fff">v5 — ojos ámbar (pedido del cliente)</h2>
-  <p class="lead" style="margin-bottom:16px">Ojos almendrados ámbar brillantes, como el personaje enmascarado de referencia.</p>
+  <h2>v6 — hoja de personaje (7 poses)</h2>
+  <p class="lead">Mismo diseño en todas: cuernos, ojos ámbar, manchas y cola. Ya no cambia entre pantallas.</p>
   <div class="grid">
-    <figure><a href="v5/e1.jpg?v=4" target="_blank"><img src="v5/e1.jpg?v=4" alt="Con bola"></a><figcaption><b>Con bola</b>Sentado, bola naranja en las manos. La más equilibrada como retrato de perfil.</figcaption></figure>
-    <figure><a href="v5/e2.jpg?v=4" target="_blank"><img src="v5/e2.jpg?v=4" alt="De pie"></a><figcaption><b>De pie</b>De cuerpo entero con buzo oscuro. Buena para pantallas grandes.</figcaption></figure>
-    <figure><a href="v5/e3.jpg?v=4" target="_blank"><img src="v5/e3.jpg?v=4" alt="Primer plano"></a><figcaption><b>Primer plano</b>Los ojos ámbar dominan la cara. La mejor candidata a ícono de app.</figcaption></figure>
-    <figure><a href="v5/e4.jpg?v=4" target="_blank"><img src="v5/e4.jpg?v=4" alt="Agachado"></a><figcaption><b>Agachado</b>Postura juguetona con bola. Más movimiento, menos legibilidad.</figcaption></figure>
+    <figure class="wide"><a href="v6/hoja-personaje.png?v=9" target="_blank"><img src="v6/hoja-personaje.png?v=9" alt="hoja de personaje"></a><figcaption><b>Hoja completa</b>Las 7 poses en una vista.</figcaption></figure>
+    <figure><a href="v6/p1.jpg?v=9" target="_blank"><img src="v6/p1.jpg?v=9" alt="De pie" loading="lazy"></a><figcaption><b>De pie</b>Manos libres, mirada al frente. Base para el menú.</figcaption></figure>
+    <figure><a href="v6/p2.jpg?v=9" target="_blank"><img src="v6/p2.jpg?v=9" alt="Festejando" loading="lazy"></a><figcaption><b>Festejando</b>Puños arriba. Victoria y logros.</figcaption></figure>
+    <figure><a href="v6/ball.jpg?v=9" target="_blank"><img src="v6/ball.jpg?v=9" alt="Con bola" loading="lazy"></a><figcaption><b>Con bola</b>Bola naranja en las manos.</figcaption></figure>
+    <figure><a href="v6/wave.jpg?v=9" target="_blank"><img src="v6/wave.jpg?v=9" alt="Saludando" loading="lazy"></a><figcaption><b>Saludando</b>Bienvenida y onboarding.</figcaption></figure>
+    <figure><a href="v6/think.jpg?v=9" target="_blank"><img src="v6/think.jpg?v=9" alt="Pensando" loading="lazy"></a><figcaption><b>Pensando</b>Espera y matching.</figcaption></figure>
+    <figure><a href="v6/defeat.jpg?v=9" target="_blank"><img src="v6/defeat.jpg?v=9" alt="Derrota" loading="lazy"></a><figcaption><b>Derrota</b>Resultado perdido.</figcaption></figure>
+    <figure><a href="v6/surprise.jpg?v=9" target="_blank"><img src="v6/surprise.jpg?v=9" alt="Sorprendido" loading="lazy"></a><figcaption><b>Sorprendido</b>Eventos y power-ups.</figcaption></figure>
   </div>
-
-  <h2 style="font-size:17px;margin:32px 0 2px;color:#fff">v4 — el personaje elegido, corregido</h2>
-  <p class="lead" style="margin-bottom:16px">Criatura teal, cuernos magenta rizados, pico naranja. Arriba sin objeto; abajo con bola naranja.</p>
+  <h2>v5 — ojos ámbar (pedido del cliente)</h2>
+  <p class="lead">Ojos almendrados ámbar brillantes, como el personaje enmascarado de referencia.</p>
   <div class="grid">
-    <figure><a href="v4/clean-1.jpg?v=3" target="_blank"><img src="v4/clean-1.jpg?v=3" alt="limpio 1"></a><figcaption><b>Sin objeto 1</b>Manos libres, nada detrás.</figcaption></figure>
-    <figure><a href="v4/clean-2.jpg?v=3" target="_blank"><img src="v4/clean-2.jpg?v=3" alt="limpio 2"></a><figcaption><b>Sin objeto 2</b>Manos libres, nada detrás.</figcaption></figure>
-    <figure><a href="v4/clean-3.jpg?v=3" target="_blank"><img src="v4/clean-3.jpg?v=3" alt="limpio 3"></a><figcaption><b>Sin objeto 3</b>Manos libres, nada detrás.</figcaption></figure>
-    <figure><a href="v4/clean-4.jpg?v=3" target="_blank"><img src="v4/clean-4.jpg?v=3" alt="limpio 4"></a><figcaption><b>Sin objeto 4</b>Manos libres, nada detrás.</figcaption></figure>
-    <figure><a href="v4/ball-1.jpg?v=3" target="_blank"><img src="v4/ball-1.jpg?v=3" alt="bola 1"></a><figcaption><b>Con bola naranja 1</b>Bola naranja en las manos, nada más.</figcaption></figure>
-    <figure><a href="v4/ball-2.jpg?v=3" target="_blank"><img src="v4/ball-2.jpg?v=3" alt="bola 2"></a><figcaption><b>Con bola naranja 2</b>Bola naranja en las manos, nada más.</figcaption></figure>
-    <figure><a href="v4/ball-3.jpg?v=3" target="_blank"><img src="v4/ball-3.jpg?v=3" alt="bola 3"></a><figcaption><b>Con bola naranja 3</b>Bola naranja en las manos, nada más.</figcaption></figure>
-    <figure><a href="v4/ball-4.jpg?v=3" target="_blank"><img src="v4/ball-4.jpg?v=3" alt="bola 4"></a><figcaption><b>Con bola naranja 4</b>Bola naranja en las manos, nada más.</figcaption></figure>
+    <figure><a href="v5/e1.jpg?v=9" target="_blank"><img src="v5/e1.jpg?v=9" alt="Con bola" loading="lazy"></a><figcaption><b>Con bola</b>Sentado, bola naranja en las manos.</figcaption></figure>
+    <figure><a href="v5/e2.jpg?v=9" target="_blank"><img src="v5/e2.jpg?v=9" alt="De pie" loading="lazy"></a><figcaption><b>De pie</b>Cuerpo entero con buzo oscuro.</figcaption></figure>
+    <figure><a href="v5/e3.jpg?v=9" target="_blank"><img src="v5/e3.jpg?v=9" alt="Primer plano" loading="lazy"></a><figcaption><b>Primer plano</b>Los ojos ámbar dominan la cara. Candidata a ícono.</figcaption></figure>
+    <figure><a href="v5/e4.jpg?v=9" target="_blank"><img src="v5/e4.jpg?v=9" alt="Agachado" loading="lazy"></a><figcaption><b>Agachado</b>Postura juguetona. De acá salieron los ojos elegidos.</figcaption></figure>
   </div>
-
-  <h2 style="font-size:17px;margin:32px 0 2px;color:#fff">v3 — mascotas con cuernos</h2>
-  <p class="lead" style="margin-bottom:16px">Rasgo de firma: cuernitos. Sin orejas de gato en los principales.</p>
+  <h2>v4 — el personaje elegido, corregido</h2>
+  <p class="lead">Criatura teal, cuernos magenta rizados. Arriba sin objeto; abajo con bola naranja.</p>
   <div class="grid">
-    <figure><a href="v3/ball.jpg?v=2" target="_blank"><img src="v3/ball.jpg?v=2" alt="mascota pelota" loading="lazy"></a><figcaption><b>La Pelota <span class="ok">★</span></b>La mascota ES una bola: cuernos dorados, abraza una bola teal. Máxima lectura a 48 px y atada al nombre del juego.</figcaption></figure>
-    <figure><a href="v3/imp.jpg?v=2" target="_blank"><img src="v3/imp.jpg?v=2" alt="mascota imp" loading="lazy"></a><figcaption><b>El Imp</b>Diablillo con cuernos y cola, sostiene una bola. Más personalidad, menos atado al juego.</figcaption></figure>
-    <figure><a href="v3/ram.jpg?v=2" target="_blank"><img src="v3/ram.jpg?v=2" alt="mascota carnero" loading="lazy"></a><figcaption><b>El Carnero</b>Los cuernos son toda la silueta; equilibra una bola. El que más se distingue de lejos.</figcaption></figure>
-    <figure><a href="v3/axolotl.jpg?v=2" target="_blank"><img src="v3/axolotl.jpg?v=2" alt="mascota ajolote" loading="lazy"></a><figcaption><b>El Ajolote</b>Blob suave con cuernitos y orbes flotando. El más tierno, el menos enérgico.</figcaption></figure>
+    <figure><a href="v4/clean-1.jpg?v=9" target="_blank"><img src="v4/clean-1.jpg?v=9" alt="Sin objeto 1" loading="lazy"></a><figcaption><b>Sin objeto 1</b></figcaption></figure>
+    <figure><a href="v4/clean-2.jpg?v=9" target="_blank"><img src="v4/clean-2.jpg?v=9" alt="Sin objeto 2" loading="lazy"></a><figcaption><b>Sin objeto 2</b></figcaption></figure>
+    <figure><a href="v4/clean-3.jpg?v=9" target="_blank"><img src="v4/clean-3.jpg?v=9" alt="Sin objeto 3" loading="lazy"></a><figcaption><b>Sin objeto 3</b></figcaption></figure>
+    <figure><a href="v4/clean-4.jpg?v=9" target="_blank"><img src="v4/clean-4.jpg?v=9" alt="Sin objeto 4" loading="lazy"></a><figcaption><b>Sin objeto 4</b></figcaption></figure>
+    <figure><a href="v4/ball-1.jpg?v=9" target="_blank"><img src="v4/ball-1.jpg?v=9" alt="Con bola 1" loading="lazy"></a><figcaption><b>Con bola 1</b></figcaption></figure>
+    <figure><a href="v4/ball-2.jpg?v=9" target="_blank"><img src="v4/ball-2.jpg?v=9" alt="Con bola 2" loading="lazy"></a><figcaption><b>Con bola 2</b></figcaption></figure>
+    <figure><a href="v4/ball-3.jpg?v=9" target="_blank"><img src="v4/ball-3.jpg?v=9" alt="Con bola 3" loading="lazy"></a><figcaption><b>Con bola 3</b></figcaption></figure>
+    <figure><a href="v4/ball-4.jpg?v=9" target="_blank"><img src="v4/ball-4.jpg?v=9" alt="Con bola 4" loading="lazy"></a><figcaption><b>Con bola 4</b></figcaption></figure>
   </div>
-
-  <h2 style="font-size:17px;margin:32px 0 2px;color:#fff">v2 — menú con personaje</h2>
-  <p class="lead" style="margin-bottom:16px">Según el pedido: en vez del cuadrado con estrellas, un personaje como el de RESULTS.</p>
+  <h2>v3 — mascotas con cuernos</h2>
+  <p class="lead">Rasgo de firma: cuernitos. Sin orejas de gato en los principales.</p>
   <div class="grid">
-    <figure><a href="v2/menu-C.jpg?v=2" target="_blank"><img src="v2/menu-C.jpg?v=2" alt="menu C" loading="lazy"></a><figcaption><b>Variante C</b>Círculo con badge de estrella y personaje de frente. La más cercana al pedido.</figcaption></figure>
-    <figure><a href="v2/menu-A.jpg?v=2" target="_blank"><img src="v2/menu-A.jpg?v=2" alt="menu A" loading="lazy"></a><figcaption><b>Variante A</b>Personaje con una bola, en círculo con anillo de color.</figcaption></figure>
-    <figure><a href="v2/menu-B.jpg?v=2" target="_blank"><img src="v2/menu-B.jpg?v=2" alt="menu B" loading="lazy"></a><figcaption><b>Variante B</b>Carta rectangular con el personaje de cuerpo entero.</figcaption></figure>
+    <figure><a href="v3/ball.jpg?v=9" target="_blank"><img src="v3/ball.jpg?v=9" alt="La Pelota" loading="lazy"></a><figcaption><b>La Pelota</b>La mascota ES una bola. Máxima lectura a 48 px.</figcaption></figure>
+    <figure><a href="v3/imp.jpg?v=9" target="_blank"><img src="v3/imp.jpg?v=9" alt="El Imp" loading="lazy"></a><figcaption><b>El Imp</b>Diablillo con cuernos y cola.</figcaption></figure>
+    <figure><a href="v3/ram.jpg?v=9" target="_blank"><img src="v3/ram.jpg?v=9" alt="El Carnero" loading="lazy"></a><figcaption><b>El Carnero</b>Los cuernos son toda la silueta.</figcaption></figure>
+    <figure><a href="v3/axolotl.jpg?v=9" target="_blank"><img src="v3/axolotl.jpg?v=9" alt="El Ajolote" loading="lazy"></a><figcaption><b>El Ajolote</b>Blob suave con cuernitos.</figcaption></figure>
   </div>
-
-  <h2 style="font-size:17px;margin:32px 0 2px;color:#fff">v1 — primera tanda</h2>
-  <p class="lead" style="margin-bottom:16px">Las cuatro pantallas originales, para comparar.</p>
+  <h2>v2 — menú con personaje</h2>
+  <p class="lead">Según el pedido: en vez del cuadrado con estrellas, un personaje como el de RESULTS.</p>
   <div class="grid">
-    <figure><a href="01-menu.jpg?v=2" target="_blank"><img src="01-menu.jpg?v=2" alt="01-menu.jpg" loading="lazy"></a><figcaption><b>MENU <span class="ok">✓</span></b>Jerarquía correcta. Lettering garbled: se reemplaza con TMP.</figcaption></figure>
-    <figure><a href="02-game.jpg?v=2" target="_blank"><img src="02-game.jpg?v=2" alt="02-game.jpg" loading="lazy"></a><figcaption><b>GAME <span class="ok">✓</span></b>On-brand, pero la composición no es la del juego (cuentas en vez de postes).</figcaption></figure>
-    <figure><a href="03-results.jpg?v=2" target="_blank"><img src="03-results.jpg?v=2" alt="03-results.jpg" loading="lazy"></a><figcaption><b>RESULTS <span class="ok">✓</span></b>Banner con muescas + ilustración circular + fila de recompensas.</figcaption></figure>
-    <figure><a href="04-ballpass.jpg?v=2" target="_blank"><img src="04-ballpass.jpg?v=2" alt="04-ballpass.jpg" loading="lazy"></a><figcaption><b>BALLPASS <span class="bad">✗</span></b>Dibujó un teléfono dentro de la pantalla: confundió el brief.</figcaption></figure>
-    <figure class="wide"><a href="06-prueba-lora.png?v=2" target="_blank"><img src="06-prueba-lora.png?v=2" alt="06-prueba-lora.png" loading="lazy"></a><figcaption><b>Prueba del modelo a weight 0.6</b>Dos de cuatro fondos limpios; el resto mete mascota (contaminación por captions nulas).</figcaption></figure>
+    <figure><a href="v2/menu-C.jpg?v=9" target="_blank"><img src="v2/menu-C.jpg?v=9" alt="Variante C" loading="lazy"></a><figcaption><b>Variante C</b>Círculo con badge y personaje de frente. La más cercana al pedido.</figcaption></figure>
+    <figure><a href="v2/menu-A.jpg?v=9" target="_blank"><img src="v2/menu-A.jpg?v=9" alt="Variante A" loading="lazy"></a><figcaption><b>Variante A</b>Personaje con bola, círculo con anillo.</figcaption></figure>
+    <figure><a href="v2/menu-B.jpg?v=9" target="_blank"><img src="v2/menu-B.jpg?v=9" alt="Variante B" loading="lazy"></a><figcaption><b>Variante B</b>Carta rectangular, cuerpo entero.</figcaption></figure>
+  </div>
+  <h2>v1 — primera tanda</h2>
+  <p class="lead">Las cuatro pantallas originales, para comparar.</p>
+  <div class="grid">
+    <figure><a href="01-menu.jpg?v=9" target="_blank"><img src="01-menu.jpg?v=9" alt="MENU" loading="lazy"></a><figcaption><b>MENU</b>Jerarquía correcta. Lettering garbled: se reemplaza con TMP.</figcaption></figure>
+    <figure><a href="02-game.jpg?v=9" target="_blank"><img src="02-game.jpg?v=9" alt="GAME" loading="lazy"></a><figcaption><b>GAME</b>On-brand, pero la composición no es la del juego.</figcaption></figure>
+    <figure><a href="03-results.jpg?v=9" target="_blank"><img src="03-results.jpg?v=9" alt="RESULTS" loading="lazy"></a><figcaption><b>RESULTS</b>Banner con muescas + ilustración circular.</figcaption></figure>
+    <figure><a href="04-ballpass.jpg?v=9" target="_blank"><img src="04-ballpass.jpg?v=9" alt="BALLPASS" loading="lazy"></a><figcaption><b>BALLPASS</b>Falló: dibujó un teléfono dentro de la pantalla.</figcaption></figure>
+    <figure><a href="06-prueba-lora.png?v=9" target="_blank"><img src="06-prueba-lora.png?v=9" alt="Prueba del modelo" loading="lazy"></a><figcaption><b>Prueba del modelo</b>Dos de cuatro fondos limpios; el resto mete mascota.</figcaption></figure>
+  </div>
+  <h2>Referencias de estilo</h2>
+  <p class="lead">Las 21 imágenes originales de las que salió la paleta y el trazo (16 terminaron entrenando).</p>
+  <div class="grid">
+    <figure class="wide"><a href="05-referencias.jpg?v=9" target="_blank"><img src="05-referencias.jpg?v=9" alt="referencias" loading="lazy"></a><figcaption><b>Set de referencia</b>Registro limpio, sin contadores ni marcos.</figcaption></figure>
   </div>
 </body>
 </html>
