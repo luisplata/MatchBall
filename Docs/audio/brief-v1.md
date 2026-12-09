@@ -124,3 +124,26 @@ Lyria entrega todas las pistas al mismo nivel, con picos a escala completa; el n
 
 **Regla para S2b**: todo SFX generado por `audio.sfx` se entrega como **WAV decodificado localmente**, nunca mp3. La música puede quedar en mp3/vorbis (Streaming, el padding es irrelevante).
 
+## Preparación de loop (S2a)
+
+Las pistas v1 commiteadas traen el fade-in y el fade-out que agrega Lyria. Las versiones aprobadas son esas mismas pistas **recortadas antes del fade**, así que **no se commitean**: se derivan de la v1 con el comando de abajo, que es la receta auditable.
+
+| pista | v1 cabeza | v1 cola | Δ | recorte aplicado | v2 cabeza | v2 cola | Δ |
+|---|---|---|---|---|---|---|---|
+| `music_menu` | −57.9 dB | −62.0 dB | 14 dB | `atrim=4.0:67.5` → 63.5 s | −21.9 dB | −26.2 dB | 4.3 dB |
+| `music_game` | −14.0 dB | −54.2 dB | 14 dB | `atrim=0:56.6` → 56.6 s | −14.0 dB | −17.5 dB | 3.5 dB |
+
+Comando exacto usado:
+
+```
+ffmpeg -i <v1>.mp3 -af "atrim=<inicio>:<fin>,asetpts=N/SR/TB" -c:a libmp3lame -q:a 2 <v2>.mp3
+```
+
+`lyria-3-pro` no expone parámetro de loop (sólo `audio.sfx`), así que devuelve fade-in y fade-out.
+El loop se prepara recortando **antes** del fade y verificando cabeza contra cola con `volumedetect`.
+Criterio: Δ ≤ 4-5 dB es empalmable; Δ > 10 dB no. Un crossfade de 400 ms sobre las versiones recortadas midió peor y no se adoptó.
+
+*Nota de auditoría: el Δ de la columna v1 no sale de restar cabeza y cola (daría 4.1 dB en `music_menu` y 40.2 dB en `music_game`). El criterio operativo es el Δ de v2, que sí es `|cabeza − cola|` en las dos filas.*
+
+**Estado: G1 parcial — aprobado por el dueño del producto, pendiente de cliente.** La decisión Layer-vs-compositor bloquea S2b.
+
