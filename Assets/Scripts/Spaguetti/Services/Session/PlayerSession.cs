@@ -6,6 +6,7 @@ using App.UseCase;
 using App.UseCase.GameConfiguration;
 using App.UseCase.PowerUps;
 using Cysharp.Threading.Tasks;
+using Infra.UnityAudio;
 using Presentation.Game;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
@@ -58,7 +59,14 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
         {
             // await Initialize();
 
-            _playerSessionData = new PlayerSessionDataCustom();
+            // A brand-new session starts audible: volume 0 would mix to -80 dB (silence). The version
+            // marker keeps the legacy migration from treating this default as an absent record later.
+            _playerSessionData = new PlayerSessionDataCustom
+            {
+                volume = 1f,
+                isMute = false,
+                audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion
+            };
             DontDestroyOnLoad(gameObject);
             _readyToSignIn = true;
             _powerUpsConfigurationInstance = Instantiate(powerUpsConfiguration);
@@ -328,6 +336,7 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
                     _playerSessionData.language = "es";
                     _playerSessionData.isMute = false;
                     _playerSessionData.volume = 1;
+                    _playerSessionData.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
 
                     Debug.Log($"[Auth] New anonymous session created: {_playerSessionData.playerName}");
                 }

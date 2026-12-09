@@ -10,7 +10,8 @@ namespace Infra.UnityAudio
     /// object so it survives scene changes. Unity does not serialize a mixer value across play
     /// sessions, so this re-applies the session value on every signal that can reset it.
     /// It also owns the legacy-settings migration, gated on the session being loaded, so a
-    /// pre-login default (volume 0, no playerId) is never normalized over a real record.
+    /// pre-login default (volume 0, no playerId) is never normalized over a real record; that
+    /// default instead plays at full volume locally, without persisting.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AudioSettingsApplier : MonoBehaviour
@@ -75,8 +76,21 @@ namespace Infra.UnityAudio
             var player = sessions.GetPlayerSessionData();
             if (player == null) return;
 
-            // Before login the record is a local default; migrating then would overwrite a real save.
-            if (!string.IsNullOrEmpty(player.playerId))
+            var isLoaded = !string.IsNullOrEmpty(player.playerId);
+
+            if (!isLoaded)
+            {
+                // No login: the record is a local default, not a user choice. A silent record without the
+                // settings marker is simply uninitialized, so play at full volume locally. Deliberately not
+                // persisted and no marker written: saving here would turn a default into a "chosen" value,
+                // and a later real session could inherit silence (R-MIX-5: absence is not a chosen zero).
+                if (player.audioSettingsVersion < AudioVolumeMath.CurrentSettingsVersion && player.volume <= 0.01f)
+                {
+                    Apply(1f, false);
+                    return;
+                }
+            }
+            else
             {
                 var originalVolume = player.volume;
                 var migration = AudioVolumeMath.Migrate(player.audioSettingsVersion, player.volume, player.isMute);
