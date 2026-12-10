@@ -26,6 +26,7 @@ namespace Infra.UnityAudio
             Object.DontDestroyOnLoad(host);
 
             host.AddComponent<MusicSceneRouter>();
+            host.AddComponent<UiSfxAutoHook>();
         }
     }
 }
