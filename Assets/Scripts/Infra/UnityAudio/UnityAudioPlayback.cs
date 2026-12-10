@@ -33,6 +33,19 @@ namespace Infra.UnityAudio
         public AudioSource MusicSource => musicSource;
         public AudioSource SfxSource => sfxSource;
 
+        /// <summary>
+        /// Name of the clip currently assigned to the music source, or <c>null</c> when it is empty.
+        /// Read by <see cref="MusicSceneRouter"/> to classify the track through
+        /// <see cref="AudioCatalog.IsLooping"/> instead of comparing strings by hand.
+        /// </summary>
+        public string CurrentMusicId => musicSource != null && musicSource.clip != null ? musicSource.clip.name : null;
+
+        /// <summary>
+        /// True while the music source is actually advancing. A finished or stopped clip reports false,
+        /// which is what lets the router tell "a stinger is still sounding" from "the slot is free".
+        /// </summary>
+        public bool IsMusicPlaying => musicSource != null && musicSource.isPlaying;
+
         private void Awake()
         {
             EnsureSources();
