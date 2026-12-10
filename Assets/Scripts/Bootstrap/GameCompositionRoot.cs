@@ -21,13 +21,17 @@ namespace Bootstrap
 {
     public static class GameCompositionRoot
     {
+        // Offline build switch: true ships the QA build with no backend (no HTTP, no cloud).
+        // Flip to false to talk to a real backend again - WebAdapter/ApiClient are kept intact for that.
+        private const bool OfflineMode = true;
+
         public static void Install(string url, string uri)
         {
             var storeRepository = new EconomyLocal(); //IStoreRepository, IInventoryRepository
             var memoryEventBus = new MemoryEventBus(); //IEventBus
             var storageRepository = new SaveDataRepository();
             var gameConfigurationAdapter = new UnityConfigurationAdapter();
-            var webAdapter = new WebAdapter(url, uri);
+            var webAdapter = OfflineMode ? (IWebAdapter)new OfflineWebAdapter() : new WebAdapter(url, uri);
             var adModAdapter = new FakeAdModAdapter();
 
             ServiceLocator.Instance.RegisterService<IEventBus>(memoryEventBus);
