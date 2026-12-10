@@ -1,6 +1,7 @@
 using Bootstrap;
 using Commander;
 using Domain.Services;
+using Infra.UnityAudio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -231,6 +232,9 @@ namespace Presentation.Tutorial
 
         private void Render()
         {
+            // The single "a step is now on screen" edge: the first reveal and every advance pass
+            // through here, and the retry prompt does not, so each step sounds exactly once.
+            SfxPlayer.Play(AudioCatalog.SfxTutorialStep);
             overlay.ShowStep(_flow.Step, _flow.ExpectedSide);
         }
 

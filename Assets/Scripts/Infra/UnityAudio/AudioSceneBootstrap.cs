@@ -27,6 +27,7 @@ namespace Infra.UnityAudio
 
             host.AddComponent<MusicSceneRouter>();
             host.AddComponent<UiSfxAutoHook>();
+            host.AddComponent<Presentation.Game.GameAudioFeedbackComposer>();
         }
     }
 }
