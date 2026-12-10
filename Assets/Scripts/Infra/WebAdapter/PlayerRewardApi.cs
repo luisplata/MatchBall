@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Domain.Entities;
 using Infra.Persistence;
+using Infra.UnityAudio;
 using Infra.WebAdapter.Mapper;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -147,11 +148,17 @@ namespace Infra.WebAdapter
 
             // Aquí podrías agregar lógica para determinar si el jugador sube de nivel, etc.
 
+            var leveledUp = false;
             while (currentPassBall.data.battlePass.experience >= 100)
             {
                 currentPassBall.data.battlePass.level++;
                 currentPassBall.data.battlePass.experience -= 100;
+                leveledUp = true;
             }
+
+            // This loop is the single place a pass level actually changes, so it is also the only
+            // honest place for the level-up stinger. A skipped level is still one sound per award.
+            if (leveledUp) SfxPlayer.Play(AudioCatalog.SfxPassLevelUp);
 
             return currentPassBall;
         }

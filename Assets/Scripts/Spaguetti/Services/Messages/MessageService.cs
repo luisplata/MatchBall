@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Infra.UnityAudio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -88,7 +89,9 @@ public class MessageService : MonoBehaviour, IMessageService
             }
 
             //Debug.Log("Showing message");
-            ServiceLocator.Instance.GetService<IMusicController>().PlaySfx("sfx_panel_open");
+            // One sound per banner, chosen by kind: the panel whoosh for success, the error sting
+            // otherwise. SfxPlayer keeps a scene without a MusicController silent instead of throwing.
+            SfxPlayer.Play(data.type == TypeMessage.Error ? AudioCatalog.SfxUiError : AudioCatalog.SfxPanelOpen);
             await EnableComponents(data.message, data.duration);
             if (!_isMoving && _isShowing && _messageQueue.Count == 0)
             {

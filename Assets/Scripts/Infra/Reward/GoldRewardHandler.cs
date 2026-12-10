@@ -14,6 +14,9 @@ namespace Infra.Reward
     /// </summary>
     public sealed class GoldRewardHandler : IRewardHandler
     {
+        /// <summary>Catalog type id this handler owns. Exposed so call sites can branch on a reward's kind.</summary>
+        public const string GoldTypeId = "gold";
+
         private const string GoldIconKey = "gold";
         private const string GoldCurrencyId = "GOLD";
         private const int GoldMultiplier = 10;
@@ -25,7 +28,7 @@ namespace Infra.Reward
             _inventoryRepository = inventoryRepository;
         }
 
-        public string TypeId => "gold";
+        public string TypeId => GoldTypeId;
 
         public RewardDisplayData Describe(string body)
         {

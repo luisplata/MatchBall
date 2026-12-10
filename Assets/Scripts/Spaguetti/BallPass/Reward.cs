@@ -3,6 +3,8 @@ using App.UseCase;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Domain.Entities;
+using Infra.Reward;
+using Infra.UnityAudio;
 using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
@@ -53,6 +55,11 @@ public class Reward : MonoBehaviour
             await ServiceLocator.Instance.GetService<ILoginUseCase>().ClaimReward(_rewardData.Level);
 
             claimed.SetActive(true);
+
+            // Claim feedback: the reward stinger, plus the coin ring when the row actually pays gold.
+            SfxPlayer.Play(AudioCatalog.SfxRewardClaim);
+            if (reward.type == GoldRewardHandler.GoldTypeId) SfxPlayer.Play(AudioCatalog.SfxCoinGain);
+
             ServiceLocator.Instance.GetService<IMessageService>().ShowMessage($"Reward {reward.type} claimed", 3)
                 .Forget();
         }

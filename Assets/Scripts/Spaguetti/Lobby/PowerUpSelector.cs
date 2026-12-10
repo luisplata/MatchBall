@@ -1,5 +1,6 @@
 using System;
 using App.UseCase.PowerUps;
+using Infra.UnityAudio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,7 +27,10 @@ public class PowerUpSelector : MonoBehaviour
     private void SelectPowerUp()
     {
         _isSelected = !_isSelected;
-        imageSelected.gameObject.SetActive(ServiceLocator.Instance.GetService<IPowerUpsUseCase>()
-            .PowerUpSelected(powerUpName, _isSelected));
+        var selected = ServiceLocator.Instance.GetService<IPowerUpsUseCase>().PowerUpSelected(powerUpName, _isSelected);
+        imageSelected.gameObject.SetActive(selected);
+
+        // Only a tile that ends up selected confirms a choice; toggling one off stays silent.
+        if (selected) SfxPlayer.Play(AudioCatalog.SfxPowerUpSelect);
     }
 }

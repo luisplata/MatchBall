@@ -5,6 +5,7 @@ using App.UseCase.PowerUps;
 using Bootstrap;
 using Commander;
 using Cysharp.Threading.Tasks;
+using Infra.UnityAudio;
 using Presentation.Tutorial;
 using Spaguetti.Game;
 using TMPro;
@@ -255,6 +256,10 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         ServiceLocator.Instance.GetService<IMusicController>().StopMusic();
         Debug.Log($"Game Over! Winner: {result.Winner.GetType().Name}, Loser: {result.Loser.GetType().Name}");
 
+        // The match-end sting sits on the SFX source, so it rides over (and never replaces) the
+        // music_win / music_lose stinger started below.
+        SfxPlayer.Play(AudioCatalog.SfxMatchEnd);
+
         // The panel stays P1-framed on purpose (a P2 win shows the game-over panel); what matters
         // for local PvP is that a result resolves in both directions and no account is credited.
         bool playerWon = result.Winner == Player1;
@@ -327,7 +332,12 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     {
         // Local PvP leaves the wallet exactly as it was: the match scores are not currency.
         if (!_isLocalPvP)
+        {
             await ServiceLocator.Instance.GetService<IPlayerSessionService>().AddMatchGold(Player1.GetCoins() * _multiplier);
+            // Payday: the coin ring lands before the BallPass track takes over.
+            SfxPlayer.Play(AudioCatalog.SfxCoinGain);
+        }
+
         SceneManager.LoadScene("BallPass");
     }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using App.UseCase;
 using Cysharp.Threading.Tasks;
 using Domain.Model;
+using Infra.UnityAudio;
 using Presentation.Mediators;
 using Presentation.UI;
 using Presentation.ViewModels;
@@ -52,6 +53,7 @@ namespace Presentation.Game
             try
             {
                 await ServiceLocator.Instance.GetService<IBuyItemUseCase>().Execute(storeItemData.PurchaseId);
+                SfxPlayer.Play(AudioCatalog.SfxStoreBuy);
                 ServiceLocator.Instance.GetService<IMessageService>()
                     .ShowMessage($"Compraste {storeItemData.howMuchPerBuy} de {storeItemData.PurchaseName}").Forget();
             }

@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Infra.UnityAudio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,6 +18,7 @@ public class PanelFloatingUiRules : MonoBehaviour
         //move panel from right -1000 to left 0 with dotween
         panel.transform.localPosition = new Vector3(-2000, 0, 0);
         panel.transform.DOLocalMove(new Vector3(0, 0, 0), 0.5f);
+        SfxPlayer.Play(AudioCatalog.SfxPanelOpen);
     }
 
     private void Hide()
@@ -26,6 +28,7 @@ public class PanelFloatingUiRules : MonoBehaviour
         panel.transform.localPosition = new Vector3(0, 0, 0);
         panel.transform.DOLocalMove(new Vector3(-2000, 0, 0),
             0.5f).onComplete += () => _isShown = false;
+        SfxPlayer.Play(AudioCatalog.SfxPanelClose);
     }
 
     // Start is called before the first frame update

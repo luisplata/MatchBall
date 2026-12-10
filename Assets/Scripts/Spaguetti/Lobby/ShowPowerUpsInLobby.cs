@@ -3,6 +3,7 @@ using App.UseCase.GameConfiguration;
 using App.UseCase.PowerUps;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Infra.UnityAudio;
 using UnityEngine;
 
 public class ShowPowerUpsInLobby : MonoBehaviour
@@ -50,11 +51,13 @@ public class ShowPowerUpsInLobby : MonoBehaviour
     {
         powerUpsCanvasGroup.blocksRaycasts = true;
         powerUpsCanvasGroup.DOFade(1, 0.5f);
+        SfxPlayer.Play(AudioCatalog.SfxPanelOpen);
     }
 
     public void HidePowerUps()
     {
         powerUpsCanvasGroup.blocksRaycasts = false;
         powerUpsCanvasGroup.DOFade(0, 0.5f);
+        SfxPlayer.Play(AudioCatalog.SfxPanelClose);
     }
 }
