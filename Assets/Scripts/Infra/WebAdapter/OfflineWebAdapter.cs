@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using App.Ports;
 using Domain.Entities;
@@ -7,66 +6,70 @@ using Domain.Entities;
 namespace Infra.WebAdapter
 {
     /// <summary>
-    /// Network adapter for offline (QA) builds. Every <see cref="IWebAdapter" /> member resolves
-    /// in-process, with no disk and no HTTP, so the boot path (Login → MainMenu → BallPass → Game)
-    /// never waits on the dead backend host <c>back.matchballance.com</c>.
-    /// Cost: rewards, ball pass, heroes and dialogs come back empty/default, so those screens show
-    /// their empty state instead of real progression.
+    /// Network adapter for offline (QA) builds, composed over <see cref="WebAdapter" />.
+    /// The members it delegates (player identity, ball pass, rewards) are already local - PlayerPrefs and
+    /// <c>BallPassLocalStore</c> - so pass, rewards and progression keep their real data with no HTTP and no cloud.
+    /// Only heroes and dialogs have no offline source: the backend was their only owner, so they are stubbed
+    /// (empty list / empty payload) instead of hanging on the dead host.
     /// </summary>
     public class OfflineWebAdapter : IWebAdapter
     {
-        public UniTask<PlayerPassBall> GetPlayerPassBall()
+        private readonly WebAdapter _local;
+
+        public OfflineWebAdapter()
         {
-            return UniTask.FromResult(new PlayerPassBall(
-                0,
-                string.Empty,
-                1,
-                0,
-                DateTime.MinValue,
-                DateTime.MinValue,
-                new List<PlayerReward>()));
+            // Empty base url: the delegated members below resolve locally and never build a request.
+            _local = new WebAdapter(string.Empty, string.Empty);
         }
 
-        public UniTask<List<RewardData>> GetRewards()
+        // Delegated: player identity is local too (the HTTP calls in PlayerApi are already commented out).
+        public UniTask AddPlayer(string playerId, string nickname, string key)
         {
-            return UniTask.FromResult(new List<RewardData>());
-        }
-
-        public UniTask ClaimReward(int rewardLevel)
-        {
-            return UniTask.CompletedTask;
-        }
-
-        public UniTask AddExperience(bool win)
-        {
-            return UniTask.CompletedTask;
-        }
-
-        public void UpdateJwtToken(string token)
-        {
-            // Offline: nothing authenticates, so the token has no destination.
+            return _local.AddPlayer(playerId, nickname, key);
         }
 
         public UniTask LoginPlayer(string playerId)
         {
-            return UniTask.CompletedTask;
-        }
-
-        public UniTask AddPlayer(string playerId, string nickname, string key)
-        {
-            return UniTask.CompletedTask;
+            return _local.LoginPlayer(playerId);
         }
 
         public UniTask UpdatePlayerNickname(string playerId, string playerName)
         {
-            return UniTask.CompletedTask;
+            return _local.UpdatePlayerNickname(playerId, playerName);
+        }
+
+        public void UpdateJwtToken(string token)
+        {
+            _local.UpdateJwtToken(token);
+        }
+
+        // Delegated: the ball pass document and its progress live in PlayerPrefs through BallPassLocalStore.
+        public UniTask<PlayerPassBall> GetPlayerPassBall()
+        {
+            return _local.GetPlayerPassBall();
+        }
+
+        public UniTask<List<RewardData>> GetRewards()
+        {
+            return _local.GetRewards();
         }
 
         public UniTask<List<RewardData>> GetPlayerRewards()
         {
-            return UniTask.FromResult(new List<RewardData>());
+            return _local.GetPlayerRewards();
         }
 
+        public UniTask ClaimReward(int rewardLevel)
+        {
+            return _local.ClaimReward(rewardLevel);
+        }
+
+        public UniTask AddExperience(bool win)
+        {
+            return _local.AddExperience(win);
+        }
+
+        // Stubbed: heroes and dialogs only ever came from the backend, so offline has nothing to serve.
         public UniTask<List<Hero>> GetHeroes(string playerId)
         {
             return UniTask.FromResult(new List<Hero>());
