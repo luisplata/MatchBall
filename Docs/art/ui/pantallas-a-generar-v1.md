@@ -112,3 +112,18 @@ El orden es el flujo real del jugador. Cada pantalla existe en el proyecto: la c
 3. **Mismos botones**: los 4 assets ya aprobados (naranja, teal, magenta, hueso), a 1/3 del ancho.
 4. **Sin texto inventado en la imagen**: los labels se ponen en Unity; en el concepto van barras.
 5. **Sin personaje**: el cliente lo retiró de esta etapa.
+
+---
+
+## Estado al 2026-12-15
+
+**Aprobadas por el cliente**: Menú, Splash, Login, Matching, Lobby, Power-ups, Partida (solo los elementos de UI),
+Victoria, Derrota.
+
+**Reordenado**: la selección de **Power-ups va antes del Lobby** — así el lobby muestra los powerups ya elegidos.
+
+**Rehecha**: Instrucciones pasa de burbuja de diálogo a **panel rectangular** (v15). Queda pendiente la aprobación.
+
+**Generadas y pendientes de aprobación**: Store, Configuración, BallPass (v15).
+
+**Sin concepto todavía**: ninguna del flujo principal. Quedan las variantes de estado (popups, modales, errores).
