@@ -24,6 +24,13 @@ Casos:
     output-path     output fuera de Assets/Art/UI/<Screen>/ -> exit 2 nombrando campo
     json-block      0 o 2 bloques cercados json -> exit 2; exactamente 1 -> OK
     alpha-rules     opaque exige min alpha 255; cutout exige esquinas 0 y bbox >= 20%
+    check-clean     check_screen sobre sandbox cableado limpio -> exit 0 (con y sin --no-wiring);
+                    --captures reservado P3 -> exit 2
+    check-asset-px  export 299x110 -> exit 1 ASSET-PX expected 300x110 actual 299x110
+    check-pending   pieza approval.state=pending -> exit 1 CONTRACT nombrando la pieza
+    check-guid-reused guid de la pieza en otro Assets/**/*.meta -> exit 1 GUID-REUSED
+    check-meta-missing falta el .meta -> exit 1 META-MISSING
+    check-wire-legacy guid legacy prohibido en la escena -> exit 1 WIRE-LEGACY
 
 Uso:
     python tools/art/selftest_screen_kit.py
@@ -47,6 +54,7 @@ if str(_THIS_DIR) not in sys.path:
 from PIL import Image, ImageDraw  # noqa: E402
 
 import build_screen  # noqa: E402
+import check_screen  # noqa: E402
 import screen_contract as sc  # noqa: E402
 import ui_screen_kit as kit  # noqa: E402
 
@@ -517,6 +525,269 @@ def test_alpha_rules() -> None:
         raise AssertionError("cutout should reject bbox < 20%")
 
 
+CHECK_SCENE = """%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 103}
+  - component: {fileID: 104}
+  - component: {fileID: 105}
+  m_Name: Canvas
+  m_IsActive: 1
+--- !u!223 &103
+Canvas:
+  m_GameObject: {fileID: 101}
+  m_Enabled: 1
+  m_RenderMode: 1
+  m_Camera: {fileID: 999}
+  m_PlaneDistance: 100
+  m_SortingOrder: 0
+--- !u!114 &104
+MonoBehaviour:
+  m_GameObject: {fileID: 101}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_ReferenceResolution: {x: 900, y: 1900}
+  m_MatchWidthOrHeight: 0
+--- !u!320 &105
+PlayableDirector:
+  m_GameObject: {fileID: 101}
+  m_PlayableAsset: {fileID: 11400000, guid: a91ea6a10739cc140a4cabbb1064c315, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_SceneBindings:
+  - key: {fileID: 777, guid: a91ea6a10739cc140a4cabbb1064c315, type: 2}
+    value: {fileID: 201}
+  m_ExposedReferences:
+    m_References: []
+--- !u!1 &201
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 202}
+  - component: {fileID: 102}
+  - component: {fileID: 203}
+  - component: {fileID: 204}
+  - component: {fileID: 207}
+  - component: {fileID: 210}
+  - component: {fileID: 211}
+  m_Name: Btn
+  m_IsActive: 1
+--- !u!224 &202
+RectTransform:
+  m_GameObject: {fileID: 201}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &102
+MonoBehaviour:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: __PIECE_GUID__, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+--- !u!95 &203
+Animator:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+--- !u!114 &204
+MonoBehaviour:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 9d80f02f62de5354c91d64ea4c2fab94, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 206}
+          m_MethodName: Configure
+--- !u!1 &205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 206}
+  m_Name: Logic
+  m_IsActive: 1
+--- !u!114 &206
+MonoBehaviour:
+  m_GameObject: {fileID: 205}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 96d3e07a445793a45a728f4153e0adb0, type: 3}
+  loginButton: {fileID: 102}
+  openingCinematic: {fileID: 105}
+--- !u!114 &207
+MonoBehaviour:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Transition: 1
+  m_TargetGraphic: {fileID: 102}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 209}
+  m_Name: Text
+  m_IsActive: 1
+--- !u!114 &209
+MonoBehaviour:
+  m_GameObject: {fileID: 208}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_text: Login
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontSize: 40
+  m_fontStyle: 1
+--- !u!114 &210
+MonoBehaviour:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: ac9546b5fa12c334cbf22e4520715f60, type: 3}
+  sfxName: sfx_ui_tap
+--- !u!114 &211
+MonoBehaviour:
+  m_GameObject: {fileID: 201}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_AspectMode: 4
+  m_AspectRatio: 0.5625
+"""
+
+LEGACY_GUID = "deadbeefdeadbeefdeadbeefdeadbeef"
+
+
+def check_contract(sha: str) -> dict:
+    """Contrato demo con nodos/invariantes que resuelven contra CHECK_SCENE."""
+    contract = base_contract(sha)
+    contract["nodes"] = [{
+        "piece": PIECE_ID, "go": 201, "path": "Canvas/Btn", "component": "Image",
+        "file_id": 102, "field": "m_Sprite", "file_id_ref": 21300000,
+        "rect": {"anchorMin": [0, 0], "anchorMax": [1, 1], "pos": [0, 0],
+                 "sizeDelta": [0, 0], "pivot": [0.5, 0.5]},
+        "color": [1, 1, 1, 1], "preserveAspect": 1,
+        "fitter": {"go": 201, "component": 211, "aspectMode": 4, "aspectRatio": 0.5625},
+        "button": {"component": 207, "transition": 1, "targetGraphic": 102},
+        "label": {"go": 208, "component": 209, "text": "Login", "color": [1, 1, 1, 1],
+                  "fontSize": 40, "fontStyle": 1},
+    }]
+    contract["invariants"] = {
+        "forbidden_guids_in_scene": [LEGACY_GUID],
+        "preserve_docs": [103, 104, 105, 202, 203, 204, 206, 207, 209, 210, 211],
+        "director_bindings": {"777": 201},
+        "signal_guid": "9d80f02f62de5354c91d64ea4c2fab94",
+        "login_component": {"file_id": 206, "loginButton": 102, "openingCinematic": 105},
+        "canvases": [{"go": 101, "order": 0, "camera": 999, "plane": 100,
+                      "scaler": [900, 1900, 0]}],
+        "tap_sfx_markers": [210],
+    }
+    return contract
+
+
+def run_check(*args: str) -> tuple[int, str]:
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+        code = check_screen.main(list(args))
+    return code, buffer.getvalue()
+
+
+def make_check_sandbox(name: str) -> Path:
+    """Sandbox cableado y construido: check_screen debe dar PASS sin tocar el repo."""
+    root, _, _ = make_sandbox(name)
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    write_contract(root, check_contract(sha))
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "sandbox build failed %d: %s" % (code, out)
+    return root
+
+
+def rewrite_check_contract(root: Path, mutate) -> None:
+    path = root / "Docs/art/screens/" / ("%s.md" % SCREEN)
+    data = sc.extract_json_block(path.read_text(encoding="utf-8"), path.as_posix())
+    mutate(data)
+    write_contract(root, data)
+
+
+def test_check_clean() -> None:
+    root = make_check_sandbox("check-clean")
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "clean check failed %d: %s" % (code, out)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--no-wiring")
+    assert code == 0 and "PASS" in out, "no-wiring check failed %d: %s" % (code, out)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 2 and "P3" in out, "--captures must stay reserved for P3: %d %s" % (code, out)
+
+
+def test_check_asset_px() -> None:
+    root = make_check_sandbox("check-asset-px")
+    path = root / "Assets/Art/UI/Demo/ui_demo_btn_01.png"
+    img = Image.new("RGBA", (299, 110), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rectangle((5, 5, 294, 104), fill=(241, 123, 16, 255))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "ASSET-PX ui_demo_btn_01" in out, out
+    assert "expected 300x110" in out and "actual 299x110" in out, out
+
+
+def test_check_pending() -> None:
+    root = make_check_sandbox("check-pending")
+
+    def mutate(data: dict) -> None:
+        prov = data["pieces"][0]["provenance"]
+        prov["approval"]["state"] = "pending"
+        prov.pop("approved_piece", None)
+        prov.pop("approved_sha256", None)
+
+    rewrite_check_contract(root, mutate)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "CONTRACT ui_demo_btn_01" in out and "pending" in out, out
+
+
+def test_check_guid_reused() -> None:
+    root = make_check_sandbox("check-guid-reused")
+    guid = sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID))
+    other = root / "Assets/Sprites/Other.png.meta"
+    other.parent.mkdir(parents=True, exist_ok=True)
+    other.write_text("fileFormatVersion: 2\nguid: %s\n" % guid, encoding="utf-8", newline="\n")
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "GUID-REUSED ui_demo_btn_01" in out, out
+    assert "Sprites/Other.png.meta" in out, out
+
+
+def test_check_meta_missing() -> None:
+    root = make_check_sandbox("check-meta-missing")
+    (root / "Assets/Art/UI/Demo/ui_demo_btn_01.png.meta").unlink()
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "META-MISSING ui_demo_btn_01" in out, out
+
+
+def test_check_wire_legacy() -> None:
+    root = make_check_sandbox("check-wire-legacy")
+    scene = root / "Assets/Scenes/Fake.unity"
+    scene.write_text(scene.read_text(encoding="utf-8")
+                     + "\n# legacy sprite guid " + LEGACY_GUID + "\n",
+                     encoding="utf-8", newline="\n")
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "WIRE-LEGACY" in out and LEGACY_GUID in out, out
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -533,6 +804,12 @@ CASES = [
     ("output-path", test_output_path),
     ("json-block", test_json_block),
     ("alpha-rules", test_alpha_rules),
+    ("check-clean", test_check_clean),
+    ("check-asset-px", test_check_asset_px),
+    ("check-pending", test_check_pending),
+    ("check-guid-reused", test_check_guid_reused),
+    ("check-meta-missing", test_check_meta_missing),
+    ("check-wire-legacy", test_check_wire_legacy),
 ]
 
 
