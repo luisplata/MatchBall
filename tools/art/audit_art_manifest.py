@@ -807,7 +807,7 @@ def check_provenance(pieces: dict[str, Piece], ledger_rows: list[dict],
         info.append("REPLACE-GUID  %d filas comparten guid por declarar el mismo origen (un"
                     " archivo, dos roles): no es colision" % shared)
 
-    # PRV-4: las 4 huerfanas declaradas, medidas contra el barrido GUID->YAML.
+    # PRV-4: las huerfanas declaradas (ORPHAN_MOTIVO), medidas contra el barrido GUID->YAML.
     declared = {pieza for pieza in index
                 if pieza in replace_names
                 and (index[pieza].get("rol") or "").strip() == ledger_mod.ROLE_NO_SCREEN}

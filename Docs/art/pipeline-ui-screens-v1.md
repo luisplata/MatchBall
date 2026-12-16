@@ -33,7 +33,14 @@ mismo documento sin tocar el kit.
 
 El contrato v1 de arte (`Docs/art/manifest-refresh-visual-v1.md`, `placeholders-v1.csv`,
 `provenance-v1.csv`, `deliveries-v1.csv`, `audit_art_manifest.py`, `UiContractAudit.cs`) **no se
-modifica**. Las piezas UI de pantalla viven fuera de la sec.9 y usan su propio ledger y carpeta.
+modifica** por un cambio de pantalla. Las piezas UI de pantalla viven fuera de la sec.9 y usan su
+propio ledger y carpeta. Unica excepcion transparente: si el cableado de una pantalla retira la
+ultima referencia de una pieza v1 `REPLACE`, el mismo PR declara la pieza como retirada en el
+contrato v1 —entrada en `art_ledger.ORPHAN_MOTIVO` con el motivo, `rol=sin_pantalla` + `motivo`
+en `provenance-v1.csv`, y nota en la fila de la sec.9—; el auditor la sigue midiendo contra el
+barrido GUID (si vuelve a tener consumidor la acusa `ORPHAN-STALE`) y el baseline de violaciones
+no cambia. Primera pieza retirada: `ui_login_bg_01.png` (`Assets/Sprites/BG_V2.png`), reemplazada
+por `ui_splash_bg_01.png` en `Login.unity`.
 
 ## Procedimiento
 

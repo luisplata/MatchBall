@@ -17,7 +17,7 @@ Que declara (regla -> req):
                          mundo sin RectTransform); una segunda exige diff de codigo y review
     PROVENANCE           `Docs/art/provenance-v1.csv`: la procedencia CONGELADA de las
                          REPLACE (86 filas). Archivo SEPARADO del ledger a proposito
-    ORPHAN_MOTIVO        las 4 REPLACE sin consumidor de PRV-4, con su motivo escrito
+    ORPHAN_MOTIVO        las REPLACE sin consumidor declaradas de PRV-4, con su motivo escrito
     read_ledger          filas del ledger (columnas exactas)
     read_deliveries      filas de `deliveries-v1.csv` (pieza, sha256, autor, fecha)
     delivery_rows        las filas que declaran una entrega concreta (autor no vacio)
@@ -94,10 +94,13 @@ CAPTURE_EXCEPTIONS = {
         "La cierra un rig de mundo con el prefab instanciado y la bola en juego.",
 }
 
-# PRV-4: las 4 REPLACE con cero consumidores, con su motivo escrito. Lista CERRADA por la misma
-# razon que PX_ENTREGA_PENDING: una quinta huerfana es un diff de codigo (y su review), no una
+# PRV-4: las REPLACE con cero consumidores, con su motivo escrito. Lista CERRADA por la misma
+# razon que PX_ENTREGA_PENDING: una huerfana nueva es un diff de codigo (y su review), no una
 # fila nueva del CSV que nadie mira. `--capture-provenance` se niega a escribir si lo medido no
 # es exactamente este conjunto: el baseline de procedencia se congela sobre un hecho declarado.
+# La quinta, ui_login_bg_01.png, entra RETIRADA por el restyle de Login del screen-kit Splash: la
+# reemplaza ui_splash_bg_01.png y su GUID ya no tiene consumidor. Si una pantalla vuelve a usar
+# BG_V2.png, ORPHAN-STALE lo acusa y esta declaracion se retira.
 ORPHAN_MOTIVO = {
     "game_board_balance_base_01.png":
         "0 referencias por GUID: el tablero arma la barra con balance_bar_left/right_01 y "
@@ -115,6 +118,11 @@ ORPHAN_MOTIVO = {
         "0 referencias por GUID: Separador.png entra al manifiesto sin slot y ningun prefab de "
         "MainMenu lo dibuja. Lo consumiria un divisor de panel cuando el diseno lo pida; hasta "
         "entonces no cuenta como cobertura.",
+    "ui_login_bg_01.png":
+        "0 referencias por GUID: retirada. El screen-kit Splash reestilo Login.unity y reemplazo "
+        "el fondo legacy BG_V2.png por ui_splash_bg_01.png (su unico consumidor). No es "
+        "cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo "
+        "acusa y esta declaracion se retira.",
 }
 
 

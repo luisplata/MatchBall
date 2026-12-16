@@ -28,7 +28,7 @@ son la prueba falsable de la spec; ninguno es un "smoke test":
     provenance    PRV-1: la captura cubre R/R, es one-shot (CAPTURE-IMMUTABLE) y --add no reescribe
     replace-sha   PRV-2: BASELINE / DELIVERED / UNKNOWN; solo UNKNOWN falla, con los dos shas
     replace-guid  PRV-3: el swap no mueve las referencias; un guid nuevo falla con los dos
-    orphan        PRV-4: las 4 declaradas; una quinta → UNDECLARED y una con consumidor → STALE
+    orphan        PRV-4: las declaradas (ORPHAN_MOTIVO); una sin declarar → UNDECLARED y una con consumidor → STALE
     wiring-mono   CTR-4: `MonoBehaviour.freezeSprite` resuelve contra la procedencia y el
                   vaciado da FALTA; los buckets del mapa suman el cohorte del ledger
     zlib-limit    DBT-3: la declaracion existe y el gate la consulta (>= 1)
@@ -799,7 +799,7 @@ def case_replace_guid() -> list[str]:
 
 
 def case_orphan() -> list[str]:
-    """PRV-4: las 4 declaradas; una quinta sin declarar y una declarada con consumidor."""
+    """PRV-4: las declaradas; una sin declarar y una declarada con consumidor."""
     failures: list[str] = []
     work = fresh("orphan")
     result = audit.audit(gen.MANIFEST, audit.ASSETS_ROOT, with_refs=False)

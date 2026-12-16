@@ -223,7 +223,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_menu_picture_profile_01.png` | 48×48 | REPLACE | — | origen: `Assets/Sprites/PictureProfile.png` |
 | `ui_menu_rules_illustration_01.png` | 1024×1024 | REPLACE | — | origen: `Assets/Sprites/profileRules.png` |
 | `ui_menu_icon_vs_01.png` | 31×18 | REPLACE | — | origen: `Assets/Sprites/VS.png` |
-| `ui_login_bg_01.png` | 1024×1024 | REPLACE | — | migrado a PNG en S2c-format (mismo px, RGBA8) · origen: `Assets/Sprites/BG_V2.png` |
+| `ui_login_bg_01.png` | 1024×1024 | REPLACE | — | migrado a PNG en S2c-format (mismo px, RGBA8) · origen: `Assets/Sprites/BG_V2.png` · retirada: Login la reemplazo por `ui_splash_bg_01.png` (screen-kit Splash) y su GUID no tiene consumidor -> `rol=sin_pantalla` en `provenance-v1.csv` |
 | `ui_matching_bg_01.png` | 2048×2048 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG_Search_Single.jpeg` |
 | `ui_result_win_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/YouWin.png` |
 | `ui_result_lose_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/GameOver.png` |

@@ -49,7 +49,7 @@
 | `ui_hud_panel_player_01.png` | NEW | 600x96 | GENERATED | `(nuevo)` |
 | `ui_hud_score_pill_ai_01.png` | NEW | 220x72 | GENERATED | `(nuevo)` |
 | `ui_hud_score_pill_player_01.png` | NEW | 220x72 | GENERATED | `(nuevo)` |
-| `ui_login_bg_01.png` | REPLACE | 1024x1024 | con_pantalla | `Assets/Sprites/BG_V2.png` |
+| `ui_login_bg_01.png` | REPLACE | 1024x1024 | sin_pantalla | `Assets/Sprites/BG_V2.png` (retirada: Login usa `ui_splash_bg_01.png`) |
 | `ui_matching_bg_01.png` | REPLACE | 2048x2048 | con_pantalla | `Assets/Sprites/BG_Search_Single.jpeg` |
 | `ui_menu_avatar_npc_01.png` | REPLACE | 1024x1024 | con_pantalla | `Assets/Sprites/NpcAvatar.png` |
 | `ui_menu_avatar_player_01.png` | REPLACE | 1344x768 | con_pantalla | `Assets/Sprites/PlayerAvatar.png` |
