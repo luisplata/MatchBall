@@ -27,9 +27,22 @@ Reglas (exit 0 = PASS / 1 = hallazgos / 2 = contrato o archivo ilegible):
                   Login; canvases ScreenSpaceCamera 900x1900 match 0 con orden/camara/plano;
                   marcadores UiTapSfxMarker intactos
 
-`--captures` esta reservado para P3 (task 4.4: reglas CAPTURE-* sobre capturas frescas vs
-baselines). Hasta entonces el flag existe pero falla con exit 2 explicando que llega en P3:
-un verde vacio seria peor que un error claro.
+`--captures` agrega las reglas CAPTURE-* (P3, task 4.4) sobre las capturas frescas
+(`capture.fresh_dir` del contrato, o `--fresh DIR`) contra los baselines (`capture.baseline_dir`,
+o `--baseline DIR`), por estado x tamano:
+
+    CAPTURE-MISSING   falta la captura fresca o el baseline `<state>_<W>x<H>.png`
+    CAPTURE-DECODE    el PNG no decodifica
+    CAPTURE-SIZE      el PNG no mide WxH (fresco o baseline)
+    CAPTURE-UNIFORM   el PNG fresco es de un solo color: no es una captura
+    CAPTURE-DIFF      contra el baseline: bad ratio (|delta| > pixel_tolerance en cualquier
+                      canal, alfa incluido) > bad_ratio_max, o mean abs diff > mean_abs_max
+    CAPTURE-PROBE     un probe del contrato (rect en unidades de canvas 900x1900 centrado ->
+                      pixel (450 + x - w/2, H/2 - y - h/2, w, h); `state: both` se evalua en
+                      cada estado) no alcanza `min_fraction` con sus rangos RGB
+
+Sin hashes de captura (DRL-4): la evidencia es tolerancia + probes. `--fresh`/`--baseline`
+requieren `--captures`.
 
 `--root` existe solo como hook de los selftests en `Temp/`; el default es la raiz del repo.
 No escribe nada. Solo stdlib + Pillow (sin PyYAML); reutiliza los helpers YAML de
@@ -49,7 +62,7 @@ _THIS_DIR = Path(__file__).resolve().parent
 if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageChops  # noqa: E402
 
 import art_ledger as ledger_mod  # noqa: E402
 import check_capture_diff as capture_diff  # noqa: E402
@@ -860,7 +873,169 @@ def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
             findings.append("INVARIANT-TAPSFX &%d: expected owner GameObject, actual missing" % fid)
 
 
-def run_check(screen: str, root: Path, no_wiring: bool = False) -> tuple[list[str], dict]:
+CAPTURE_RE = re.compile(r"^(\d+)x(\d+)$")
+PROBE_REF_WIDTH = 900
+
+
+def parse_capture_size(text: str) -> tuple[int, int] | None:
+    match = CAPTURE_RE.match((text or "").strip())
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def probe_box(probe: dict, width: int, height: int) -> tuple[int, int, int, int] | None:
+    """rect [x, y, w, h] en unidades del canvas 900x1900 centrado -> pixel (left, top, right, bottom).
+
+    x/y son el centro del probe en unidades de canvas (origen en el centro, y hacia arriba);
+    w/h su tamano. Mapeo: (450 + x - w/2, H/2 - y - h/2, w, h) en pixeles del PNG.
+    """
+    x, y, w, h = [float(value) for value in probe["rect"]]
+    left = int(round(PROBE_REF_WIDTH / 2 + x - w / 2))
+    top = int(round(height / 2 - y - h / 2))
+    right = int(round(PROBE_REF_WIDTH / 2 + x + w / 2))
+    bottom = int(round(height / 2 - y + h / 2))
+    if right <= left or bottom <= top:
+        return None
+    if left < 0 or top < 0 or right > width or bottom > height:
+        return None
+    return left, top, right, bottom
+
+
+def probe_fraction(image: Image.Image, probe: dict, width: int, height: int) -> tuple[float, int, int, tuple[int, int, int, int]] | None:
+    box = probe_box(probe, width, height)
+    if box is None:
+        return None
+    crop = image.crop(box)
+    raw = crop.tobytes()
+    ranges = probe["rgb"]
+    ok = 0
+    total = len(raw) // 4
+    for offset in range(0, len(raw), 4):
+        red = raw[offset]
+        green = raw[offset + 1]
+        blue = raw[offset + 2]
+        if (ranges[0][0] <= red <= ranges[0][1]
+                and ranges[1][0] <= green <= ranges[1][1]
+                and ranges[2][0] <= blue <= ranges[2][1]):
+            ok += 1
+    return (ok / total if total else 0.0), ok, total, box
+
+
+def capture_diff_stats(fresh: Image.Image, baseline: Image.Image, tolerance: int) -> tuple[float, float]:
+    """Fraccion de pixeles malos (|delta| > tolerance en cualquier canal RGBA) y mean abs diff."""
+    difference = ImageChops.difference(fresh, baseline)
+    red, green, blue, alpha = difference.split()
+    mask = ImageChops.lighter(ImageChops.lighter(red, green), ImageChops.lighter(blue, alpha))
+    histogram = mask.histogram()
+    bad = sum(histogram[tolerance + 1:])
+    total = fresh.size[0] * fresh.size[1]
+    # Media absoluta por canal (0..255) sobre los 4 canales.
+    channel_sum = 0
+    for channel in (red, green, blue, alpha):
+        channel_histogram = channel.histogram()
+        channel_sum += sum(value * count for value, count in enumerate(channel_histogram))
+    mean_abs = channel_sum / (4.0 * total) if total else 0.0
+    return (bad / total if total else 0.0), mean_abs
+
+
+def check_captures(contract: dict, root: Path, fresh_override: Path | None,
+                   baseline_override: Path | None) -> tuple[list[str], dict]:
+    findings: list[str] = []
+    capture = contract["capture"]
+    fresh = Path(fresh_override) if fresh_override is not None else root / capture["fresh_dir"]
+    baseline = Path(baseline_override) if baseline_override is not None else root / capture["baseline_dir"]
+    sizes = capture["sizes"]
+    states = capture["states"]
+    tolerance = int(round(float(capture["diff"]["pixel_tolerance"])))
+    bad_ratio_max = float(capture["diff"]["bad_ratio_max"])
+    mean_abs_max = float(capture["diff"]["mean_abs_max"])
+    probes = capture["probes"]
+    checked = 0
+
+    for state in states:
+        state_id = state["id"]
+        for size in sizes:
+            pair = parse_capture_size(size)
+            if pair is None:
+                findings.append("CAPTURE-SIZE %s: capture size %r is not WxH" % (state_id, size))
+                continue
+            width, height = pair
+            name = "%s_%dx%d.png" % (state_id, width, height)
+            where = "%s %dx%d" % (state_id, width, height)
+            fresh_path = fresh / name
+            baseline_path = baseline / name
+
+            if not fresh_path.is_file():
+                findings.append("CAPTURE-MISSING %s: expected fresh capture %s, actual missing"
+                                % (where, rel_display(fresh_path, root)))
+                continue
+            if not capture_diff.completed_file(fresh_path):
+                findings.append("CAPTURE-DECODE %s: %s does not decode"
+                                % (where, rel_display(fresh_path, root)))
+                continue
+            with Image.open(fresh_path) as image:
+                fresh_img = image.convert("RGBA")
+            if fresh_img.size != (width, height):
+                findings.append("CAPTURE-SIZE %s: expected %dx%d, actual %dx%d (%s)"
+                                % (where, width, height, fresh_img.size[0], fresh_img.size[1],
+                                   rel_display(fresh_path, root)))
+                continue
+            checked += 1
+            colours = len(fresh_img.getcolors(maxcolors=1 << 24) or [])
+            if colours < 2:
+                findings.append("CAPTURE-UNIFORM %s: PNG is a single colour (%d): a uniform image "
+                                "is not a capture" % (where, colours))
+
+            if not baseline_path.is_file():
+                findings.append("CAPTURE-MISSING %s: expected baseline %s, actual missing"
+                                % (where, rel_display(baseline_path, root)))
+            elif not capture_diff.completed_file(baseline_path):
+                findings.append("CAPTURE-DECODE %s: baseline %s does not decode"
+                                % (where, rel_display(baseline_path, root)))
+            else:
+                with Image.open(baseline_path) as image:
+                    baseline_img = image.convert("RGBA")
+                if baseline_img.size != (width, height):
+                    findings.append("CAPTURE-SIZE %s: baseline %s expected %dx%d, actual %dx%d"
+                                    % (where, rel_display(baseline_path, root), width, height,
+                                       baseline_img.size[0], baseline_img.size[1]))
+                else:
+                    bad_ratio, mean_abs = capture_diff_stats(fresh_img, baseline_img, tolerance)
+                    if bad_ratio > bad_ratio_max or mean_abs > mean_abs_max:
+                        findings.append("CAPTURE-DIFF %s: bad ratio %.5f (max %.4f, |delta| > %d) "
+                                        "| mean abs %.3f (max %.2f) vs %s"
+                                        % (where, bad_ratio, bad_ratio_max, tolerance, mean_abs,
+                                           mean_abs_max, rel_display(baseline_path, root)))
+
+            for probe in probes:
+                probe_state = probe["state"]
+                if probe_state != "both" and probe_state != state_id:
+                    continue
+                sample = probe_fraction(fresh_img, probe, width, height)
+                label = "[%s] %s" % (probe_state, probe["why"])
+                if sample is None:
+                    findings.append("CAPTURE-PROBE %s %s: rect %s falls outside the %dx%d capture"
+                                    % (where, label, probe["rect"], width, height))
+                    continue
+                fraction, ok, total, box = sample
+                minimum = float(probe["min_fraction"])
+                if fraction < minimum - 1e-9:
+                    findings.append("CAPTURE-PROBE %s %s: expected fraction >= %.2f in rgb %s, "
+                                    "actual %.3f (%d/%d px at %d,%d..%d,%d)"
+                                    % (where, label, minimum, probe["rgb"], fraction, ok, total,
+                                       box[0], box[1], box[2], box[3]))
+
+    info = {
+        "checked": checked,
+        "states": len(states),
+        "sizes": len(sizes),
+        "fresh": rel_display(fresh, root),
+        "baseline": rel_display(baseline, root),
+    }
+    return findings, info
+
+
+def run_check(screen: str, root: Path, no_wiring: bool = False, captures: bool = False,
+              fresh: Path | None = None, baseline: Path | None = None) -> tuple[list[str], dict]:
     root = Path(root)
     contract = sc.load_contract(screen, root=root)
     findings: list[str] = []
@@ -917,6 +1092,10 @@ def run_check(screen: str, root: Path, no_wiring: bool = False) -> tuple[list[st
     check_invariants(contract, docs, findings)
 
     info = {"pieces": len(contract["pieces"]), "nodes": len(contract["nodes"])}
+    if captures:
+        capture_findings, capture_info = check_captures(contract, root, fresh, baseline)
+        findings.extend(capture_findings)
+        info["captures"] = capture_info
     return findings, info
 
 
@@ -927,23 +1106,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-wiring", action="store_true",
                         help="saltea las reglas WIRE-* (util antes de cablear la escena, P2)")
     parser.add_argument("--captures", action="store_true",
-                        help="reservado P3: reglas CAPTURE-* sobre capturas frescas vs baselines")
-    parser.add_argument("--fresh", type=Path, default=None, help="reservado P3: dir de capturas frescas")
-    parser.add_argument("--baseline", type=Path, default=None, help="reservado P3: dir de baselines")
+                        help="agrega las reglas CAPTURE-* (capturas frescas vs baselines + probes)")
+    parser.add_argument("--fresh", type=Path, default=None,
+                        help="dir de capturas frescas (default: capture.fresh_dir del contrato)")
+    parser.add_argument("--baseline", type=Path, default=None,
+                        help="dir de baselines (default: capture.baseline_dir del contrato)")
     parser.add_argument("--root", default=str(sc.REPO_ROOT), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
-    if args.captures:
-        print("ERROR: CAPTURE-NOT-IMPLEMENTED: --captures y las reglas CAPTURE-* llegan en P3 "
-              "(task 4.4, UiScreenCapture.cs + baselines); correr sin --captures para el gate "
-              "estatico.", file=sys.stderr)
-        return 2
-    if args.fresh is not None or args.baseline is not None:
-        print("ERROR: --fresh/--baseline requieren --captures (P3)", file=sys.stderr)
+    if (args.fresh is not None or args.baseline is not None) and not args.captures:
+        print("ERROR: --fresh/--baseline requieren --captures", file=sys.stderr)
         return 2
 
     try:
-        findings, info = run_check(args.screen, Path(args.root), no_wiring=args.no_wiring)
+        findings, info = run_check(args.screen, Path(args.root), no_wiring=args.no_wiring,
+                                   captures=args.captures, fresh=args.fresh,
+                                   baseline=args.baseline)
     except sc.ContractError as error:
         print("CONTRACT %s" % error)
         return 2
@@ -953,6 +1131,14 @@ def main(argv: list[str] | None = None) -> int:
 
     print("SCREEN      %s (%d piezas, %d nodos)" % (args.screen, info["pieces"], info["nodes"]))
     print("WIRING      %s" % ("skipped (--no-wiring)" if args.no_wiring else "checked"))
+    if args.captures:
+        captures = info["captures"]
+        print("CAPTURES    checked (%d/%d archivos | %d estado(s) x %d tamano(s) | fresh=%s | "
+              "baseline=%s)" % (captures["checked"], captures["states"] * captures["sizes"],
+                                captures["states"], captures["sizes"], captures["fresh"],
+                                captures["baseline"]))
+    else:
+        print("CAPTURES    skipped (--captures)")
     for finding in findings:
         print(finding)
     print("RESULTADO   %s  (%d hallazgos)"

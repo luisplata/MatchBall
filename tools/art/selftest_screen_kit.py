@@ -727,7 +727,11 @@ def test_check_clean() -> None:
     code, out = run_check("--screen", SCREEN, "--root", str(root), "--no-wiring")
     assert code == 0 and "PASS" in out, "no-wiring check failed %d: %s" % (code, out)
     code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
-    assert code == 2 and "P3" in out, "--captures must stay reserved for P3: %d %s" % (code, out)
+    assert code == 1 and "CAPTURE-MISSING login 900x1900" in out, (
+        "--captures without capture files must fail CAPTURE-MISSING: %d %s" % (code, out))
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--fresh", "otro")
+    assert code == 2 and "--captures" in out, (
+        "--fresh without --captures must exit 2: %d %s" % (code, out))
 
 
 def test_check_asset_px() -> None:
@@ -788,6 +792,149 @@ def test_check_wire_legacy() -> None:
     assert "WIRE-LEGACY" in out and LEGACY_GUID in out, out
 
 
+def capture_png(path: Path, width: int, height: int, state: str) -> Path:
+    """PNG sintetico del sandbox de capturas: fondo plum; en login el rect naranja del probe."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (width, height), (40, 25, 55, 255))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((10, 10, 29, 29), fill=(32, 20, 48, 255))  # detalle: no uniforme
+    if state == "login":
+        left = round(450 + 0 - 40 / 2)
+        top = round(height / 2 - 0 - 20 / 2)
+        draw.rectangle((left, top, left + 39, top + 19), fill=(241, 123, 16, 255))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    return path
+
+
+def capture_check_contract(sha: str) -> dict:
+    """check_contract + bloque capture con dos estados, dos tamanos y tres probes."""
+    contract = check_contract(sha)
+    contract["capture"] = {
+        "fresh_dir": "Temp/screen-captures/demo",
+        "baseline_dir": "Docs/art/verify/demo/capture",
+        "sizes": ["900x1900", "900x1600"],
+        "states": [
+            {"id": "opening", "show": [101], "hide": [102]},
+            {"id": "login", "show": [102], "hide": [101]},
+        ],
+        "diff": {"pixel_tolerance": 16, "bad_ratio_max": 0.005, "mean_abs_max": 2.0},
+        "probes": [
+            {"state": "login", "rect": [0, 0, 40, 20], "rgb": [[200, 255], [80, 190], [0, 90]],
+             "min_fraction": 0.8, "why": "orange only in login"},
+            {"state": "opening", "rect": [0, 0, 40, 20], "rgb": [[20, 80], [10, 60], [20, 90]],
+             "min_fraction": 0.8, "why": "dark ground where the pill would be"},
+            {"state": "both", "rect": [300, 500, 20, 20], "rgb": [[20, 80], [10, 60], [20, 90]],
+             "min_fraction": 0.8, "why": "dark corner in both states"},
+        ],
+    }
+    return contract
+
+
+CAPTURE_SIZES = ((900, 1900), (900, 1600))
+CAPTURE_STATES = ("opening", "login")
+
+
+def make_capture_sandbox(name: str) -> Path:
+    """Sandbox cableado + construido + baseline y fresh sinteticos que dan PASS."""
+    root, _, _ = make_sandbox(name)
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    write_contract(root, capture_check_contract(sha))
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "sandbox build failed %d: %s" % (code, out)
+    for state in CAPTURE_STATES:
+        for width, height in CAPTURE_SIZES:
+            name_png = "%s_%dx%d.png" % (state, width, height)
+            capture_png(root / "Docs/art/verify/demo/capture" / name_png, width, height, state)
+            capture_png(root / "Temp/screen-captures/demo" / name_png, width, height, state)
+    return root
+
+
+def test_check_captures_clean() -> None:
+    root = make_capture_sandbox("check-captures-clean")
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "clean captures failed %d: %s" % (code, out)
+    assert "CAPTURES    checked (4/4" in out, out
+    for state in CAPTURE_STATES:
+        for width, height in CAPTURE_SIZES:
+            capture_png(root / "Temp/screen-captures/demo" / ("%s_%dx%d.png" % (state, width, height)),
+                        width, height, state)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "second fresh run failed %d: %s" % (code, out)
+
+
+def test_check_captures_swap() -> None:
+    root = make_capture_sandbox("check-captures-swap")
+    fresh = root / "Temp/screen-captures/demo"
+    for width, height in CAPTURE_SIZES:
+        first = fresh / ("opening_%dx%d.png" % (width, height))
+        second = fresh / ("login_%dx%d.png" % (width, height))
+        swap = first.read_bytes()
+        first.write_bytes(second.read_bytes())
+        second.write_bytes(swap)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "swapped states expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-PROBE" in out and "orange only in login" in out, out
+
+
+def test_check_captures_diff() -> None:
+    root = make_capture_sandbox("check-captures-diff")
+    target = root / "Temp/screen-captures/demo/login_900x1900.png"
+    img = Image.open(target).convert("RGBA")
+    ImageDraw.Draw(img).rectangle((0, 0, 299, 299), fill=(120, 120, 120, 255))
+    img.save(target, format="PNG", optimize=False, compress_level=9)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "differing capture expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-DIFF login 900x1900" in out and "mean abs" in out, out
+    assert "CAPTURE-PROBE" not in out, out
+
+
+def test_check_captures_missing() -> None:
+    root = make_capture_sandbox("check-captures-missing")
+    (root / "Temp/screen-captures/demo/login_900x1600.png").unlink()
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "missing capture expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-MISSING login 900x1600" in out and "fresh" in out, out
+
+
+def test_check_captures_baseline_size() -> None:
+    root = make_capture_sandbox("check-captures-baseline-size")
+    wrong = Image.new("RGBA", (600, 1200), (40, 25, 55, 255))
+    ImageDraw.Draw(wrong).rectangle((0, 0, 9, 9), fill=(241, 123, 16, 255))
+    wrong.save(root / "Docs/art/verify/demo/capture/opening_900x1900.png",
+               format="PNG", optimize=False, compress_level=9)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "wrong-size baseline expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-SIZE opening 900x1900" in out and "baseline" in out, out
+    assert "600x1200" in out, out
+
+
+def test_check_captures_uniform() -> None:
+    root = make_capture_sandbox("check-captures-uniform")
+    flat = Image.new("RGBA", (900, 1900), (40, 25, 55, 255))
+    flat.save(root / "Temp/screen-captures/demo/login_900x1900.png",
+              format="PNG", optimize=False, compress_level=9)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "uniform capture expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-UNIFORM login 900x1900" in out, out
+    assert "CAPTURE-PROBE" in out, out
+
+
+def test_check_captures_override() -> None:
+    root = make_capture_sandbox("check-captures-override")
+    other = root / "Temp/otras-frescas"
+    shutil.copytree(root / "Temp/screen-captures/demo", other)
+    (other / "opening_900x1600.png").unlink()
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures",
+                          "--fresh", str(other))
+    assert code == 1 and "CAPTURE-MISSING opening 900x1600" in out, out
+    assert "otras-frescas" in out, out
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures",
+                          "--fresh", str(other), "--baseline", str(other))
+    assert code == 1, "override baseline still misses opening_900x1600: %d %s" % (code, out)
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -810,6 +957,13 @@ CASES = [
     ("check-guid-reused", test_check_guid_reused),
     ("check-meta-missing", test_check_meta_missing),
     ("check-wire-legacy", test_check_wire_legacy),
+    ("check-captures-clean", test_check_captures_clean),
+    ("check-captures-swap", test_check_captures_swap),
+    ("check-captures-diff", test_check_captures_diff),
+    ("check-captures-missing", test_check_captures_missing),
+    ("check-captures-baseline-size", test_check_captures_baseline_size),
+    ("check-captures-uniform", test_check_captures_uniform),
+    ("check-captures-override", test_check_captures_override),
 ]
 
 
