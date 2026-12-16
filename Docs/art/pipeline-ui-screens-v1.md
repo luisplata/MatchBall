@@ -1,0 +1,270 @@
+# Pipeline de pantallas UI v1 (Screen Kit)
+
+Procedimiento para producir, aprobar, exportar y cablear arte de una pantalla UI. El piloto es
+**Splash** (`Docs/art/screens/splash.md`); de aca en adelante cada pantalla nueva sigue este
+mismo documento sin tocar el kit.
+
+> **Regla de oro — un SDD change por pantalla.** Una pantalla nueva agrega solo su contrato
+> (`Docs/art/screens/<screen>.md`), sus piezas aprobadas (`Docs/art/ui/<screen>/{src,approved}/`)
+> y candidatos de revision, su cableado de escena y sus probes/capturas. **No se editan**
+> `tools/art/screen_contract.py`, `tools/art/ui_screen_kit.py`, `tools/art/build_screen.py`,
+> `tools/art/check_screen.py` ni `tools/art/selftest_screen_kit.py`. Si una pantalla necesita una
+> capacidad nueva del kit (otro `op`, otro campo del esquema, otra regla del gate), eso es un
+> change separado sobre el kit y se revisa una vez para todas las pantallas.
+
+## Mapa de archivos
+
+| Ruta | Quien lo escribe | Rol |
+|---|---|---|
+| `Docs/art/screens/<screen>.md` | humano | Contrato: prosa + **exactamente un** bloque cercado `json` (esquema v1) |
+| `Docs/art/ui/<screen>/src/*.svg` | humano | Fuente vectorial de piezas sin texto (placa/wordmark, boton) |
+| `Docs/art/ui/<screen>/approved/*.png` | humano al aprobar | Raster aprobado (2x/3x o 1x), ingerido desde la revision; su sha256 va al contrato |
+| `Docs/art/evidence/concepts/v<N>/*` | generacion | Candidatos publicados en la pagina de revision (GitHub Pages) |
+| `Docs/art/evidence/concepts/index.html` | generacion | Figuras con estado `candidato` / `aprobado` / `rechazado` |
+| `Docs/art/screens/<screen>.build.json` | `build_screen.py` | Manifiesto de build: guid/px/sha/source-sha por pieza |
+| `Docs/art/deliveries-ui-v1.csv` | `build_screen.py` | Ledger UI: `pieza,sha256,autor,fecha` (separado del ledger v1) |
+| `Assets/Art/UI/<Screen>/<piece>.png` + `.meta` | `build_screen.py` | Salida Unity (PNG RGBA8 exacto + TextureImporter) |
+| `Docs/art/verify/<screen>/` | `UiScreenCapture` (P3) | Baselines de captura + README del gate de captura |
+| `tools/art/screen_contract.py` | kit | Parser del contrato, validacion de esquema, `piece_guid()`, `ContractError`/`ProvenanceError` |
+| `tools/art/ui_screen_kit.py` | kit | Post-procesamiento Pillow 13.0.0, `.meta`, ledger UI, manifiesto |
+| `tools/art/build_screen.py` | kit | CLI: contrato -> PNG + `.meta` + manifiesto + ledger |
+| `tools/art/check_screen.py` | kit (P1b) | Gate estatico: contrato, asset, meta, GUID, cableado, invariantes, `--captures` |
+| `tools/art/selftest_screen_kit.py` | kit | Selftests falsables del kit, solo `Temp/` |
+
+El contrato v1 de arte (`Docs/art/manifest-refresh-visual-v1.md`, `placeholders-v1.csv`,
+`provenance-v1.csv`, `deliveries-v1.csv`, `audit_art_manifest.py`, `UiContractAudit.cs`) **no se
+modifica**. Las piezas UI de pantalla viven fuera de la sec.9 y usan su propio ledger y carpeta.
+
+## Procedimiento
+
+### 1. Referencia y generacion (Layer / SVG)
+
+1. Partir del concepto aprobado de la pantalla en `Docs/art/evidence/concepts/<wave>/` (Splash:
+   `v12/splash.jpg`).
+2. Para piezas que se generan con IA, usar Layer MCP:
+   - `get_instructions` primero; `list_workspaces` y `get_workspace` para el balance.
+   - `estimate_model_run_price` con los mismos parametros que `run_model`; no correr si supera el
+     cap de CU acordado para la pantalla.
+   - Workspace de MatchBallance: `f961d473-cc56-4193-aad7-e2a65c0d24f4`. Style reference set:
+     `9c9955ea-f521-4fe1-b43e-9f11f699709d` (`matchballance-style-v1`, LoRA sobre flux).
+   - Guardar en el contrato: `workspace_id`, `reference_set_id`, `workflow`, `prompt` exacto,
+     `candidate_asset_id` (file id del candidato elegido), `cu_cost` real y el total en
+     `budget.spent_cu` / `budget.cap_cu`. En Splash: 1 corrida de 4 variantes a 1080x1920 = 6.8 CU
+     sobre cap 24 (estimado 12).
+3. Para piezas sin texto (placas, wordmark slot, botones, marcos) preferir SVG en
+   `Docs/art/ui/<screen>/src/` (0 CU, nitido a 2x/3x). El SVG es fuente de diseno: el builder no lo
+   rasteriza.
+4. Publicar candidatos (y previews de las piezas SVG) en
+   `Docs/art/evidence/concepts/v<N>/` y agregar un `<figure>` por candidato en
+   `Docs/art/evidence/concepts/index.html` con caption y estado (`candidato` / `aprobado` /
+   `rechazado`). Commit `docs(ui): wave N ...` y push a `main` (`.github/workflows/pages.yml`
+   deploya Pages). Confirmar que `https://luisplata.github.io/MatchBall/` referencia la wave
+   nueva (fetch del HTML).
+
+### 2. Rasterizado de SVG (ruta fijada)
+
+No hay rasterizador dentro del repo (ni cairosvg/Inkscape/magick) y Pillow no debe dibujar arte.
+La ruta usada en Splash, y preferida para piezas SVG, es **Chrome headless instalado**, con
+viewport exacto y fondo transparente:
+
+1. Crear un HTML envoltorio en `Temp/` con `body` transparente y sin margen, y el SVG real
+   referenciado a tamano exacto:
+   ```html
+   <!doctype html><style>html,body{margin:0;background:transparent;overflow:hidden;width:1680px;height:1200px}
+   img{display:block;width:1680px;height:1200px}</style>
+   <img src="file:///D:/Unity/MatchBall/Docs/art/ui/splash/src/ui_splash_title_01.svg">
+   ```
+2. Capturar con el viewport igual al tamano de salida:
+   ```bash
+   "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
+     --hide-scrollbars --no-sandbox --force-device-scale-factor=1 \
+     --default-background-color=00000000 --window-size=1680,1200 \
+     --screenshot="D:\Unity\MatchBall\Temp\svg-raster\title_2x.png" \
+     "file:///D:/Unity/MatchBall/Temp/svg-raster/title_2x.html"
+   ```
+   Splash: `ui_splash_title_01.svg` (viewBox 840x600) -> `1680x1200` (@2x);
+   `ui_splash_btn_login_01.svg` (viewBox 300x110) -> `900x330` (@3x). Verificar con Pillow que
+   el PNG sea RGBA del tamano exacto, con esquinas transparentes, e inspeccionar visualmente.
+3. Registrar en `provenance.raster` del contrato el tool/version y viewport, e ingerir el PNG en
+   `Docs/art/ui/<screen>/approved/`.
+4. Alternativa declarada: si no hay un raster limpio a mano, generar la pieza con Layer a partir
+   de la referencia/descripcion y registrar `source: layer` (el esquema admite `layer|svg|composite`
+   y el builder solo ve PNG aprobados). Pillow queda para recortes/resizes/composicion/export.
+
+### 3. Aprobacion e ingestion
+
+1. El cliente/humano (o el maintainer con aprobacion delegada registrada) revisa la pagina de
+   `v<N>` y decide por pieza. Se registra en `provenance.approval`:
+   `state` (`pending|approved|rejected|retired`), `approved_by`, `date`, `review_url`.
+   Un rechazo pide un candidato nuevo (repetir paso 1 para esa pieza); no toca codigo.
+2. Copiar el raster aprobado a `Docs/art/ui/<screen>/approved/` (nombre `@Nx` si es 2x/3x),
+   calcular `sha256` lowercase y pegarlo en `provenance.approved_sha256` junto a
+   `provenance.approved_piece`. El builder exige coincidencia exacta.
+3. Wordmark: el "slot de wordmark" es la receta declarada dentro de la pieza `title` (Splash:
+   blob naranja placeholder `blob-orange-v1`, aceptado para este ciclo). No se inventa texto en la
+   imagen; el unico texto de la pantalla es el TMP "Login" de la escena.
+
+### 4. Contrato (`Docs/art/screens/<screen>.md`)
+
+Prosa + **exactamente un** bloque cercado `json` (lo parsea `screen_contract.load_contract`).
+Campos principales: `version`, `screen`, `scene`, `reference`, `frame` (tamanos, `safe_core`),
+`budget` (`estimated_cu`, `spent_cu`), `pieces` (`id`, `output`, `px`, `alpha`, `sprite`,
+`provenance`, `build`), `nodes` (pieza + `go`/`file_id` de escena + rect + extras como `fitter`,
+`button`, `label`), `invariants` (GUIDs legacy prohibidos, docs preservados, bindings del
+director, signal, canvases, marcadores de sfx) y `capture` (dirs, tamanos, estados opening/login,
+diff, probes). Cualquier campo faltante o invalido aborta nombrando archivo y campo (exit 2).
+
+**Regla de GUID de pieza:** `md5("darkvoid.screenkit/v1:{screen}:{piece_id}")` formateado
+`8-4-4-4-12`; en `.meta` y YAML se usa sin guiones (32 hex). Es deterministico: cambiar el arte
+de una pieza conserva path, px y GUID, y la escena no se re-cablea. El builder nunca cambia un
+GUID existente (si el `.meta` tiene otro GUID, sale 1). Valores Splash:
+`ui_splash_bg_01` = `8296d420-0f5f-ddb4-7473-2248f2431a40`,
+`ui_splash_title_01` = `44adad6e-ffa9-a789-5d5c-0aed2d65e556`,
+`ui_splash_btn_login_01` = `f9c164c7-ee41-03ac-1aef-1d9b847107b2`.
+
+Restricciones de esquema: `output` bajo `Assets/Art/UI/<Screen>/`, nombre
+`^[a-z0-9]+(_[a-z0-9]+)+_[0-9]{2}\.png$` igual al `id` + `.png`; `px` enteros con
+`max(px) <= sprite.max_tex <= 2048`; `alpha` en `opaque|cutout`; `provenance.source` en
+`layer|svg|composite` con campos por fuente; `build.op` en `fit|trim_alpha|composite` (en `fit`,
+`to` debe igualar `px`); nodos referencian piezas existentes y GO/componentes presentes en la
+escena.
+
+### 5. Build (export exacto + meta + ledger + manifiesto)
+
+```bash
+python tools/art/build_screen.py --screen splash --dry-run
+python tools/art/build_screen.py --screen splash
+python tools/art/selftest_screen_kit.py
+python tools/art/selftest_art_gates.py
+python tools/art/audit_art_manifest.py
+```
+
+- `--dry-run`: imprime tabla `piece px guid sha writes` y sale 0 sin escribir.
+- Salidas: `Assets/Art/UI/Splash/ui_splash_bg_01.png`, `ui_splash_title_01.png`,
+  `ui_splash_btn_login_01.png` + `.meta`; `Docs/art/screens/splash.build.json`;
+  filas en `Docs/art/deliveries-ui-v1.csv`.
+- PNG: RGBA8, sin chunks `iCCP`/`gAMA`, `optimize=False`, `compress_level=9`; bytes deterministas
+  con Pillow 13.0.0 y el zlib de la maquina (el sha del manifiesto detecta drift). Segunda
+  corrida: `0 writes` y mismos shas.
+- `.meta`: plantilla canonica Unity 6 TextureImporter derivada de `Assets/Sprites/BG_V2.png.meta`
+  (Single, PPU 100, pivot 0.5/0.5, border 0, maxTextureSize 2048, sin mipmaps, sRGB,
+  alphaIsTransparency, Bilinear, calidad 50, mismo bloque `platformSettings` con iOS/Android/etc.,
+  `internalIDToNameTable: []`, `sprites: []`, `nameFileIdTable: {}`). Si un `.meta` existente
+  tiene el mismo GUID se deja intacto; otro GUID -> exit 1.
+- Codigos de salida: `2` contrato ilegible/invalido; `3` pieza no aprobada, sin archivo aprobado o
+  `approved_sha256` distinto (0 escrituras); `1` error de receta/alpha/px, `DRIFT` sin
+  `--ack-sha` o GUID de meta distinto (0 escrituras); `0` OK.
+- `deliveries-ui-v1.csv`: mismas columnas que `deliveries-v1.csv` (`pieza,sha256,autor,fecha`),
+  `autor` = `provenance.source` (`layer`/`svg`/`composite`), `fecha` = fecha de aprobacion (sin
+  timestamps de build). Ordenado por `pieza`, idempotente, LF; reutiliza `art_ledger`.
+
+### 6. Cableado de escena (change propio, P2)
+
+El builder no toca escenas. El cableado de `Assets/Scenes/Login.unity` se hace en su propio SDD
+change con Unity cerrado, parche YAML directo y solo referencias a los GUIDs nuevos:
+
+- Los 5 nodos de Splash: BG opening `1840646343` (Image `1840646345`) + AspectRatioFitter
+  `1840646347`; Logo `803886382` (Image `803886384`); BG login `1167615348` (Image `1167615350`) +
+  AspectRatioFitter `1167615353`; Title `979641689` (Image `979641691`); Button `1355960627`
+  (Image `1355960630`, Button `1355960629`, TMP label `791827991`/`791827993` "Login").
+- Fitter: EnvelopeParent `m_AspectMode: 4`, `m_AspectRatio: 0.5625` (1080/1920), script guid
+  `86710e43de46f6f4bac7c8e50813a599`.
+- No se agregan/quitan GameObjects ni componentes existentes; timeline, `PlayableDirector`,
+  bindings, `ShowButton.signal` (`9d80f02f62de5354c91d64ea4c2fab94`), `Login.Configure()`,
+  secuencias y assets legacy quedan intactos.
+
+Verificacion:
+
+```bash
+grep -c '&1840646347' Assets/Scenes/Login.unity        # == 1
+grep -c '&1167615353' Assets/Scenes/Login.unity        # == 1
+python tools/art/check_screen.py --screen splash        # exit 0 (P1b)
+git diff --stat -- Assets/Scenes/Login.unity            # solo la escena
+git diff --stat -- Assets/Sprites Assets/Secuences      # vacio
+python tools/art/audit_art_manifest.py                  # solo las 4 fallas preexistentes
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiContractAudit.BatchAudit
+```
+
+Mas el checklist manual en Play mode: opening ~4.98 s con audio, `Configure()` oculta el canvas
+opening y muestra el boton sobre el mismo fondo/placa sin salto, tint pressed/disabled mantiene
+"Login" legible, click corre `LoginGoogle -> TransitionService -> LoadScene(1)`.
+
+### 7. Gate estatico (`check_screen.py`, P1b)
+
+```bash
+python tools/art/check_screen.py --screen splash [--captures] [--fresh DIR] [--baseline DIR] [--no-wiring]
+```
+
+Reglas: `CONTRACT` (esquema + procedencia + aprobacion), `ASSET-*` (existencia, IHDR == `px`,
+RGBA8, sin ICC/gAMA, alpha, <= 2048, sha == manifiesto == fila de ledger; una fila por pieza),
+`META-*` (campos + guid == manifiesto == `piece_guid`), `GUID-REUSED` (el guid no aparece en otro
+`Assets/**/*.meta`), `WIRE-*` (`m_Sprite` exacto, RectTransform ±0.01, fitter, preserveAspect/
+type/color, boton, label), `WIRE-LEGACY` (4 GUIDs legacy ausentes), `INVARIANT-*` (preserve_docs,
+bindings, Animator/SignalReceiver, Login, canvases, tap sfx), `CAPTURE-*` con `--captures`.
+Exit 0 PASS / 1 hallazgos / 2 ilegible.
+
+### 8. Gate de captura (P3)
+
+`UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a 900xW desde disco, dos
+estados (`opening` / `login`) y tres tamanos (`900x1900`, `900x1600`, `900x1950`):
+
+```bash
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+  -uiScreen splash -uiScreenBaseline
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+  -uiScreen splash
+python tools/art/check_screen.py --screen splash --captures
+```
+
+Baselines en `Docs/art/verify/splash/capture/{opening,login}_{900x1900,900x1600,900x1950}.png`.
+Diff: ratio de pixeles malos (|Δ| > 16/255, alfa incluido) <= 0.5% y media abs <= 2.0/255. Probes
+semanticos por estado (`rect` en unidades 900x1900 centradas -> pixel `(450+x-w/2, H/2-y-h/2, w, h)`,
+fraccion dentro de rangos RGB >= `min_fraction`; `state: both` se chequea en ambos). No se guardan
+hashes de capturas (precedente DRL-4): el gate es diff con tolerancia + probes.
+
+## Receta de reemplazo (swap de una pieza aprobada)
+
+Cambiar arte de una pieza existente (p. ej. reemplazar el wordmark placeholder por el legal):
+
+1. Mismo `piece.id`, mismo `output`, mismo `px` y mismo GUID. No se toca la escena ni el `.meta`.
+2. Generar/producir el candidato nuevo, publicarlo en la wave de revision, registrarlo y aprobar
+   (`approval` nuevo + `review_url`; opcionalmente guardar el candidato rechazado anterior en la
+   prosa del contrato).
+3. Reemplazar el archivo en `Docs/art/ui/<screen>/approved/` y actualizar
+   `approved_sha256` en el contrato. Si cambio el `px`, NO es swap: es otra pieza y exige change
+   de contrato + escena.
+4. Reconstruir con reconocimiento explicito del drift:
+   ```bash
+   python tools/art/build_screen.py --screen splash --dry-run
+   python tools/art/build_screen.py --screen splash --ack-sha ui_splash_title_01
+   ```
+   Sin `--ack-sha`, el builder detecta `DRIFT` y sale 1 sin escribir. Con el ack reescribe los
+   bytes en el mismo path, actualiza el manifiesto y la fila del ledger; el GUID y la escena no
+   cambian.
+5. Re-correr `python tools/art/check_screen.py --screen splash` y el gate de captura (P3).
+
+## Pantalla nueva (mismo kit, sin codigo)
+
+1. Abrir un SDD change nuevo para la pantalla.
+2. Agregar `Docs/art/screens/<screen>.md` (prosa + un bloque `json`; `screen` lowercase decide la
+   carpeta `Assets/Art/UI/<Screen>/`).
+3. Generar/aprobar piezas y colocarlas en `Docs/art/ui/<screen>/{src,approved}/`; registrar
+   candidatos en la wave de revision que corresponda.
+4. `python tools/art/build_screen.py --screen <screen>` produce PNG/meta/manifiesto y agrega
+   filas al ledger UI (que conserva las de otras pantallas).
+5. Cablear la escena en el mismo change o en uno dedicado, correr `check_screen.py --screen
+   <screen>` y el gate de captura con sus probes.
+No se modifican `screen_contract.py`, `ui_screen_kit.py`, `build_screen.py`, `check_screen.py` ni
+`selftest_screen_kit.py`.
+
+## Decisiones registradas del gate 0.2 (Splash)
+
+- Cap de CU para corridas Layer de Splash: **24 CU**; gasto real **6.8 CU** (1 corrida, 4
+  variantes); estimado presupuestado 12 CU.
+- Wordmark: se acepta el **blob naranja placeholder** en el slot durante este ciclo; el wordmark
+  legal se provee despues en el mismo id/path/px. No se inventa texto.
+- Pagina de revision: `Docs/art/evidence/concepts/v16/` + `index.html`, commit
+  `docs(ui): wave 16 splash production candidates`, push a `main`; verificada en
+  `https://luisplata.github.io/MatchBall/`.
+- Aprobacion: delegada al maintainer en esta corrida (`maintainer (auto-delegated)`,
+  `2026-12-15`), registrada por pieza en `Docs/art/screens/splash.md`.
