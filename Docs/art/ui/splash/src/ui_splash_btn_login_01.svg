@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" width="300" height="110">
+  <title>MatchBallance splash Login button — orange glossy pill, no text</title>
+  <defs>
+    <linearGradient id="pillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F58A1F"/>
+      <stop offset="0.48" stop-color="#F17B10"/>
+      <stop offset="1" stop-color="#D95F05"/>
+    </linearGradient>
+    <linearGradient id="topGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="depthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A4303"/>
+      <stop offset="1" stop-color="#6B2C03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- bottom depth edge -->
+  <rect x="4" y="14" width="292" height="92" rx="46" ry="46" fill="url(#depthGrad)"/>
+
+  <!-- main glossy pill -->
+  <rect x="2" y="2" width="296" height="98" rx="49" ry="49"
+        fill="url(#pillGrad)" stroke="#4A1E05" stroke-width="3"/>
+
+  <!-- inner warm rim -->
+  <rect x="7" y="7" width="286" height="88" rx="44" ry="44"
+        fill="none" stroke="#F9B25E" stroke-width="2" opacity="0.5"/>
+
+  <!-- top gloss band -->
+  <path d="M 34 30 C 34 18 46 12 62 12 L 238 12 C 254 12 266 18 266 30
+           C 266 40 254 44 238 44 L 62 44 C 46 44 34 40 34 30 Z"
+        fill="url(#topGloss)"/>
+  <ellipse cx="52" cy="24" rx="12" ry="6" fill="#FFFFFF" opacity="0.55"/>
+  <ellipse cx="250" cy="23" rx="9" ry="5" fill="#FFFFFF" opacity="0.35"/>
+
+  <!-- bottom inner shading -->
+  <path d="M 34 82 C 34 92 48 96 64 96 L 236 96 C 252 96 266 92 266 82
+           C 266 90 252 94 236 94 L 64 94 C 48 94 34 90 34 82 Z"
+        fill="#8A3B03" opacity="0.45"/>
+</svg>

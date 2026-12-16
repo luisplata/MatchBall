@@ -1,0 +1,38 @@
+{
+  "pieces": {
+    "ui_splash_bg_01": {
+      "guid": "8296d420-0f5f-ddb4-7473-2248f2431a40",
+      "output": "Assets/Art/UI/Splash/ui_splash_bg_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "8ed3fb108059c91693434e56636b1c39c243ad5f596a23682d00750d09198e33",
+      "source": "layer",
+      "source_sha256": "c9c97ee693227fdd582d1d87117b6f5f3dc25281694c97d4593af1d53cbac03e"
+    },
+    "ui_splash_btn_login_01": {
+      "guid": "f9c164c7-ee41-03ac-1aef-1d9b847107b2",
+      "output": "Assets/Art/UI/Splash/ui_splash_btn_login_01.png",
+      "px": [
+        300,
+        110
+      ],
+      "sha256": "ef5e37472742cd320a20a0ef455910a988e0343165710fd5304459745e84c876",
+      "source": "svg",
+      "source_sha256": "5b0e72970394238743606d80aa66243940166dfae1f070eec6d15e2c4760043a"
+    },
+    "ui_splash_title_01": {
+      "guid": "44adad6e-ffa9-a789-5d5c-0aed2d65e556",
+      "output": "Assets/Art/UI/Splash/ui_splash_title_01.png",
+      "px": [
+        840,
+        600
+      ],
+      "sha256": "ac9be5736a4c1f36fabbee1518720b3533efb8f160fafb6af8b2e121145299c1",
+      "source": "svg",
+      "source_sha256": "3a5fa35a8d935966bddfd73dde3a841b264e7398f6f333225e1c3c6b4f730d10"
+    }
+  },
+  "screen": "splash"
+}
