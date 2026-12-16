@@ -1,0 +1,558 @@
+#!/usr/bin/env python3
+"""Selftest del Screen Kit v1: casos falsables, todo bajo `Temp/screen-kit-selftest/`.
+
+No escribe `Assets/` ni `Docs/` del repo: cada caso arma un sandbox en `Temp/` (ignorado por git)
+con escena/contrato/PNG aprobado falsos y corre `build_screen.main([... --root <sandbox>])` o los
+helpers del kit. Solo lee `Assets/Sprites/BG_V2.png.meta` para comparar la plantilla de `.meta`.
+
+Casos:
+    pending         pieza approval.state=pending -> exit 3, nombra la pieza, 0 escrituras
+    rejected        pieza rejected -> exit 3, 0 escrituras
+    sha-mismatch    approved_sha256 no coincide con el archivo aprobado -> exit 3, 0 PNG
+    approved-missing falta el archivo aprobado -> exit 3, 0 PNG
+    happy-build     build 2 veces: 1ra escribe PNG+meta+manifiesto+ledger; 2da 0 writes,
+                    bytes/sha identicos; meta existente con mismo GUID se deja intacto
+    drift           aprobado nuevo -> sin --ack-sha exit 1 DRIFT y 0 escrituras; con ack
+                    reconstruye, actualiza manifiesto/ledger (1 fila por pieza)
+    meta-guid       .meta con otro GUID -> exit 1 META-GUID y 0 escrituras
+    guid            GUIDs esperados de Splash, formato 8-4-4-4-12, sin colisiones, estable
+    meta-template   campos del .meta + bloque platformSettings identico a BG_V2.png.meta
+    ledger-upsert   header exacto, ordenado por pieza, 1 fila por pieza, idempotente, LF
+    contract-missing  contrato ausente -> exit 2 nombrando archivo
+    missing-field   campo faltante (frame / pieces[0].provenance.layer.prompt) -> exit 2
+                    nombrando archivo+campo
+    output-path     output fuera de Assets/Art/UI/<Screen>/ -> exit 2 nombrando campo
+    json-block      0 o 2 bloques cercados json -> exit 2; exactamente 1 -> OK
+    alpha-rules     opaque exige min alpha 255; cutout exige esquinas 0 y bbox >= 20%
+
+Uso:
+    python tools/art/selftest_screen_kit.py
+Exit: 0 = todos los casos pasan / 1 = alguno falla.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import io
+import json
+import shutil
+import sys
+from pathlib import Path
+
+_THIS_DIR = Path(__file__).resolve().parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+
+from PIL import Image, ImageDraw  # noqa: E402
+
+import build_screen  # noqa: E402
+import screen_contract as sc  # noqa: E402
+import ui_screen_kit as kit  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+SANDBOX = ROOT / "Temp" / "screen-kit-selftest"
+BG_META = ROOT / "Assets" / "Sprites" / "BG_V2.png.meta"
+PIECE_ID = "ui_demo_btn_01"
+SCREEN = "demo"
+
+
+def fresh(name: str) -> Path:
+    directory = SANDBOX / name
+    if directory.exists():
+        shutil.rmtree(directory)
+    directory.mkdir(parents=True)
+    return directory
+
+
+def sha_of(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def approved_png(path: Path, color: tuple[int, int, int] = (241, 123, 16)) -> Path:
+    """PNG 900x330 cutout valido (esquinas transparentes, pill opaco centrado)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (900, 330), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((40, 40, 859, 289), radius=120, fill=color + (255,))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    return path
+
+
+def base_contract(sha: str, state: str = "approved") -> dict:
+    provenance = {
+        "source": "svg",
+        "svg": {"source": "Docs/art/ui/demo/src/ui_demo_btn_01.svg", "viewBox": "0 0 900 330"},
+        "approval": {
+            "state": state,
+            "approved_by": "selftest",
+            "date": "2026-12-15",
+            "review_url": "https://example.invalid/v16/demo.png",
+        },
+    }
+    if state == "approved":
+        provenance["approved_piece"] = "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png"
+        provenance["approved_sha256"] = sha
+    return {
+        "version": 1,
+        "screen": SCREEN,
+        "scene": "Assets/Scenes/Fake.unity",
+        "reference": {"concept": "Docs/art/evidence/concepts/v12/splash.jpg", "wave": "v12"},
+        "frame": {"authoring": "900x1900", "units_per_px_at_900": 1,
+                  "sizes": ["900x1900"], "safe_core": "900x1900"},
+        "budget": {"estimated_cu": 0, "spent_cu": 0},
+        "pieces": [{
+            "id": PIECE_ID,
+            "output": "Assets/Art/UI/Demo/ui_demo_btn_01.png",
+            "px": [300, 110],
+            "alpha": "cutout",
+            "sprite": {"mode": 1, "ppu": 100, "max_tex": 2048, "pivot": [0.5, 0.5],
+                       "border": [0, 0, 0, 0]},
+            "provenance": provenance,
+            "build": {"op": "fit", "fit": "cover", "resample": "lanczos", "to": [300, 110]},
+        }],
+        "nodes": [{
+            "piece": PIECE_ID, "go": 101, "path": "Canvas/Btn", "component": "Image",
+            "file_id": 102, "field": "m_Sprite", "file_id_ref": 21300000,
+            "rect": {"anchorMin": [0.5, 0.5], "anchorMax": [0.5, 0.5], "pos": [0, 0],
+                     "sizeDelta": [300, 110], "pivot": [0.5, 0.5]},
+            "color": [1, 1, 1, 1], "preserveAspect": 1,
+        }],
+        "invariants": {
+            "forbidden_guids_in_scene": ["0" * 32],
+            "preserve_docs": [101],
+            "director_bindings": {"1": 101},
+            "signal_guid": "0" * 32,
+            "login_component": {"file_id": 101, "loginButton": 102, "openingCinematic": 101},
+            "canvases": [{"go": 101, "order": 0, "camera": 101, "plane": 100,
+                          "scaler": [900, 1900, 0]}],
+            "tap_sfx_markers": [101],
+        },
+        "capture": {
+            "fresh_dir": "Temp/screen-captures/demo",
+            "baseline_dir": "Docs/art/verify/demo/capture",
+            "sizes": ["900x1900"],
+            "states": [{"id": "login", "show": [101], "hide": []}],
+            "diff": {"pixel_tolerance": 16, "bad_ratio_max": 0.005, "mean_abs_max": 2.0},
+            "probes": [{"state": "login", "rect": [0, 0, 10, 10],
+                        "rgb": [[0, 255], [0, 255], [0, 255]], "min_fraction": 0.5,
+                        "why": "selftest"}],
+        },
+    }
+
+
+def write_contract(root: Path, contract: dict, blocks: int = 1) -> Path:
+    path = root / "Docs" / "art" / "screens" / ("%s.md" % SCREEN)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    block = "```json\n" + json.dumps(contract, indent=2) + "\n```\n"
+    text = "# demo contract\n\nprose\n\n" + (block * blocks)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return path
+
+
+def make_sandbox(name: str, state: str = "approved",
+                 mutate=None, write_files: bool = True) -> tuple[Path, Path, str]:
+    root = fresh(name)
+    (root / "Docs/art/evidence/concepts/v12").mkdir(parents=True, exist_ok=True)
+    (root / "Docs/art/evidence/concepts/v12/splash.jpg").write_bytes(b"concept")
+    (root / "Docs/art/ui/demo/src").mkdir(parents=True, exist_ok=True)
+    (root / "Docs/art/ui/demo/src/ui_demo_btn_01.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330"></svg>\n', encoding="utf-8")
+    (root / "Assets/Scenes").mkdir(parents=True, exist_ok=True)
+    (root / "Assets/Scenes/Fake.unity").write_text(
+        "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &101\nGameObject:\n"
+        "  m_Name: Btn\n--- !u!114 &102\nMonoBehaviour:\n  m_GameObject: {fileID: 101}\n",
+        encoding="utf-8")
+    approved = approved_png(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    sha = sha_of(approved)
+    contract = base_contract(sha, state=state)
+    if mutate:
+        mutate(contract)
+    path = write_contract(root, contract)
+    if not write_files:
+        path.unlink()
+    return root, path, sha
+
+
+def run_build(*args: str) -> tuple[int, str]:
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+        code = build_screen.main(list(args))
+    return code, buffer.getvalue()
+
+
+def out_paths(root: Path) -> dict[str, Path]:
+    return {
+        "png": root / "Assets/Art/UI/Demo/ui_demo_btn_01.png",
+        "meta": root / "Assets/Art/UI/Demo/ui_demo_btn_01.png.meta",
+        "manifest": root / "Docs/art/screens/demo.build.json",
+        "ledger": root / "Docs/art/deliveries-ui-v1.csv",
+    }
+
+
+def test_pending() -> None:
+    root, _, _ = make_sandbox("pending", state="pending")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 3, "expected exit 3, got %d: %s" % (code, out)
+    assert "UNAPPROVED ui_demo_btn_01" in out, out
+    for path in out_paths(root).values():
+        assert not path.exists(), "refusal wrote %s" % path
+
+
+def test_rejected() -> None:
+    root, _, _ = make_sandbox("rejected", state="rejected")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 3, "expected exit 3, got %d: %s" % (code, out)
+    assert "UNAPPROVED ui_demo_btn_01" in out, out
+    for path in out_paths(root).values():
+        assert not path.exists(), "refusal wrote %s" % path
+
+
+def test_sha_mismatch() -> None:
+    def mutate(contract: dict) -> None:
+        contract["pieces"][0]["provenance"]["approved_sha256"] = "0" * 64
+
+    root, _, _ = make_sandbox("sha-mismatch", mutate=mutate)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 3, "expected exit 3, got %d: %s" % (code, out)
+    assert "APPROVED-SHA ui_demo_btn_01" in out, out
+    for path in out_paths(root).values():
+        assert not path.exists(), "refusal wrote %s" % path
+
+
+def test_approved_missing() -> None:
+    root, _, _ = make_sandbox("approved-missing")
+    (root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png").unlink()
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 3, "expected exit 3, got %d: %s" % (code, out)
+    assert "APPROVED-MISSING ui_demo_btn_01" in out, out
+    assert not out_paths(root)["png"].exists()
+
+
+def test_happy_build() -> None:
+    root, _, sha = make_sandbox("happy-build")
+    paths = out_paths(root)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "first build failed %d: %s" % (code, out)
+    for key in ("png", "meta", "manifest", "ledger"):
+        assert paths[key].is_file(), "missing %s" % paths[key]
+    png_bytes = paths["png"].read_bytes()
+    meta_bytes = paths["meta"].read_bytes()
+    assert "0 writes" not in out, "first build should have written: %s" % out
+    with Image.open(paths["png"]) as img:
+        assert img.size == (300, 110), img.size
+        assert img.mode == "RGBA", img.mode
+    # PNG: RGBA8, sin chunks iCCP/gAMA.
+    data = paths["png"].read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    offset = 8
+    while offset + 8 <= len(data):
+        length = int.from_bytes(data[offset:offset + 4], "big")
+        chunk = data[offset + 4:offset + 8]
+        assert chunk not in (b"iCCP", b"gAMA"), chunk
+        if chunk == b"IHDR":
+            assert data[offset + 16] == 8, "bit depth"
+            assert data[offset + 17] == 6, "color type"
+        offset += 12 + length
+    manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
+    record = manifest["pieces"][PIECE_ID]
+    assert record["sha256"] == sha_of(paths["png"])
+    assert record["guid"] == sc.piece_guid(SCREEN, PIECE_ID)
+    assert record["source"] == "svg"
+    assert record["source_sha256"] == sha
+    ledger_text = paths["ledger"].read_text(encoding="utf-8")
+    assert ledger_text.splitlines()[0] == "pieza,sha256,autor,fecha"
+    assert "ui_demo_btn_01.png,%s,svg,2026-12-15" % record["sha256"] in ledger_text
+    assert len(ledger_text.splitlines()) == 2
+
+    # Segunda corrida: 0 writes, mismos bytes/sha.
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "second build failed %d: %s" % (code, out)
+    assert "0 writes" in out, "second build must report 0 writes: %s" % out
+    assert paths["png"].read_bytes() == png_bytes
+    assert paths["meta"].read_bytes() == meta_bytes
+    assert sha_of(paths["png"]) == record["sha256"]
+
+    # Un .meta existente con el mismo GUID se deja intacto (Unity puede reserializar).
+    paths["meta"].write_bytes(meta_bytes + b"# unity-reserialize-marker\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "0 writes" in out, "%d %s" % (code, out)
+    assert paths["meta"].read_bytes().endswith(b"# unity-reserialize-marker\n")
+
+
+def test_drift() -> None:
+    root, contract_path, first_sha = make_sandbox("drift")
+    paths = out_paths(root)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, out
+    first_png = paths["png"].read_bytes()
+    first_manifest = paths["manifest"].read_bytes()
+    first_ledger = paths["ledger"].read_bytes()
+    first_out_sha = sha_of(paths["png"])
+
+    # Nuevo aprobado (otro color, mismo tamano); el contrato actualiza el sha.
+    new_approved = approved_png(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png",
+                                color=(9, 169, 176))
+    new_source_sha = sha_of(new_approved)
+    assert new_source_sha != first_sha
+    text = contract_path.read_text(encoding="utf-8")
+    assert first_sha in text
+    contract_path.write_text(text.replace(first_sha, new_source_sha), encoding="utf-8", newline="\n")
+
+    # Sin --ack-sha: DRIFT, exit 1, 0 escrituras.
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "DRIFT ui_demo_btn_01" in out, out
+    assert paths["png"].read_bytes() == first_png
+    assert paths["manifest"].read_bytes() == first_manifest
+    assert paths["ledger"].read_bytes() == first_ledger
+
+    # Con --ack-sha: reconstruye y actualiza manifiesto/ledger (1 fila por pieza).
+    code, out = run_build("--screen", SCREEN, "--root", str(root), "--ack-sha", PIECE_ID)
+    assert code == 0, "%d %s" % (code, out)
+    new_sha = sha_of(paths["png"])
+    assert new_sha != first_out_sha
+    manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
+    assert manifest["pieces"][PIECE_ID]["sha256"] == new_sha
+    assert manifest["pieces"][PIECE_ID]["source_sha256"] == new_source_sha
+    ledger_lines = paths["ledger"].read_text(encoding="utf-8").splitlines()
+    assert len(ledger_lines) == 2, ledger_lines
+    assert new_sha in ledger_lines[1]
+
+
+def test_meta_guid() -> None:
+    root, _, _ = make_sandbox("meta-guid")
+    paths = out_paths(root)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, out
+    old_png = paths["png"].read_bytes()
+    meta_text = paths["meta"].read_text(encoding="utf-8")
+    guid_line = "guid: %s" % sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID))
+    assert guid_line in meta_text
+    paths["meta"].write_text(meta_text.replace(guid_line, "guid: " + "1" * 32),
+                             encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "expected exit 1, got %d: %s" % (code, out)
+    assert "META-GUID ui_demo_btn_01" in out, out
+    assert paths["png"].read_bytes() == old_png
+    assert "guid: " + "1" * 32 in paths["meta"].read_text(encoding="utf-8")
+
+
+def test_guid() -> None:
+    expected = {
+        "ui_splash_bg_01": "8296d420-0f5f-ddb4-7473-2248f2431a40",
+        "ui_splash_title_01": "44adad6e-ffa9-a789-5d5c-0aed2d65e556",
+        "ui_splash_btn_login_01": "f9c164c7-ee41-03ac-1aef-1d9b847107b2",
+    }
+    for piece_id, guid in expected.items():
+        actual = sc.piece_guid("splash", piece_id)
+        assert actual == guid, "%s -> %s != %s" % (piece_id, actual, guid)
+        assert sc.guid_hex(actual) == guid.replace("-", ""), sc.guid_hex(actual)
+        assert len(actual.split("-")) == 5 and [len(p) for p in actual.split("-")] == [8, 4, 4, 4, 12]
+        assert actual == sc.piece_guid("splash", piece_id), "guid must be deterministic"
+    assert len(set(expected.values())) == 3, "guid collision across pieces"
+    assert sc.piece_guid("splash", "ui_demo_btn_01") != sc.piece_guid("demo", "ui_demo_btn_01"), \
+        "guid must include screen id"
+    # El meta usa el GUID sin guiones.
+    piece = {"sprite": {"mode": 1, "ppu": 100, "max_tex": 2048, "pivot": [0.5, 0.5],
+                        "border": [0, 0, 0, 0]}}
+    text = kit.meta_text(sc.piece_guid("splash", "ui_splash_bg_01"), piece)
+    assert "guid: 8296d4200f5fddb474732248f2431a40\n" in text
+
+
+def test_meta_template() -> None:
+    piece = {"sprite": {"mode": 1, "ppu": 100, "max_tex": 2048, "pivot": [0.5, 0.5],
+                        "border": [0, 0, 0, 0]}}
+    guid = sc.piece_guid("splash", "ui_splash_bg_01")
+    text = kit.meta_text(guid, piece)
+    expected_lines = [
+        "fileFormatVersion: 2",
+        "guid: 8296d4200f5fddb474732248f2431a40",
+        "TextureImporter:",
+        "  internalIDToNameTable: []",
+        "    enableMipMap: 0",
+        "    sRGBTexture: 1",
+        "  isReadable: 0",
+        "  maxTextureSize: 2048",
+        "    filterMode: 1",
+        "  compressionQuality: 50",
+        "  spriteMode: 1",
+        "  spriteMeshType: 1",
+        "  spritePivot: {x: 0.5, y: 0.5}",
+        "  spritePixelsToUnits: 100",
+        "  spriteBorder: {x: 0, y: 0, z: 0, w: 0}",
+        "  alphaIsTransparency: 1",
+        "  textureType: 8",
+        "    buildTarget: DefaultTexturePlatform",
+        "    buildTarget: iOS",
+        "    buildTarget: Android",
+        "    buildTarget: Standalone",
+        "    buildTarget: WebGL",
+        "    buildTarget: WindowsStoreApps",
+        "    sprites: []",
+        "    nameFileIdTable: {}",
+        "  userData: ",
+    ]
+    for line in expected_lines:
+        assert line in text, "meta missing %r" % line
+    assert text.count("buildTarget:") == 6, text.count("buildTarget:")
+    assert text.count("maxTextureSize: 2048") == 7, text.count("maxTextureSize: 2048")
+    assert "\r" not in text
+    # platformSettings identico al de BG_V2.png.meta (convencion del proyecto).
+    bg_text = BG_META.read_text(encoding="utf-8")
+    start_token, end_token = "  platformSettings:\n", "  spriteSheet:\n"
+    bg_platform = bg_text[bg_text.index(start_token):bg_text.index(end_token)]
+    our_platform = text[text.index(start_token):text.index(end_token)]
+    assert our_platform == bg_platform, "platformSettings differs from BG_V2.png.meta"
+
+
+def test_ledger_upsert() -> None:
+    root = fresh("ledger-upsert")
+    path = root / "deliveries-ui-v1.csv"
+    # Fila previa de otra pantalla: debe sobrevivir.
+    path.write_bytes(b"pieza,sha256,autor,fecha\nui_other_01.png," + b"a" * 64 + b",layer,2026-01-01\n")
+    rows = [
+        {"pieza": "ui_demo_btn_01.png", "sha256": "b" * 64, "autor": "svg", "fecha": "2026-12-15"},
+        {"pieza": "ui_demo_bg_01.png", "sha256": "c" * 64, "autor": "layer", "fecha": "2026-12-15"},
+    ]
+    assert kit.upsert_deliveries(rows, path) is True
+    first = path.read_bytes()
+    assert b"\r" not in first
+    lines = first.decode("utf-8").splitlines()
+    assert lines[0] == "pieza,sha256,autor,fecha", lines[0]
+    assert [line.split(",")[0] for line in lines[1:]] == [
+        "ui_demo_bg_01.png", "ui_demo_btn_01.png", "ui_other_01.png"], lines
+    # Mismo input -> no reescribe (idempotente, byte-identico).
+    assert kit.upsert_deliveries(rows, path) is False
+    assert path.read_bytes() == first
+    # Reemplazo del mismo pieza -> sigue habiendo 1 fila para esa pieza.
+    rows[0]["sha256"] = "d" * 64
+    assert kit.upsert_deliveries(rows, path) is True
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 4, lines
+    matches = [line for line in lines if line.startswith("ui_demo_btn_01.png,")]
+    assert len(matches) == 1 and matches[0].split(",")[1] == "d" * 64, matches
+
+
+def test_contract_missing() -> None:
+    root = fresh("contract-missing")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "expected exit 2, got %d: %s" % (code, out)
+    assert "demo.md" in out and "not found" in out, out
+
+
+def test_missing_field() -> None:
+    # frame faltante
+    def drop_frame(contract: dict) -> None:
+        del contract["frame"]
+
+    root, _, _ = make_sandbox("missing-field-frame", mutate=drop_frame)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "expected exit 2, got %d: %s" % (code, out)
+    assert "demo.md" in out and "frame" in out, out
+
+    # campo de procedencia faltante en una pieza layer
+    def make_layer_missing_prompt(contract: dict) -> None:
+        prov = contract["pieces"][0]["provenance"]
+        prov["source"] = "layer"
+        prov["layer"] = {"workspace_id": "w", "reference_set_id": "r",
+                         "workflow": "run_model", "candidate_asset_id": "c"}
+
+    root, _, _ = make_sandbox("missing-field-prompt", mutate=make_layer_missing_prompt)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "expected exit 2, got %d: %s" % (code, out)
+    assert "demo.md" in out, out
+    assert "pieces[0].provenance.layer.prompt" in out, out
+
+
+def test_output_path() -> None:
+    def mutate(contract: dict) -> None:
+        contract["pieces"][0]["output"] = "Assets/Art/UI/Other/ui_demo_btn_01.png"
+
+    root, _, _ = make_sandbox("output-path", mutate=mutate)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "expected exit 2, got %d: %s" % (code, out)
+    assert "demo.md" in out and "pieces[0].output" in out, out
+
+
+def test_json_block() -> None:
+    root, path, _ = make_sandbox("json-block")
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text + "\n```json\n{}\n```\n", encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "expected exit 2 for two json blocks, got %d: %s" % (code, out)
+    assert "exactly one" in out, out
+    path.write_text("# no blocks here\n", encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2 and "found 0" in out, "%d %s" % (code, out)
+
+
+def test_alpha_rules() -> None:
+    opaque = Image.new("RGBA", (10, 10), (10, 20, 30, 255))
+    kit.assert_alpha(opaque, "opaque")
+    try:
+        kit.assert_alpha(opaque, "cutout")
+    except ValueError as error:
+        assert "ALPHA-CUTOUT" in str(error), error
+    else:
+        raise AssertionError("cutout should reject opaque corners")
+    bad_opaque = opaque.copy()
+    bad_opaque.putpixel((5, 5), (10, 20, 30, 254))
+    try:
+        kit.assert_alpha(bad_opaque, "opaque")
+    except ValueError as error:
+        assert "ALPHA-OPAQUE" in str(error), error
+    else:
+        raise AssertionError("opaque should reject alpha 254")
+    cutout = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+    ImageDraw.Draw(cutout).rectangle((10, 10, 89, 89), fill=(255, 0, 0, 255))
+    kit.assert_alpha(cutout, "cutout")
+    tiny = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+    ImageDraw.Draw(tiny).rectangle((10, 10, 20, 20), fill=(255, 0, 0, 255))
+    try:
+        kit.assert_alpha(tiny, "cutout")
+    except ValueError as error:
+        assert "ALPHA-CUTOUT" in str(error), error
+    else:
+        raise AssertionError("cutout should reject bbox < 20%")
+
+
+CASES = [
+    ("pending", test_pending),
+    ("rejected", test_rejected),
+    ("sha-mismatch", test_sha_mismatch),
+    ("approved-missing", test_approved_missing),
+    ("happy-build", test_happy_build),
+    ("drift", test_drift),
+    ("meta-guid", test_meta_guid),
+    ("guid", test_guid),
+    ("meta-template", test_meta_template),
+    ("ledger-upsert", test_ledger_upsert),
+    ("contract-missing", test_contract_missing),
+    ("missing-field", test_missing_field),
+    ("output-path", test_output_path),
+    ("json-block", test_json_block),
+    ("alpha-rules", test_alpha_rules),
+]
+
+
+def main() -> int:
+    failures = 0
+    for name, function in CASES:
+        try:
+            function()
+        except Exception as error:  # noqa: BLE001 - report every failing case
+            failures += 1
+            print("FAIL %s: %s" % (name, error))
+        else:
+            print("PASS %s" % name)
+    total = len(CASES)
+    if failures:
+        print("FAIL %d/%d cases" % (failures, total))
+        return 1
+    print("PASS %d/%d cases" % (total, total))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
