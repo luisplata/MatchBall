@@ -127,3 +127,15 @@ Victoria, Derrota.
 **Generadas y pendientes de aprobación**: Store, Configuración, BallPass (v15).
 
 **Sin concepto todavía**: ninguna del flujo principal. Quedan las variantes de estado (popups, modales, errores).
+
+---
+
+## Regla nueva (2026-12-15): PvP en horizontal
+
+**Toda pantalla del flujo PvP se compone en HORIZONTAL (landscape).** En vertical no queda claro
+quién ganó. Aplica a: Matching, Lobby, selección de Power-ups y **Resultado PvP**.
+
+Implicancias:
+- Los conceptos aprobados de esas pantallas son **verticales**; falta la variante horizontal.
+- El resultado PvP debe mostrar a los dos jugadores enfrentados y **marcar al ganador sin ambigüedad**.
+- Al implementar en Unity, esas escenas necesitan layout landscape (el resto sigue portrait).
