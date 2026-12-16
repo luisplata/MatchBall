@@ -51,8 +51,13 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
   (`layer`/`svg`), `fecha` = fecha de aprobacion. Manifiesto de build:
   `Docs/art/screens/splash.build.json`.
-- `capture.probes` usa coordenadas del canvas 900x1900 centrado; los rangos RGB se afinan en P3
-  tras la primera captura aprobada (mantienen la semantica de estado y `min_fraction`).
+- `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect` = `[x, y, w, h]` en
+  unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
+  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Rangos RGB afinados en P3 contra las capturas
+  reales (`Docs/art/verify/splash/README.md`): boton en la franja naranja a la derecha del
+  label `[95, -488, 40, 24]`, placa oscura en `[-280, -140, 50, 50]`, wordmark naranja en
+  `[0, 10, 120, 50]`; donde aplican los 4 miden 1.000 y los dos probes de estado miden
+  0.000 en el estado contrario.
 
 ## Bloque json (unico, maquina)
 
@@ -585,10 +590,10 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
       {
         "state": "login",
         "rect": [
-          0,
+          95,
           -488,
-          80,
-          30
+          40,
+          24
         ],
         "rgb": [
           [
@@ -604,41 +609,41 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
             90
           ]
         ],
-        "min_fraction": 0.85,
+        "min_fraction": 0.9,
         "why": "orange pill visible only in login state"
       },
       {
         "state": "opening",
         "rect": [
-          0,
+          95,
           -488,
-          80,
-          30
+          40,
+          24
         ],
         "rgb": [
           [
-            30,
-            130
+            25,
+            110
           ],
           [
-            20,
-            95
+            5,
+            80
           ],
           [
-            40,
-            145
+            25,
+            120
           ]
         ],
-        "min_fraction": 0.85,
+        "min_fraction": 0.9,
         "why": "no button in opening: background plum ground"
       },
       {
         "state": "both",
         "rect": [
-          -300,
-          -200,
-          60,
-          60
+          -280,
+          -140,
+          50,
+          50
         ],
         "rgb": [
           [
@@ -679,7 +684,7 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
             90
           ]
         ],
-        "min_fraction": 0.8,
+        "min_fraction": 0.9,
         "why": "orange wordmark slot present in both states"
       }
     ]
