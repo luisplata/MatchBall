@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573 178" width="573" height="178">
+  <title>MatchBallance login plate — dark pill with two bone wordmark placeholder bars, no text</title>
+
+  <!-- dark pill plate -->
+  <rect x="0" y="0" width="573" height="178" rx="89" ry="89" fill="#1E0D13"/>
+
+  <!-- wordmark slot placeholder bars (no text) -->
+  <rect x="84.5" y="72" width="247" height="34" rx="17" ry="17" fill="#C6BCBD"/>
+  <rect x="350.5" y="72" width="136" height="34" rx="17" ry="17" fill="#C6BCBD"/>
+</svg>
