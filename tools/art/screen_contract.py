@@ -13,11 +13,14 @@ Reglas:
     ProvenanceError            pieza no aprobada / sin procedencia / sha distinto (builder exit 3)
 
 La validacion de esquema cubre: version, screen, scene existente, reference, budget, frame,
-pieces (id unico, output bajo Assets/Art/UI/<Screen>/, regex de archivo, px/max_tex <= 2048,
-alpha, procedencia por source con campos requeridos, approval.state, build op en allowlist),
-nodes (pieza existente, GO/componente existentes en el YAML de la escena, rect), invariants y
-capture. El builder NO confia en que la validacion de esquema baste: vuelve a exigir
-approval.state == "approved", archivo aprobado existente y sha256. Nada de esto escribe.
+pieces (id unico, output bajo Assets/Art/UI/<Screen>/ o <art_dir> si el contrato lo declara,
+regex de archivo, px/max_tex <= 2048, alpha, procedencia por source con campos requeridos
+—composite exige inputs existentes con sha256 real—, approval.state, build op en allowlist),
+nodes (pieza existente, GO/componente existentes en el YAML de la escena, rect, label con
+outlineColor/outlineWidth opcionales), invariants (director_bindings/signal_guid/
+login_component opcionales; expected_fields e inactive_gos opcionales) y capture. El builder
+NO confia en que la validacion de esquema baste: vuelve a exigir approval.state ==
+"approved", archivo aprobado existente y sha256. Nada de esto escribe.
 
 Uso:
     python -c "import sys; sys.path.insert(0,'tools/art'); import screen_contract as s; \
@@ -42,6 +45,8 @@ SIZE_RE = re.compile(r"^[1-9][0-9]*x[1-9][0-9]*$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 SCREEN_RE = re.compile(r"^[a-z0-9]+$")
+ART_DIR_RE = re.compile(r"^[A-Z][A-Za-z0-9]*$")
+FIELD_ID_RE = re.compile(r"^-?\d+$")
 
 APPROVAL_STATES = ("pending", "approved", "rejected", "retired")
 PROVENANCE_SOURCES = ("layer", "svg", "composite")
@@ -62,8 +67,13 @@ class ProvenanceError(Exception):
     """La pieza no esta aprobada, le falta procedencia o su sha no coincide: el builder sale 3."""
 
 
-def screen_dir(screen: str) -> str:
-    """Carpeta de Assets para una pantalla: 'splash' -> 'Splash'."""
+def screen_dir(screen: str, contract: dict | None = None) -> str:
+    """Carpeta de Assets para una pantalla: 'splash' -> 'Splash'.
+
+    Si el contrato declara `art_dir` no nulo, ese valor manda ('demo' + MainMenu -> 'MainMenu').
+    """
+    if isinstance(contract, dict) and contract.get("art_dir") is not None:
+        return contract["art_dir"]
     return screen[:1].upper() + screen[1:]
 
 
@@ -207,8 +217,15 @@ def _check_provenance(piece: dict, where: str, label: str, root: Path) -> None:
             ewhere = "%s.inputs[%d]" % (pwhere, index)
             if not isinstance(entry, dict):
                 _fail(label, ewhere, "must be an object")
-            _req_str(entry, "path", ewhere, label)
+            input_rel = _req_str(entry, "path", ewhere, label)
             _check_hex(_require(entry, "sha256", ewhere, label), HEX64_RE, "%s.sha256" % ewhere, label)
+            input_path = Path(root) / input_rel
+            if not input_path.is_file():
+                _fail(label, "%s.path" % ewhere, "file not found: %s" % input_rel)
+            actual_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
+            if actual_sha != entry["sha256"]:
+                _fail(label, "%s.sha256" % ewhere,
+                      "expected %s, actual %s" % (entry["sha256"], actual_sha))
         _req_str(prov, "recipe", pwhere, label)
 
     if "slot" in prov and not isinstance(prov["slot"], dict):
@@ -331,6 +348,17 @@ def _check_nodes(nodes: list, piece_ids: set[str], scene_ids: set[int], label: s
                                "%s.color" % lwhere, label)
             _req_number(label_obj, "fontSize", lwhere, label)
             _req_int(label_obj, "fontStyle", lwhere, label)
+            if "outlineColor" in label_obj:
+                outline = label_obj["outlineColor"]
+                _check_number_list(outline, 4, "%s.outlineColor" % lwhere, label)
+                if not all(0 <= value <= 1 for value in outline):
+                    _fail(label, "%s.outlineColor" % lwhere,
+                          "must be 4 numbers each within 0..1")
+            if "outlineWidth" in label_obj:
+                width = label_obj["outlineWidth"]
+                if not _is_number(width) or not 0 <= width <= 1:
+                    _fail(label, "%s.outlineWidth" % lwhere,
+                          "must be a number within 0..1")
     missing = sorted(piece_ids - referenced)
     if missing:
         _fail(label, "nodes", "pieces not referenced by any node: %s" % ", ".join(missing))
@@ -345,17 +373,49 @@ def _check_invariants(invariants: dict, label: str) -> None:
     for index, value in enumerate(preserve):
         if not _is_int(value):
             _fail(label, "%s.preserve_docs[%d]" % (where, index), "must be an integer fileID")
-    bindings = _req_dict(invariants, "director_bindings", where, label)
-    if not bindings:
-        _fail(label, "%s.director_bindings" % where, "must not be empty")
-    for key, value in bindings.items():
-        if not isinstance(key, str) or not _is_int(value):
-            _fail(label, "%s.director_bindings" % where, "must map string key to integer fileID")
-    _check_hex(_require(invariants, "signal_guid", where, label), HEX32_RE,
-               "%s.signal_guid" % where, label)
-    login = _req_dict(invariants, "login_component", where, label)
-    for key in ("file_id", "loginButton", "openingCinematic"):
-        _req_int(login, key, "%s.login_component" % where, label)
+    # director_bindings / signal_guid / login_component son opcionales desde v1.1: se validan
+    # como siempre solo cuando el contrato los declara.
+    if "director_bindings" in invariants:
+        bindings = _req_dict(invariants, "director_bindings", where, label)
+        if not bindings:
+            _fail(label, "%s.director_bindings" % where, "must not be empty")
+        for key, value in bindings.items():
+            if not isinstance(key, str) or not _is_int(value):
+                _fail(label, "%s.director_bindings" % where, "must map string key to integer fileID")
+    if "signal_guid" in invariants:
+        _check_hex(_require(invariants, "signal_guid", where, label), HEX32_RE,
+                   "%s.signal_guid" % where, label)
+    if "login_component" in invariants:
+        login = _req_dict(invariants, "login_component", where, label)
+        for key in ("file_id", "loginButton", "openingCinematic"):
+            _req_int(login, key, "%s.login_component" % where, label)
+    if "director_bindings" in invariants and "login_component" not in invariants:
+        _fail(label, "invariants.login_component",
+              "required when director_bindings is declared")
+    if "expected_fields" in invariants:
+        expected_fields = _req_dict(invariants, "expected_fields", where, label)
+        ewhere_all = "%s.expected_fields" % where
+        for fid, fields in expected_fields.items():
+            fwhere = "%s.%s" % (ewhere_all, fid)
+            if not isinstance(fid, str) or not FIELD_ID_RE.match(fid):
+                _fail(label, fwhere, "key must be an integer fileID string")
+            if not isinstance(fields, dict) or not fields:
+                _fail(label, fwhere, "must be a non-empty object mapping field -> expected string")
+            for key, value in fields.items():
+                if not isinstance(key, str) or not key.strip():
+                    _fail(label, fwhere, "field name must be a non-empty string")
+                if not isinstance(value, str):
+                    _fail(label, "%s.%s" % (fwhere, key), "expected value must be a string")
+    if "inactive_gos" in invariants:
+        inactive = _req_list(invariants, "inactive_gos", where, label)
+        seen_inactive: set[int] = set()
+        for index, value in enumerate(inactive):
+            if not _is_int(value):
+                _fail(label, "%s.inactive_gos[%d]" % (where, index), "must be an integer fileID")
+            if value in seen_inactive:
+                _fail(label, "%s.inactive_gos[%d]" % (where, index),
+                      "duplicate GameObject fileID %d" % value)
+            seen_inactive.add(value)
     canvases = _req_list(invariants, "canvases", where, label)
     if not canvases:
         _fail(label, "%s.canvases" % where, "must not be empty")
@@ -441,6 +501,11 @@ def validate_contract(data: object, label: str, screen: str | None = None,
         _fail(label, "screen", "must be lowercase alphanumeric")
     if screen is not None and screen_name != screen:
         _fail(label, "screen", "is %r, expected %r" % (screen_name, screen))
+    if data.get("art_dir") is not None:
+        art_dir = data["art_dir"]
+        if not isinstance(art_dir, str) or not ART_DIR_RE.match(art_dir):
+            _fail(label, "art_dir",
+                  "must be a single PascalCase folder segment (e.g. MainMenu)")
 
     scene = _req_str(data, "scene", "", label)
     scene_path = Path(root) / scene
@@ -464,7 +529,7 @@ def validate_contract(data: object, label: str, screen: str | None = None,
     pieces = _req_list(data, "pieces", "", label)
     if not pieces:
         _fail(label, "pieces", "must not be empty")
-    expected_parent = "%s/%s" % (ASSET_ROOT, screen_dir(screen_name))
+    expected_parent = "%s/%s" % (ASSET_ROOT, screen_dir(screen_name, data))
     piece_ids: set[str] = set()
     for index, piece in enumerate(pieces):
         where = "pieces[%d]" % index
