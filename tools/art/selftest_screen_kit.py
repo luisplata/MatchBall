@@ -32,6 +32,23 @@ Casos:
     check-meta-missing falta el .meta -> exit 1 META-MISSING
     check-wire-legacy guid legacy prohibido en la escena -> exit 1 WIRE-LEGACY
 
+Casos v1.1 (kit contract-driven):
+    kit-optional-invariants   sin director_bindings/signal_guid/login_component -> check PASS;
+                              director_bindings sin login_component -> exit 2
+    kit-declared-invariant-fails  declarados con valor erroneo -> INVARIANT-DIRECTOR /
+                              INVARIANT-SIGNAL / INVARIANT-LOGIN (exit 1)
+    kit-expected-fields       expected_fields valida campos; merge/override sobre
+                              PRESERVE_EXPECTATIONS legado (INVARIANT-EXPECTED); doc faltante
+    kit-inactive-gos          inactive_gos exige GameObject con m_IsActive 0 (INVARIANT-INACTIVE);
+                              duplicados -> exit 2
+    kit-art-dir               screen_dir + art_dir: outputs bajo Assets/Art/UI/<art_dir>/, GUID
+                              sin cambios; art_dir invalido -> exit 2
+    kit-label-outline         outline en label via preset de material TMP standalone
+                              (m_sharedMaterial): PASS, drift/missing -> WIRE-LABEL-OUTLINE;
+                              outlineWidth/Color fuera de rango -> exit 2
+    kit-composite-reuse       procedencia composite con input real + sha + fit stretch -> build
+                              y check PASS; sha distinto / input faltante -> exit 2
+
 Uso:
     python tools/art/selftest_screen_kit.py
 Exit: 0 = todos los casos pasan / 1 = alguno falla.
@@ -43,6 +60,7 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -935,6 +953,388 @@ def test_check_captures_override() -> None:
     assert code == 1, "override baseline still misses opening_900x1600: %d %s" % (code, out)
 
 
+OUTLINE_GUID = "58fc93ea483a8feed0021a80035b1d35"
+OUTLINE_COLOR = (0.1019608, 0.05490196, 0.0627451, 1.0)
+
+
+def rewrite_check_scene(root: Path, mutate) -> None:
+    path = root / "Assets/Scenes/Fake.unity"
+    path.write_text(mutate(path.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+
+
+def write_material(root: Path, guid: str, width: float,
+                   color: tuple[float, float, float, float] = OUTLINE_COLOR,
+                   keyword: str | None = "OUTLINE_ON", name: str = "TestOutline") -> Path:
+    """Material TMP standalone falso (m_ShaderKeywords/_OutlineWidth/_OutlineColor) + .meta."""
+    mat = root / "Assets/Art/UI/Demo" / ("%s.mat" % name)
+    mat.parent.mkdir(parents=True, exist_ok=True)
+    keywords = keyword if keyword is not None else "[]"
+    lines = [
+        "%YAML 1.1",
+        "%TAG !u! tag:unity3d.com,2011:",
+        "--- !u!21 &2100000",
+        "Material:",
+        "  serializedVersion: 6",
+        "  m_Name: %s" % name,
+        "  m_ShaderKeywords: %s" % keywords,
+        "  m_SavedProperties:",
+        "    serializedVersion: 3",
+        "    m_Floats:",
+        "    - _OutlineWidth: %s" % width,
+        "    m_Colors:",
+        "    - _OutlineColor: {r: %s, g: %s, b: %s, a: %s}"
+        % (color[0], color[1], color[2], color[3]),
+    ]
+    mat.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    Path(str(mat) + ".meta").write_text(
+        "fileFormatVersion: 2\nguid: %s\ntimeCreated: 1484172856\nlicenseType: Pro\n"
+        "NativeFormatImporter:\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n" % guid,
+        encoding="utf-8", newline="\n")
+    return mat
+
+
+def with_shared_material(scene: str, guid: str) -> str:
+    anchor = "  m_fontStyle: 1\n--- !u!114 &210"
+    assert anchor in scene, "CHECK_SCENE label anchor moved"
+    return scene.replace(
+        anchor,
+        "  m_fontStyle: 1\n  m_sharedMaterial: {fileID: 2100000, guid: %s, type: 2}\n"
+        "--- !u!114 &210" % guid)
+
+
+def replace_shared_material(scene: str, guid: str) -> str:
+    updated, count = re.subn(
+        r"(?m)^  m_sharedMaterial: .*$",
+        "  m_sharedMaterial: {fileID: 2100000, guid: %s, type: 2}" % guid, scene)
+    assert count == 1, "expected exactly one m_sharedMaterial line, got %d" % count
+    return updated
+
+
+def composite_input_png(path: Path) -> Path:
+    """PNG 500x210 cutout (esquinas transparentes, pill opaco) como input real del composite."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (500, 210), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((20, 20, 479, 189), radius=40, fill=(241, 123, 16, 255))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    return path
+
+
+def test_kit_optional_invariants() -> None:
+    root = make_check_sandbox("kit-optional-invariants")
+
+    def drop_all(data: dict) -> None:
+        for key in ("director_bindings", "signal_guid", "login_component"):
+            del data["invariants"][key]
+
+    rewrite_check_contract(root, drop_all)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out and "0 hallazgos" in out, (
+        "optional invariants removed should PASS: %d %s" % (code, out))
+
+    def director_without_login(data: dict) -> None:
+        data["invariants"]["director_bindings"] = {"777": 201}
+        data["invariants"].pop("login_component", None)
+
+    rewrite_check_contract(root, director_without_login)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "director_bindings without login_component expected exit 2, got %d: %s" % (
+        code, out)
+    assert "invariants.login_component" in out and "director_bindings" in out, out
+
+
+def test_kit_declared_invariant_fails() -> None:
+    root = make_check_sandbox("kit-declared-invariant-fails")
+    clean_signal = "9d80f02f62de5354c91d64ea4c2fab94"
+
+    def wrong_director(data: dict) -> None:
+        data["invariants"]["director_bindings"] = {"777": 999}
+
+    rewrite_check_contract(root, wrong_director)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "INVARIANT-DIRECTOR" in out, "wrong director binding: %d %s" % (code, out)
+    assert "expected value 999" in out and "actual 201" in out, out
+
+    def wrong_signal(data: dict) -> None:
+        data["invariants"]["director_bindings"] = {"777": 201}
+        data["invariants"]["signal_guid"] = "1" * 32
+
+    rewrite_check_contract(root, wrong_signal)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "INVARIANT-SIGNAL" in out, "wrong signal guid: %d %s" % (code, out)
+    assert "signal guid expected %s" % ("1" * 32) in out, out
+
+    def wrong_login(data: dict) -> None:
+        data["invariants"]["signal_guid"] = clean_signal
+        data["invariants"]["login_component"]["loginButton"] = 999
+
+    rewrite_check_contract(root, wrong_login)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "INVARIANT-LOGIN" in out, "wrong loginButton: %d %s" % (code, out)
+    assert "loginButton expected {fileID: 999}" in out, out
+
+
+def test_kit_expected_fields() -> None:
+    root = make_check_sandbox("kit-expected-fields")
+
+    def add_expected(data: dict) -> None:
+        data["invariants"]["expected_fields"] = {
+            "202": {"m_AnchorMin": "{x: 0, y: 0}", "m_Pivot": "{x: 0.5, y: 0.5}"},
+        }
+
+    rewrite_check_contract(root, add_expected)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "expected_fields pass: %d %s" % (code, out)
+
+    def wrong_expected(data: dict) -> None:
+        data["invariants"]["expected_fields"] = {"202": {"m_Pivot": "{x: 0.25, y: 0.5}"}}
+
+    rewrite_check_contract(root, wrong_expected)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1, "wrong expected field expected exit 1, got %d: %s" % (code, out)
+    assert ("INVARIANT-EXPECTED &202: m_Pivot expected {x: 0.25, y: 0.5}, "
+            "actual {x: 0.5, y: 0.5}") in out, out
+
+    def missing_doc(data: dict) -> None:
+        data["invariants"]["expected_fields"] = {"999": {"m_IsActive": "0"}}
+
+    rewrite_check_contract(root, missing_doc)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and ("INVARIANT-EXPECTED &999: expected doc present in scene, "
+                          "actual missing") in out, "%d %s" % (code, out)
+
+    # Merge/override sobre PRESERVE_EXPECTATIONS legado via fixture directo de check_invariants.
+    docs = {
+        1: (1, "GameObject:\n  m_Component:\n  - component: {fileID: 438133301}\n  m_Name: Canvas\n"),
+        438133301: (114, (
+            "MonoBehaviour:\n  m_GameObject: {fileID: 1}\n"
+            "  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}\n"
+            "  m_IgnoreReversedGraphics: 0\n  m_BlockingObjects: 0\n")),
+    }
+
+    def run_invariants(expected_fields: dict | None) -> list[str]:
+        invariants = {
+            "forbidden_guids_in_scene": [],
+            "preserve_docs": [438133301],
+            "canvases": [],
+            "tap_sfx_markers": [],
+        }
+        if expected_fields is not None:
+            invariants["expected_fields"] = expected_fields
+        found: list[str] = []
+        check_screen.check_invariants({"invariants": invariants}, docs, found)
+        return found
+
+    legacy = run_invariants(None)
+    assert len(legacy) == 1 and legacy[0].startswith(
+        "INVARIANT-PRESERVE &438133301: m_IgnoreReversedGraphics"), legacy
+    overridden = run_invariants({"438133301": {"m_IgnoreReversedGraphics": "0"}})
+    assert overridden == [], overridden
+    wrong_override = run_invariants({"438133301": {"m_IgnoreReversedGraphics": "9"}})
+    assert len(wrong_override) == 1 and wrong_override[0].startswith(
+        "INVARIANT-EXPECTED &438133301: m_IgnoreReversedGraphics expected 9, actual 0"), wrong_override
+    merged = run_invariants({"438133301": {"m_BlockingObjects": "0"}})
+    assert any("INVARIANT-PRESERVE &438133301: m_IgnoreReversedGraphics expected 1, actual 0" in item
+               for item in merged), merged
+    assert not any("m_BlockingObjects" in item for item in merged), merged
+
+
+def test_kit_inactive_gos() -> None:
+    root = make_check_sandbox("kit-inactive-gos")
+
+    def declare(data: dict) -> None:
+        data["invariants"]["inactive_gos"] = [208]
+
+    rewrite_check_contract(root, declare)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and ("INVARIANT-INACTIVE &208: expected m_IsActive 0, actual 1") in out, (
+        "%d %s" % (code, out))
+
+    def deactivate(scene: str) -> str:
+        anchor = "  m_Name: Text\n  m_IsActive: 1\n"
+        assert anchor in scene, "CHECK_SCENE GO 208 anchor moved"
+        return scene.replace(anchor, "  m_Name: Text\n  m_IsActive: 0\n")
+
+    rewrite_check_scene(root, deactivate)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "inactive GO should pass: %d %s" % (code, out)
+
+    def missing(data: dict) -> None:
+        data["invariants"]["inactive_gos"] = [999]
+
+    rewrite_check_contract(root, missing)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and ("INVARIANT-INACTIVE &999: expected GameObject present in scene, "
+                          "actual missing") in out, "%d %s" % (code, out)
+
+    def duplicate(data: dict) -> None:
+        data["invariants"]["inactive_gos"] = [208, 208]
+
+    rewrite_check_contract(root, duplicate)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 2 and "invariants.inactive_gos[1]" in out, (
+        "duplicate inactive_gos expected exit 2: %d %s" % (code, out))
+
+
+def test_kit_art_dir() -> None:
+    assert sc.screen_dir("demo") == "Demo"
+    assert sc.screen_dir("demo", {}) == "Demo"
+    assert sc.screen_dir("demo", {"art_dir": "MainMenu"}) == "MainMenu"
+
+    root, _, _ = make_sandbox("kit-art-dir")
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    contract = check_contract(sha)
+    contract["art_dir"] = "MainMenu"
+    contract["pieces"][0]["output"] = "Assets/Art/UI/MainMenu/ui_demo_btn_01.png"
+    write_contract(root, contract)
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "art_dir build failed %d: %s" % (code, out)
+    png = root / "Assets/Art/UI/MainMenu/ui_demo_btn_01.png"
+    meta = Path(str(png) + ".meta")
+    assert png.is_file() and meta.is_file(), "outputs must live under Assets/Art/UI/MainMenu/"
+    assert not (root / "Assets/Art/UI/Demo/ui_demo_btn_01.png").exists(), "no output under Demo/"
+    expected_guid = sc.piece_guid(SCREEN, PIECE_ID)
+    assert ("guid: %s" % sc.guid_hex(expected_guid)) in meta.read_text(encoding="utf-8"), (
+        "meta guid must stay md5(darkvoid.screenkit/v1:demo:<piece>)")
+    manifest = json.loads((root / "Docs/art/screens/demo.build.json").read_text(encoding="utf-8"))
+    assert manifest["pieces"][PIECE_ID]["guid"] == expected_guid
+    assert manifest["pieces"][PIECE_ID]["output"] == "Assets/Art/UI/MainMenu/ui_demo_btn_01.png"
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "art_dir check failed %d: %s" % (code, out)
+
+    for invalid in ("mainmenu", "Main/Menu", ""):
+        def bad(data: dict, value: str = invalid) -> None:
+            data["art_dir"] = value
+
+        rewrite_check_contract(root, bad)
+        code, out = run_build("--screen", SCREEN, "--root", str(root))
+        assert code == 2, "invalid art_dir %r expected exit 2, got %d: %s" % (invalid, code, out)
+        assert "art_dir" in out, out
+
+
+def make_outline_sandbox(name: str) -> Path:
+    root = make_check_sandbox(name)
+
+    def add_outline(data: dict) -> None:
+        label = data["nodes"][0]["label"]
+        label["outlineColor"] = list(OUTLINE_COLOR)
+        label["outlineWidth"] = 0.2
+
+    rewrite_check_contract(root, add_outline)
+    rewrite_check_scene(root, lambda scene: with_shared_material(scene, OUTLINE_GUID))
+    write_material(root, OUTLINE_GUID, width=0.2)
+    return root
+
+
+def test_kit_label_outline() -> None:
+    root = make_outline_sandbox("kit-label-outline")
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "outline label should pass: %d %s" % (code, out)
+
+    write_material(root, OUTLINE_GUID, width=0.3)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "WIRE-LABEL-OUTLINE" in out, "width drift: %d %s" % (code, out)
+    assert "_OutlineWidth expected 0.2, actual 0.3" in out, out
+
+    write_material(root, OUTLINE_GUID, width=0.2, color=(0.5, 0.05, 0.06, 1.0))
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "WIRE-LABEL-OUTLINE" in out and "_OutlineColor" in out, (
+        "color drift: %d %s" % (code, out))
+
+    write_material(root, OUTLINE_GUID, width=0.2, keyword=None)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "WIRE-LABEL-OUTLINE" in out and "OUTLINE_ON" in out, (
+        "keyword missing: %d %s" % (code, out))
+
+    write_material(root, OUTLINE_GUID, width=0.2)
+    rewrite_check_scene(root, lambda scene: replace_shared_material(
+        scene, "ffffffffffffffffffffffffffffffff"))
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "not found under Assets/**/*.mat" in out, (
+        "unknown material guid: %d %s" % (code, out))
+
+    rewrite_check_scene(root, lambda scene: re.sub(r"(?m)^  m_sharedMaterial: .*\n", "", scene))
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 1 and "WIRE-LABEL-OUTLINE" in out and "m_sharedMaterial expected" in out, (
+        "no material ref: %d %s" % (code, out))
+    assert "actual missing" in out, out
+
+    def bad_width(data: dict) -> None:
+        data["nodes"][0]["label"]["outlineWidth"] = 1.5
+
+    rewrite_check_contract(root, bad_width)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 2 and "nodes[0].label.outlineWidth" in out, (
+        "outlineWidth 1.5: %d %s" % (code, out))
+
+    def bad_color(data: dict) -> None:
+        data["nodes"][0]["label"]["outlineWidth"] = 0.2
+        data["nodes"][0]["label"]["outlineColor"] = [0.1, 0.05, 0.06]
+
+    rewrite_check_contract(root, bad_color)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 2 and "nodes[0].label.outlineColor" in out, (
+        "3-channel color: %d %s" % (code, out))
+
+    plain = make_check_sandbox("kit-label-outline-omitted")
+    code, out = run_check("--screen", SCREEN, "--root", str(plain))
+    assert code == 0 and "PASS" in out, "label without outline should pass: %d %s" % (code, out)
+
+
+def test_kit_composite_reuse() -> None:
+    root, _, _ = make_sandbox("kit-composite-reuse")
+    input_rel = "Docs/art/ui/demo/inputs/ui_demo_src_01.png"
+    input_path = composite_input_png(root / input_rel)
+    input_sha = sha_of(input_path)
+    approved = root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png"
+    approved.write_bytes(input_path.read_bytes())
+    contract = check_contract(input_sha)
+    contract["pieces"][0]["px"] = [400, 168]
+    contract["pieces"][0]["build"] = {"op": "fit", "fit": "stretch", "resample": "lanczos",
+                                      "to": [400, 168]}
+    contract["pieces"][0]["provenance"] = {
+        "source": "composite",
+        "inputs": [{"path": input_rel, "sha256": input_sha}],
+        "recipe": "reuse: identity copy of source; fit stretch 500x210 -> 400x168",
+        "approved_piece": "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png",
+        "approved_sha256": input_sha,
+        "approval": {"state": "approved", "approved_by": "selftest",
+                     "date": "2026-12-15", "review_url": "https://example.invalid/v16/demo.png"},
+    }
+    write_contract(root, contract)
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "composite build failed %d: %s" % (code, out)
+    png = root / "Assets/Art/UI/Demo/ui_demo_btn_01.png"
+    assert png.is_file()
+    with Image.open(png) as img:
+        assert img.size == (400, 168), img.size
+        kit.assert_alpha(img.convert("RGBA"), "cutout")
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "composite check failed %d: %s" % (code, out)
+
+    def bad_sha(data: dict) -> None:
+        data["pieces"][0]["provenance"]["inputs"][0]["sha256"] = "0" * 64
+
+    rewrite_check_contract(root, bad_sha)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "composite sha mismatch expected exit 2, got %d: %s" % (code, out)
+    assert "pieces[0].provenance.inputs[0].sha256" in out, out
+
+    def missing_input(data: dict) -> None:
+        data["pieces"][0]["provenance"]["inputs"][0]["sha256"] = input_sha
+        data["pieces"][0]["provenance"]["inputs"][0]["path"] = "Docs/art/ui/demo/inputs/missing.png"
+
+    rewrite_check_contract(root, missing_input)
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 2, "missing composite input expected exit 2, got %d: %s" % (code, out)
+    assert "pieces[0].provenance.inputs[0].path" in out, out
+    assert "file not found" in out, out
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -964,6 +1364,13 @@ CASES = [
     ("check-captures-baseline-size", test_check_captures_baseline_size),
     ("check-captures-uniform", test_check_captures_uniform),
     ("check-captures-override", test_check_captures_override),
+    ("kit-optional-invariants", test_kit_optional_invariants),
+    ("kit-declared-invariant-fails", test_kit_declared_invariant_fails),
+    ("kit-expected-fields", test_kit_expected_fields),
+    ("kit-inactive-gos", test_kit_inactive_gos),
+    ("kit-art-dir", test_kit_art_dir),
+    ("kit-label-outline", test_kit_label_outline),
+    ("kit-composite-reuse", test_kit_composite_reuse),
 ]
 
 
