@@ -16,6 +16,18 @@ tocar el kit.
 > spec delta + selftests nuevos + regresion de Splash en el mismo PR. Un cambio de kit grande
 > (varias capacidades o que cambie el contrato de otras pantallas) igual merece su propio SDD.
 
+> **Excepcion de propiedad entre pantallas.** Cuando una pantalla posterior pasa a poseer
+> nodos que un contrato anterior de la misma escena declaraba, el change que los posee recorta
+> el contrato anterior (nodos + piezas que queden sin nodo) en el mismo PR: reconcilia el
+> manifiesto (`build_screen.py --screen <anterior>`), quita a mano del ledger las filas
+> huerfanas (`ASSET-LEDGER-STALE`), actualiza el README de verify y elimina estados/baselines
+> obsoletos; **no borra** assets entregados que quedan sin referencia (PNG + `.meta` se
+> conservan), y corre `check_screen.py --screen <anterior>` (y `--captures`) como regresion.
+> Sin editar el kit y sin condicionales por pantalla. Primer caso: el change `login` retira de
+> `splash` la capa login (`1167615348`, `979641689`, `1355960627`, `791827993`) y la pieza
+> `ui_splash_btn_login_01` (asset `Assets/Art/UI/Splash/ui_splash_btn_login_01.png` conservado
+> sin referencias en la escena).
+
 ## Mapa de archivos
 
 | Ruta | Quien lo escribe | Rol |
@@ -182,8 +194,11 @@ python tools/art/audit_art_manifest.py
 - `--dry-run`: imprime tabla `piece px guid sha writes` y sale 0 sin escribir.
 - Salidas (MainMenu): `Assets/Art/UI/MainMenu/ui_mainmenu_*.png` + `.meta`;
   `Docs/art/screens/mainmenu.build.json`; filas en `Docs/art/deliveries-ui-v1.csv`. Splash:
-  `Assets/Art/UI/Splash/ui_splash_bg_01.png`, `ui_splash_title_01.png`,
-  `ui_splash_btn_login_01.png` + `.meta`; `Docs/art/screens/splash.build.json`.
+  `Assets/Art/UI/Splash/ui_splash_bg_01.png`, `ui_splash_title_01.png` + `.meta`;
+  `Docs/art/screens/splash.build.json` (2 piezas; `ui_splash_btn_login_01` se retiro del
+  contrato/manifiesto/ledger en el change `login`, su PNG + `.meta` se conservan sin
+  referencias). Login: `Assets/Art/UI/Login/ui_login_*.png` + `.meta`;
+  `Docs/art/screens/login.build.json`; filas `ui_login_*` en `Docs/art/deliveries-ui-v1.csv`.
 - PNG: RGBA8, sin chunks `iCCP`/`gAMA`, `optimize=False`, `compress_level=9`; bytes deterministas
   con Pillow 13.0.0 y el zlib de la maquina (el sha del manifiesto detecta drift). Segunda
   corrida: `0 writes` y mismos shas.
@@ -204,10 +219,10 @@ python tools/art/audit_art_manifest.py
 El builder no toca escenas. El cableado de `Assets/Scenes/Login.unity` se hace en su propio SDD
 change con Unity cerrado, parche YAML directo y solo referencias a los GUIDs nuevos:
 
-- Los 5 nodos de Splash: BG opening `1840646343` (Image `1840646345`) + AspectRatioFitter
-  `1840646347`; Logo `803886382` (Image `803886384`); BG login `1167615348` (Image `1167615350`) +
-  AspectRatioFitter `1167615353`; Title `979641689` (Image `979641691`); Button `1355960627`
-  (Image `1355960630`, Button `1355960629`, TMP label `791827991`/`791827993` "Login").
+- Los 2 nodos de Splash (capa opening): BG `1840646343` (Image `1840646345`) + AspectRatioFitter
+  `1840646347`; Logo `803886382` (Image `803886384`). Los nodos de la capa login
+  (`1167615348`, `979641689`, `1355960627`, `791827991` con sus componentes y la pieza
+  `ui_login_*`) viven en `Docs/art/screens/login.md` (change `login`).
 - Fitter: EnvelopeParent `m_AspectMode: 4`, `m_AspectRatio: 0.5625` (1080/1920), script guid
   `86710e43de46f6f4bac7c8e50813a599`.
 - No se agregan/quitan GameObjects ni componentes existentes; timeline, `PlayableDirector`,
@@ -256,9 +271,9 @@ canvases, tap sfx, `inactive_gos`), `CAPTURE-*` con `--captures`. `--no-wiring` 
 ### 8. Gate de captura (P3)
 
 `UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a 900xW desde disco: uno o
-mas estados del contrato y tres tamanos (`900x1900`, `900x1600`, `900x1950`). Splash declara dos
-estados (`opening` / `login`); MainMenu declara un estado unico (`menu`) con su root en `show`
-(un estado con `show` es valido). Menu generico:
+mas estados del contrato y tres tamanos (`900x1900`, `900x1600`, `900x1950`). Splash declara un
+estado unico (`opening`); Login declara un estado unico (`login`); MainMenu declara un estado
+unico (`menu`) con su root en `show` (un estado con `show` es valido). Menu generico:
 `Tools > Art Contract > Screen capture > Capture screens (fresh)` recorre todos los contratos
 `Docs/art/screens/*.md` (frescas a `Temp/`), y `BatchCaptureScreen -uiScreen <screen>` captura
 una pantalla puntual.
@@ -277,7 +292,7 @@ python tools/art/check_screen.py --screen splash --captures   # regresion Splash
 ```
 
 Baselines en `Docs/art/verify/<screen>/capture/<state>_<W>x<H>.png` (Splash:
-`{opening,login}_{900x1900,900x1600,900x1950}.png`; MainMenu: `menu_{...}`).
+`opening_{900x1900,900x1600,900x1950}.png`; Login: `login_{...}`; MainMenu: `menu_{...}`).
 Diff: ratio de pixeles malos (|Δ| > 16/255, alfa incluido) <= 0.5% y media abs <= 2.0/255. Probes
 semanticos por estado (`rect` en unidades 900x1900 centradas -> pixel `(450+x-w/2, H/2-y-h/2, w, h)`,
 fraccion dentro de rangos RGB >= `min_fraction`; `state: both` se chequea en ambos). No se guardan

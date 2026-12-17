@@ -11,17 +11,6 @@
       "source": "layer",
       "source_sha256": "c9c97ee693227fdd582d1d87117b6f5f3dc25281694c97d4593af1d53cbac03e"
     },
-    "ui_splash_btn_login_01": {
-      "guid": "f9c164c7-ee41-03ac-1aef-1d9b847107b2",
-      "output": "Assets/Art/UI/Splash/ui_splash_btn_login_01.png",
-      "px": [
-        300,
-        110
-      ],
-      "sha256": "ef5e37472742cd320a20a0ef455910a988e0343165710fd5304459745e84c876",
-      "source": "svg",
-      "source_sha256": "5b0e72970394238743606d80aa66243940166dfae1f070eec6d15e2c4760043a"
-    },
     "ui_splash_title_01": {
       "guid": "44adad6e-ffa9-a789-5d5c-0aed2d65e556",
       "output": "Assets/Art/UI/Splash/ui_splash_title_01.png",
