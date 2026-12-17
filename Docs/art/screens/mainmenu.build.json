@@ -1,0 +1,82 @@
+{
+  "pieces": {
+    "ui_mainmenu_bg_01": {
+      "guid": "2fe3b924-1779-f53f-3bf9-7e000ad1b1df",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_bg_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "91f701ef6a4be0f7e428f5e5e84194a08f77531b16831fa229a54a969c81468a",
+      "source": "composite",
+      "source_sha256": "238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b"
+    },
+    "ui_mainmenu_btn_ballpass_01": {
+      "guid": "ee99df79-e4be-83f4-e38a-cc9b2a252f31",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_ballpass_01.png",
+      "px": [
+        400,
+        167
+      ],
+      "sha256": "46c7148c551aa7490bfb3d0e4205c62d964e14eea789f8ebac43fc3c6aa24910",
+      "source": "composite",
+      "source_sha256": "ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f"
+    },
+    "ui_mainmenu_btn_play_01": {
+      "guid": "6635985b-f8c3-43b1-d5ed-b5ad07705288",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_play_01.png",
+      "px": [
+        400,
+        168
+      ],
+      "sha256": "9d6ff8f53a0164de40f8e390ca2db83c995ef65d2c90af55c1550ae2328cd15c",
+      "source": "composite",
+      "source_sha256": "dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169"
+    },
+    "ui_mainmenu_btn_settings_01": {
+      "guid": "84665398-30cc-8f69-a4bf-eaab2b954cfa",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_settings_01.png",
+      "px": [
+        400,
+        175
+      ],
+      "sha256": "b11b507926d25cb11ee3ceb174f22706748910ffc91f5700685e11aae3f87921",
+      "source": "composite",
+      "source_sha256": "54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825"
+    },
+    "ui_mainmenu_btn_shop_01": {
+      "guid": "a420ca45-f35a-7c73-8738-9fb008145e80",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_shop_01.png",
+      "px": [
+        400,
+        175
+      ],
+      "sha256": "f1dc883b135874b1aecde6567d65da522da00fe07e3d15ca49bbc26ceaa9e2b3",
+      "source": "composite",
+      "source_sha256": "7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466"
+    },
+    "ui_mainmenu_card_01": {
+      "guid": "dbb1744a-ff3d-f388-487a-4d36d6bd883b",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_card_01.png",
+      "px": [
+        680,
+        600
+      ],
+      "sha256": "0a9666f2d646e4067726cbd6613e3d51d88c149d50fa1a6240471edcae0fd3b2",
+      "source": "svg",
+      "source_sha256": "dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0"
+    },
+    "ui_mainmenu_title_01": {
+      "guid": "7a7aebc4-89a6-1657-5018-2cc483510e0e",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_title_01.png",
+      "px": [
+        810,
+        230
+      ],
+      "sha256": "15d6e9f1cdc9cfecb3fc98de596d47dc3e99ae379aa10d9d1b3634e565f4f3fd",
+      "source": "svg",
+      "source_sha256": "95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e"
+    }
+  },
+  "screen": "mainmenu"
+}
