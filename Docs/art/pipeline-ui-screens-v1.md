@@ -1,16 +1,20 @@
 # Pipeline de pantallas UI v1 (Screen Kit)
 
 Procedimiento para producir, aprobar, exportar y cablear arte de una pantalla UI. El piloto es
-**Splash** (`Docs/art/screens/splash.md`); de aca en adelante cada pantalla nueva sigue este
-mismo documento sin tocar el kit.
+**Splash** (`Docs/art/screens/splash.md`); **MainMenu** (`Docs/art/screens/mainmenu.md`, kit v1.1)
+es la segunda pantalla; de aca en adelante cada pantalla nueva sigue este mismo documento sin
+tocar el kit.
 
 > **Regla de oro — un SDD change por pantalla.** Una pantalla nueva agrega solo su contrato
 > (`Docs/art/screens/<screen>.md`), sus piezas aprobadas (`Docs/art/ui/<screen>/{src,approved}/`)
 > y candidatos de revision, su cableado de escena y sus probes/capturas. **No se editan**
 > `tools/art/screen_contract.py`, `tools/art/ui_screen_kit.py`, `tools/art/build_screen.py`,
-> `tools/art/check_screen.py` ni `tools/art/selftest_screen_kit.py`. Si una pantalla necesita una
-> capacidad nueva del kit (otro `op`, otro campo del esquema, otra regla del gate), eso es un
-> change separado sobre el kit y se revisa una vez para todas las pantallas.
+> `tools/art/check_screen.py` ni `tools/art/selftest_screen_kit.py`, y **nunca** se agregan
+> condicionales por pantalla (`screen == ...`, ids especiales) en el kit. Si una pantalla
+> necesita una capacidad nueva del kit (otro `op`, otro campo del esquema, otra regla del gate),
+> el cambio de kit viaja como **slice P0 del mismo change de la pantalla**: PR propio apilado +
+> spec delta + selftests nuevos + regresion de Splash en el mismo PR. Un cambio de kit grande
+> (varias capacidades o que cambie el contrato de otras pantallas) igual merece su propio SDD.
 
 ## Mapa de archivos
 
@@ -23,7 +27,7 @@ mismo documento sin tocar el kit.
 | `Docs/art/evidence/concepts/index.html` | generacion | Figuras con estado `candidato` / `aprobado` / `rechazado` |
 | `Docs/art/screens/<screen>.build.json` | `build_screen.py` | Manifiesto de build: guid/px/sha/source-sha por pieza |
 | `Docs/art/deliveries-ui-v1.csv` | `build_screen.py` | Ledger UI: `pieza,sha256,autor,fecha` (separado del ledger v1) |
-| `Assets/Art/UI/<Screen>/<piece>.png` + `.meta` | `build_screen.py` | Salida Unity (PNG RGBA8 exacto + TextureImporter) |
+| `Assets/Art/UI/<Screen\|art_dir>/<piece>.png` + `.meta` | `build_screen.py` | Salida Unity (PNG RGBA8 exacto + TextureImporter) |
 | `Docs/art/verify/<screen>/` | `UiScreenCapture` (P3) | Baselines de captura + README del gate de captura |
 | `tools/art/screen_contract.py` | kit | Parser del contrato, validacion de esquema, `piece_guid()`, `ContractError`/`ProvenanceError` |
 | `tools/art/ui_screen_kit.py` | kit | Post-procesamiento Pillow 13.0.0, `.meta`, ledger UI, manifiesto |
@@ -107,49 +111,79 @@ viewport exacto y fondo transparente:
 2. Copiar el raster aprobado a `Docs/art/ui/<screen>/approved/` (nombre `@Nx` si es 2x/3x),
    calcular `sha256` lowercase y pegarlo en `provenance.approved_sha256` junto a
    `provenance.approved_piece`. El builder exige coincidencia exacta.
-3. Wordmark: el "slot de wordmark" es la receta declarada dentro de la pieza `title` (Splash:
-   blob naranja placeholder `blob-orange-v1`, aceptado para este ciclo). No se inventa texto en la
-   imagen; el unico texto de la pantalla es el TMP "Login" de la escena.
+3. Wordmark (Splash): el "slot de wordmark" es la receta declarada dentro de la pieza `title`
+   (blob naranja placeholder `blob-orange-v1`, aceptado para este ciclo). No se inventa texto en
+   la imagen; el unico texto de esa pantalla es el TMP "Login" de la escena. MainMenu usa dos SVG
+   sin `<text>` y seis labels TMP en la escena.
 
 ### 4. Contrato (`Docs/art/screens/<screen>.md`)
 
 Prosa + **exactamente un** bloque cercado `json` (lo parsea `screen_contract.load_contract`).
-Campos principales: `version`, `screen`, `scene`, `reference`, `frame` (tamanos, `safe_core`),
-`budget` (`estimated_cu`, `spent_cu`), `pieces` (`id`, `output`, `px`, `alpha`, `sprite`,
-`provenance`, `build`), `nodes` (pieza + `go`/`file_id` de escena + rect + extras como `fitter`,
-`button`, `label`), `invariants` (GUIDs legacy prohibidos, docs preservados, bindings del
-director, signal, canvases, marcadores de sfx) y `capture` (dirs, tamanos, estados opening/login,
-diff, probes). Cualquier campo faltante o invalido aborta nombrando archivo y campo (exit 2).
+Campos principales: `version`, `screen`, `art_dir` opcional, `scene`, `reference`, `frame`
+(tamanos, `safe_core`), `budget` (`estimated_cu`, `spent_cu`), `pieces` (`id`, `output`, `px`,
+`alpha`, `sprite`, `provenance`, `build`), `nodes` (pieza + `go`/`file_id` de escena + rect +
+extras como `fitter`, `button`, `label`), `invariants` (GUIDs legacy prohibidos, docs
+preservados, binds del director, signal, Login, canvases, marcadores de sfx, `expected_fields`,
+`inactive_gos`) y `capture` (dirs, tamanos, estados, diff, probes). Cualquier campo faltante o
+invalido aborta nombrando archivo y campo (exit 2).
+
+Capacidades v1.1 (todas opcionales; Splash no las declara y sus hallazgos no cambian):
+
+- `art_dir` (top-level, ej. `"MainMenu"`): un unico segmento PascalCase; fija la carpeta de
+  salida de las piezas a `Assets/Art/UI/<art_dir>/`. Sin el, la carpeta es
+  `Assets/Art/UI/<Screen>/` (`splash` -> `Splash`). El dominio del GUID no cambia.
+- `provenance.source: composite`: cada entrada de `inputs` exige archivo existente y `sha256`
+  real igual al declarado (para reusar una pieza aprobada, copiar el raster a `approved/` y
+  registrar su sha). Sha distinto o input faltante aborta (exit 2).
+- `build.op: fit`: modos `cover`, `contain` y `stretch` (estira sin preservar aspecto; usado por
+  botones de MainMenu).
+- `label.outlineColor` (4 numeros 0..1) / `outlineWidth` (0..1): el gate valida el
+  `m_sharedMaterial` TMP del label contra un material preset standalone
+  (`Assets/**/*.mat`): `m_ShaderKeywords` con `OUTLINE_ON`, `_OutlineWidth` (±0.01) y
+  `_OutlineColor` (±0.01 por canal). La escena referencia el preset por
+  `{fileID: 2100000, guid: <mat>, type: 2}`; **nunca** se escriben `m_outline*` en el componente
+  (TMP no los serializa).
+- `invariants`: `forbidden_guids_in_scene`, `preserve_docs`, `canvases` y `tap_sfx_markers`
+  siguen obligatorios. `director_bindings`, `signal_guid` y `login_component` pasan a opcionales
+  y se validan/chequean solo si se declaran (`director_bindings` exige `login_component`).
+  `expected_fields` (`{"<fid>": {"<field>": "<esperado>"}}`) se fusiona sobre
+  `PRESERVE_EXPECTATIONS` y lo pisa campo a campo (`INVARIANT-EXPECTED`); `inactive_gos` exige
+  GameObject presente con `m_IsActive: 0` (`INVARIANT-INACTIVE`). Los invariantes se chequean
+  tambien con `--no-wiring`.
 
 **Regla de GUID de pieza:** `md5("darkvoid.screenkit/v1:{screen}:{piece_id}")` formateado
-`8-4-4-4-12`; en `.meta` y YAML se usa sin guiones (32 hex). Es deterministico: cambiar el arte
-de una pieza conserva path, px y GUID, y la escena no se re-cablea. El builder nunca cambia un
-GUID existente (si el `.meta` tiene otro GUID, sale 1). Valores Splash:
-`ui_splash_bg_01` = `8296d420-0f5f-ddb4-7473-2248f2431a40`,
+`8-4-4-4-12` (con o sin `art_dir`); en `.meta` y YAML se usa sin guiones (32 hex). Es
+deterministico: cambiar el arte de una pieza conserva path, px y GUID, y la escena no se
+re-cablea. El builder nunca cambia un GUID existente (si el `.meta` tiene otro GUID, sale 1).
+Valores Splash: `ui_splash_bg_01` = `8296d420-0f5f-ddb4-7473-2248f2431a40`,
 `ui_splash_title_01` = `44adad6e-ffa9-a789-5d5c-0aed2d65e556`,
 `ui_splash_btn_login_01` = `f9c164c7-ee41-03ac-1aef-1d9b847107b2`.
 
-Restricciones de esquema: `output` bajo `Assets/Art/UI/<Screen>/`, nombre
-`^[a-z0-9]+(_[a-z0-9]+)+_[0-9]{2}\.png$` igual al `id` + `.png`; `px` enteros con
-`max(px) <= sprite.max_tex <= 2048`; `alpha` en `opaque|cutout`; `provenance.source` en
-`layer|svg|composite` con campos por fuente; `build.op` en `fit|trim_alpha|composite` (en `fit`,
-`to` debe igualar `px`); nodos referencian piezas existentes y GO/componentes presentes en la
-escena.
+Restricciones de esquema: `output` bajo `Assets/Art/UI/<Screen>/` (o `Assets/Art/UI/<art_dir>/`
+si el contrato declara `art_dir`), nombre `^[a-z0-9]+(_[a-z0-9]+)+_[0-9]{2}\.png$` igual al
+`id` + `.png`; `px` enteros con `max(px) <= sprite.max_tex <= 2048`; `alpha` en `opaque|cutout`;
+`provenance.source` en `layer|svg|composite` con campos por fuente; `build.op` en
+`fit|trim_alpha|composite` (en `fit`, `to` debe igualar `px` y `mode` en `cover|contain|stretch`);
+nodos referencian piezas existentes y GO/componentes presentes en la escena.
 
 ### 5. Build (export exacto + meta + ledger + manifiesto)
 
 ```bash
-python tools/art/build_screen.py --screen splash --dry-run
-python tools/art/build_screen.py --screen splash
-python tools/art/selftest_screen_kit.py
+python tools/art/build_screen.py --screen mainmenu --dry-run
+python tools/art/build_screen.py --screen mainmenu
+python tools/art/check_screen.py --screen mainmenu --no-wiring
+python tools/art/selftest_screen_kit.py            # regresion del kit
+python tools/art/check_screen.py --screen splash   # regresion Splash
+python tools/art/check_screen.py --screen splash --captures
 python tools/art/selftest_art_gates.py
 python tools/art/audit_art_manifest.py
 ```
 
 - `--dry-run`: imprime tabla `piece px guid sha writes` y sale 0 sin escribir.
-- Salidas: `Assets/Art/UI/Splash/ui_splash_bg_01.png`, `ui_splash_title_01.png`,
-  `ui_splash_btn_login_01.png` + `.meta`; `Docs/art/screens/splash.build.json`;
-  filas en `Docs/art/deliveries-ui-v1.csv`.
+- Salidas (MainMenu): `Assets/Art/UI/MainMenu/ui_mainmenu_*.png` + `.meta`;
+  `Docs/art/screens/mainmenu.build.json`; filas en `Docs/art/deliveries-ui-v1.csv`. Splash:
+  `Assets/Art/UI/Splash/ui_splash_bg_01.png`, `ui_splash_title_01.png`,
+  `ui_splash_btn_login_01.png` + `.meta`; `Docs/art/screens/splash.build.json`.
 - PNG: RGBA8, sin chunks `iCCP`/`gAMA`, `optimize=False`, `compress_level=9`; bytes deterministas
   con Pillow 13.0.0 y el zlib de la maquina (el sha del manifiesto detecta drift). Segunda
   corrida: `0 writes` y mismos shas.
@@ -196,34 +230,54 @@ Mas el checklist manual en Play mode: opening ~4.98 s con audio, `Configure()` o
 opening y muestra el boton sobre el mismo fondo/placa sin salto, tint pressed/disabled mantiene
 "Login" legible, click corre `LoginGoogle -> TransitionService -> LoadScene(1)`.
 
+MainMenu (P2) repite el patron sobre `Assets/Scenes/MainMenu.unity`: parche YAML directo con
+Unity cerrado, labels TMP nuevos con outline via presets de material standalone en
+`Assets/Art/UI/MainMenu/` (`m_sharedMaterial`), legado oculto/offscreen en vez de borrado,
+retiro de placeholders v1 documentado en el mismo PR, y `check_screen.py --screen mainmenu`.
+
 ### 7. Gate estatico (`check_screen.py`, P1b)
 
 ```bash
-python tools/art/check_screen.py --screen splash [--captures] [--fresh DIR] [--baseline DIR] [--no-wiring]
+python tools/art/check_screen.py --screen mainmenu [--captures] [--fresh DIR] [--baseline DIR] [--no-wiring]
+python tools/art/check_screen.py --screen splash
 ```
 
 Reglas: `CONTRACT` (esquema + procedencia + aprobacion), `ASSET-*` (existencia, IHDR == `px`,
 RGBA8, sin ICC/gAMA, alpha, <= 2048, sha == manifiesto == fila de ledger; una fila por pieza),
 `META-*` (campos + guid == manifiesto == `piece_guid`), `GUID-REUSED` (el guid no aparece en otro
 `Assets/**/*.meta`), `WIRE-*` (`m_Sprite` exacto, RectTransform ±0.01, fitter, preserveAspect/
-type/color, boton, label), `WIRE-LEGACY` (4 GUIDs legacy ausentes), `INVARIANT-*` (preserve_docs,
-bindings, Animator/SignalReceiver, Login, canvases, tap sfx), `CAPTURE-*` con `--captures`.
-Exit 0 PASS / 1 hallazgos / 2 ilegible.
+type/color, boton, label; `WIRE-LABEL-OUTLINE` valida el preset de material TMP si el label
+declara outline), `WIRE-LEGACY` (GUIDs legacy prohibidos ausentes), `INVARIANT-*` (preserve_docs
++ `expected_fields`, bindings/Animator-SignalReceiver/Login solo si el contrato los declara,
+canvases, tap sfx, `inactive_gos`), `CAPTURE-*` con `--captures`. `--no-wiring` saltea solo
+`WIRE-*` (util antes de P2); **los invariantes se chequean igual**. Exit 0 PASS / 1 hallazgos /
+2 ilegible. En P1a/P2 correr tambien `check_screen.py --screen splash` como regresion.
 
 ### 8. Gate de captura (P3)
 
-`UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a 900xW desde disco, dos
-estados (`opening` / `login`) y tres tamanos (`900x1900`, `900x1600`, `900x1950`):
+`UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a 900xW desde disco: uno o
+mas estados del contrato y tres tamanos (`900x1900`, `900x1600`, `900x1950`). Splash declara dos
+estados (`opening` / `login`); MainMenu declara un estado unico (`menu`) con su root en `show`
+(un estado con `show` es valido). Menu generico:
+`Tools > Art Contract > Screen capture > Capture screens (fresh)` recorre todos los contratos
+`Docs/art/screens/*.md` (frescas a `Temp/`), y `BatchCaptureScreen -uiScreen <screen>` captura
+una pantalla puntual.
 
 ```bash
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+  -uiScreen mainmenu -uiScreenBaseline
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+  -uiScreen mainmenu
+python tools/art/check_screen.py --screen mainmenu --captures
 Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
   -uiScreen splash -uiScreenBaseline
 Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
   -uiScreen splash
-python tools/art/check_screen.py --screen splash --captures
+python tools/art/check_screen.py --screen splash --captures   # regresion Splash
 ```
 
-Baselines en `Docs/art/verify/splash/capture/{opening,login}_{900x1900,900x1600,900x1950}.png`.
+Baselines en `Docs/art/verify/<screen>/capture/<state>_<W>x<H>.png` (Splash:
+`{opening,login}_{900x1900,900x1600,900x1950}.png`; MainMenu: `menu_{...}`).
 Diff: ratio de pixeles malos (|Δ| > 16/255, alfa incluido) <= 0.5% y media abs <= 2.0/255. Probes
 semanticos por estado (`rect` en unidades 900x1900 centradas -> pixel `(450+x-w/2, H/2-y-h/2, w, h)`,
 fraccion dentro de rangos RGB >= `min_fraction`; `state: both` se chequea en ambos). No se guardan
@@ -254,7 +308,9 @@ Cambiar arte de una pieza existente (p. ej. reemplazar el wordmark placeholder p
 
 1. Abrir un SDD change nuevo para la pantalla.
 2. Agregar `Docs/art/screens/<screen>.md` (prosa + un bloque `json`; `screen` lowercase decide la
-   carpeta `Assets/Art/UI/<Screen>/`).
+   carpeta `Assets/Art/UI/<Screen>/`; para ids multi-palabra o CamelCase declarar `art_dir` con
+   el nombre PascalCase de una sola palabra, p. ej. `"art_dir": "MainMenu"` ->
+   `Assets/Art/UI/MainMenu/`).
 3. Generar/aprobar piezas y colocarlas en `Docs/art/ui/<screen>/{src,approved}/`; registrar
    candidatos en la wave de revision que corresponda.
 4. `python tools/art/build_screen.py --screen <screen>` produce PNG/meta/manifiesto y agrega
@@ -262,7 +318,8 @@ Cambiar arte de una pieza existente (p. ej. reemplazar el wordmark placeholder p
 5. Cablear la escena en el mismo change o en uno dedicado, correr `check_screen.py --screen
    <screen>` y el gate de captura con sus probes.
 No se modifican `screen_contract.py`, `ui_screen_kit.py`, `build_screen.py`, `check_screen.py` ni
-`selftest_screen_kit.py`.
+`selftest_screen_kit.py`, salvo el slice P0 de la Regla de oro cuando una pantalla necesita una
+capacidad nueva del kit.
 
 ## Decisiones registradas del gate 0.2 (Splash)
 
