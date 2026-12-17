@@ -1,0 +1,305 @@
+# MainMenu — gate de captura de un estado (P3)
+
+Change: **implementa el menu principal** (tarea 6.x / PR P3).
+Contrato: `Docs/art/screens/mainmenu.md` (bloque `capture`).
+Herramienta: `Assets/Editor/ArtContract/UiScreenCapture.cs`.
+Gate: `python tools/art/check_screen.py --screen mainmenu --captures`.
+
+Baselines congelados: `Docs/art/verify/mainmenu/capture/menu_<W>x<H>.png` (3 PNG).
+Capturas frescas: `Temp/screen-captures/mainmenu/` (ignorado por git).
+
+## Metodo
+
+`UiScreenCapture` (namespace `DarkVoid.ArtContract`) renderiza la escena real del contrato a una
+`RenderTexture` WxH ARGB32 depth 24 por la camara del canvas (`Canvas.worldCamera` `180168347`,
+root `Canvas` `1765404667`): nada de `ScreenCapture` ni del Game view, la resolucion la manda el
+contrato.
+
+1. Lee `Docs/art/screens/mainmenu.md` (unico bloque cercano ```` ```json ````) con `JsonUtility`
+   sobre un subconjunto minimo: `scene`, `capture.sizes` (`"900x1900"`), `capture.states`
+   (`[{id, show[], hide[]}]`), `capture.fresh_dir`, `capture.baseline_dir`. Los `probes` los
+   evalua el gate Python.
+2. Abre `Assets/Scenes/MainMenu.unity` en `Single` y resuelve los roots `show`/`hide` por fileID
+   (`GlobalObjectId.targetObjectId` == fileID del YAML).
+3. Estado unico `menu` (`show: [1765404667]`, `hide: []`): prende el root Canvas (ya activo; no
+   oculta nada; `CanvasDialog` `1626486999` queda inactivo en disco y fuera de alcance). Por
+   tamano: `RenderTexture.GetTemporary(W, H, 24, ARGB32)` en `camera.targetTexture`,
+   `Canvas.ForceUpdateCanvases()` + `LayoutRebuilder.ForceRebuildLayoutImmediate(canvasRect)`,
+   verifica cada `AspectRatioFitter` activo (BG `138677711`, EnvelopeParent `0.5625`: si el rect
+   no cumple el aspecto +-0.01 lo re-habilita en memoria; si sigue mal falla
+   `FITTER-NOT-UPDATED menu <W>x<H>` y no escribe esa captura), `camera.Render()`, `ReadPixels` a
+   `Texture2D` RGBA32, `EncodeToPNG`.
+4. Escribe `menu_<W>x<H>.png` en `capture.fresh_dir` (menu / corrida fresca) o en
+   `capture.baseline_dir` (`-uiScreenBaseline`).
+5. `finally`: restaura `activeSelf`/`enabled` en memoria y reabre la escena de origen desde disco.
+   Nunca `SaveScene` ni `AssetDatabase.SaveAssets`: `Assets/` queda intacto.
+
+Negativas duras: no corre en play mode, compilando ni con escena sucia (exit 3); un PNG uniforme
+(< 2 colores) es fallo (exit 1).
+
+### Commands
+
+```bash
+# Frescas en el Editor abierto:
+#   Tools > Art Contract > Screen capture > Capture screens (fresh)
+#   (recorre todos los Docs/art/screens/*.md: splash + mainmenu; escribe a cada fresh_dir)
+#   o llamar UiScreenCapture.Capture("mainmenu", false, null).
+# Frescas / baseline por batch (Editor cerrado):
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen mainmenu
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen mainmenu -uiScreenBaseline
+
+# Gate (estatico + capturas):
+python tools/art/check_screen.py --screen mainmenu --captures
+```
+
+Exit codes de `UiScreenCapture`: `0` PASS / `1` error de captura (contrato, root, camara, fitter,
+uniforme, E/S) / `3` estado del editor (play mode, compilando, escena sucia) / `5` excepcion.
+`-uiScreenSizes "900x1900,900x1600,900x1950"` pisa `capture.sizes` para una corrida puntual.
+
+En esta sesion el Editor estaba abierto (el batch no puede tomar el lock del proyecto): los
+baselines se generaron llamando a `UiScreenCapture.Capture("mainmenu", true, null)` desde el
+Editor abierto sobre `MainMenu.unity` limpio, y las frescas con `Capture("mainmenu", false, null)`.
+El menu generico `Capture screens (fresh)` y el batch quedan para CI / Editor cerrado.
+
+## Estados y tamanos
+
+Escena: `Assets/Scenes/MainMenu.unity` (canvas unico `Canvas` GO `1765404667`, Canvas `1765404670`
+ScreenSpaceCamera, camara `180168347`, plane 100, sorting order 0; `CanvasScaler` 900x1900 match 0
+-> 1 unidad = 1 px a ancho 900).
+
+| Estado | show | hide | Que se ve |
+|---|---|---|---|
+| `menu` | `1765404667` (Canvas) | `[]` | Menu completo: BG full-bleed + placa/titulo + card + 4 botones + 6 labels TMP |
+
+| Tamano | Rol | Archivos |
+|---|---|---|
+| `900x1900` | authoring (`frame.authoring`) | `menu_900x1900.png` |
+| `900x1600` | safe core (9:16) | `menu_900x1600.png` |
+| `900x1950` | pantalla 9:19.5 | `menu_900x1950.png` |
+
+La captura es en **edit mode** (el editor no bombea frames): el layout es el estatico del estado
+`menu`. Los paneles legacy que abren los botones (`Store` `526794096`, `GameOptions` `1145341975`,
+`Configuration` `1120369554`, `Profile` `988236329`, `Heroes` `328980549`) estan en
+`anchoredPosition.x = -2000` (fuera de pantalla, fijado en `expected_fields`); el chrome legacy
+(`Home`, `ProfilePicture`, `Cups`, `Currenci`, `Help`, `filter`) esta con `m_IsActive 0`; el filtro
+oscuro y la barra del Menu estan apagados (`m_Enabled 0`). Los contadores vivos de copas/monedas
+siguen activos y actualizandose en TMP inactivo (nunca se hornean ni se capturan).
+
+## Que muestran los baselines (inspeccion visual)
+
+Los 3 PNG son RGBA8 900x1900 / 900x1600 / 900x1950; alfa 255 en el 100% de los pixeles (0 px con
+alfa != 255): fondo edge-to-edge sin barras ni costuras.
+
+- Fondo de blobs full-bleed (bg `ui_mainmenu_bg_01`, cover 1080x1920 con AspectRatioFitter
+  EnvelopeParent 0.5625), sin oscurecimiento del filtro legacy ni chrome/counters/paneles.
+- Placa de titulo oscura `#2A1524` (medida ~RGB 39..48 / 18..25 / 33..39) con "MATCH BALLANCE"
+  blanco bold con outline oscuro, centrada en la placa; la placa queda detras de la card (la card
+  arranca ~3 px debajo del borde visible de la placa, igual que el concepto).
+- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) + 3
+  bolas (naranja 241,123,16; teal 9,169,176; magenta 236,14,77) con highlights y bordes oscuros, y
+  tagline "EQUILIBRA LAS BOLAS" blanco centrado sobre la pill oscura del pie de la card.
+- 4 botones glossy con su color de concepto y label TMP centrado: PLAY naranja (blanco outlined),
+  SHOP teal (blanco outlined), BALLPASS magenta (blanco outlined), SETTINGS bone (fill oscuro
+  `#1A0E10`, sin outline). Labels legibles y sin recorte; BALLPASS/SETTINGS ocupan casi todo el
+  ancho del boton (44.4% = 400 px, igual que el concepto).
+- Centrado uniforme en los 3 altos (sin estirar verticalmente): en 900x1600 el contenido entra
+  completo dentro del safe core (placa visible desde ~67 px del borde superior; boton SETTINGS
+  termina a ~92 px del borde inferior); en 900x1900 y 900x1950 conserva el mismo centro.
+- Tipografia LiberationSans SDF Bold (fuente TMP default del proyecto) + outline via material
+  preset TMP (`mainmenu_label_outline_020` / `_015`, keyword `OUTLINE_ON`), no Arial Black: las
+  letras se ven algo mas angostas/finas que el concepto (desviacion aceptada A2).
+
+Ajustes hechos en la revision visual de P3 (escena + contrato + baselines regenerados):
+
+- La tagline quedaba centrada en la card sobre las bolas y la pill vacia; se movio el TR
+  `1985000112` a `m_AnchoredPosition {x: 0, y: -198.33}` (centro canvas y 143.33 = pill del
+  concepto svg y 788) y se fijo en `expected_fields`.
+- La placa de titulo se capturaba a ~50% de opacidad con los blobs del fondo transparentandose:
+  el `Button` inerte del Title (`98294576`, `m_Interactable 0`, `m_Transition 1`, target la Image
+  de la placa) aplicaba su `m_DisabledColor` default (`0.784,0.784,0.784,0.502`) al
+  `CanvasRenderer`. Se seteo `m_DisabledColor {r: 1, g: 1, b: 1, a: 1}` en la escena y se fijo en
+  `expected_fields`; el boton sigue deshabilitado y sin onClick.
+
+## Tolerancias de diff
+
+Contra el baseline, mismo estado y tamano (`capture.diff` del contrato):
+
+| Parametro | Valor | Significado |
+|---|---|---|
+| `pixel_tolerance` | 16 | pixel malo = max |delta| por canal (R, G, B, **A**) > 16 (0..255) |
+| `bad_ratio_max` | 0.005 | fraccion maxima de pixeles malos (0.5%) |
+| `mean_abs_max` | 2.0 | media absoluta maxima del diff sobre 4 canales (0..255) |
+
+Mediciones de referencia:
+
+- Frescas vs baseline en la misma sesion/maquina: 0 pixeles malos, mean abs 0.000 (PNG byte a
+  byte identicos en esta corrida; el gate igual compara con tolerancia, no con hashes).
+- **Sin hashes de captura (DRL-4)**: ningun archivo ni gate guarda sha256 de una captura; la
+  evidencia es px + tolerancia + probes. Un blanco puro del diff no es una captura valida
+  (`CAPTURE-UNIFORM`).
+- Tamper de bloque 300x300 en `900x1950` (negativo C2): bad ratio 0.05125 (> 0.005), mean abs
+  2.860 (> 2.0) -> `CAPTURE-DIFF`; un tamper de solo 576 px sobre un probe (negativo C3) no
+  alcanza el diff pero cae por `CAPTURE-PROBE`.
+
+## Probes (`capture.probes` del contrato)
+
+`rect` = `[x, y, w, h]` en unidades de canvas 900x1900 centrado (centro 0,0, y hacia arriba);
+mapeo a pixel del PNG de alto H: `left = 450 + x - w/2`, `top = H/2 - y - h/2`,
+`right = left + w`, `bottom = top + h`. Todos los probes son `state: menu` y fallan
+`CAPTURE-PROBE` si la fraccion de pixeles dentro de los 3 rangos RGB es menor que
+`min_fraction` (0.90).
+
+| Probe | rect (canvas) | px en 1900 / 1600 / 1950 | rgb (min..max por canal) | Medido (RGB min..max, fraccion) |
+|---|---|---|---|---|
+| Placa de titulo oscura (debajo del label) | `[-300, 630, 80, 20]` | (110,310..190,330) / (110,160..190,180) / (110,335..190,355) | R 20..70, G 5..45, B 15..55 | R 39..48, G 18..25, B 33..39 — **1.000** en 3 alturas |
+| Cuerpo magenta de la card | `[-200, 466.67, 30, 24]` | (235,471..265,495) / (235,321..265,345) / (235,496..265,520) | R 180..255, G 0..90, B 30..130 | R 237..239, G 22..29, B 83..88 — **1.000** en 3 alturas |
+| Bola naranja en la card | `[-112.5, 241.67, 24, 24]` | (326,696..350,720) / (326,546..350,570) / (326,721..350,745) | R 180..255, G 70..170, B 0..80 | 241, 123, 16 — **1.000** en 3 alturas |
+| Bola teal en la card | `[16.67, 275, 24, 24]` | (455,663..479,687) / (455,513..479,537) / (455,688..479,712) | R 0..80, G 120..220, B 130..230 | 9, 169, 176 — **1.000** en 3 alturas |
+| Bola magenta en la card | `[133.33, 250, 24, 24]` | (571,688..595,712) / (571,538..595,562) / (571,713..595,737) | R 215..252, G 0..45, B 55..100 | 236, 14, 77 — **1.000** en 3 alturas |
+| Franja naranja de PLAY (arriba del label) | `[0, 0.83, 80, 12]` | (410,943..490,955) / (410,793..490,805) / (410,968..490,980) | R 200..255, G 80..190, B 0..90 | R 240..249, G 124..173, B 22..62 — **1.000** en 3 alturas |
+| Franja teal de SHOP (arriba del label) | `[0, -185.83, 80, 12]` | (410,1130..490,1142) / (410,980..490,992) / (410,1155..490,1167) | R 40..200, G 150..255, B 150..255 | R 76..157, G 184..235, B 183..231 — **1.000** en 3 alturas |
+| Franja magenta de BALLPASS (arriba del label) | `[0, -376, 80, 12]` | (410,1320..490,1332) / (410,1170..490,1182) / (410,1345..490,1357) | R 180..255, G 40..180, B 90..200 | R 226..242, G 86..137, B 135..175 — **1.000** en 3 alturas |
+| Franja bone de SETTINGS (arriba del label) | `[0, -560.83, 80, 12]` | (410,1505..490,1517) / (410,1355..490,1367) / (410,1530..490,1542) | R 180..255, G 170..255, B 170..255 | R 218..250, G 209..238, B 207..236 — **1.000** en 3 alturas |
+| Fondo oscuro lateral izquierdo | `[-370, 140, 20, 40]` | (70,790..90,830) / (70,640..90,680) / (70,815..90,855) | R 15..80, G 0..55, B 10..70 | 1900: 52..53/17..18/41..42; 1600: 42..46/14..17/33..37; 1950: 51..53/17..19/40..43 — **1.000** en 3 alturas |
+
+Los rangos tienen margen sobre lo medido y respetan la semantica de cada region. En la primera
+medicion contra los baselines iniciales (antes de los ajustes de P3) tres probes fallaban o
+quedaban justos: la placa de titulo en `[-320, 668.33, 30, 24]` caia fuera del label/placa al
+fijo ~50% de opacidad, BALLPASS en `y -373.33` daba 0.9542 (borde oscuro del gloss), y el fondo
+en `[-420, 0, 20, 40]` daba 0.876 a 900x1600 / 0.934 a 900x1950 (el crop horizontal del BG cambia
+con el alto). Se movieron los rects a las zonas medidas de arriba; si cambia el arte o el layout,
+re-medir y re-tunear rangos/rects en el contrato (mismos `why` y semantica).
+
+## Que verifica el gate (`check_screen.py --captures`)
+
+Por estado x tamano (3 pares): `CAPTURE-MISSING` (falta fresco o baseline, naming cual),
+`CAPTURE-DECODE`, `CAPTURE-SIZE` (fresco o baseline no mide WxH, naming esperado vs actual),
+`CAPTURE-UNIFORM`, `CAPTURE-DIFF` (bad ratio o mean abs fuera de tolerancia), `CAPTURE-PROBE`
+(fraccion < `min_fraction`, o rect fuera de la imagen). Exit 0 PASS / 1 hallazgos / 2 contrato
+ilegible. `--fresh DIR` / `--baseline DIR` pisan los directorios del contrato (requieren
+`--captures`).
+
+## Negativos (solo `Temp/`; ningun PNG versionado se toca)
+
+En `tools/art/selftest_screen_kit.py` (sandbox `Temp/screen-kit-selftest/`, 37 casos):
+
+- `check-captures-clean`: 2 estados x 2 tamanos sinteticos -> PASS; regenerar las frescas
+  identicas y volver a correr -> PASS.
+- `check-captures-swap`: invertir opening/login -> exit 1 con `CAPTURE-PROBE`.
+- `check-captures-diff`: bloque cambiado fuera de los probes -> exit 1 con `CAPTURE-DIFF`
+  (mean abs) y sin `CAPTURE-PROBE`.
+- `check-captures-missing`: borrar un tamano -> exit 1 `CAPTURE-MISSING <estado> <tamano>` fresh.
+- `check-captures-baseline-size`: baseline de 600x1200 -> exit 1 `CAPTURE-SIZE ... baseline`.
+- `check-captures-fresh-size`: fresco de 900x1901 -> exit 1 `CAPTURE-SIZE ... 900x1901`.
+- `check-captures-missing-baseline`: borrar un baseline -> exit 1 `CAPTURE-MISSING ... baseline`.
+- `check-captures-uniform`: PNG de un color -> exit 1 `CAPTURE-UNIFORM` (+ `CAPTURE-PROBE`).
+- `check-captures-override`: `--fresh DIR` / `--baseline DIR` se respetan.
+
+Comprobados ademas sobre los baselines reales (copias en `Temp/opencode/p3-neg/`, ya borradas):
+
+- (a) fresco `menu_900x1900.png` de 900x1901 -> exit 1
+  `CAPTURE-SIZE menu 900x1900: expected 900x1900, actual 900x1901`.
+- (b) borrar `menu_900x1600.png` fresco -> exit 1 `CAPTURE-MISSING menu 900x1600 ... fresh`.
+- (c1) copiar el fresco 900x1600 sobre `menu_900x1900.png` -> exit 1
+  `CAPTURE-SIZE menu 900x1900: expected 900x1900, actual 900x1600`.
+- (c2) bloque gris 300x300 sobre el fresco 900x1950 -> exit 1
+  `CAPTURE-DIFF menu 900x1950: bad ratio 0.05125 ... mean abs 2.860`.
+- (c3) pintar de azul solo el rect del probe de la bola naranja (900x1900) -> exit 1
+  `CAPTURE-PROBE menu 900x1900 [menu] orange ball ... actual 0.000` (sin `CAPTURE-DIFF`).
+- (d1) baseline `menu_900x1600.png` de 600x1200 -> exit 1
+  `CAPTURE-SIZE menu 900x1600: baseline ... expected 900x1600, actual 600x1200`.
+- (d2) borrar baseline `menu_900x1950.png` -> exit 1 `CAPTURE-MISSING menu 900x1950 ... baseline`.
+- (e) contrato temporal con el rango del probe de placa de titulo en R 0..1 -> exit 1 con 3
+  `CAPTURE-PROBE` (una por tamano) nombrando el probe; contrato restaurado byte a byte.
+- (f) DRL-4: este README no contiene ningun hash 64-hex; el contrato solo guarda los sha256 de
+  provenance de piezas/insumos aprobados (no de capturas); ningun baseline se referencia por hash.
+
+## Re-baseline
+
+```bash
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen mainmenu -uiScreenBaseline
+python tools/art/check_screen.py --screen mainmenu --captures   # exit 0
+git add Docs/art/verify/mainmenu/capture && git commit -m "docs(ui): refresh mainmenu capture baselines"
+```
+
+O desde el Editor abierto: `UiScreenCapture.Capture("mainmenu", true, null)` (el menu solo tiene
+"Capture screens (fresh)" para frescas). Re-baseline solo cuando un cambio **legitimo** de
+contrato/escena/arte cambia la imagen esperada (y en el mismo PR se actualizan probes/README si
+hace falta). Si el diff falla sin cambio de codigo, primero mirar la captura fresca: un layout
+roto no se "arregla" re-baselinando.
+
+## Maquina / version
+
+- Unity **6000.3.10f1** (Unity 6.3 LTS), Windows Editor, DX12, proyecto MatchBall.
+- Baselines generados 2026-12-17 desde el Editor abierto sobre `Assets/Scenes/MainMenu.unity`
+  (commit base P2 `f1cb727` + ajustes P3 de tagline/tint) con `Capture("mainmenu", true, null)`;
+  PNG RGBA8 900xW.
+- Los pixeles de UI renderizada pueden variar levemente entre GPU/driver/version de Unity: por
+  eso el gate usa tolerancia (0.5% pixeles malos, mean abs <= 2.0) + probes, no hashes. Si otra
+  maquina da drift sistematico, re-baselinar ahi y anotar la maquina en este README.
+
+## Limites declarados
+
+- La captura es edit-mode: no prueba play mode (clicks, tweens de `PanelFloatingUiRules`, splash
+  de `TransitionService`, audio, actualizacion real del perfil). Eso vive en el checklist de play
+  mode de abajo.
+- Estado unico `menu`: no hay estado de captura para Configuration/Store/GameOptions abiertos; los
+  paneles legacy quedan fuera de pantalla (`x = -2000`) y conservan sus visuales legacy (fuera de
+  alcance de este change).
+- `Home` queda oculta (`m_IsActive 0`): Store se cierra solo via BALLPASS (carga de escena) y
+  GameOptions solo via SHOP -> Store o BALLPASS; Configuration conserva su boton Return.
+- Quedan ocultas las entradas a Help/Instruccions/Tutorial, Profile panel, Heroes y los contadores
+  vivos de copas/monedas (siguen activos y actualizandose en TMP inactivo; nunca se hornean).
+  Tutorial sigue alcanzable via GameOptions cuando `TutorialCompleted != true`.
+- Tipografia LiberationSans SDF Bold (default TMP) en vez de Arial Black (desviacion aceptada A2),
+  con outline por material preset TMP (`OUTLINE_ON`, `_OutlineWidth`, `_OutlineColor`) en vez de
+  campos del componente que TMP no serializa.
+- Ancho de boton 400 (44.4% de 900) siguiendo al concepto por encima de la guia de 1/3.
+- Placeholder wordmark no aplica (el wordmark real es el titulo TMP "MATCH BALLANCE").
+- El diff por tolerancia deja pasar cambios localizados chicos (< 0.5% de pixeles con |delta| >
+  16 y mean abs <= 2.0): los probes cubren las regiones semanticas (placa, card, 3 bolas, 4
+  franjas de botones, fondo lateral); un cambio de arte fuera de esas regiones se juzga en review
+  de la captura.
+- Los probes asumen ancho de canvas 900 (`CanvasScaler` 900x1900 match 0); si el contrato cambia
+  el frame de authoring, hay que re-mapear rects.
+
+## Smoke de Play mode (manual + lo verificado via Unity MCP)
+
+Resultado 2026-12-17, Unity 6000.3.10f1, Editor abierto via MCP:
+
+- Flujo real con login Google no es ejecutable desatendido (requiere red/OAuth). Se abrio
+  `Assets/Scenes/Login.unity`, se entro a Play (~7 s, `Configure()` visible) y se llamo
+  `Login.StartGame()` —el mismo callback `SceneManager.LoadScene(1)` que usa `LoginGoogle` tras
+  autenticar— para entrar a `MainMenu.unity` con `TransitionService` (DontDestroyOnLoad) activo.
+  Probar Play directo desde `MainMenu.unity` no es representativo (falta `TransitionService`).
+- Verificado en Play mode (invocando `Button.onClick.Invoke()` sobre los botones reales):
+  - [x] Menu visible con layout de concepto: 4 botones y 6 labels TMP activos con textos/tamanos/
+        materiales esperados (`mainmenu_label_outline_020`/`_015` con `OUTLINE_ON`; SETTINGS
+        material default), paneles en `x = -2000`, chrome oculto `activeSelf False`.
+  - [x] PLAY (`Button_Play` `686077423`) -> GameOptions `localPosition (0,0)` (modal legacy abre).
+  - [x] SHOP (`244726872`) -> Store `(0,0)` y GameOptions vuelve a `(-2000,0)` (cierra via
+        SHOP -> Store).
+  - [x] BALLPASS (`1295401742`) con Store abierto -> splash fade 1.5 s -> escena activa
+        `Assets/Scenes/BallPass.unity`.
+  - [x] Volver a `MainMenu` (LoadScene(1)) y SETTINGS (`202596978`) -> Configuration `(0,0)`.
+  - [x] `Button_Return` de Configuration -> Configuration vuelve a `(-2000,0)` (cierra).
+  - [x] Contadores ocultos actualizados: `CurrenciCounter` TMP "1150" y `CupCounter` "0" con
+        `activeInHierarchy False`; siguen inactivos.
+  - [x] Sin errores de consola atribuibles a este change (labels, botones, materiales, sprites).
+        Se repiten 2 `[Economy] Error al obtener compras: ArgumentNullException` por carga de
+        MainMenu (pre-existentes: `EconomyLocal`/`UnityEconomyStoreRepository` los catchean cuando
+        no hay sesion/datos de economia porque se salteo el login Google; no son de este diff).
+- Queda para verificacion manual con login real / dispositivo:
+  - [ ] Login Google real -> splash -> MainMenu en Game view (pixel-perfect vs baseline).
+  - [ ] Click fisico/touch/gamepad en los 4 botones; SFX tap (`SfxControllerClick`) audible.
+  - [ ] Estado pressed/normal ColorTint visible en botones (transicion 1, pressed sprite vacio).
+  - [ ] Compra/actualizacion de perfil: contadores ocultos reflejan datos reales al volver de
+        Store; cerrar Store via BALLPASS carga BallPass; cerrar GameOptions via SHOP -> Store o
+        BALLPASS.
+  - [ ] Configuration: Audio/Language/Name y Return en dispositivo; Tutorial alcanzable via
+        GameOptions cuando `TutorialCompleted != true`.
+- Estado del Editor tras el smoke: play mode detenido, `MainMenu.unity` reabierta desde disco
+  (`isDirty False`), sin escenas modificadas, sin `CiBuild.cs.meta` residual.
