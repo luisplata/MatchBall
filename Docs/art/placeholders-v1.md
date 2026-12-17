@@ -1,7 +1,7 @@
 # Placeholders v1 — mapa pieza → slot
 
 Una fila por pieza del cohorte NEW (§9 de `manifest-refresh-visual-v1.md`), 36 en total:
-**20 `cableado` + 13 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
+**18 `cableado` + 15 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
 (`ball_state_frozen_01.png`, cableada), 37 filas en el bloque. Es la **única** fuente del
 cableado: una pieza que no está acá no se cablea, y todo `nodo` tiene que resolver en su `asset`.
 
@@ -119,7 +119,7 @@ ui_tutorial_btn_retry_normal_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOv
 ui_tutorial_btn_retry_pressed_01.png,selectable_state,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/RetryPanel/RetryButton,Button,m_SpriteState.m_PressedSprite,cableado,0.16/0.55/0.35/0.95,1,ui_tutorial_btn_retry_pressed_01.png
 ui_tutorial_panel_retry_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/RetryPanel,Image,m_Sprite,cableado,0.08/0.09/0.13/0.98,-,ui_tutorial_panel_retry_01.png
 ui_tutorial_icon_danger_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/DangerStrip,Image,m_Sprite,cableado,1/0.7/0.2/0.12,-,ui_tutorial_icon_danger_01.png
-ui_hud_btn_settings_pressed_01.png,selectable_state,Assets/Scenes/MainMenu.unity,Canvas/Profile/Settings,Button,m_SpriteState.m_PressedSprite,cableado,-,0,ui_hud_btn_settings_pressed_01.png
+ui_hud_btn_settings_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
 ui_hud_avatar_frame_player_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_avatar_frame_ai_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_score_pill_player_01.png,image,-,-,-,-,sin_slot,-,-,
@@ -132,7 +132,7 @@ ball_state_matched_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_menu_bg_panel_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_common_btn_primary_pressed_01.png,selectable_state,Assets/Scenes/MainMenu.unity,Canvas/Configuration/Contenedor/SubContainer/Button_Audio,Button,m_SpriteState.m_PressedSprite,cableado,1/1/1/1,1,ui_common_btn_primary_pressed_01.png
 ui_common_btn_primary_disabled_01.png,selectable_state,Assets/Scenes/MainMenu.unity,Canvas/Configuration/Contenedor/SubContainer/Button_Name,Button,m_SpriteState.m_DisabledSprite,cableado,1/1/1/1,1,ui_common_btn_primary_disabled_01.png
-ui_menu_btn_play_pressed_01.png,selectable_state,Assets/Scenes/MainMenu.unity,Canvas/Button_Play,Button,m_SpriteState.m_PressedSprite,cableado,-,0,ui_menu_btn_play_pressed_01.png
+ui_menu_btn_play_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
 ```
 
 ## Capturas (`Docs/art/captures/placeholders-v1/`)

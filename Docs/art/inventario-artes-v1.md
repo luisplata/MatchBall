@@ -41,7 +41,7 @@
 | `ui_hud_avatar_frame_player_01.png` | NEW | 160x160 | GENERATED | `(nuevo)` |
 | `ui_hud_btn_powerup_slot_active_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/PowerUpsClicked.png` |
 | `ui_hud_btn_powerup_slot_normal_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/PowerUpsNormal.png` |
-| `ui_hud_btn_settings_normal_01.png` | REPLACE | 28x28 | con_pantalla | `Assets/Sprites/Btn_settings.png` |
+| `ui_hud_btn_settings_normal_01.png` | REPLACE | 28x28 | sin_pantalla | `Assets/Sprites/Btn_settings.png` (retirada: MainMenu usa `ui_mainmenu_btn_settings_01.png`) |
 | `ui_hud_btn_settings_pressed_01.png` | NEW | 28x28 | GENERATED | `(nuevo)` |
 | `ui_hud_counter_pill_01.png` | REPLACE | 46x22 | con_pantalla | `Assets/Sprites/Container_Counts.png` |
 | `ui_hud_icon_coin_01.png` | REPLACE | 28x28 | con_pantalla | `Assets/Sprites/Currenci.png` |
@@ -56,14 +56,14 @@
 | `ui_menu_bg_01.png` | REPLACE | 1087x1928 | con_pantalla | `Assets/Sprites/BG.jpeg` |
 | `ui_menu_bg_panel_01.png` | NEW | 1024x813 | GENERATED | `(nuevo)` |
 | `ui_menu_btn_back_01.png` | REPLACE | 28x29 | con_pantalla | `Assets/Sprites/Btn_Back.png` |
-| `ui_menu_btn_ballpass_01.png` | REPLACE | 60x44 | con_pantalla | `Assets/Sprites/Ballpass.png` |
+| `ui_menu_btn_ballpass_01.png` | REPLACE | 60x44 | sin_pantalla | `Assets/Sprites/Ballpass.png` (retirada: MainMenu usa `ui_mainmenu_btn_ballpass_01.png`) |
 | `ui_menu_btn_close_01.png` | REPLACE | 24x24 | con_pantalla | `Assets/Sprites/Close_Button.png` |
 | `ui_menu_btn_friends_01.png` | REPLACE | 48x48 | con_pantalla | `Assets/Sprites/Btn_Friends.png` |
 | `ui_menu_btn_help_01.png` | REPLACE | 28x28 | con_pantalla | `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_home_01.png` | REPLACE | 60x44 | con_pantalla | `Assets/Sprites/Home.png` |
-| `ui_menu_btn_play_normal_01.png` | REPLACE | 140x48 | con_pantalla | `Assets/Sprites/Btn_Play.png` |
+| `ui_menu_btn_play_normal_01.png` | REPLACE | 140x48 | sin_pantalla | `Assets/Sprites/Btn_Play.png` (retirada: MainMenu usa `ui_mainmenu_btn_play_01.png`) |
 | `ui_menu_btn_play_pressed_01.png` | NEW | 140x48 | GENERATED | `(nuevo)` |
-| `ui_menu_btn_store_01.png` | REPLACE | 60x44 | con_pantalla | `Assets/Sprites/Store.png` |
+| `ui_menu_btn_store_01.png` | REPLACE | 60x44 | sin_pantalla | `Assets/Sprites/Store.png` (retirada: MainMenu usa `ui_mainmenu_btn_shop_01.png`) |
 | `ui_menu_icon_vs_01.png` | REPLACE | 31x18 | con_pantalla | `Assets/Sprites/VS.png` |
 | `ui_menu_panel_profile_01.png` | REPLACE | 1920x1080 | con_pantalla | `Assets/Sprites/Heroes/BGProfile.png` |
 | `ui_menu_picture_profile_01.png` | REPLACE | 48x48 | con_pantalla | `Assets/Sprites/PictureProfile.png` |

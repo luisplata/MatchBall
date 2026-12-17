@@ -50,9 +50,7 @@ ui_tutorial_btn_retry_pressed_01.png,280x84,900x1900,"310,1060,280,84",2156
 ui_tutorial_panel_retry_01.png,781x420,900x1900,"59,740,781,420",3298
 ui_tutorial_icon_danger_01.png,353x44,900x1900,"484,1206,353,44",1839
 game_board_zone_veil_01.png,288x146,900x1900,"306,877,288,146",278
-ui_hud_btn_settings_pressed_01.png,100x119,900x1900,"779,147,100,119",602
 ui_common_btn_primary_pressed_01.png,238x58,900x1900,"176,823,238,58",1643
 ui_common_btn_primary_disabled_01.png,548x58,900x1900,"176,952,548,58",2718
-ui_menu_btn_play_pressed_01.png,310x112,900x1900,"214,1314,310,112",4040
 ```
 

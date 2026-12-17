@@ -101,6 +101,10 @@ CAPTURE_EXCEPTIONS = {
 # La quinta, ui_login_bg_01.png, entra RETIRADA por el restyle de Login del screen-kit Splash: la
 # reemplaza ui_splash_bg_01.png y su GUID ya no tiene consumidor. Si una pantalla vuelve a usar
 # BG_V2.png, ORPHAN-STALE lo acusa y esta declaracion se retira.
+# Las cuatro siguientes entran RETIRADAS por el restyle de MainMenu del screen-kit v1.1: los
+# botones legacy Btn_settings/Btn_Play/Store/Ballpass los reemplazan los ui_mainmenu_btn_*_01 y sus
+# GUID ya no tienen consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y
+# esta declaracion se retira.
 ORPHAN_MOTIVO = {
     "game_board_balance_base_01.png":
         "0 referencias por GUID: el tablero arma la barra con balance_bar_left/right_01 y "
@@ -123,6 +127,26 @@ ORPHAN_MOTIVO = {
         "el fondo legacy BG_V2.png por ui_splash_bg_01.png (su unico consumidor). No es "
         "cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo "
         "acusa y esta declaracion se retira.",
+    "ui_hud_btn_settings_normal_01.png":
+        "0 referencias por GUID: retirada. El screen-kit v1.1 reestilo MainMenu.unity y "
+        "reemplazo el boton legacy Btn_settings.png por ui_mainmenu_btn_settings_01.png (su unico "
+        "consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, "
+        "ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_menu_btn_play_normal_01.png":
+        "0 referencias por GUID: retirada. El screen-kit v1.1 reestilo MainMenu.unity y "
+        "reemplazo el boton legacy Btn_Play.png por ui_mainmenu_btn_play_01.png (su unico "
+        "consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, "
+        "ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_menu_btn_store_01.png":
+        "0 referencias por GUID: retirada. El screen-kit v1.1 reestilo MainMenu.unity y "
+        "reemplazo el boton legacy Store.png por ui_mainmenu_btn_shop_01.png (su unico "
+        "consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, "
+        "ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_menu_btn_ballpass_01.png":
+        "0 referencias por GUID: retirada. El screen-kit v1.1 reestilo MainMenu.unity y "
+        "reemplazo el boton legacy Ballpass.png por ui_mainmenu_btn_ballpass_01.png (su unico "
+        "consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a usar su GUID, "
+        "ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }
 
 

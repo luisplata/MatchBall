@@ -105,8 +105,8 @@ Columnas: **archivo** (`<nombre>.png`) · **px** actuales leídos del archivo ·
 | `ui_hud_counter_pill_01.png` | 46×22 | REPLACE | — | pill del contador · origen: `Assets/Sprites/Container_Counts.png` |
 | `ui_hud_icon_coin_01.png` | 28×28 | REPLACE | — | Icon_Coins.png (72×40) queda huérfano y NO se usa para esta pieza · origen: `Assets/Sprites/Currenci.png` |
 | `ui_hud_icon_cups_01.png` | 72×40 | REPLACE | — | origen: `Assets/Sprites/Icon_Cups.png` |
-| `ui_hud_btn_settings_normal_01.png` | 28×28 | REPLACE | — | origen: `Assets/Sprites/Btn_settings.png` |
-| `ui_hud_btn_settings_pressed_01.png` | TBD | NEW | — | mismo canvas 28×28 |
+| `ui_hud_btn_settings_normal_01.png` | 28×28 | REPLACE | — | origen: `Assets/Sprites/Btn_settings.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_settings_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_hud_btn_settings_pressed_01.png` | TBD | NEW | — | mismo canvas 28×28 · retirada: MainMenu la reemplazo por ui_mainmenu_btn_settings_01.png (boton ColorTint) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 | `ui_hud_avatar_frame_player_01.png` | TBD | NEW | — | px propuesto 160×160. Hoy el Avatar usa BALLPASS0 sin marco |
 | `ui_hud_avatar_frame_ai_01.png` | TBD | NEW | — | px propuesto 160×160. Hoy usa BALLPASS11 |
 | `ui_hud_score_pill_player_01.png` | TBD | NEW | — | px propuesto 220×72, scoreboard Player/AI |
@@ -204,11 +204,11 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_common_loader_01.png` | 180×180 | REPLACE | — | frame de la animación de carga · origen: `Assets/Sprites/Loader anim.png` |
 | `ui_menu_bg_01.png` | 1087×1928 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG.jpeg` |
 | `ui_menu_bg_panel_01.png` | TBD | NEW | — | canvas de entrega **1024×813** (aspecto 1,2596 = la caja `MainMenu/Contenedor` 683,86×542,92). **NO es un recorte de `ui_menu_bg_01`**: es arte de panel propio, dibujado con cover-fit adentro de la caja (ver §6) |
-| `ui_menu_btn_play_normal_01.png` | 140×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Play.png` |
-| `ui_menu_btn_play_pressed_01.png` | TBD | NEW | — | mismo canvas 140×48 |
+| `ui_menu_btn_play_normal_01.png` | 140×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Play.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_play_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_menu_btn_play_pressed_01.png` | TBD | NEW | — | mismo canvas 140×48 · retirada: MainMenu la reemplazo por ui_mainmenu_btn_play_01.png (boton ColorTint) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 | `ui_menu_btn_home_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Home.png` |
-| `ui_menu_btn_store_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Store.png` |
-| `ui_menu_btn_ballpass_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Ballpass.png` |
+| `ui_menu_btn_store_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Store.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_shop_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_menu_btn_ballpass_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Ballpass.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_ballpass_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_menu_btn_friends_01.png` | 48×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Friends.png` |
 | `ui_menu_btn_help_01.png` | 28×28 | REPLACE | — | origen: `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_back_01.png` | 28×29 | REPLACE | — | origen: `Assets/Sprites/Btn_Back.png` |
