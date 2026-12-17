@@ -33,8 +33,9 @@
 //
 // Uso:
 //   Tools > Art Contract > Screen capture > Capture splash (two states)   [frescas a Temp/]
+//   Tools > Art Contract > Screen capture > Capture screens (fresh)       [todos los contratos]
 //   Unity -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen
-//       -uiScreen splash [-uiScreenBaseline] [-uiScreenSizes "900x1900,900x1600,900x1950"]
+//       -uiScreen <screen> [-uiScreenBaseline] [-uiScreenSizes "900x1900,900x1600,900x1950"]
 
 #if UNITY_EDITOR
 using System;
@@ -81,6 +82,7 @@ namespace DarkVoid.ArtContract
         public const string ScreenRoot = "Docs/art/screens";
         public const string MenuRoot = "Tools/Art Contract/Screen capture/";
         public const string MenuSplash = MenuRoot + "Capture splash (two states)";
+        public const string MenuAll = MenuRoot + "Capture screens (fresh)";
         public const double AspectTolerance = 0.01;
 
         sealed class Size
@@ -101,6 +103,36 @@ namespace DarkVoid.ArtContract
         {
             int code = Capture("splash", false, null);
             Log("captura splash (frescas) terminada · exit " + code);
+        }
+
+        /// <summary>Captura fresca de todos los contratos de `Docs/art/screens/*.md` (uno por archivo).</summary>
+        [MenuItem(MenuAll, false, 2209)]
+        public static void CaptureAllScreensMenu()
+        {
+            string root = ProjectRoot();
+            string dir = System.IO.Path.Combine(root, ScreenRoot);
+            string[] files = Directory.GetFiles(dir, "*.md", SearchOption.TopDirectoryOnly);
+            Array.Sort(files, StringComparer.Ordinal);
+            int captured = 0;
+            int failures = 0;
+            foreach (string file in files)
+            {
+                string screen = System.IO.Path.GetFileNameWithoutExtension(file);
+                int code = Capture(screen, false, null);
+                if (code == 3)
+                {
+                    Log("captura " + screen + ": editor ocupado (exit 3), se corta la corrida");
+                    break;
+                }
+                if (code == 0)
+                {
+                    captured++;
+                    continue;
+                }
+                failures++;
+                Log("captura " + screen + " termino con exit " + code);
+            }
+            Log("capturas frescas terminadas · " + captured + " ok, " + failures + " fallo(s)");
         }
 
         /// <summary>Entrypoint de `-executeMethod`; en batch sale con el exit code de la corrida.</summary>
