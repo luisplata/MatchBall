@@ -19,13 +19,22 @@ Reglas (exit 0 = PASS / 1 = hallazgos / 2 = contrato o archivo ilegible):
                   de paths: las dos raices se llaman Canvas); m_Sprite exacto; RectTransform
                   +-0.01; AspectRatioFitter (doc + referencia en m_Component + script guid +
                   m_AspectMode 4 + m_AspectRatio); m_Color/m_PreserveAspect/m_Type; boton
-                  (transicion, targetGraphic, onClick vacio); label TMP (texto, color,
-                  fontSize, fontStyle). `--no-wiring` saltea WIRE-* (util antes de P2)
+                  (transicion, targetGraphic, onClick vacio); label TMP (script guid de TMP,
+                  texto, color, fontSize, fontStyle). Si el label declara outlineColor y/o
+                  outlineWidth, WIRE-LABEL-OUTLINE valida el preset de material TMP standalone
+                  referenciado por m_sharedMaterial ({fileID: 2100000, guid: <mat>, type: 2}):
+                  el asset existe bajo Assets/**/*.mat (por guid del .meta), tiene keyword
+                  OUTLINE_ON, _OutlineWidth +-0.01 y _OutlineColor +-0.01 por canal (TMP no
+                  serializa m_outlineColor/m_outlineWidth en el componente). `--no-wiring`
+                  saltea WIRE-* (util antes de P2)
     WIRE-LEGACY   ningun guid legacy prohibido aparece en la escena
-    INVARIANT-*   preserve_docs existen con sus campos clave; bindings del PlayableDirector;
-                  Animator + SignalReceiver sobre el mismo GO y signal guid; componente
-                  Login; canvases ScreenSpaceCamera 900x1900 match 0 con orden/camara/plano;
-                  marcadores UiTapSfxMarker intactos
+    INVARIANT-*   preserve_docs existen con sus campos clave (PRESERVE_EXPECTATIONS legado;
+                  invariants.expected_fields del contrato se fusiona encima y se evalua como
+                  INVARIANT-EXPECTED); director_bindings, signal_guid y login_component se
+                  exigen solo si el contrato los declara; invariants.inactive_gos exige
+                  GameObject presente con m_IsActive 0 (INVARIANT-INACTIVE); canvases
+                  ScreenSpaceCamera 900x1900 match 0 con orden/camara/plano; marcadores
+                  UiTapSfxMarker intactos
 
 `--captures` agrega las reglas CAPTURE-* (P3, task 4.4) sobre las capturas frescas
 (`capture.fresh_dir` del contrato, o `--fresh DIR`) contra los baselines (`capture.baseline_dir`,
@@ -80,6 +89,8 @@ SIGNAL_RECEIVER_SCRIPT_GUID = "e52de21a22b6dd44c9cc19f810c65059"
 CANVAS_SCALER_SCRIPT_GUID = "0cd44c1031e13a943bb63640046fad76"
 TAP_SFX_SCRIPT_GUID = "ac9546b5fa12c334cbf22e4520715f60"
 LOGIN_SCRIPT_GUID = "96d3e07a445793a45a728f4153e0adb0"
+TMP_SCRIPT_GUID = "f4688fdb7df04437aeb418b961361dc5"
+OUTLINE_WIDTH_TOLERANCE = 0.01
 
 # Campos clave que no deben cambiar en los docs preservados de Splash (el contrato es duenio
 # de la lista de fileIDs; estos valores son el snapshot pre-cableado de Login.unity).
@@ -300,6 +311,42 @@ def field_matches(actual: str | None, expected: str) -> bool:
     return actual == expected
 
 
+def index_materials(root: Path) -> dict[str, Path]:
+    """guid (32 hex del .mat.meta) -> ruta del .mat bajo root/Assets/**/*.mat."""
+    index: dict[str, Path] = {}
+    assets = Path(root) / "Assets"
+    if not assets.is_dir():
+        return index
+    for mat in sorted(assets.rglob("*.mat")):
+        meta = Path(str(mat) + ".meta")
+        if not meta.is_file():
+            continue
+        text = meta.read_text(encoding="utf-8", errors="replace")
+        match = re.search(r"(?m)^guid:\s*([0-9a-fA-F]{32})\s*$", text)
+        if match:
+            index.setdefault(match.group(1).lower(), mat)
+    return index
+
+
+def material_float(text: str, name: str) -> float | None:
+    """Valor numerico de una entrada `- <name>: <num>` dentro de m_Floats del material."""
+    match = re.search(r"(?m)^\s*-\s+%s:\s*(-?[0-9.eE+-]+)\s*$" % re.escape(name), text)
+    if not match:
+        return None
+    try:
+        return float(match.group(1))
+    except ValueError:
+        return None
+
+
+def material_color(text: str, name: str) -> tuple[float, float, float, float] | None:
+    """Color RGBA de una entrada `- <name>: {r: .., g: .., b: .., a: ..}` del material."""
+    match = re.search(r"(?m)^\s*-\s+%s:\s*\{([^}]*)\}\s*$" % re.escape(name), text)
+    if not match:
+        return None
+    return wiring.parse_color(match.group(1))
+
+
 def parse_bindings(text: str) -> dict[str, int]:
     match = re.search(r"(?m)^  m_SceneBindings:\s*$", text)
     if not match:
@@ -506,7 +553,8 @@ def check_guid_reused(contract: dict, screen: str, root: Path, findings: list[st
 
 def check_wiring(contract: dict, screen: str, docs: dict[int, tuple[int, str]],
                  scene_text: str, scene_rel: str, piece_hex: dict[str, str],
-                 findings: list[str]) -> None:
+                 findings: list[str], root: Path) -> None:
+    material_index: dict[str, Path] | None = None
     for node in contract["nodes"]:
         piece = node["piece"]
         go_id = node["go"]
@@ -684,6 +732,66 @@ def check_wiring(contract: dict, screen: str, docs: dict[int, tuple[int, str]],
                 if actual_style != str(label["fontStyle"]):
                     findings.append("WIRE-LABEL-FONTSTYLE %s: m_fontStyle expected %s, actual %s"
                                     % (lwhere, label["fontStyle"], actual_style or "missing"))
+                actual_script = script_guid(ltext)
+                if actual_script != TMP_SCRIPT_GUID:
+                    findings.append("WIRE-LABEL-SCRIPT %s: m_Script guid expected %s, actual %s"
+                                    % (lwhere, TMP_SCRIPT_GUID, actual_script or "missing"))
+
+            if "outlineColor" in label or "outlineWidth" in label:
+                if material_index is None:
+                    material_index = index_materials(root)
+                ltext_for_outline = ldoc[1] if ldoc is not None and ldoc[0] == 114 else None
+                raw_material = (doc_field(ltext_for_outline, "m_sharedMaterial")
+                                if ltext_for_outline is not None else None)
+                expected_ref_text = ("standalone Material asset reference "
+                                     "{fileID: 2100000, guid: <mat>, type: 2}")
+                parsed_material = parse_ref(raw_material)
+                material_guid = None
+                if (parsed_material is None or parsed_material[0] != 2100000
+                        or not parsed_material[1]
+                        or (parsed_material[2] is not None and parsed_material[2] != 2)):
+                    findings.append("WIRE-LABEL-OUTLINE %s: m_sharedMaterial expected %s, "
+                                    "actual %s" % (lwhere, expected_ref_text,
+                                                   raw_material if raw_material is not None
+                                                   else "missing"))
+                else:
+                    material_guid = parsed_material[1]
+                if material_guid is not None:
+                    material_path = material_index.get(material_guid)
+                    if material_path is None:
+                        findings.append("WIRE-LABEL-OUTLINE %s: material asset guid %s not found "
+                                        "under Assets/**/*.mat" % (lwhere, material_guid))
+                    else:
+                        material_rel = rel_display(material_path, root)
+                        mtext = material_path.read_text(encoding="utf-8", errors="replace")
+                        keywords_raw = doc_field(mtext, "m_ShaderKeywords")
+                        tokens = (keywords_raw or "").replace(",", " ").split()
+                        if "OUTLINE_ON" not in tokens:
+                            findings.append("WIRE-LABEL-OUTLINE %s: material %s m_ShaderKeywords "
+                                            "expected OUTLINE_ON, actual %s"
+                                            % (lwhere, material_rel,
+                                               keywords_raw if keywords_raw else "absent"))
+                        if "outlineWidth" in label:
+                            expected_width = float(label["outlineWidth"])
+                            actual_width = material_float(mtext, "_OutlineWidth")
+                            if (actual_width is None
+                                    or abs(actual_width - expected_width) > OUTLINE_WIDTH_TOLERANCE):
+                                findings.append("WIRE-LABEL-OUTLINE %s: material %s _OutlineWidth "
+                                                "expected %s, actual %s"
+                                                % (lwhere, material_rel,
+                                                   fmt_num(expected_width),
+                                                   fmt_num(actual_width)
+                                                   if actual_width is not None else "missing"))
+                        if "outlineColor" in label:
+                            expected_rgba = label["outlineColor"]
+                            actual_rgba = material_color(mtext, "_OutlineColor")
+                            if not close_color(actual_rgba, expected_rgba):
+                                findings.append("WIRE-LABEL-OUTLINE %s: material %s _OutlineColor "
+                                                "expected %s, actual %s"
+                                                % (lwhere, material_rel,
+                                                   fmt_list(expected_rgba),
+                                                   fmt_list(actual_rgba)
+                                                   if actual_rgba is not None else "missing"))
 
     lowered = scene_text.lower()
     for guid in contract["invariants"]["forbidden_guids_in_scene"]:
@@ -696,8 +804,22 @@ def check_wiring(contract: dict, screen: str, docs: dict[int, tuple[int, str]],
 def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
                      findings: list[str]) -> None:
     invariants = contract["invariants"]
+    # expected_fields del contrato: {fid: {field: expected}}. Se fusiona sobre el legado
+    # PRESERVE_EXPECTATIONS; los campos que el contrato declara se evaluan como
+    # INVARIANT-EXPECTED (no como INVARIANT-PRESERVE).
+    contract_expected: dict[int, dict[str, str]] = {}
+    for fid_key, fields in (invariants.get("expected_fields") or {}).items():
+        contract_expected[int(fid_key)] = fields
+
+    def check_expected(fid: int, text: str, fields: dict[str, str]) -> None:
+        for key, wanted in fields.items():
+            actual = doc_field(text, key)
+            if not field_matches(actual, wanted):
+                findings.append("INVARIANT-EXPECTED &%d: %s expected %s, actual %s"
+                                % (fid, key, wanted, actual or "missing"))
 
     for fid in invariants["preserve_docs"]:
+        overrides = contract_expected.get(fid, {})
         doc = docs.get(fid)
         if doc is None:
             findings.append("INVARIANT-PRESERVE &%d: expected doc present in scene, actual missing"
@@ -711,6 +833,8 @@ def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
                 findings.append("INVARIANT-PRESERVE &%d: expected class %d, actual class %d"
                                 % (fid, expected_class, cls))
             for key, wanted in fields.items():
+                if key in overrides:
+                    continue
                 actual = doc_field(text, key)
                 if not field_matches(actual, wanted):
                     findings.append("INVARIANT-PRESERVE &%d: %s expected %s, actual %s"
@@ -724,86 +848,102 @@ def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
             elif fid not in go_components(owner_doc[1]):
                 findings.append("INVARIANT-PRESERVE &%d: expected GO &%d m_Component to reference "
                                 "it, actual absent" % (fid, owner))
-
-    director_id = invariants["login_component"]["openingCinematic"]
-    ddoc = docs.get(director_id)
-    expected_bindings = {str(key): int(value)
-                         for key, value in invariants["director_bindings"].items()}
-    if ddoc is None or ddoc[0] != 320:
-        findings.append("INVARIANT-DIRECTOR &%d: expected PlayableDirector doc, actual %s"
-                        % (director_id, "missing" if ddoc is None else "class %d" % ddoc[0]))
-    else:
-        actual_bindings = parse_bindings(ddoc[1])
-        for key in sorted(set(expected_bindings) | set(actual_bindings)):
-            if key not in actual_bindings:
-                findings.append("INVARIANT-DIRECTOR binding %s: expected value %d, actual missing"
-                                % (key, expected_bindings[key]))
-            elif key not in expected_bindings:
-                findings.append("INVARIANT-DIRECTOR binding %s: expected none, actual value %d"
-                                % (key, actual_bindings[key]))
-            elif actual_bindings[key] != expected_bindings[key]:
-                findings.append("INVARIANT-DIRECTOR binding %s: expected value %d, actual %d"
-                                % (key, expected_bindings[key], actual_bindings[key]))
-
-    signal_guid = invariants["signal_guid"].lower()
-    animators = {fid: text for fid, (cls, text) in docs.items() if cls == 95}
-    receivers = {fid: text for fid, (cls, text) in docs.items()
-                 if cls == 114 and script_guid(text) == SIGNAL_RECEIVER_SCRIPT_GUID}
-    if not animators:
-        findings.append("INVARIANT-SIGNAL: expected Animator component, actual none")
-    if not receivers:
-        findings.append("INVARIANT-SIGNAL: expected SignalReceiver component, actual none")
-    for rfid, rtext in receivers.items():
-        if signal_guid not in rtext.lower():
-            findings.append("INVARIANT-SIGNAL SignalReceiver &%d: signal guid expected %s, "
-                            "actual absent" % (rfid, signal_guid))
-        owner = doc_owner(rtext)
-        owner_doc = docs.get(owner) if owner is not None else None
-        if owner_doc is None or owner_doc[0] != 1:
-            findings.append("INVARIANT-SIGNAL SignalReceiver &%d: expected owner GameObject, "
-                            "actual missing" % rfid)
+        if overrides:
+            check_expected(fid, text, overrides)
+    preserve_set = set(invariants["preserve_docs"])
+    for fid in sorted(contract_expected):
+        if fid in preserve_set:
             continue
-        components = go_components(owner_doc[1])
-        if rfid not in components:
-            findings.append("INVARIANT-SIGNAL SignalReceiver &%d: GO &%d m_Component expected to "
-                            "reference it, actual absent" % (rfid, owner))
-        siblings = [afid for afid, atext in animators.items() if doc_owner(atext) == owner]
-        if not siblings:
-            findings.append("INVARIANT-SIGNAL: expected Animator on GO &%d with SignalReceiver "
-                            "&%d, actual none" % (owner, rfid))
-        for afid in siblings:
-            if afid not in components:
-                findings.append("INVARIANT-SIGNAL Animator &%d: GO &%d m_Component expected to "
-                                "reference it, actual absent" % (afid, owner))
+        doc = docs.get(fid)
+        if doc is None:
+            findings.append("INVARIANT-EXPECTED &%d: expected doc present in scene, actual missing"
+                            % fid)
+            continue
+        check_expected(fid, doc[1], contract_expected[fid])
 
-    login = invariants["login_component"]
-    ldoc = docs.get(login["file_id"])
-    if ldoc is None or ldoc[0] != 114:
-        findings.append("INVARIANT-LOGIN &%d: expected Login MonoBehaviour, actual %s"
-                        % (login["file_id"],
-                           "missing" if ldoc is None else "class %d" % ldoc[0]))
-    else:
-        ltext = ldoc[1]
-        if script_guid(ltext) != LOGIN_SCRIPT_GUID:
-            findings.append("INVARIANT-LOGIN &%d: m_Script guid expected %s, actual %s"
-                            % (login["file_id"], LOGIN_SCRIPT_GUID,
-                               script_guid(ltext) or "missing"))
-        owner = doc_owner(ltext)
-        owner_doc = docs.get(owner) if owner is not None else None
-        if owner_doc is None or owner_doc[0] != 1:
-            findings.append("INVARIANT-LOGIN &%d: expected owner GameObject, actual missing"
-                            % login["file_id"])
-        actual_button = ref_id(doc_field(ltext, "loginButton"))
-        if actual_button != login["loginButton"]:
-            findings.append("INVARIANT-LOGIN &%d: loginButton expected {fileID: %d}, actual %s"
-                            % (login["file_id"], login["loginButton"],
-                               actual_button if actual_button is not None else "missing"))
-        actual_cinematic = ref_id(doc_field(ltext, "openingCinematic"))
-        if actual_cinematic != login["openingCinematic"]:
-            findings.append("INVARIANT-LOGIN &%d: openingCinematic expected {fileID: %d}, "
-                            "actual %s" % (login["file_id"], login["openingCinematic"],
-                                           actual_cinematic if actual_cinematic is not None
-                                           else "missing"))
+    if "director_bindings" in invariants:
+        director_id = invariants["login_component"]["openingCinematic"]
+        ddoc = docs.get(director_id)
+        expected_bindings = {str(key): int(value)
+                             for key, value in invariants["director_bindings"].items()}
+        if ddoc is None or ddoc[0] != 320:
+            findings.append("INVARIANT-DIRECTOR &%d: expected PlayableDirector doc, actual %s"
+                            % (director_id, "missing" if ddoc is None else "class %d" % ddoc[0]))
+        else:
+            actual_bindings = parse_bindings(ddoc[1])
+            for key in sorted(set(expected_bindings) | set(actual_bindings)):
+                if key not in actual_bindings:
+                    findings.append("INVARIANT-DIRECTOR binding %s: expected value %d, "
+                                    "actual missing" % (key, expected_bindings[key]))
+                elif key not in expected_bindings:
+                    findings.append("INVARIANT-DIRECTOR binding %s: expected none, "
+                                    "actual value %d" % (key, actual_bindings[key]))
+                elif actual_bindings[key] != expected_bindings[key]:
+                    findings.append("INVARIANT-DIRECTOR binding %s: expected value %d, "
+                                    "actual %d" % (key, expected_bindings[key],
+                                                   actual_bindings[key]))
+
+    if "signal_guid" in invariants:
+        signal_guid = invariants["signal_guid"].lower()
+        animators = {fid: text for fid, (cls, text) in docs.items() if cls == 95}
+        receivers = {fid: text for fid, (cls, text) in docs.items()
+                     if cls == 114 and script_guid(text) == SIGNAL_RECEIVER_SCRIPT_GUID}
+        if not animators:
+            findings.append("INVARIANT-SIGNAL: expected Animator component, actual none")
+        if not receivers:
+            findings.append("INVARIANT-SIGNAL: expected SignalReceiver component, actual none")
+        for rfid, rtext in receivers.items():
+            if signal_guid not in rtext.lower():
+                findings.append("INVARIANT-SIGNAL SignalReceiver &%d: signal guid expected %s, "
+                                "actual absent" % (rfid, signal_guid))
+            owner = doc_owner(rtext)
+            owner_doc = docs.get(owner) if owner is not None else None
+            if owner_doc is None or owner_doc[0] != 1:
+                findings.append("INVARIANT-SIGNAL SignalReceiver &%d: expected owner GameObject, "
+                                "actual missing" % rfid)
+                continue
+            components = go_components(owner_doc[1])
+            if rfid not in components:
+                findings.append("INVARIANT-SIGNAL SignalReceiver &%d: GO &%d m_Component expected "
+                                "to reference it, actual absent" % (rfid, owner))
+            siblings = [afid for afid, atext in animators.items() if doc_owner(atext) == owner]
+            if not siblings:
+                findings.append("INVARIANT-SIGNAL: expected Animator on GO &%d with SignalReceiver "
+                                "&%d, actual none" % (owner, rfid))
+            for afid in siblings:
+                if afid not in components:
+                    findings.append("INVARIANT-SIGNAL Animator &%d: GO &%d m_Component expected to "
+                                    "reference it, actual absent" % (afid, owner))
+
+    if "login_component" in invariants:
+        login = invariants["login_component"]
+        ldoc = docs.get(login["file_id"])
+        if ldoc is None or ldoc[0] != 114:
+            findings.append("INVARIANT-LOGIN &%d: expected Login MonoBehaviour, actual %s"
+                            % (login["file_id"],
+                               "missing" if ldoc is None else "class %d" % ldoc[0]))
+        else:
+            ltext = ldoc[1]
+            if script_guid(ltext) != LOGIN_SCRIPT_GUID:
+                findings.append("INVARIANT-LOGIN &%d: m_Script guid expected %s, actual %s"
+                                % (login["file_id"], LOGIN_SCRIPT_GUID,
+                                   script_guid(ltext) or "missing"))
+            owner = doc_owner(ltext)
+            owner_doc = docs.get(owner) if owner is not None else None
+            if owner_doc is None or owner_doc[0] != 1:
+                findings.append("INVARIANT-LOGIN &%d: expected owner GameObject, actual missing"
+                                % login["file_id"])
+            actual_button = ref_id(doc_field(ltext, "loginButton"))
+            if actual_button != login["loginButton"]:
+                findings.append("INVARIANT-LOGIN &%d: loginButton expected {fileID: %d}, actual %s"
+                                % (login["file_id"], login["loginButton"],
+                                   actual_button if actual_button is not None else "missing"))
+            actual_cinematic = ref_id(doc_field(ltext, "openingCinematic"))
+            if actual_cinematic != login["openingCinematic"]:
+                findings.append("INVARIANT-LOGIN &%d: openingCinematic expected {fileID: %d}, "
+                                "actual %s" % (login["file_id"], login["openingCinematic"],
+                                               actual_cinematic if actual_cinematic is not None
+                                               else "missing"))
 
     for canvas in invariants["canvases"]:
         go = canvas["go"]
@@ -871,6 +1011,17 @@ def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
         owner_doc = docs.get(owner) if owner is not None else None
         if owner_doc is None or owner_doc[0] != 1:
             findings.append("INVARIANT-TAPSFX &%d: expected owner GameObject, actual missing" % fid)
+
+    for go in invariants.get("inactive_gos") or []:
+        doc = docs.get(go)
+        if doc is None or doc[0] != 1:
+            findings.append("INVARIANT-INACTIVE &%d: expected GameObject present in scene, "
+                            "actual %s" % (go, "missing" if doc is None else "class %d" % doc[0]))
+            continue
+        actual_active = doc_field(doc[1], "m_IsActive")
+        if actual_active != "0":
+            findings.append("INVARIANT-INACTIVE &%d: expected m_IsActive 0, actual %s"
+                            % (go, actual_active or "missing"))
 
 
 CAPTURE_RE = re.compile(r"^(\d+)x(\d+)$")
@@ -1088,7 +1239,7 @@ def run_check(screen: str, root: Path, no_wiring: bool = False, captures: bool =
     if not no_wiring:
         piece_hex = {piece["id"]: sc.guid_hex(sc.piece_guid(screen, piece["id"]))
                      for piece in contract["pieces"]}
-        check_wiring(contract, screen, docs, scene_text, scene_rel, piece_hex, findings)
+        check_wiring(contract, screen, docs, scene_text, scene_rel, piece_hex, findings, root)
     check_invariants(contract, docs, findings)
 
     info = {"pieces": len(contract["pieces"]), "nodes": len(contract["nodes"])}
