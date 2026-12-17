@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - UI v18 MainMenu</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F17B10; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v18: MainMenu produccion (Screen Kit v1.1)</h1>
+  <p class="lead">Estado de cada pieza: <b>aprobado</b> — maintainer (auto-delegated), 2026-12-17. Costo <b>0 CU</b>.
+  Notas de reuso y GUIDs: <a href="reuse-notes.md">reuse-notes.md</a> · Galeria general: <a href="../index.html?v=18">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="mainmenu_composed_preview.png?v=18" target="_blank"><img src="mainmenu_composed_preview.png?v=18" alt="MainMenu compuesto"></a><figcaption><b>Compuesto — menu.svg 1080x1920</b>Estado: aprobado. Render Chrome headless de Docs/art/ui/menu.svg (textos de referencia del concepto).</figcaption></figure>
+    <figure class="wide"><a href="mainmenu_title_preview_2x.png?v=18" target="_blank"><img src="mainmenu_title_preview_2x.png?v=18" alt="Placa titulo SVG @2x"></a><figcaption><b>Placa titulo — ui_mainmenu_title_01 (entrega 810x230)</b>Estado: aprobado. SVG @2x 1944x552, sin texto; labels TMP en Unity.</figcaption></figure>
+    <figure class="wide"><a href="mainmenu_card_preview_2x.png?v=18" target="_blank"><img src="mainmenu_card_preview_2x.png?v=18" alt="Card MainMenu SVG @2x"></a><figcaption><b>Card — ui_mainmenu_card_01 (entrega 680x600)</b>Estado: aprobado. SVG @2x 1632x1440, card magenta + 3 bolas + pill, sin texto; labels TMP en Unity.</figcaption></figure>
+  </div>
+</body>
+</html>

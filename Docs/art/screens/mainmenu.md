@@ -251,7 +251,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
           "date": "2026-12-17",
-          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html/mainmenu_title_preview_2x.png"
+          "review_url": "https://luisplata.github.io/MatchBall/v18/mainmenu_title_preview_2x.png"
         }
       },
       "build": {
@@ -311,7 +311,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
           "date": "2026-12-17",
-          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html/mainmenu_card_preview_2x.png"
+          "review_url": "https://luisplata.github.io/MatchBall/v18/mainmenu_card_preview_2x.png"
         }
       },
       "build": {
