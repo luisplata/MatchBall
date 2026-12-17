@@ -1,0 +1,60 @@
+{
+  "pieces": {
+    "ui_login_backdrop_01": {
+      "guid": "50bfa1eb-e4a6-e1e5-357b-a7b6af1f6094",
+      "output": "Assets/Art/UI/Login/ui_login_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "d1289e3e44738f3e8afef7e1a3e742a57b4dc92e690df4bac77a2a425c33544d",
+      "source": "layer",
+      "source_sha256": "7656a05b2b1acc448752e9e212a7463876292536c750a172ca3c047a14d73f5d"
+    },
+    "ui_login_btn_01": {
+      "guid": "8da56d87-1a6a-6c1c-71f6-665e21ad9d0e",
+      "output": "Assets/Art/UI/Login/ui_login_btn_01.png",
+      "px": [
+        508,
+        152
+      ],
+      "sha256": "4ce664df768f32a5c95516edef086133a3cf00bc1510230d86fecc7fff07bf21",
+      "source": "svg",
+      "source_sha256": "0846cc30fd8bcfa1c60ee3a95ce154cf37750c92c35efc4cd396f9a69aa9079d"
+    },
+    "ui_login_dots_01": {
+      "guid": "73f08640-b4df-e598-a76b-a93a2ad64a35",
+      "output": "Assets/Art/UI/Login/ui_login_dots_01.png",
+      "px": [
+        130,
+        32
+      ],
+      "sha256": "cba42a93c5464d289a76fbff2cc99c5e3734da37a0ebcdb4e4fa3e26e9b0d772",
+      "source": "svg",
+      "source_sha256": "4e74bf7d9a90682c40b5e12f5f019f2bdd6724cc89d12635306587d29eea2bb8"
+    },
+    "ui_login_plate_01": {
+      "guid": "96714d1d-3e60-f97e-2509-afbfe1587a38",
+      "output": "Assets/Art/UI/Login/ui_login_plate_01.png",
+      "px": [
+        573,
+        178
+      ],
+      "sha256": "edbe13947c1c301fdfc3ae348587a0b3d2854dd12ff6ab55cc4b1ecf8bb4a805",
+      "source": "svg",
+      "source_sha256": "f812f8ed59e7b14139a66724d9c191347f8bc76a081bac9907808394b5ae0c88"
+    },
+    "ui_login_terms_01": {
+      "guid": "b1c4b036-e8fe-0545-e006-5d111c813687",
+      "output": "Assets/Art/UI/Login/ui_login_terms_01.png",
+      "px": [
+        240,
+        18
+      ],
+      "sha256": "2e0e4706363a648e6f2c11ef3e481ec64cea8eae1bf2c0f1de2f50134553da6d",
+      "source": "svg",
+      "source_sha256": "db76f63426f996d3b5c1a020294e1b1188572d6420f40af4d19de5183c72a7df"
+    }
+  },
+  "screen": "login"
+}
