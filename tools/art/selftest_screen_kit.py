@@ -928,6 +928,26 @@ def test_check_captures_baseline_size() -> None:
     assert "600x1200" in out, out
 
 
+def test_check_captures_fresh_size() -> None:
+    root = make_capture_sandbox("check-captures-fresh-size")
+    wrong = Image.new("RGBA", (900, 1901), (40, 25, 55, 255))
+    ImageDraw.Draw(wrong).rectangle((0, 0, 9, 9), fill=(241, 123, 16, 255))
+    wrong.save(root / "Temp/screen-captures/demo/opening_900x1900.png",
+               format="PNG", optimize=False, compress_level=9)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "wrong-size fresh expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-SIZE opening 900x1900" in out and "900x1901" in out, out
+    assert "Temp/screen-captures/demo/opening_900x1900.png" in out, out
+
+
+def test_check_captures_missing_baseline() -> None:
+    root = make_capture_sandbox("check-captures-missing-baseline")
+    (root / "Docs/art/verify/demo/capture/login_900x1600.png").unlink()
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "missing baseline expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-MISSING login 900x1600" in out and "baseline" in out, out
+
+
 def test_check_captures_uniform() -> None:
     root = make_capture_sandbox("check-captures-uniform")
     flat = Image.new("RGBA", (900, 1900), (40, 25, 55, 255))
@@ -1362,6 +1382,8 @@ CASES = [
     ("check-captures-diff", test_check_captures_diff),
     ("check-captures-missing", test_check_captures_missing),
     ("check-captures-baseline-size", test_check_captures_baseline_size),
+    ("check-captures-fresh-size", test_check_captures_fresh_size),
+    ("check-captures-missing-baseline", test_check_captures_missing_baseline),
     ("check-captures-uniform", test_check_captures_uniform),
     ("check-captures-override", test_check_captures_override),
     ("kit-optional-invariants", test_kit_optional_invariants),
