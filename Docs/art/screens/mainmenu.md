@@ -89,13 +89,26 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   referenciado por `m_sharedMaterial` (TMP no serializa `m_outlineColor`/`m_outlineWidth` en el
   componente: esas claves nunca se escriben en el YAML), salvo SETTINGS con fill `#1A0E10` y
   sin outline. Alineacion medio-centro (`m_HorizontalAlignment 2`, `m_VerticalAlignment 512`),
-  `m_RaycastTarget 0`, fijadas via `expected_fields`.
+  `m_RaycastTarget 0`, fijadas via `expected_fields`. Los 5 labels de placa/botones quedan
+  centrados en su nodo; la tagline sobre la pill de la card lleva offset
+  `m_AnchoredPosition {x: 0, y: -198.33}` en su TR `1985000112` (centro en canvas y 143.33,
+  pill del concepto svg y 788 -> `y = (960 - 788) * 5/6`), afinado en P3 tras la revision
+  visual de las primeras capturas y fijado via `expected_fields`. El `Button` inerte del Title
+  (`98294576`, `m_Interactable 0`, `m_Transition 1`, `m_TargetGraphic 98294577`) tiene
+  `m_DisabledColor {r: 1, g: 1, b: 1, a: 1}` (antes el default `0.784,0.784,0.784,0.502`):
+  en `Disabled`, `Selectable` aplicaba ese tint al `CanvasRenderer` de la Image y la placa se
+  capturaba al ~50% de opacidad con el fondo transparentandose; con blanco opaco la placa se
+  renderiza a la opacidad del SVG (92%) sin cambiar el estado deshabilitado ni el onClick.
+  Fijado via `expected_fields`.
 - `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect = [x, y, w, h]` en
   unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
-  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes iniciales derivan del concepto y se
-  afinan en P3 contra las capturas reales (`Docs/art/verify/mainmenu/README.md`); las franjas
-  de boton se ubican +60 unidades de canvas sobre el centro del boton (por encima de las
-  mayusculas TMP centradas) y el probe de fondo queda fuera de la caja del titulo.
+  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes estan afinados contra los 3 baselines
+  reales (tabla medida en `Docs/art/verify/mainmenu/README.md`): la placa de titulo se muestrea
+  debajo del texto (`[-300, 630, 80, 20]`, fuera del label y de la sombra de la card), las
+  franjas de boton se ubican +60 unidades de canvas sobre el centro del boton (por encima de
+  las mayusculas TMP centradas; BALLPASS en `y -376` dentro del cuerpo magenta), y el probe de
+  fondo lateral oscuro queda en el borde izquierdo (`[-370, 140, 20, 40]`), fuera de la caja
+  del titulo y de la card.
 
 ## Limitaciones temporales
 
@@ -1122,7 +1135,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       "98294576": {
         "m_Transition": "1",
         "m_TargetGraphic": "{fileID: 98294577}",
-        "m_Interactable": "0"
+        "m_Interactable": "0",
+        "m_DisabledColor": "{r: 1, g: 1, b: 1, a: 1}"
       },
       "98294577": {
         "m_RaycastTarget": "0"
@@ -1170,6 +1184,13 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontSizeBase": "61.67"
+      },
+      "1985000112": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: -198.33}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
       },
       "1985000114": {
         "m_RaycastTarget": "0",
@@ -1260,23 +1281,23 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "menu",
         "rect": [
-          -320,
-          668.33,
-          30,
-          24
+          -300,
+          630,
+          80,
+          20
         ],
         "rgb": [
           [
-            15,
-            80
+            20,
+            70
           ],
           [
             5,
-            60
+            45
           ],
           [
             15,
-            80
+            55
           ]
         ],
         "min_fraction": 0.9,
@@ -1436,7 +1457,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           0,
-          -373.33,
+          -376,
           80,
           12
         ],
@@ -1447,11 +1468,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ],
           [
             40,
-            170
+            180
           ],
           [
             90,
-            190
+            200
           ]
         ],
         "min_fraction": 0.9,
@@ -1485,22 +1506,22 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "menu",
         "rect": [
-          -420,
-          0,
+          -370,
+          140,
           20,
           40
         ],
         "rgb": [
           [
-            20,
-            90
+            15,
+            80
           ],
           [
             0,
-            50
+            55
           ],
           [
-            15,
+            10,
             70
           ]
         ],
