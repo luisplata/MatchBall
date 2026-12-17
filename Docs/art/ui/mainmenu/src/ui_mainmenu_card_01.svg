@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="720" viewBox="132 190 816 720">
+  <title>MatchBallance main menu card — magenta gradient card with orange, teal and magenta balls and tagline pill, no text</title>
+  <defs>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F43C6E"/>
+      <stop offset="35%" stop-color="#EC0E4D"/>
+      <stop offset="100%" stop-color="#A80936"/>
+    </linearGradient>
+  </defs>
+
+  <!-- soft drop shadow -->
+  <rect x="165" y="252" width="750" height="620" rx="72" fill="#1A0E10" opacity="0.45" filter="url(#soft)"/>
+
+  <!-- magenta gradient card body -->
+  <rect x="165" y="240" width="750" height="620" rx="72" fill="url(#cardGrad)"
+        stroke="#1A0E10" stroke-width="5"/>
+
+  <!-- top highlight -->
+  <ellipse cx="540" cy="284" rx="290" ry="24" fill="#FFFFFF" opacity="0.30" filter="url(#soft)"/>
+
+  <!-- orange ball -->
+  <circle cx="392" cy="640" r="86" fill="#F17B10" stroke="#1A0E10" stroke-width="5"/>
+  <ellipse cx="370" cy="614" rx="24" ry="15" fill="#FFFFFF" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- teal ball -->
+  <circle cx="540" cy="612" r="100" fill="#09A9B0" stroke="#1A0E10" stroke-width="5"/>
+  <ellipse cx="512" cy="580" rx="27" ry="16" fill="#FFFFFF" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- magenta ball -->
+  <circle cx="688" cy="642" r="82" fill="#EC0E4D" stroke="#1A0E10" stroke-width="5"/>
+  <ellipse cx="664" cy="616" rx="22" ry="14" fill="#FFFFFF" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- tagline pill (no text; TMP label lives in scene) -->
+  <rect x="235" y="756" width="610" height="64" rx="32" fill="#1A0E10" opacity="0.40"/>
+</svg>

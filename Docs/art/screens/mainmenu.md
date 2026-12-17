@@ -1,0 +1,1513 @@
+# Contrato de pantalla: MainMenu (Screen Kit v1.1)
+
+Pantalla **MainMenu** (menu principal base de `Assets/Scenes/MainMenu.unity`, segundo piloto
+del pipeline de UI sobre Screen Kit v1.1). El contrato es este documento: prosa para humanos +
+un unico bloque cercado json (abajo) que `build_screen.py` consume y que `check_screen.py`
+valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
+
+## Que cubre
+
+- Escena: `Assets/Scenes/MainMenu.unity`, canvas unico `Canvas` (GO `1765404667`, Canvas
+  `1765404670`) ScreenSpaceCamera, camara `180168347`, plane 100, sorting order 0, CanvasScaler
+  `900x1900` match 0. `CanvasDialog` (`1626486999`) no forma parte del contrato ni de los
+  estados de captura.
+- Concepto aprobado: `Docs/art/ui/menu.svg` (1080x1920, sha256
+  `cfc4736163dd4b1f8d3b5693d081ba2b7f2a084127fa1967510fcc45248ef098`). Escala uniforme
+  `s = 900/1080 = 5/6` (`x = (svgx - 540) * s`, `y = (960 - svgy) * s`) que mapea el concepto
+  exactamente al safe core 900x1600 con anclas centradas (0.5, 0.5), sin estirar verticalmente
+  en frames altos. El ancho de boton 400 (44.4% de 900) sigue al concepto por encima de la
+  guia de 1/3 de ancho.
+- Piezas nuevas bajo `Assets/Art/UI/MainMenu/` (`art_dir: "MainMenu"`), presupuesto **0 CU**
+  (`estimated_cu: 0`, `cap_cu: 0`, `spent_cu: 0`): 5 reusos byte-identicos de insumos del
+  concepto + 2 SVG extraidos de `menu.svg`. El builder solo baja el raster aprobado con
+  LANCZOS al `px_entrega`; no rasteriza SVG.
+  - `ui_mainmenu_bg_01.png` 1080x1920 opaco (copia de `Docs/art/ui/bg/bg1.jpg`, fit cover).
+  - `ui_mainmenu_title_01.png` 810x230 cutout (SVG placa oscura `#2A1524` + sombra, sin texto).
+  - `ui_mainmenu_card_01.png` 680x600 cutout (SVG card magenta + 3 bolas + pill, sin texto).
+  - `ui_mainmenu_btn_play_01.png` 400x168, `ui_mainmenu_btn_shop_01.png` 400x175,
+    `ui_mainmenu_btn_ballpass_01.png` 400x167, `ui_mainmenu_btn_settings_01.png` 400x175:
+    copias byte-identicas de `Docs/art/ui/btn/norm/{orange,teal,magenta,bone}.png` con
+    `fit stretch` (500x210 -> px de entrega; el concepto usa `preserveAspectRatio="none"` y el
+    rect del nodo conserva los flotantes 400x168.33 / 175 / 166.67 / 175 con
+    `m_PreserveAspect 0`).
+- 7 nodos: BG (`138677706`/Image `138677708` + AspectRatioFitter nuevo `138677711`), Title
+  (`98294573`/Image `98294577`), Card (`1667539686`/Image `1667539688`) y 4 botones (PLAY
+  `686077421`, SHOP `244726868`, BALLPASS `1295401738`, SETTINGS `202596974`), con 6 labels
+  TMP nuevos (GO/TMP `1985000101`-`1985000154`) hijos de Title, Card y cada boton.
+- El cableado de la escena, los 2 materiales TMP de outline y el retiro de placeholders v1 se
+  ejecutan en P2 (`MainMenu.unity`); este contrato y el builder no tocan la escena.
+
+## Referencia y aprobacion (0.2 / 1.5 / 1.7)
+
+- Concepto de referencia: `Docs/art/ui/menu.svg`, sha256
+  `cfc4736163dd4b1f8d3b5693d081ba2b7f2a084127fa1967510fcc45248ef098`.
+- Fuentes SVG en `Docs/art/ui/mainmenu/src/`: `ui_mainmenu_title_01.svg` (width 972, height
+  276, viewBox `54 20 972 276`, filtro `soft` blur 10) y `ui_mainmenu_card_01.svg` (width 816,
+  height 720, viewBox `132 190 816 720`, `cardGrad` + `soft`); ninguno contiene `<text>` (los
+  textos son TMP en la escena).
+- Rasters aprobados @2x producidos con Google Chrome 159.0.8154.108 headless (`--screenshot`,
+  `--default-background-color=00000000`, `--force-device-scale-factor=1`, viewport exacto
+  1944x552 y 1632x1440, wrapper HTML con `img` al tamano de viewport) e ingeridos en
+  `Docs/art/ui/mainmenu/approved/`:
+  `ui_mainmenu_title_01@2x.png` sha256 `95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e`
+  y `ui_mainmenu_card_01@2x.png` sha256 `dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0`.
+  El downscale 2.4x es exacto y sin recorte (`fit cover`).
+- Reusos: `ui_mainmenu_bg_01.jpg` = `Docs/art/ui/bg/bg1.jpg` sha
+  `238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b`; botones =
+  `norm/orange.png` `dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169`,
+  `norm/teal.png` `7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466`,
+  `norm/magenta.png` `ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f`,
+  `norm/bone.png` `54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825`.
+- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`), fecha
+  2026-12-17; pagina de revision `https://luisplata.github.io/MatchBall/v18/index.html`
+  (title/card: `v18/mainmenu_title_preview_2x.png` y `v18/mainmenu_card_preview_2x.png`).
+  Cada pieza registra `approval.state = approved`, `approved_by`, `date`, `review_url`,
+  `approved_piece` y `approved_sha256`; los composites registran `inputs[{path,sha256}]` +
+  `recipe` con sha reales verificados por el contrato. Costo 0 CU.
+
+## Reglas de entrega
+
+- `px_entrega` es el tamano final en Unity; `max_tex <= 2048`; PNG RGBA8 sin chunks ICC/gAMA.
+- `.meta` canonico Unity 6 TextureImporter (plantilla de `Assets/Sprites/BG_V2.png.meta`):
+  Single, PPU 100, pivot 0.5/0.5, border 0, maxTextureSize 2048, sin mipmaps, sRGB,
+  alphaIsTransparency, Bilinear, calidad 50. GUID deterministico
+  `md5("darkvoid.screenkit/v1:mainmenu:{piece_id}")` en 8-4-4-4-12:
+  bg `2fe3b924-1779-f53f-3bf9-7e000ad1b1df`,
+  title `7a7aebc4-89a6-1657-5018-2cc483510e0e`,
+  card `dbb1744a-ff3d-f388-487a-4d36d6bd883b`,
+  play `6635985b-f8c3-43b1-d5ed-b5ad07705288`,
+  shop `a420ca45-f35a-7c73-8738-9fb008145e80`,
+  ballpass `ee99df79-e4be-83f4-e38a-cc9b2a252f31`,
+  settings `84665398-30cc-8f69-a4bf-eaab2b954cfa`.
+- Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
+  (`composite`/`svg`), `fecha` = 2026-12-17. Manifiesto: `Docs/art/screens/mainmenu.build.json`.
+- Labels TMP: 6 GOs nuevos hijos de Title, Card y los 4 botones; textos literales
+  `"MATCH BALLANCE"`, `"EQUILIBRA LAS BOLAS"`, `"PLAY"`, `"SHOP"`, `"BALLPASS"`,
+  `"SETTINGS"`; tamanos 61.67 / 25 / 61.67 / 58.33 / 45 / 46.67; LiberationSans SDF Bold
+  (fuente TMP default del proyecto, desviacion aceptada en lugar de Arial Black); fill blanco
+  + outline `#1A0E10` (~0.2; tagline ~0.15) mediante **material preset TMP standalone**
+  referenciado por `m_sharedMaterial` (TMP no serializa `m_outlineColor`/`m_outlineWidth` en el
+  componente: esas claves nunca se escriben en el YAML), salvo SETTINGS con fill `#1A0E10` y
+  sin outline. Alineacion medio-centro (`m_HorizontalAlignment 2`, `m_VerticalAlignment 512`),
+  `m_RaycastTarget 0`, fijadas via `expected_fields`.
+- `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect = [x, y, w, h]` en
+  unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
+  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes iniciales derivan del concepto y se
+  afinan en P3 contra las capturas reales (`Docs/art/verify/mainmenu/README.md`); las franjas
+  de boton se ubican +60 unidades de canvas sobre el centro del boton (por encima de las
+  mayusculas TMP centradas) y el probe de fondo queda fuera de la caja del titulo.
+
+## Limitaciones temporales
+
+- Los paneles legacy que abren los botones (GameOptions, Store, Configuration, Profile, Heroes)
+  conservan sus visuales legacy; este change no los rediseña.
+- Home queda oculto (`m_IsActive 0`): Store se cierra solo via BALLPASS (carga de escena) y
+  GameOptions solo via SHOP -> Store o BALLPASS; Configuration conserva su boton Return.
+- Queda oculta la entrada a Help/Instruccions/Tutorial, Profile panel, Heroes y los contadores
+  vivos de copas/monedas (siguen activos y actualizandose en TMP inactivo; nunca se hornean).
+  Tutorial sigue alcanzable via GameOptions cuando `TutorialCompleted != true`.
+- Los placeholders legacy `ui_menu_btn_play_pressed_01` y
+  `ui_hud_btn_settings_pressed_01` se retiran: PLAY y SETTINGS pasan a `m_Transition 1`
+  (ColorTint) con `m_PressedSprite` limpiado.
+- Tipografia LiberationSans SDF Bold (default TMP) en lugar de Arial Black, con outline via
+  material preset TMP en vez de campos del componente.
+- El ancho de boton 400 (44.4%) sigue al concepto por encima de la guia de 1/3.
+
+## Captura
+
+- Estado unico `menu`: muestra el canvas raiz `1765404667` (no oculta nada; `CanvasDialog`
+  queda inactivo en disco y fuera de alcance).
+- Tamanos: 900x1900, 900x1600, 900x1950; baselines
+  `Docs/art/verify/mainmenu/capture/menu_<W>x<H>.png`; frescas en
+  `Temp/screen-captures/mainmenu/`.
+- Tolerancias de diff iguales a Splash: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
+  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes iniciales 10 (placa de titulo,
+  cuerpo magenta de card, 3 bolas, 4 franjas superiores de botones y fondo lateral oscuro),
+  `min_fraction 0.9`.
+
+## Bloque json (unico, maquina)
+
+```json
+{
+  "version": 1,
+  "screen": "mainmenu",
+  "art_dir": "MainMenu",
+  "scene": "Assets/Scenes/MainMenu.unity",
+  "reference": {
+    "concept": "Docs/art/ui/menu.svg",
+    "wave": "v18"
+  },
+  "frame": {
+    "authoring": "900x1900",
+    "units_per_px_at_900": 1,
+    "sizes": [
+      "900x1900",
+      "900x1600",
+      "900x1950"
+    ],
+    "safe_core": "900x1600"
+  },
+  "budget": {
+    "estimated_cu": 0,
+    "cap_cu": 0,
+    "spent_cu": 0
+  },
+  "pieces": [
+    {
+      "id": "ui_mainmenu_bg_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_bg_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "alpha": "opaque",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/bg/bg1.jpg",
+            "sha256": "238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b"
+          }
+        ],
+        "recipe": "reuse: byte-identical copy bg1.jpg (exact image embedded in menu.svg); fit cover 1088x1920 -> 1080x1920 crops 4px/side",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_bg_01.jpg",
+        "approved_sha256": "238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "cover",
+        "resample": "lanczos",
+        "to": [
+          1080,
+          1920
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_title_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_title_01.png",
+      "px": [
+        810,
+        230
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "svg",
+        "svg": {
+          "source": "Docs/art/ui/mainmenu/src/ui_mainmenu_title_01.svg",
+          "viewBox": "54 20 972 276"
+        },
+        "raster": {
+          "tool": "Google Chrome 159.0.8154.108 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
+          "viewport": [
+            1944,
+            552
+          ],
+          "approved_px": [
+            1944,
+            552
+          ],
+          "scale": "2x"
+        },
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_title_01@2x.png",
+        "approved_sha256": "95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html/mainmenu_title_preview_2x.png"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "cover",
+        "resample": "lanczos",
+        "to": [
+          810,
+          230
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_card_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_card_01.png",
+      "px": [
+        680,
+        600
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "svg",
+        "svg": {
+          "source": "Docs/art/ui/mainmenu/src/ui_mainmenu_card_01.svg",
+          "viewBox": "132 190 816 720"
+        },
+        "raster": {
+          "tool": "Google Chrome 159.0.8154.108 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
+          "viewport": [
+            1632,
+            1440
+          ],
+          "approved_px": [
+            1632,
+            1440
+          ],
+          "scale": "2x"
+        },
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_card_01@2x.png",
+        "approved_sha256": "dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html/mainmenu_card_preview_2x.png"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "cover",
+        "resample": "lanczos",
+        "to": [
+          680,
+          600
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_btn_play_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_play_01.png",
+      "px": [
+        400,
+        168
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/btn/norm/orange.png",
+            "sha256": "dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169"
+          }
+        ],
+        "recipe": "reuse: byte-identical copy norm/orange.png (500x210, exact menu.svg image1); fit stretch 500x210 -> 400x168 (concept uses preserveAspectRatio none; node rect 400x168.33)",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_btn_play_01.png",
+        "approved_sha256": "dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "stretch",
+        "resample": "lanczos",
+        "to": [
+          400,
+          168
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_btn_shop_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_shop_01.png",
+      "px": [
+        400,
+        175
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/btn/norm/teal.png",
+            "sha256": "7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466"
+          }
+        ],
+        "recipe": "reuse: byte-identical copy norm/teal.png (500x210, exact menu.svg image); fit stretch 500x210 -> 400x175 (concept uses preserveAspectRatio none; node rect 400x175)",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_btn_shop_01.png",
+        "approved_sha256": "7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "stretch",
+        "resample": "lanczos",
+        "to": [
+          400,
+          175
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_btn_ballpass_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_ballpass_01.png",
+      "px": [
+        400,
+        167
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/btn/norm/magenta.png",
+            "sha256": "ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f"
+          }
+        ],
+        "recipe": "reuse: byte-identical copy norm/magenta.png (500x210, exact menu.svg image); fit stretch 500x210 -> 400x167 (concept uses preserveAspectRatio none; node rect 400x166.67)",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_btn_ballpass_01.png",
+        "approved_sha256": "ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "stretch",
+        "resample": "lanczos",
+        "to": [
+          400,
+          167
+        ]
+      }
+    },
+    {
+      "id": "ui_mainmenu_btn_settings_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_btn_settings_01.png",
+      "px": [
+        400,
+        175
+      ],
+      "alpha": "cutout",
+      "sprite": {
+        "mode": 1,
+        "ppu": 100,
+        "max_tex": 2048,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "border": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/btn/norm/bone.png",
+            "sha256": "54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825"
+          }
+        ],
+        "recipe": "reuse: byte-identical copy norm/bone.png (500x210, exact menu.svg image); fit stretch 500x210 -> 400x175 (concept uses preserveAspectRatio none; node rect 400x175)",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_btn_settings_01.png",
+        "approved_sha256": "54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825",
+        "approval": {
+          "state": "approved",
+          "approved_by": "maintainer (auto-delegated)",
+          "date": "2026-12-17",
+          "review_url": "https://luisplata.github.io/MatchBall/v18/index.html"
+        }
+      },
+      "build": {
+        "op": "fit",
+        "fit": "stretch",
+        "resample": "lanczos",
+        "to": [
+          400,
+          175
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "piece": "ui_mainmenu_bg_01",
+      "go": 138677706,
+      "path": "Canvas/BG",
+      "component": "Image",
+      "file_id": 138677708,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0,
+          0
+        ],
+        "anchorMax": [
+          1,
+          1
+        ],
+        "pos": [
+          0,
+          0
+        ],
+        "sizeDelta": [
+          0,
+          0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 1,
+      "fitter": {
+        "go": 138677706,
+        "component": 138677711,
+        "aspectMode": 4,
+        "aspectRatio": 0.5625
+      }
+    },
+    {
+      "piece": "ui_mainmenu_title_01",
+      "go": 98294573,
+      "path": "Canvas/Title",
+      "component": "Image",
+      "file_id": 98294577,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          668.33
+        ],
+        "sizeDelta": [
+          810,
+          230
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 1,
+      "label": {
+        "go": 1985000101,
+        "component": 1985000104,
+        "text": "MATCH BALLANCE",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fontSize": 61.67,
+        "fontStyle": 1,
+        "outlineColor": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "outlineWidth": 0.2
+      }
+    },
+    {
+      "piece": "ui_mainmenu_card_01",
+      "go": 1667539686,
+      "path": "Canvas/Image",
+      "component": "Image",
+      "file_id": 1667539688,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          341.67
+        ],
+        "sizeDelta": [
+          680,
+          600
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 1,
+      "label": {
+        "go": 1985000111,
+        "component": 1985000114,
+        "text": "EQUILIBRA LAS BOLAS",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fontSize": 25,
+        "fontStyle": 1,
+        "outlineColor": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "outlineWidth": 0.15
+      }
+    },
+    {
+      "piece": "ui_mainmenu_btn_play_01",
+      "go": 686077421,
+      "path": "Canvas/Button_Play",
+      "component": "Image",
+      "file_id": 686077424,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          -59.17
+        ],
+        "sizeDelta": [
+          400,
+          168.33
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 0,
+      "button": {
+        "component": 686077423,
+        "transition": 1,
+        "targetGraphic": 686077424
+      },
+      "label": {
+        "go": 1985000121,
+        "component": 1985000124,
+        "text": "PLAY",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fontSize": 61.67,
+        "fontStyle": 1,
+        "outlineColor": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "outlineWidth": 0.2
+      }
+    },
+    {
+      "piece": "ui_mainmenu_btn_shop_01",
+      "go": 244726868,
+      "path": "Canvas/Menu/Store",
+      "component": "Image",
+      "file_id": 244726870,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          -245.83
+        ],
+        "sizeDelta": [
+          400,
+          175
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 0,
+      "button": {
+        "component": 244726872,
+        "transition": 1,
+        "targetGraphic": 244726870
+      },
+      "label": {
+        "go": 1985000131,
+        "component": 1985000134,
+        "text": "SHOP",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fontSize": 58.33,
+        "fontStyle": 1,
+        "outlineColor": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "outlineWidth": 0.2
+      }
+    },
+    {
+      "piece": "ui_mainmenu_btn_ballpass_01",
+      "go": 1295401738,
+      "path": "Canvas/Menu/Ballpass",
+      "component": "Image",
+      "file_id": 1295401740,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          -433.33
+        ],
+        "sizeDelta": [
+          400,
+          166.67
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 0,
+      "button": {
+        "component": 1295401742,
+        "transition": 1,
+        "targetGraphic": 1295401740
+      },
+      "label": {
+        "go": 1985000141,
+        "component": 1985000144,
+        "text": "BALLPASS",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "fontSize": 45,
+        "fontStyle": 1,
+        "outlineColor": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "outlineWidth": 0.2
+      }
+    },
+    {
+      "piece": "ui_mainmenu_btn_settings_01",
+      "go": 202596974,
+      "path": "Canvas/Profile/Settings",
+      "component": "Image",
+      "file_id": 202596976,
+      "field": "m_Sprite",
+      "file_id_ref": 21300000,
+      "rect": {
+        "anchorMin": [
+          0.5,
+          0.5
+        ],
+        "anchorMax": [
+          0.5,
+          0.5
+        ],
+        "pos": [
+          0,
+          -620.83
+        ],
+        "sizeDelta": [
+          400,
+          175
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ]
+      },
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "preserveAspect": 0,
+      "button": {
+        "component": 202596978,
+        "transition": 1,
+        "targetGraphic": 202596976
+      },
+      "label": {
+        "go": 1985000151,
+        "component": 1985000154,
+        "text": "SETTINGS",
+        "color": [
+          0.1019608,
+          0.05490196,
+          0.0627451,
+          1
+        ],
+        "fontSize": 46.67,
+        "fontStyle": 1
+      }
+    }
+  ],
+  "invariants": {
+    "forbidden_guids_in_scene": [
+      "7d8a0062ac56e89469677eb2a53d94c4",
+      "1001ef0c0755f6a4087e561a7d3e561e",
+      "ab028c1172ad65e4bac4a0e63ee29eeb",
+      "278f7b61540df7c4eaa3189f1e37451f",
+      "9963175359c0802499e219cd4d5850e2",
+      "3cf0f683473b5754dbdb2a047370dcdf",
+      "0fb5a98c35385804598eaa1577f8ba87"
+    ],
+    "preserve_docs": [
+      1765404668,
+      1765404669,
+      1765404670,
+      1765404671,
+      1684275013,
+      1684275014,
+      1684275015,
+      1684275016,
+      1212599874,
+      1212599875,
+      138677707,
+      138677708,
+      138677709,
+      138677710,
+      587598625,
+      587598626,
+      587598627,
+      1667539687,
+      1667539688,
+      1667539689,
+      686077422,
+      686077423,
+      686077424,
+      686077425,
+      686077426,
+      98294574,
+      98294575,
+      98294576,
+      98294577,
+      98294578,
+      2052526147,
+      2052526148,
+      2052526149,
+      108417842,
+      108417843,
+      108417844,
+      108417845,
+      108417846,
+      244726869,
+      244726870,
+      244726871,
+      244726872,
+      244726873,
+      1295401739,
+      1295401740,
+      1295401741,
+      1295401742,
+      1295401743,
+      710130479,
+      710130481,
+      680983711,
+      680983712,
+      680983713,
+      680983714,
+      648719674,
+      648719675,
+      648719676,
+      1105137550,
+      1105137551,
+      1105137552,
+      1105137553,
+      146594294,
+      146594295,
+      146594296,
+      2055632273,
+      2055632274,
+      2055632275,
+      2055632276,
+      495751039,
+      495751040,
+      495751041,
+      495751042,
+      495751043,
+      202596975,
+      202596976,
+      202596977,
+      202596978,
+      202596979,
+      526794096,
+      526794097,
+      526794098,
+      526794099,
+      526794100,
+      526794102,
+      526794103,
+      1145341975,
+      1145341976,
+      1145341977,
+      1145341978,
+      1145341979,
+      1145341980,
+      988236329,
+      988236330,
+      988236331,
+      988236332,
+      328980549,
+      328980550,
+      328980552,
+      328980553,
+      1120369558,
+      1120369560
+    ],
+    "expected_fields": {
+      "1765404670": {
+        "m_RenderMode": "1",
+        "m_Camera": "{fileID: 180168347}",
+        "m_PlaneDistance": "100",
+        "m_SortingOrder": "0"
+      },
+      "1765404669": {
+        "m_UiScaleMode": "1",
+        "m_ReferenceResolution": "{x: 900, y: 1900}",
+        "m_ScreenMatchMode": "0",
+        "m_MatchWidthOrHeight": "0"
+      },
+      "1765404668": {
+        "m_IgnoreReversedGraphics": "1",
+        "m_BlockingObjects": "0"
+      },
+      "526794097": {
+        "m_AnchoredPosition": "{x: -2000, y: 0}"
+      },
+      "1145341976": {
+        "m_AnchoredPosition": "{x: -2000, y: 0}"
+      },
+      "988236330": {
+        "m_AnchoredPosition": "{x: -2000, y: 0}"
+      },
+      "328980550": {
+        "m_AnchoredPosition": "{x: -2000, y: 0}"
+      },
+      "2052526147": {
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 900, y: 1600}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "710130479": {
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 900, y: 1600}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2052526148": {
+        "m_Enabled": "0"
+      },
+      "686077423": {
+        "m_Transition": "1",
+        "m_TargetGraphic": "{fileID: 686077424}",
+        "m_PressedSprite": "{fileID: 0}",
+        "m_Interactable": "1"
+      },
+      "244726872": {
+        "m_Transition": "1",
+        "m_TargetGraphic": "{fileID: 244726870}",
+        "m_PressedSprite": "{fileID: 0}",
+        "m_Interactable": "1"
+      },
+      "1295401742": {
+        "m_Transition": "1",
+        "m_TargetGraphic": "{fileID: 1295401740}",
+        "m_PressedSprite": "{fileID: 0}",
+        "m_Interactable": "1"
+      },
+      "202596978": {
+        "m_Transition": "1",
+        "m_TargetGraphic": "{fileID: 202596976}",
+        "m_PressedSprite": "{fileID: 0}",
+        "m_Interactable": "1"
+      },
+      "98294576": {
+        "m_Transition": "1",
+        "m_TargetGraphic": "{fileID: 98294577}",
+        "m_Interactable": "0"
+      },
+      "98294577": {
+        "m_RaycastTarget": "0"
+      },
+      "1684275014": {
+        "storeButton": "{fileID: 244726872}",
+        "homeButton": "{fileID: 108417845}",
+        "ballPass": "{fileID: 1295401742}",
+        "settingsButton": "{fileID: 202596978}",
+        "tutorialButton": "{fileID: 1239401667}",
+        "helpPanel": "{fileID: 1448102724}"
+      },
+      "1212599874": {
+        "profileImage": "{fileID: 0}",
+        "profileCups": "{fileID: 1105137552}",
+        "profileCurrency": "{fileID: 2055632275}"
+      },
+      "526794102": {
+        "panel": "{fileID: 526794096}"
+      },
+      "1145341979": {
+        "panel": "{fileID: 1145341975}"
+      },
+      "988236332": {
+        "panel": "{fileID: 988236329}"
+      },
+      "328980553": {
+        "panel": "{fileID: 328980549}"
+      },
+      "1684275015": {
+        "panelDialog": "{fileID: 1626486999}",
+        "canvasGroupDialog": "{fileID: 571018782}",
+        "textDialog": "{fileID: 308864374}",
+        "imageDialog": "{fileID: 1924739325}",
+        "nextButton": "{fileID: 1855247063}",
+        "buttonA": "{fileID: 1648012737}",
+        "buttonB": "{fileID: 1367464333}",
+        "panelOfQuestions": "{fileID: 1654161917}"
+      },
+      "1684275016": {
+        "cardsParent": "{fileID: 986348771}"
+      },
+      "1985000104": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "61.67"
+      },
+      "1985000114": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "25"
+      },
+      "1985000124": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "61.67"
+      },
+      "1985000134": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "58.33"
+      },
+      "1985000144": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "45"
+      },
+      "1985000154": {
+        "m_RaycastTarget": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_fontSizeBase": "46.67"
+      },
+      "138677711": {
+        "m_AspectMode": "4",
+        "m_AspectRatio": "0.5625"
+      }
+    },
+    "inactive_gos": [
+      587598624,
+      108417841,
+      680983710,
+      648719673,
+      146594293,
+      495751038
+    ],
+    "canvases": [
+      {
+        "go": 1765404667,
+        "order": 0,
+        "camera": 180168347,
+        "plane": 100,
+        "scaler": [
+          900,
+          1900,
+          0
+        ]
+      }
+    ],
+    "tap_sfx_markers": [
+      686077426,
+      244726873,
+      1295401743,
+      202596979
+    ]
+  },
+  "capture": {
+    "fresh_dir": "Temp/screen-captures/mainmenu",
+    "baseline_dir": "Docs/art/verify/mainmenu/capture",
+    "sizes": [
+      "900x1900",
+      "900x1600",
+      "900x1950"
+    ],
+    "states": [
+      {
+        "id": "menu",
+        "show": [
+          1765404667
+        ],
+        "hide": []
+      }
+    ],
+    "diff": {
+      "pixel_tolerance": 16,
+      "bad_ratio_max": 0.005,
+      "mean_abs_max": 2.0
+    },
+    "probes": [
+      {
+        "state": "menu",
+        "rect": [
+          -320,
+          668.33,
+          30,
+          24
+        ],
+        "rgb": [
+          [
+            15,
+            80
+          ],
+          [
+            5,
+            60
+          ],
+          [
+            15,
+            80
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "dark title plate visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          -200,
+          466.67,
+          30,
+          24
+        ],
+        "rgb": [
+          [
+            180,
+            255
+          ],
+          [
+            0,
+            90
+          ],
+          [
+            30,
+            130
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "card magenta gradient body visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          -112.5,
+          241.67,
+          24,
+          24
+        ],
+        "rgb": [
+          [
+            180,
+            255
+          ],
+          [
+            70,
+            170
+          ],
+          [
+            0,
+            80
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "orange ball on card visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          16.67,
+          275,
+          24,
+          24
+        ],
+        "rgb": [
+          [
+            0,
+            80
+          ],
+          [
+            120,
+            220
+          ],
+          [
+            130,
+            230
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "teal ball on card visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          133.33,
+          250,
+          24,
+          24
+        ],
+        "rgb": [
+          [
+            215,
+            252
+          ],
+          [
+            0,
+            45
+          ],
+          [
+            55,
+            100
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "magenta ball on card visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          0,
+          0.83,
+          80,
+          12
+        ],
+        "rgb": [
+          [
+            200,
+            255
+          ],
+          [
+            80,
+            190
+          ],
+          [
+            0,
+            90
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "PLAY top orange band visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          0,
+          -185.83,
+          80,
+          12
+        ],
+        "rgb": [
+          [
+            40,
+            200
+          ],
+          [
+            150,
+            255
+          ],
+          [
+            150,
+            255
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "SHOP top teal band visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          0,
+          -373.33,
+          80,
+          12
+        ],
+        "rgb": [
+          [
+            180,
+            255
+          ],
+          [
+            40,
+            170
+          ],
+          [
+            90,
+            190
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "BALLPASS top magenta band visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          0,
+          -560.83,
+          80,
+          12
+        ],
+        "rgb": [
+          [
+            180,
+            255
+          ],
+          [
+            170,
+            255
+          ],
+          [
+            170,
+            255
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "SETTINGS top bone band visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          -420,
+          0,
+          20,
+          40
+        ],
+        "rgb": [
+          [
+            20,
+            90
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            15,
+            70
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "dark background side probe visible in menu state"
+      }
+    ]
+  }
+}
+```

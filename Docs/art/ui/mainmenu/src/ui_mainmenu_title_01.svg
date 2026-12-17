@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="276" viewBox="54 20 972 276">
+  <title>MatchBallance main menu title plate — dark plum rounded plate with soft shadow, no text</title>
+  <defs>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- soft drop shadow -->
+  <rect x="86" y="86" width="908" height="164" rx="58" fill="#1A0E10" opacity="0.55" filter="url(#soft)"/>
+
+  <!-- plum title plate body (no text; TMP label lives in scene) -->
+  <rect x="86" y="80" width="908" height="156" rx="58" fill="#2A1524" opacity="0.92"
+        stroke="#1A0E10" stroke-width="4"/>
+</svg>
