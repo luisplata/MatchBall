@@ -129,7 +129,13 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Docs/art/verify/login/capture/login_<W>x<H>.png`; frescas en
   `Temp/screen-captures/login/`.
 - Tolerancias de diff iguales a Splash: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
-  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes iniciales 10, `min_fraction 0.9`.
+  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). 10 probes, `min_fraction 0.9`, afinados en
+  P3 contra los baselines `login_900x{1900,1600,1950}.png`: los 8 probes de piezas dan 1.000 con
+  los rangos iniciales (placa 30/13/19, barras y terms bone 198/188/189, dots teal 14/163/161 y
+  13..14/162..163/160..161, dot naranja 247/119/12, boton naranja 242..243/113..119/11..17); los
+  2 probes de fondo plum se midieron en 52..61/10..15/50..59 (centro libre) y
+  88..98/8..12/77..84 (centro inferior) y sus rangos se ajustaron con margen (ver README
+  `Docs/art/verify/login/README.md`).
 
 ## Bloque json (unico, maquina)
 
@@ -1050,16 +1056,16 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "rgb": [
           [
-            40,
-            95
+            35,
+            85
           ],
           [
-            25,
-            75
+            0,
+            40
           ],
           [
-            45,
-            105
+            35,
+            85
           ]
         ],
         "min_fraction": 0.9,
@@ -1075,15 +1081,15 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "rgb": [
           [
-            40,
-            95
+            65,
+            120
           ],
           [
-            25,
-            75
+            0,
+            35
           ],
           [
-            45,
+            55,
             105
           ]
         ],
