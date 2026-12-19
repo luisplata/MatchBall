@@ -186,7 +186,11 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
   `Temp/screen-captures/ballpass/`.
 - Tolerancias de diff iguales a Splash/Login/MainMenu: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
   `mean_abs_max 2.0`; sin hashes de captura (DRL-4).
-- 12 probes, `min_fraction 0.9`, afinados en P3 contra los baselines. Los 2 probes de backdrop se
+- 12 probes, `min_fraction 0.9`, afinados en P3 contra los baselines. Medición P3 sobre los 3
+  baselines (ver `Docs/art/verify/ballpass/README.md`): 11/12 probes con fraccion 1.000 en los 3
+  tamanos; probe 1 dio 0.9990 en 900x1600 (1 px `(39,28,43)` fuera del piso B 45) -> unico ajuste
+  de rango: probe 1 B min 45 -> 38; los rects no se movieron y todos caen dentro de la imagen.
+  Los 2 probes de backdrop se
   midieron en P1a sobre `ui_ballpass_backdrop_01.png` (1080x1920) mapeando el rect de canvas a pixel
   con el nodo Backdrop full-stretch + AspectRatioFitter EnvelopeParent 0.5625 (`Wr = 0.5625*H`,
   `Hr = H`, centrado; `ix = (cx + Wr/2)/Wr*1080`, `iy = (Hr/2 - cy)/Hr*1920`; crop con inset 2 px)
@@ -1235,12 +1239,12 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
             41
           ],
           [
-            45,
+            38,
             85
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop ground libre abajo-izquierda (fuera de pill/dock/island); rect movido desde [-380,-520] porque tocaba el blob teal; rangos medidos del backdrop aprobado en P1a sobre 3 tamanos (H=1900/1600/1950, inset 2 px)"
+        "why": "backdrop ground libre abajo-izquierda (fuera de pill/dock/island); rect movido desde [-380,-520] porque tocaba el blob teal; rangos medidos del backdrop aprobado en P1a sobre 3 tamanos (H=1900/1600/1950, inset 2 px); P3: piso B 45->38 porque 1 px del rect en 900x1600 (39,28,43) caia 2 puntos debajo del piso"
       },
       {
         "state": "ballpass",
