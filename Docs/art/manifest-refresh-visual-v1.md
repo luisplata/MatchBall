@@ -172,9 +172,9 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 
 | archivo | px | estado | 9-slice | nota / origen |
 |---|---|---|---|---|
-| `ui_pass_banner_01.png` | 4096×1596 | REPLACE | — | hoy 4096 px de ancho y el import lo baja a 2048: entregar 2048 · origen: `Assets/Sprites/ballpassBanner.png` |
-| `ui_pass_icon_pass_01.png` | 129×73 | REPLACE | — | origen: `Assets/Sprites/Pase.png` |
-| `ui_pass_separator_page_01.png` | 360×8 | REPLACE | — | origen: `Assets/Sprites/Separador_ballpass.png` |
+| `ui_pass_banner_01.png` | 4096×1596 | REPLACE | — | hoy 4096 px de ancho y el import lo baja a 2048: entregar 2048 · origen: `Assets/Sprites/ballpassBanner.png` · retirada: BallPass la reemplazo por ui_ballpass_title_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_pass_icon_pass_01.png` | 129×73 | REPLACE | — | origen: `Assets/Sprites/Pase.png` · retirada: BallPass la reemplazo por ui_ballpass_tabs_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_pass_separator_page_01.png` | 360×8 | REPLACE | — | origen: `Assets/Sprites/Separador_ballpass.png` · retirada: BallPass la reemplazo por ui_ballpass_island_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_pass_separator_level_01.png` | 360×29 | REPLACE | — | origen: `Assets/Sprites/Separador_ballpass_levels.png` |
 | `ui_pass_reward_gold_01.png` | 1550×1028 | REPLACE | — | address `gold` · origen: `Assets/Sprites/BALLPASS/BALLPASS1.png` |
 | `ui_pass_reward_avatar_01.png` | 2156×2156 | REPLACE | — | address `profileAvatar_1` · **2156 px de lado > `maxTextureSize: 2048`**: el import lo downsamplea (~2048×2048). Entregar **2048×2048** (el mismo canvas que ve el juego hoy), no 2156 · origen: `Assets/Sprites/BALLPASS/BALLPASS4.png` |
@@ -185,7 +185,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_pass_reward_background_02.png` | 2750×1116 | REPLACE | — | address `profileBackground_2` · **2750 px de ancho > 2048**: el import lo downsamplea (~2048×831). Entregar **2048×831** · origen: `Assets/Sprites/BALLPASS/BALLPASS7.png` |
 | `ui_pass_state_check_01.png` | 23×26 | REPLACE | — | origen: `Assets/Sprites/Check.png` |
 | `ui_pass_state_lock_01.png` | 23×26 | REPLACE | — | hoy huérfana: esta fila la PROMUEVE (ver triaje) · origen: `Assets/Sprites/CheckLock.png` |
-| `ui_pass_btn_return_01.png` | 200×35 | REPLACE | — | origen: `Assets/Sprites/Btn_Return.png` |
+| `ui_pass_btn_return_01.png` | 200×35 | REPLACE | — | origen: `Assets/Sprites/Btn_Return.png` · retirada: BallPass la reemplazo por ui_ballpass_btn_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 
 ### F — Menú / login / matching / resultados / store (37)
 

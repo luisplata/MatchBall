@@ -72,9 +72,9 @@
 | `ui_menu_tab_powerups_normal_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/PowerUpsNormal.png` |
 | `ui_menu_tab_rules_active_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/RulesClicked.png` |
 | `ui_menu_tab_rules_normal_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/RulesNormal.png` |
-| `ui_pass_banner_01.png` | REPLACE | 2048x1596 | con_pantalla | `Assets/Sprites/ballpassBanner.png` |
-| `ui_pass_btn_return_01.png` | REPLACE | 200x35 | con_pantalla | `Assets/Sprites/Btn_Return.png` |
-| `ui_pass_icon_pass_01.png` | REPLACE | 129x73 | con_pantalla | `Assets/Sprites/Pase.png` |
+| `ui_pass_banner_01.png` | REPLACE | 2048x1596 | sin_pantalla | `Assets/Sprites/ballpassBanner.png` (retirada: BallPass usa `ui_ballpass_title_01.png`) |
+| `ui_pass_btn_return_01.png` | REPLACE | 200x35 | sin_pantalla | `Assets/Sprites/Btn_Return.png` (retirada: BallPass usa `ui_ballpass_btn_01.png`) |
+| `ui_pass_icon_pass_01.png` | REPLACE | 129x73 | sin_pantalla | `Assets/Sprites/Pase.png` (retirada: BallPass usa `ui_ballpass_tabs_01.png`) |
 | `ui_pass_reward_avatar_01.png` | REPLACE | 2048x2048 | con_pantalla | `Assets/Sprites/BALLPASS/BALLPASS4.png` |
 | `ui_pass_reward_avatar_02.png` | REPLACE | 1028x2048 | con_pantalla | `Assets/Sprites/BALLPASS/BALLPASS5.png` |
 | `ui_pass_reward_background_01.png` | REPLACE | 2048x831 | con_pantalla | `Assets/Sprites/BALLPASS/BALLPASS3.png` |
@@ -83,7 +83,7 @@
 | `ui_pass_reward_picture_01.png` | REPLACE | 1578x1578 | con_pantalla | `Assets/Sprites/BALLPASS/BALLPASS0.png` |
 | `ui_pass_reward_picture_02.png` | REPLACE | 1571x1571 | con_pantalla | `Assets/Sprites/BALLPASS/BALLPASS2.png` |
 | `ui_pass_separator_level_01.png` | REPLACE | 360x29 | con_pantalla | `Assets/Sprites/Separador_ballpass_levels.png` |
-| `ui_pass_separator_page_01.png` | REPLACE | 360x8 | con_pantalla | `Assets/Sprites/Separador_ballpass.png` |
+| `ui_pass_separator_page_01.png` | REPLACE | 360x8 | sin_pantalla | `Assets/Sprites/Separador_ballpass.png` (retirada: BallPass usa `ui_ballpass_island_01.png`) |
 | `ui_pass_state_check_01.png` | REPLACE | 23x26 | con_pantalla | `Assets/Sprites/Check.png` |
 | `ui_pass_state_lock_01.png` | REPLACE | 23x26 | sin_pantalla | `Assets/Sprites/CheckLock.png` |
 | `ui_result_lose_01.png` | REPLACE | 360x800 | con_pantalla | `Assets/Sprites/GameOver.png` |
