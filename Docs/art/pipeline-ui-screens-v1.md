@@ -298,6 +298,35 @@ semanticos por estado (`rect` en unidades 900x1900 centradas -> pixel `(450+x-w/
 fraccion dentro de rangos RGB >= `min_fraction`; `state: both` se chequea en ambos). No se guardan
 hashes de capturas (precedente DRL-4): el gate es diff con tolerancia + probes.
 
+#### Capacidades v1.2 (`UiScreenCapture.cs` + `screen_contract.py`)
+
+v1.2 es aditiva y retrocompatible: los contratos v1.1 (ids root y sin `place`) capturan igual que
+antes y no se tocan. Sin cambios en `check_screen.py`, `build_screen.py` ni `ui_screen_kit.py`.
+
+- **Show/hide de cualquier GameObject de escena**: cada estado prende `show` y apaga `hide` por
+  fileID YAML de clase 1, sea root o descendiente (p. ej. un panel hijo inactivo de un Canvas). El
+  indice es escena-wide: `GlobalObjectId.targetObjectId` de todo `Transform` de
+  `scene.GetRootGameObjects()` (activos e inactivos) con `targetPrefabId == 0`; las instancias de
+  prefab quedan excluidas. Los estados siguen siendo acumulativos. Un id inexistente falla con
+  `show fileID X no es un GameObject de la escena` (idem `hide`). Los `place` usan el mismo
+  indice de `RectTransform` (mismo `targetPrefabId == 0`).
+- **Override `place` opcional** (ausente en v1.1): lista de
+  `{"go": <GO fileID>, "rect_file_id": <RT fileID>, "anchoredPosition": [x, y]}`. Antes de
+  renderizar fija `RectTransform.anchoredPosition` en memoria; `rect_file_id` unico por estado,
+  ambos ids deben existir en el YAML de la escena, `anchoredPosition` debe ser 2 numeros finitos y
+  el RT debe pertenecer al GO (C#). `screen_contract.py` valida el schema (claves exactas, ints no
+  bool presentes en la escena, finitos, sin `rect_file_id` duplicado; error -> exit 2) y el C#
+  re-valida en `ValidateContract`. Pensado para paneles offscreen de pantallas futuras; un no-op
+  (p. ej. `[0, 0]` sobre un panel centrado) ejercita la ruta sin cambiar la captura.
+- **Resolucion de Canvas/camara**: por cada GO mostrado se busca un Canvas con `worldCamera` en el
+  propio GO, en su padre (`GetComponentInParent<Canvas>(true)`) o en sus hijos
+  (`GetComponentsInChildren<Canvas>(true)`); el primer mostrado puede ser un hijo sin Canvas.
+- **Restore por toque + reload**: al terminar se restaura `activeSelf` de cada GO tocado (orden
+  inverso) y `anchoredPosition` de cada RT tocado, se re-habilita cada AspectRatioFitter si el
+  render lo re-habilito, y se reabre la escena de origen desde disco. Nunca SaveScene.
+- **Validacion**: `python tools/art/selftest_screen_kit.py` cubre `place` (`kit-state-place`,
+  `kit-state-place-captures`, 37 -> 39 casos).
+
 ## Receta de reemplazo (swap de una pieza aprobada)
 
 Cambiar arte de una pieza existente (p. ej. reemplazar el wordmark placeholder por el legal):

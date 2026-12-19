@@ -18,7 +18,10 @@ regex de archivo, px/max_tex <= 2048, alpha, procedencia por source con campos r
 —composite exige inputs existentes con sha256 real—, approval.state, build op en allowlist),
 nodes (pieza existente, GO/componente existentes en el YAML de la escena, rect, label con
 outlineColor/outlineWidth opcionales), invariants (director_bindings/signal_guid/
-login_component opcionales; expected_fields e inactive_gos opcionales) y capture. El builder
+login_component opcionales; expected_fields e inactive_gos opcionales) y capture (v1.2: cada
+estado acepta `place` opcional —lista de {go, rect_file_id, anchoredPosition} con ids presentes
+en la escena, 2 numeros finitos y rect_file_id unico en el estado—; ausente en contratos v1.1).
+El builder
 NO confia en que la validacion de esquema baste: vuelve a exigir approval.state ==
 "approved", archivo aprobado existente y sha256. Nada de esto escribe.
 
@@ -31,6 +34,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path, PurePosixPath
 
@@ -434,7 +438,7 @@ def _check_invariants(invariants: dict, label: str) -> None:
             _fail(label, "%s.tap_sfx_markers[%d]" % (where, index), "must be an integer fileID")
 
 
-def _check_capture(capture: dict, label: str) -> None:
+def _check_capture(capture: dict, label: str, scene_ids: set[int]) -> None:
     where = "capture"
     _req_str(capture, "fresh_dir", where, label)
     _req_str(capture, "baseline_dir", where, label)
@@ -461,6 +465,48 @@ def _check_capture(capture: dict, label: str) -> None:
             for pos, value in enumerate(ids):
                 if not _is_int(value):
                     _fail(label, "%s.%s[%d]" % (swhere, key, pos), "must be an integer fileID")
+        # v1.2: `place` opcional (override de anchoredPosition en memoria). Ausente en v1.1.
+        if "place" in state:
+            place = state["place"]
+            pwhere = "%s.place" % swhere
+            if not isinstance(place, list):
+                _fail(label, pwhere, "must be a list")
+            allowed = {"go", "rect_file_id", "anchoredPosition"}
+            seen_rects: set[int] = set()
+            for pos, item in enumerate(place):
+                iwhere = "%s[%d]" % (pwhere, pos)
+                if not isinstance(item, dict):
+                    _fail(label, iwhere, "must be an object")
+                keys = set(item.keys())
+                if keys != allowed:
+                    details = []
+                    missing = sorted(allowed - keys)
+                    extra = sorted(keys - allowed)
+                    if missing:
+                        details.append("missing %s" % ", ".join(missing))
+                    if extra:
+                        details.append("unknown key(s) %s" % ", ".join(extra))
+                    _fail(label, iwhere, "keys must be exactly go, rect_file_id, anchoredPosition (%s)"
+                          % "; ".join(details))
+                for key in ("go", "rect_file_id"):
+                    value = item[key]
+                    if not _is_int(value):
+                        _fail(label, "%s.%s" % (iwhere, key), "must be an integer fileID")
+                    if value not in scene_ids:
+                        _fail(label, "%s.%s" % (iwhere, key),
+                              "fileID %d not found in scene" % value)
+                rect_id = item["rect_file_id"]
+                if rect_id in seen_rects:
+                    _fail(label, "%s.rect_file_id" % iwhere,
+                          "duplicate rect_file_id %d in state %r" % (rect_id, state_id))
+                seen_rects.add(rect_id)
+                coords = item["anchoredPosition"]
+                if not isinstance(coords, list) or len(coords) != 2:
+                    _fail(label, "%s.anchoredPosition" % iwhere, "must be a list of 2 numbers")
+                for pos_c, value in enumerate(coords):
+                    if not _is_number(value) or not math.isfinite(value):
+                        _fail(label, "%s.anchoredPosition[%d]" % (iwhere, pos_c),
+                              "must be a finite number")
     diff = _req_dict(capture, "diff", where, label)
     for key in ("pixel_tolerance", "bad_ratio_max", "mean_abs_max"):
         _req_number(diff, key, "%s.diff" % where, label)
@@ -587,7 +633,7 @@ def validate_contract(data: object, label: str, screen: str | None = None,
     scene_ids = {int(match) for match in DOC_ID_RE.findall(scene_text)}
     _check_nodes(_req_list(data, "nodes", "", label), piece_ids, scene_ids, label)
     _check_invariants(_req_dict(data, "invariants", "", label), label)
-    _check_capture(_req_dict(data, "capture", "", label), label)
+    _check_capture(_req_dict(data, "capture", "", label), label, scene_ids)
     return data
 
 

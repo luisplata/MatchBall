@@ -1,4 +1,4 @@
-// UiScreenCapture: gate de captura de dos estados para pantallas del Screen Kit v1 (PR 4).
+// UiScreenCapture: gate de captura de estados para pantallas del Screen Kit v1 (v1.2).
 //
 // Por que existe: una pantalla con dos estados apilados (Splash: opening 438133300 arriba y
 // login 1874291165 abajo) no se prueba con hashes de captura (DRL-4): la GPU y el frame cambian
@@ -8,25 +8,29 @@
 // Metodo (declarado, porque es lo que hace honesta la captura):
 //   1. Lee el contrato `Docs/art/screens/<screen>.md` (unico bloque ```json) con JsonUtility
 //      sobre un subconjunto minimo: `scene`, `capture.sizes` ("WxH"), `capture.states`
-//      ([{id, show[], hide[]}]), `capture.fresh_dir`, `capture.baseline_dir`. Los probes los
-//      evalua el gate Python; aca no se tocan.
-//   2. Abre la escena del contrato en Single y resuelve los roots `show`/`hide` por fileID
-//      (`GlobalObjectId.targetObjectId` == fileID del YAML; las dos raices se llaman `Canvas`,
-//      por eso se direcciona por fileID y no por path).
-//   3. Por estado: prende `show`, apaga `hide`. Por tamano: RenderTexture WxH ARGB32 depth 24 en
-//      la camara del canvas mostrado (`worldCamera`), `Canvas.ForceUpdateCanvases()` +
-//      `LayoutRebuilder.ForceRebuildLayoutImmediate`, verifica cada AspectRatioFitter activo
-//      (si el rect no cumple el aspecto, lo re-habilita en memoria; si sigue mal -> falla con
-//      `FITTER-NOT-UPDATED <state> <W>x<H>` y no se escribe esa captura), `camera.Render()`,
-//      `ReadPixels` -> Texture2D RGBA32 -> `EncodeToPNG`.
+//      ([{id, show[], hide[], place[]?}]), `capture.fresh_dir`, `capture.baseline_dir`. Los
+//      probes los evalua el gate Python; aca no se tocan.
+//   2. Abre la escena del contrato en Single e indexa TODOS los GameObjects y RectTransforms de
+//      la escena por fileID del YAML (`GlobalObjectId.targetObjectId`, solo objetos de escena:
+//      `targetPrefabId == 0`). v1.2: `show`/`hide` aceptan cualquier GO (root o descendiente).
+//   3. Por estado (acumulativo): prende `show`, apaga `hide` y aplica `place` opcional
+//      (`{go, rect_file_id, anchoredPosition:[x,y]}` fija RectTransform.anchoredPosition en
+//      memoria; el RT debe pertenecer al GO). Por tamano: RenderTexture WxH ARGB32 depth 24 en
+//      la camara del canvas mostrado (`worldCamera`, resuelto por GO/padre/hijos),
+//      `Canvas.ForceUpdateCanvases()` + `LayoutRebuilder.ForceRebuildLayoutImmediate`, verifica
+//      cada AspectRatioFitter activo (si el rect no cumple el aspecto, lo re-habilita en
+//      memoria; si sigue mal -> falla con `FITTER-NOT-UPDATED <state> <W>x<H>` y no se escribe
+//      esa captura), `camera.Render()`, `ReadPixels` -> Texture2D RGBA32 -> `EncodeToPNG`.
 //   4. Escribe `<fresh_dir o baseline_dir>/<state>_<W>x<H>.png`.
 //
 // Reglas duras:
 //   * Nunca `ScreenCapture` ni el Game view: la resolucion la manda el contrato.
 //   * Solo lectura sobre `Assets/`: nunca SaveScene, nunca AssetDatabase.SaveAssets. Al terminar
-//     restaura activeSelf/enabled en memoria y reabre la escena de origen desde disco.
+//     restaura lo tocado en memoria (activeSelf de cada GO tocado, anchoredPosition de cada RT
+//     tocado, enabled de cada AspectRatioFitter) y reabre la escena de origen desde disco.
 //   * Se niega a correr en play mode, compilando o con una escena sucia (exit 3).
 //   * Un PNG uniforme (menos de 2 colores) es fallo: un bitmap limpio no es una captura.
+//   * Retrocompatible con contratos v1.1: ids root y sin `place` capturan igual que antes.
 //
 // Exit codes: 0 PASS / 1 error de captura (contrato, root, camara, fitter, uniforme, E/S) /
 //             3 estado del editor (play mode, compilando, escena sucia) / 5 excepcion.
@@ -69,12 +73,22 @@ namespace DarkVoid.ArtContract
         public UiScreenCaptureState[] states;
     }
 
+    /// <summary>v1.2: override de anchoredPosition en memoria para un estado de captura.</summary>
+    [Serializable]
+    public sealed class UiScreenCapturePlace
+    {
+        public int go;
+        public int rect_file_id;
+        public float[] anchoredPosition;
+    }
+
     [Serializable]
     public sealed class UiScreenCaptureState
     {
         public string id;
         public int[] show;
         public int[] hide;
+        public UiScreenCapturePlace[] place;
     }
 
     public static class UiScreenCapture
@@ -253,7 +267,8 @@ namespace DarkVoid.ArtContract
             }
 
             string origin = SceneManager.GetActiveScene().path;
-            var snapshot = new List<KeyValuePair<GameObject, bool>>();
+            var touchedGos = new Dictionary<GameObject, bool>();
+            var touchedRects = new Dictionary<RectTransform, Vector2>();
             var fittersSnapshot = new List<KeyValuePair<AspectRatioFitter, bool>>();
             var written = new List<string>();
             int failures = 0;
@@ -261,8 +276,10 @@ namespace DarkVoid.ArtContract
             try
             {
                 Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-                Snapshot(scene, snapshot, fittersSnapshot);
-                var roots = RootIndex(scene);
+                SnapshotFitters(scene, fittersSnapshot);
+                Dictionary<int, GameObject> gos;
+                Dictionary<int, RectTransform> rects;
+                SceneIndex(scene, out gos, out rects);
 
                 Log("captura " + screen + ": escena " + scenePath + " · " + contract.capture.states.Length
                     + " estado(s) x " + sizes.Count + " tamano(s) · salida " + outRel
@@ -271,7 +288,7 @@ namespace DarkVoid.ArtContract
                 foreach (UiScreenCaptureState state in contract.capture.states)
                 {
                     string stateProblem;
-                    if (!ApplyState(roots, state, out stateProblem))
+                    if (!ApplyState(gos, rects, state, touchedGos, touchedRects, out stateProblem))
                     {
                         Log("FALLA estado " + state.id + ": " + stateProblem);
                         failures++;
@@ -279,7 +296,7 @@ namespace DarkVoid.ArtContract
                     }
                     Canvas canvas;
                     Camera camera;
-                    if (!ResolveCanvasAndCamera(roots, state, out canvas, out camera, out stateProblem))
+                    if (!ResolveCanvasAndCamera(gos, state, out canvas, out camera, out stateProblem))
                     {
                         Log("FALLA estado " + state.id + ": " + stateProblem);
                         failures++;
@@ -328,7 +345,7 @@ namespace DarkVoid.ArtContract
             }
             finally
             {
-                Restore(snapshot, fittersSnapshot);
+                Restore(touchedGos, touchedRects, fittersSnapshot);
                 Reload(origin);
             }
 
@@ -445,6 +462,49 @@ namespace DarkVoid.ArtContract
                     problem = "capture.states[" + i + "] no declara show ni hide";
                     return false;
                 }
+                if (state.place != null)
+                {
+                    var seenRects = new HashSet<int>();
+                    for (int p = 0; p < state.place.Length; p++)
+                    {
+                        UiScreenCapturePlace place = state.place[p];
+                        string where = "capture.states[" + i + "].place[" + p + "]";
+                        if (place == null)
+                        {
+                            problem = where + " es null";
+                            return false;
+                        }
+                        if (place.go == 0)
+                        {
+                            problem = where + ".go debe ser un fileID distinto de 0";
+                            return false;
+                        }
+                        if (place.rect_file_id == 0)
+                        {
+                            problem = where + ".rect_file_id debe ser un fileID distinto de 0";
+                            return false;
+                        }
+                        if (!seenRects.Add(place.rect_file_id))
+                        {
+                            problem = where + ".rect_file_id duplicado: " + place.rect_file_id;
+                            return false;
+                        }
+                        if (place.anchoredPosition == null || place.anchoredPosition.Length != 2)
+                        {
+                            problem = where + ".anchoredPosition debe ser [x, y] (2 numeros)";
+                            return false;
+                        }
+                        for (int c = 0; c < place.anchoredPosition.Length; c++)
+                        {
+                            float value = place.anchoredPosition[c];
+                            if (float.IsNaN(value) || float.IsInfinity(value))
+                            {
+                                problem = where + ".anchoredPosition[" + c + "] no es finito";
+                                return false;
+                            }
+                        }
+                    }
+                }
             }
             return true;
         }
@@ -542,21 +602,57 @@ namespace DarkVoid.ArtContract
             return 0;
         }
 
-        /// <summary>Solo roots (la captura no toca hijos): fileID del YAML -> GameObject.</summary>
-        static Dictionary<int, GameObject> RootIndex(Scene scene)
+        /// <summary>
+        /// v1.2: indexa TODOS los GameObjects y RectTransforms de la escena (root o hijos, activos o
+        /// no) por fileID del YAML. Solo objetos de escena: las instancias de prefab tienen
+        /// targetPrefabId != 0 y se excluyen.
+        /// </summary>
+        static void SceneIndex(Scene scene, out Dictionary<int, GameObject> gos,
+            out Dictionary<int, RectTransform> rects)
         {
-            var index = new Dictionary<int, GameObject>();
+            gos = new Dictionary<int, GameObject>();
+            rects = new Dictionary<int, RectTransform>();
             GameObject[] roots = scene.GetRootGameObjects();
             for (int i = 0; i < roots.Length; i++)
             {
-                GlobalObjectId gid = GlobalObjectId.GetGlobalObjectIdSlow(roots[i]);
-                index[unchecked((int)gid.targetObjectId)] = roots[i];
+                Transform[] all = roots[i].GetComponentsInChildren<Transform>(true);
+                for (int j = 0; j < all.Length; j++)
+                {
+                    Transform transform = all[j];
+                    if (transform == null)
+                    {
+                        continue;
+                    }
+                    GameObject go = transform.gameObject;
+                    GlobalObjectId goId = GlobalObjectId.GetGlobalObjectIdSlow(go);
+                    if (goId.targetPrefabId == 0 && goId.targetObjectId != 0)
+                    {
+                        gos[unchecked((int)goId.targetObjectId)] = go;
+                    }
+                    RectTransform rect = transform as RectTransform;
+                    if (rect != null)
+                    {
+                        GlobalObjectId rectId = GlobalObjectId.GetGlobalObjectIdSlow(rect);
+                        if (rectId.targetPrefabId == 0 && rectId.targetObjectId != 0)
+                        {
+                            rects[unchecked((int)rectId.targetObjectId)] = rect;
+                        }
+                    }
+                }
             }
-            return index;
         }
 
-        static bool ApplyState(Dictionary<int, GameObject> roots, UiScreenCaptureState state,
-            out string problem)
+        static void Touch(GameObject go, Dictionary<GameObject, bool> touchedGos)
+        {
+            if (!touchedGos.ContainsKey(go))
+            {
+                touchedGos[go] = go.activeSelf;
+            }
+        }
+
+        static bool ApplyState(Dictionary<int, GameObject> gos, Dictionary<int, RectTransform> rects,
+            UiScreenCaptureState state, Dictionary<GameObject, bool> touchedGos,
+            Dictionary<RectTransform, Vector2> touchedRects, out string problem)
         {
             problem = null;
             if (state.show != null)
@@ -564,11 +660,12 @@ namespace DarkVoid.ArtContract
                 foreach (int fileId in state.show)
                 {
                     GameObject go;
-                    if (!roots.TryGetValue(fileId, out go) || go == null)
+                    if (!gos.TryGetValue(fileId, out go) || go == null)
                     {
-                        problem = "show fileID " + fileId + " no es un root de la escena";
+                        problem = "show fileID " + fileId + " no es un GameObject de la escena";
                         return false;
                     }
+                    Touch(go, touchedGos);
                     go.SetActive(true);
                 }
             }
@@ -577,19 +674,59 @@ namespace DarkVoid.ArtContract
                 foreach (int fileId in state.hide)
                 {
                     GameObject go;
-                    if (!roots.TryGetValue(fileId, out go) || go == null)
+                    if (!gos.TryGetValue(fileId, out go) || go == null)
                     {
-                        problem = "hide fileID " + fileId + " no es un root de la escena";
+                        problem = "hide fileID " + fileId + " no es un GameObject de la escena";
                         return false;
                     }
+                    Touch(go, touchedGos);
                     go.SetActive(false);
+                }
+            }
+            if (state.place != null)
+            {
+                foreach (UiScreenCapturePlace place in state.place)
+                {
+                    if (place == null || place.anchoredPosition == null || place.anchoredPosition.Length != 2)
+                    {
+                        problem = "place invalido: falta anchoredPosition de 2 numeros";
+                        return false;
+                    }
+                    GameObject owner;
+                    if (!gos.TryGetValue(place.go, out owner) || owner == null)
+                    {
+                        problem = "place.go fileID " + place.go + " no es un GameObject de la escena";
+                        return false;
+                    }
+                    RectTransform rect;
+                    if (!rects.TryGetValue(place.rect_file_id, out rect) || rect == null)
+                    {
+                        problem = "place.rect_file_id " + place.rect_file_id
+                            + " no es un RectTransform de la escena";
+                        return false;
+                    }
+                    if (rect.gameObject != owner)
+                    {
+                        problem = "place.rect_file_id " + place.rect_file_id
+                            + " no pertenece al GameObject " + place.go;
+                        return false;
+                    }
+                    if (!touchedRects.ContainsKey(rect))
+                    {
+                        touchedRects[rect] = rect.anchoredPosition;
+                    }
+                    rect.anchoredPosition = new Vector2(place.anchoredPosition[0], place.anchoredPosition[1]);
                 }
             }
             return true;
         }
 
-        /// <summary>Canvas y camara del estado: el primer root mostrado que tenga Canvas.</summary>
-        static bool ResolveCanvasAndCamera(Dictionary<int, GameObject> roots,
+        /// <summary>
+        /// Canvas y camara del estado: por cada GO mostrado busca un Canvas con worldCamera en el
+        /// propio GO, en su padre o en sus hijos (v1.2: el primer mostrado puede ser un hijo sin
+        /// Canvas, p. ej. un panel dentro de Canvas_UI).
+        /// </summary>
+        static bool ResolveCanvasAndCamera(Dictionary<int, GameObject> gos,
             UiScreenCaptureState state, out Canvas canvas, out Camera camera, out string problem)
         {
             canvas = null;
@@ -600,15 +737,11 @@ namespace DarkVoid.ArtContract
                 foreach (int fileId in state.show)
                 {
                     GameObject go;
-                    if (!roots.TryGetValue(fileId, out go) || go == null)
+                    if (!gos.TryGetValue(fileId, out go) || go == null)
                     {
                         continue;
                     }
-                    Canvas candidate = go.GetComponent<Canvas>();
-                    if (candidate == null)
-                    {
-                        candidate = go.GetComponentInChildren<Canvas>(true);
-                    }
+                    Canvas candidate = FindCanvas(go);
                     if (candidate != null && candidate.worldCamera != null)
                     {
                         canvas = candidate;
@@ -619,10 +752,33 @@ namespace DarkVoid.ArtContract
             }
             if (canvas == null || camera == null)
             {
-                problem = "ningun root mostrado tiene Canvas ScreenSpaceCamera con worldCamera";
+                problem = "ningun GO mostrado tiene Canvas ScreenSpaceCamera con worldCamera";
                 return false;
             }
             return true;
+        }
+
+        static Canvas FindCanvas(GameObject go)
+        {
+            Canvas own = go.GetComponent<Canvas>();
+            if (own != null && own.worldCamera != null)
+            {
+                return own;
+            }
+            Canvas parent = go.GetComponentInParent<Canvas>(true);
+            if (parent != null && parent.worldCamera != null)
+            {
+                return parent;
+            }
+            Canvas[] children = go.GetComponentsInChildren<Canvas>(true);
+            for (int i = 0; i < children.Length; i++)
+            {
+                if (children[i] != null && children[i].worldCamera != null)
+                {
+                    return children[i];
+                }
+            }
+            return null;
         }
 
         // ---------------------------------------------------------------- render
@@ -766,13 +922,11 @@ namespace DarkVoid.ArtContract
 
         // -------------------------------------------------------------- restaurar
 
-        static void Snapshot(Scene scene, List<KeyValuePair<GameObject, bool>> roots,
-            List<KeyValuePair<AspectRatioFitter, bool>> fitters)
+        static void SnapshotFitters(Scene scene, List<KeyValuePair<AspectRatioFitter, bool>> fitters)
         {
             GameObject[] all = scene.GetRootGameObjects();
             for (int i = 0; i < all.Length; i++)
             {
-                roots.Add(new KeyValuePair<GameObject, bool>(all[i], all[i].activeSelf));
                 AspectRatioFitter[] found = all[i].GetComponentsInChildren<AspectRatioFitter>(true);
                 for (int j = 0; j < found.Length; j++)
                 {
@@ -781,15 +935,36 @@ namespace DarkVoid.ArtContract
             }
         }
 
-        static void Restore(List<KeyValuePair<GameObject, bool>> roots,
+        /// <summary>
+        /// v1.2: restaura solo lo tocado (activeSelf de cada GO, anchoredPosition de cada RT,
+        /// orden inverso) y enabled de cada AspectRatioFitter; luego Reload reabre la escena.
+        /// </summary>
+        static void Restore(Dictionary<GameObject, bool> touchedGos,
+            Dictionary<RectTransform, Vector2> touchedRects,
             List<KeyValuePair<AspectRatioFitter, bool>> fitters)
         {
-            for (int i = roots.Count - 1; i >= 0; i--)
+            if (touchedGos != null)
             {
-                GameObject go = roots[i].Key;
-                if (go != null && go.activeSelf != roots[i].Value)
+                var ordered = new List<KeyValuePair<GameObject, bool>>(touchedGos);
+                for (int i = ordered.Count - 1; i >= 0; i--)
                 {
-                    go.SetActive(roots[i].Value);
+                    GameObject go = ordered[i].Key;
+                    if (go != null && go.activeSelf != ordered[i].Value)
+                    {
+                        go.SetActive(ordered[i].Value);
+                    }
+                }
+            }
+            if (touchedRects != null)
+            {
+                var orderedRects = new List<KeyValuePair<RectTransform, Vector2>>(touchedRects);
+                for (int i = orderedRects.Count - 1; i >= 0; i--)
+                {
+                    RectTransform rect = orderedRects[i].Key;
+                    if (rect != null)
+                    {
+                        rect.anchoredPosition = orderedRects[i].Value;
+                    }
                 }
             }
             for (int i = fitters.Count - 1; i >= 0; i--)

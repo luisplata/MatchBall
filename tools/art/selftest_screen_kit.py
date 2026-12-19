@@ -49,6 +49,14 @@ Casos v1.1 (kit contract-driven):
     kit-composite-reuse       procedencia composite con input real + sha + fit stretch -> build
                               y check PASS; sha distinto / input faltante -> exit 2
 
+Casos v1.2 (captura: estados sobre cualquier GameObject de la escena + `place`):
+    kit-state-place           capture.states[].place valida: item {go, rect_file_id,
+                              anchoredPosition} con ids presentes en la escena -> load_contract OK;
+                              sin anchoredPosition / 3 coords / clave extra / rect duplicado /
+                              id ausente de Fake.unity -> ContractError nombrando archivo+campo
+    kit-state-place-captures  contrato con place + capturas frescas/baselines iguales ->
+                              check_screen --captures PASS (check_screen ignora place)
+
 Uso:
     python tools/art/selftest_screen_kit.py
 Exit: 0 = todos los casos pasan / 1 = alguno falla.
@@ -1355,6 +1363,67 @@ def test_kit_composite_reuse() -> None:
     assert "file not found" in out, out
 
 
+def test_kit_state_place() -> None:
+    def with_place(place) -> None:
+        def mutate(contract: dict) -> None:
+            contract["capture"]["states"][0]["place"] = place
+        return mutate
+
+    good_place = [{"go": 101, "rect_file_id": 102, "anchoredPosition": [10, -5]}]
+    root, _, _ = make_sandbox("kit-state-place-ok", mutate=with_place(good_place))
+    data = sc.load_contract(SCREEN, root=root)
+    assert data["capture"]["states"][0]["place"] == good_place, data["capture"]["states"]
+
+    negatives = [
+        ("missing-anchoredPosition", [{"go": 101, "rect_file_id": 102}], "place[0]"),
+        ("three-coords", [{"go": 101, "rect_file_id": 102, "anchoredPosition": [1, 2, 3]}],
+         "place[0].anchoredPosition"),
+        ("extra-key", [{"go": 101, "rect_file_id": 102, "anchoredPosition": [1, 2],
+                        "z": 0}], "place[0]"),
+        ("duplicate-rect", [{"go": 101, "rect_file_id": 102, "anchoredPosition": [0, 0]},
+                            {"go": 101, "rect_file_id": 102, "anchoredPosition": [1, 1]}],
+         "place[1].rect_file_id"),
+        ("unknown-id", [{"go": 101, "rect_file_id": 999, "anchoredPosition": [0, 0]}],
+         "place[0].rect_file_id"),
+    ]
+    for name, place, needle in negatives:
+        neg_root, _, _ = make_sandbox("kit-state-place-" + name, mutate=with_place(place))
+        try:
+            sc.load_contract(SCREEN, root=neg_root)
+        except sc.ContractError as error:
+            message = str(error)
+            assert "demo.md" in message, (name, message)
+            assert needle in message, (name, needle, message)
+            assert "capture.states[0]." in message, (name, message)
+        else:
+            raise AssertionError("%s: place %r should raise ContractError" % (name, place))
+
+    # Ids 101/102 existen en Fake.unity; un id de otro contrato (201) tampoco existe ahi.
+    neg_root, _, _ = make_sandbox("kit-state-place-unknown-go", mutate=with_place(
+        [{"go": 999, "rect_file_id": 102, "anchoredPosition": [0, 0]}]))
+    try:
+        sc.load_contract(SCREEN, root=neg_root)
+    except sc.ContractError as error:
+        assert "place[0].go" in str(error) and "999" in str(error), str(error)
+    else:
+        raise AssertionError("unknown place.go should raise ContractError")
+
+
+def test_kit_state_place_captures() -> None:
+    root = make_capture_sandbox("kit-state-place-captures")
+
+    def add_place(data: dict) -> None:
+        data["capture"]["states"][0]["place"] = [
+            {"go": 201, "rect_file_id": 202, "anchoredPosition": [10, -5]}]
+
+    rewrite_check_contract(root, add_place)
+    loaded = sc.load_contract(SCREEN, root=root)
+    assert loaded["capture"]["states"][0]["place"][0]["rect_file_id"] == 202
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "place capture contract failed %d: %s" % (code, out)
+    assert "CAPTURES    checked (4/4" in out, out
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -1393,6 +1462,8 @@ CASES = [
     ("kit-art-dir", test_kit_art_dir),
     ("kit-label-outline", test_kit_label_outline),
     ("kit-composite-reuse", test_kit_composite_reuse),
+    ("kit-state-place", test_kit_state_place),
+    ("kit-state-place-captures", test_kit_state_place_captures),
 ]
 
 
