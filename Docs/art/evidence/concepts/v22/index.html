@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v22: BallPass produccion (Screen Kit v1.1)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F17B10; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v22: BallPass produccion (Screen Kit v1.1)</h1>
+  <p class="lead">Fondo Layer: candidato <b>A aprobado</b> (elegido; 6.8 CU, cap 24, balance 340.23 -&gt; 333.43). Piezas SVG: <b>aprobadas</b> (0 CU) — maintainer (auto-delegated), 2026-12-18.
+  Concepto de referencia: <a href="../v15/ballpass.jpg?v=22">v15/ballpass.jpg</a> (562x1000). Alcance chrome-only: sin rejilla 3x3; cuerpo de 10 filas legacy; pill = volver al menu; 1 barra bone placeholder del wordmark.
+  Notas de reuso y GUIDs: <a href="reuse-notes.md?v=22">reuse-notes.md</a> · Galeria general: <a href="../index.html?v=22">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="bg_candidate_a_ac69ae0a.png?v=22" target="_blank"><img src="bg_candidate_a_ac69ae0a.png?v=22" alt="Fondo BallPass candidato A"></a><figcaption><b>Fondo — candidato A (elegido)</b>Estado: aprobado. 1080x1920, Layer id ac69ae0a, 6.8 CU (costo de la corrida de 4 variantes), sha256 82db7c51.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_b_a6472427.png?v=22" target="_blank"><img src="bg_candidate_b_a6472427.png?v=22" alt="Fondo BallPass candidato B"></a><figcaption><b>Fondo — candidato B</b>Estado: candidato. 1080x1920, Layer id a6472427, incluido en la corrida de 6.8 CU, sha256 c5836fcf.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_c_53fd80e7.png?v=22" target="_blank"><img src="bg_candidate_c_53fd80e7.png?v=22" alt="Fondo BallPass candidato C"></a><figcaption><b>Fondo — candidato C</b>Estado: candidato. 1080x1920, Layer id 53fd80e7, incluido en la corrida de 6.8 CU, sha256 4244e5ee.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_d_6c668c54.png?v=22" target="_blank"><img src="bg_candidate_d_6c668c54.png?v=22" alt="Fondo BallPass candidato D"></a><figcaption><b>Fondo — candidato D</b>Estado: candidato. 1080x1920, Layer id 6c668c54, incluido en la corrida de 6.8 CU, sha256 e8713bc9.</figcaption></figure>
+    <figure class="wide"><a href="ballpass_title_preview_2x.png?v=22" target="_blank"><img src="ballpass_title_preview_2x.png?v=22" alt="Title BallPass SVG @2x"></a><figcaption><b>Title — ui_ballpass_title_01 (entrega 593x123)</b>Estado: aprobado. SVG @2x 1186x246, origen Docs/art/ui/ballpass/src/ui_ballpass_title_01.svg. Placa pill oscura + extrusion trapezoidal + sheen + 1 barra bone placeholder del wordmark (slot wordmark, placeholder-bars-v1), sin texto.</figcaption></figure>
+    <figure class="wide"><a href="ballpass_tabs_preview_2x.png?v=22" target="_blank"><img src="ballpass_tabs_preview_2x.png?v=22" alt="Tabs BallPass SVG @2x"></a><figcaption><b>Tabs — ui_ballpass_tabs_01 (entrega 488x99)</b>Estado: aprobado. SVG @2x 976x198, origen Docs/art/ui/ballpass/src/ui_ballpass_tabs_01.svg. Pestana naranja activa (izq) + pestana oscura inactiva (der) con squiggles y dots abstractos, sin letras.</figcaption></figure>
+    <figure class="wide"><a href="ballpass_island_preview_2x.png?v=22" target="_blank"><img src="ballpass_island_preview_2x.png?v=22" alt="Island BallPass SVG @2x"></a><figcaption><b>Island — ui_ballpass_island_01 (entrega 685x432)</b>Estado: aprobado. SVG @2x 1370x864, origen Docs/art/ui/ballpass/src/ui_ballpass_island_01.svg. Blob liquido marmolado + anillo bone r 101 (hueco transparente) + groove y 5 nodos r 19 en el track.</figcaption></figure>
+    <figure class="wide"><a href="ballpass_dock_preview_2x.png?v=22" target="_blank"><img src="ballpass_dock_preview_2x.png?v=22" alt="Dock BallPass SVG @2x"></a><figcaption><b>Dock — ui_ballpass_dock_01 (entrega 900x133)</b>Estado: aprobado. SVG @2x 1800x266, origen Docs/art/ui/ballpass/src/ui_ballpass_dock_01.svg. Banda plum redondeada (r 26 arriba / 16 abajo) con top ink, rim, sombra inferior y specks de colores.</figcaption></figure>
+    <figure class="wide"><a href="ballpass_btn_preview_2x.png?v=22" target="_blank"><img src="ballpass_btn_preview_2x.png?v=22" alt="Boton BallPass SVG @2x"></a><figcaption><b>Boton — ui_ballpass_btn_01 (entrega 460x159)</b>Estado: aprobado. SVG @2x 920x318, origen Docs/art/ui/ballpass/src/ui_ballpass_btn_01.svg. Pill naranja glossy con labio de profundidad, sombra de contacto y check bone, sin texto; en Unity es ButtonReturn (volver al menu).</figcaption></figure>
+  </div>
+</body>
+</html>
