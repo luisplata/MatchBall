@@ -106,21 +106,22 @@ del PNG aprobado `ui_ballpass_backdrop_01.png`.
 
 Estado de las piezas: backdrop **aprobado** (candidato A), SVG **aprobadas**
 (`maintainer (auto-delegated)`, 2026-12-18). Este wave v22 es evidencia de aprobacion (P1b): la
-escena, los assets construidos y el ledger se generan en P2 (ver placeholder abajo).
+escena, los assets construidos y el ledger se generaron en P2 (ver tabla abajo).
 
-## Piezas construidas (`Assets/Art/UI/BallPass/`) — pendiente de P2
+## Piezas construidas (`Assets/Art/UI/BallPass/`)
 
-Placeholder: se completa en P2 con el build (`build_screen.py --screen ballpass`) y el ledger
-`Docs/art/deliveries-ui-v1.csv` + manifiesto `Docs/art/screens/ballpass.build.json`.
+Construidas en P2 (2026-12-18) con `build_screen.py --screen ballpass`: 6 PNG en
+`Assets/Art/UI/BallPass/` + 6 `.meta` + `Assets/Art/UI/BallPass.meta`, 6 filas en
+`Docs/art/deliveries-ui-v1.csv` y manifiesto `Docs/art/screens/ballpass.build.json`.
 
 | id | px | GUID (contrato 8-4-4-4-12) | sha256 construido |
 |---|---|---|---|
-| `ui_ballpass_backdrop_01` | 1080x1920 | `26a5a3fd-ecd3-b87f-6265-252572866da7` | pendiente P2 |
-| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | pendiente P2 |
-| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | pendiente P2 |
-| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | pendiente P2 |
-| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | pendiente P2 |
-| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | pendiente P2 |
+| `ui_ballpass_backdrop_01` | 1080x1920 | `26a5a3fd-ecd3-b87f-6265-252572866da7` | `107ead202b6082034e4aa808dcd756855e95977c0d436e5fc2447577092f4676` |
+| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | `2057de06595001a2a5a73b4ae4e7bdea11f877043c410a5ef23e1170080f7949` |
+| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | `6fc4307d0b3fae6dee2bd4fd96d02e1a3e0ac48114dd587922fe38c31c42775a` |
+| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | `da5653ce479e3f47d4c2eecb2a77fe0fb543ef9f062457a438a3302c30fd7238` |
+| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | `d15520d74af81f519f8d88a34b4fabfbe37a1b03f0ed17f3a4ea9159ac67f6e8` |
+| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | `8f6eb34514fd8ea0d433eec93feee8fb64ac7b2c7103a935099ece6223dcb803` |
 
 ## Alcance y limitaciones (A1-A9)
 
