@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 159" width="460" height="159">
+  <title>MatchBallance BallPass action pill — glossy orange button with bone check mark, no text</title>
+  <defs>
+    <clipPath id="btnClip">
+      <rect x="5" y="3" width="450" height="124" rx="62" ry="62"/>
+    </clipPath>
+    <linearGradient id="btnOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F58A1F"/>
+      <stop offset="0.42" stop-color="#F3750E"/>
+      <stop offset="0.78" stop-color="#EF5B01"/>
+      <stop offset="1" stop-color="#D95306"/>
+    </linearGradient>
+    <linearGradient id="btnGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFA457" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- 1. contact shadow -->
+  <ellipse cx="230" cy="148" rx="196" ry="9" fill="#1A0E10" opacity="0.35"/>
+  <!-- 2. depth lip deep -->
+  <rect x="12" y="88" width="436" height="64" rx="32" ry="32" fill="#6B2C03"/>
+  <!-- 3. depth lip mid -->
+  <rect x="12" y="84" width="436" height="56" rx="28" ry="28" fill="#9A4303"/>
+  <!-- 4. body -->
+  <rect x="5" y="3" width="450" height="124" rx="62" ry="62" fill="url(#btnOrange)"/>
+  <!-- 5-8. inner details -->
+  <g clip-path="url(#btnClip)">
+    <path d="M 0 100 Q 230 124 460 100 V 130 H 0 Z" fill="#B84503" opacity="0.65"/>
+    <path d="M 22 50 C 70 18 390 18 438 50 C 390 62 70 62 22 50 Z" fill="url(#btnGloss)" opacity="0.75"/>
+    <path d="M 48 34 Q 230 12 412 34" fill="none" stroke="#FFD2A0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="64" cy="44" r="5" fill="#FFE2C4" opacity="0.8"/>
+    <circle cx="396" cy="44" r="5" fill="#FFE2C4" opacity="0.8"/>
+  </g>
+  <!-- 9. body outline -->
+  <rect x="5" y="3" width="450" height="124" rx="62" ry="62" fill="none" stroke="#4A1E05" stroke-width="4"/>
+  <!-- 10. check shadow -->
+  <polyline points="183.6,70.9 215.6,114.1 274.8,45.3" fill="none" stroke="#7A2E05" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <!-- 11. bone check -->
+  <polyline points="183.6,65.9 215.6,109.1 274.8,40.3" fill="none" stroke="#E7D2BD" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 12. check highlight -->
+  <polyline points="186,62 217,103 272,40" fill="none" stroke="#F8E9DA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+</svg>

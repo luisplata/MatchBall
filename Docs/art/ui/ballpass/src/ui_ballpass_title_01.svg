@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 593 123" width="593" height="123">
+  <title>MatchBallance BallPass title plate — dark pill with extrusion and single bone placeholder bar, no text</title>
+  <!-- 1. base extrusion trapezoid -->
+  <path d="M 12 103 H 581 L 553 118 Q 549 122.5 543 122.5 H 50 Q 44 122.5 40 118 Z" fill="#33212F"/>
+  <!-- 2. main pill -->
+  <rect x="10" y="1.5" width="572" height="104" rx="52" ry="52" fill="#27182B" stroke="#1A0E10" stroke-width="2"/>
+  <!-- 3. top inner sheen -->
+  <path d="M 46 18 Q 120 8 296 8 Q 472 8 546 18" fill="none" stroke="#5A3F5C" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <!-- 4. bone wordmark placeholder bar -->
+  <rect x="90" y="35" width="412" height="39" rx="19.5" ry="19.5" fill="#E2D0C2"/>
+  <!-- 5. bar highlight -->
+  <rect x="102" y="39" width="330" height="7" rx="3.5" ry="3.5" fill="#F4E7DB" opacity="0.7"/>
+</svg>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685 432" width="685" height="432">
+  <title>MatchBallance BallPass island — liquid marble blob, bone ring and 5-node reward track, no text</title>
+  <defs>
+    <clipPath id="islandClip">
+      <path d="M 48 84 C 78 40 140 18 205 26 C 250 6 318 2 372 20 C 430 8 500 18 548 48 C 606 44 650 84 656 138 C 676 168 682 212 668 250 C 670 296 648 338 612 362 C 596 398 548 426 496 424 C 452 431 398 428 358 412 C 318 424 262 430 214 416 C 170 418 118 400 92 368 C 52 352 20 310 14 264 C 2 232 4 194 18 162 C 12 126 24 100 48 84 Z"/>
+    </clipPath>
+  </defs>
+  <!-- 1. blob base -->
+  <path d="M 48 84 C 78 40 140 18 205 26 C 250 6 318 2 372 20 C 430 8 500 18 548 48 C 606 44 650 84 656 138 C 676 168 682 212 668 250 C 670 296 648 338 612 362 C 596 398 548 426 496 424 C 452 431 398 428 358 412 C 318 424 262 430 214 416 C 170 418 118 400 92 368 C 52 352 20 310 14 264 C 2 232 4 194 18 162 C 12 126 24 100 48 84 Z" fill="#4F2D4C"/>
+  <!-- 2. marble bands inside clip -->
+  <g clip-path="url(#islandClip)">
+    <!-- left magenta mass -->
+    <ellipse cx="86" cy="150" rx="60" ry="46" fill="#E81356"/>
+    <!-- magenta upper swirl -->
+    <path d="M 24 200 C 70 150 150 120 230 128 C 300 96 380 90 450 108 C 500 118 540 150 560 190 C 500 150 430 134 360 140 C 290 146 220 170 170 204 C 120 236 80 262 40 296 Z" fill="#E81356"/>
+    <!-- orange top band -->
+    <path d="M 140 40 C 220 6 320 6 410 30 C 470 44 520 68 560 96 C 500 80 430 62 360 58 C 280 52 200 62 140 40 Z" fill="#EB6C16"/>
+    <ellipse cx="250" cy="36" rx="90" ry="22" fill="#EE6D0F"/>
+    <!-- teal blobs flanking ring -->
+    <ellipse cx="186" cy="166" rx="56" ry="34" fill="#109DA0"/>
+    <ellipse cx="520" cy="170" rx="62" ry="36" fill="#109DA0"/>
+    <ellipse cx="170" cy="152" rx="22" ry="12" fill="#35B9BC" opacity="0.7"/>
+    <ellipse cx="506" cy="156" rx="24" ry="12" fill="#35B9BC" opacity="0.7"/>
+    <!-- violet swirl right -->
+    <path d="M 470 230 C 520 210 580 220 616 260 C 590 250 550 246 520 256 C 490 266 470 280 452 300 Z" fill="#4E376D"/>
+    <!-- maroon lower band -->
+    <path d="M 150 370 C 220 400 300 420 380 420 C 450 420 520 404 570 376 C 540 418 480 436 400 436 C 320 436 220 420 150 370 Z" fill="#8E2450"/>
+    <!-- ink patch center-bottom -->
+    <path d="M 250 320 C 290 300 340 298 380 316 C 400 330 402 356 380 372 C 340 392 280 388 250 366 C 232 350 234 334 250 320 Z" fill="#1E0F14"/>
+    <!-- gloss specks -->
+    <ellipse cx="66" cy="74" rx="20" ry="9" transform="rotate(-24 66 74)" fill="#E5D2C6"/>
+    <ellipse cx="112" cy="56" rx="10" ry="4.5" transform="rotate(-18 112 56)" fill="#F1E4D8" opacity="0.85"/>
+    <ellipse cx="596" cy="78" rx="22" ry="9" transform="rotate(22 596 78)" fill="#E5D2C6"/>
+    <ellipse cx="636" cy="140" rx="9" ry="5" transform="rotate(30 636 140)" fill="#E5D2C6"/>
+    <ellipse cx="628" cy="382" rx="18" ry="8" transform="rotate(-28 628 382)" fill="#E5D2C6"/>
+    <ellipse cx="102" cy="366" rx="14" ry="6" transform="rotate(28 102 366)" fill="#E5D2C6"/>
+    <circle cx="604" cy="104" r="4" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="214" cy="102" r="3.5" fill="#F1E4D8" opacity="0.85"/>
+    <circle cx="462" cy="62" r="4" fill="#F1E4D8" opacity="0.85"/>
+    <circle cx="548" cy="396" r="4" fill="#F1E4D8" opacity="0.85"/>
+    <circle cx="44" cy="222" r="3.5" fill="#F1E4D8" opacity="0.85"/>
+  </g>
+  <!-- 3. blob outline -->
+  <path d="M 48 84 C 78 40 140 18 205 26 C 250 6 318 2 372 20 C 430 8 500 18 548 48 C 606 44 650 84 656 138 C 676 168 682 212 668 250 C 670 296 648 338 612 362 C 596 398 548 426 496 424 C 452 431 398 428 358 412 C 318 424 262 430 214 416 C 170 418 118 400 92 368 C 52 352 20 310 14 264 C 2 232 4 194 18 162 C 12 126 24 100 48 84 Z" fill="none" stroke="#1A0E10" stroke-width="6" stroke-linejoin="round"/>
+  <!-- 4. track groove -->
+  <line x1="70" y1="334.5" x2="612" y2="334.5" stroke="#1A0E10" stroke-width="4" opacity="0.45"/>
+  <!-- 5. ring centered (342.5, 166.3) -->
+  <circle cx="342.5" cy="166.3" r="110" fill="none" stroke="#1A0E10" stroke-width="6"/>
+  <circle cx="342.5" cy="166.3" r="101" fill="none" stroke="#E2D2C4" stroke-width="14"/>
+  <circle cx="342.5" cy="166.3" r="92" fill="none" stroke="#1A0E10" stroke-width="5"/>
+  <path d="M 258 120 A 103 103 0 0 1 332 63" fill="none" stroke="#F4E8DC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <!-- 6. track nodes -->
+  <circle cx="95.9" cy="334.5" r="19" fill="#F05A2E" stroke="#1A0E10" stroke-width="5"/>
+  <circle cx="219.2" cy="334.5" r="19" fill="#E85A34" stroke="#1A0E10" stroke-width="5"/>
+  <circle cx="342.5" cy="334.5" r="19" fill="#B53268" stroke="#1A0E10" stroke-width="5"/>
+  <circle cx="464.2" cy="334.5" r="19" fill="#B53268" stroke="#1A0E10" stroke-width="5"/>
+  <circle cx="587.5" cy="334.5" r="19" fill="#B53268" stroke="#1A0E10" stroke-width="5"/>
+  <!-- node glosses -->
+  <ellipse cx="89.9" cy="328.5" rx="6" ry="3.5" fill="#FFD0B8" opacity="0.85"/>
+  <ellipse cx="213.2" cy="328.5" rx="6" ry="3.5" fill="#FFD0B8" opacity="0.85"/>
+  <ellipse cx="336.5" cy="328.5" rx="6" ry="3.5" fill="#F6B8C8" opacity="0.85"/>
+  <ellipse cx="458.2" cy="328.5" rx="6" ry="3.5" fill="#F6B8C8" opacity="0.85"/>
+  <ellipse cx="581.5" cy="328.5" rx="6" ry="3.5" fill="#F6B8C8" opacity="0.85"/>
+</svg>

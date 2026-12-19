@@ -128,6 +128,12 @@ Victoria, Derrota.
 
 **Sin concepto todavía**: ninguna del flujo principal. Quedan las variantes de estado (popups, modales, errores).
 
+**BallPass (v15) — nota 2026-12-18**: `Docs/art/evidence/concepts/v15/ballpass.jpg` quedó aprobado
+como referencia de producción para el Screen Kit v1.1 (waves v22 producción / v23-verify; contrato
+`Docs/art/screens/ballpass.md`). El alcance implementado es solo chrome (placa de título, tabs,
+isla/anillo/track, dock y pill): la rejilla 3x3 de recompensas del concepto es ilustrativa y no se
+hornea; la lista viva de filas de `ExampleToPass.prefab` se conserva.
+
 ---
 
 ## Regla nueva (2026-12-15): PvP en horizontal

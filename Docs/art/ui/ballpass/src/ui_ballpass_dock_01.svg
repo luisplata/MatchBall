@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 133" width="900" height="133">
+  <title>MatchBallance BallPass dock — plum rounded band with colored specks, no text</title>
+  <defs>
+    <clipPath id="dockClip">
+      <path d="M 0 26 Q 0 0 26 0 H 874 Q 900 0 900 26 V 117 Q 900 133 884 133 H 16 Q 0 133 0 117 Z"/>
+    </clipPath>
+  </defs>
+  <!-- dock band fill -->
+  <path d="M 0 26 Q 0 0 26 0 H 874 Q 900 0 900 26 V 117 Q 900 133 884 133 H 16 Q 0 133 0 117 Z" fill="#3B223F"/>
+  <!-- borders and specks inside clip -->
+  <g clip-path="url(#dockClip)">
+    <rect x="0" y="0" width="900" height="8" fill="#24141F"/>
+    <rect x="0" y="8" width="900" height="2" fill="#5C3C63" opacity="0.7"/>
+    <rect x="0" y="110" width="900" height="23" fill="#2C1830" opacity="0.8"/>
+    <!-- left specks -->
+    <ellipse cx="34" cy="27" rx="5.5" ry="2.5" fill="#0FA6AE"/>
+    <ellipse cx="132" cy="24" rx="4.5" ry="2.5" fill="#EB6C16"/>
+    <ellipse cx="178" cy="44" rx="4.5" ry="4" fill="#E81356"/>
+    <ellipse cx="128" cy="64" rx="4" ry="2.5" fill="#EB6C16"/>
+    <ellipse cx="86" cy="84" rx="4.5" ry="2.5" fill="#E5D2C6"/>
+    <ellipse cx="40" cy="88" rx="4" ry="2.5" fill="#0FA6AE"/>
+    <ellipse cx="196" cy="92" rx="5" ry="2.5" fill="#0FA6AE"/>
+    <ellipse cx="160" cy="108" rx="5" ry="2" fill="#E5D2C6"/>
+    <ellipse cx="88" cy="112" rx="4" ry="3" fill="#E81356"/>
+    <ellipse cx="60" cy="124" rx="3.5" ry="2" fill="#E81356"/>
+    <ellipse cx="250" cy="118" rx="4.5" ry="2" fill="#6B4568"/>
+    <!-- center-under-pill specks -->
+    <ellipse cx="596" cy="119" rx="6" ry="2" fill="#E5D2C6"/>
+    <ellipse cx="450" cy="120" rx="5" ry="2" fill="#6B4568"/>
+    <!-- right specks -->
+    <ellipse cx="724" cy="20" rx="4.5" ry="2.5" fill="#E5D2C6"/>
+    <ellipse cx="772" cy="34" rx="6" ry="2.5" fill="#0FA6AE"/>
+    <ellipse cx="846" cy="26" rx="5" ry="3" fill="#EB6C16"/>
+    <ellipse cx="884" cy="58" rx="4" ry="4" fill="#E81356"/>
+    <ellipse cx="820" cy="72" rx="5" ry="2.5" fill="#0FA6AE"/>
+    <ellipse cx="700" cy="88" rx="4.5" ry="2.5" fill="#EB6C16"/>
+    <ellipse cx="762" cy="98" rx="6" ry="2.5" fill="#E5D2C6"/>
+    <ellipse cx="868" cy="96" rx="4" ry="3.5" fill="#E81356"/>
+    <ellipse cx="880" cy="117" rx="4.5" ry="2" fill="#0FA6AE"/>
+    <ellipse cx="744" cy="118" rx="4" ry="2" fill="#EB6C16"/>
+  </g>
+</svg>

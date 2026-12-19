@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 99" width="488" height="99">
+  <title>MatchBallance BallPass tabs — orange active tab and dark inactive tab with abstract squiggles and dots, no letters</title>
+  <defs>
+    <linearGradient id="tabOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4801D"/>
+      <stop offset="0.45" stop-color="#E8700F"/>
+      <stop offset="1" stop-color="#D8610C"/>
+    </linearGradient>
+  </defs>
+  <!-- 1. active orange tab (left) -->
+  <rect x="18" y="17" width="213" height="63" rx="31.5" ry="31.5" fill="url(#tabOrange)" stroke="#4A1E05" stroke-width="2.5"/>
+  <!-- 2. orange gloss arc -->
+  <path d="M 40 27 Q 124 21 206 27" fill="none" stroke="#FFB05C" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- 3. orange squiggle (abstract, no letters) -->
+  <path d="M 74 56 C 86 38 98 74 110 56 S 134 38 146 56 S 170 74 182 56" fill="none" stroke="#FFB05C" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  <!-- 4. inactive dark tab (right) -->
+  <rect x="242" y="5" width="240" height="89" rx="24" ry="24" fill="#261528" stroke="#4D374E" stroke-width="2.5"/>
+  <!-- 5. dark tab bottom shade -->
+  <path d="M 252 90 Q 362 98 472 90" fill="none" stroke="#1A0E10" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <!-- 6. dark squiggles (abstract) -->
+  <path d="M 292 42 C 302 30 310 54 320 42 S 338 30 348 42 S 366 54 376 42" fill="none" stroke="#5A4260" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 396 58 C 404 50 410 66 418 58 S 432 50 440 58" fill="none" stroke="#5A4260" stroke-width="5" stroke-linecap="round"/>
+  <!-- 7. dark tab dots -->
+  <circle cx="306" cy="68" r="4.5" fill="#5A4260"/>
+  <circle cx="410" cy="44" r="4.5" fill="#5A4260"/>
+  <circle cx="424" cy="44" r="4.5" fill="#5A4260"/>
+  <circle cx="438" cy="44" r="4.5" fill="#5A4260"/>
+</svg>
