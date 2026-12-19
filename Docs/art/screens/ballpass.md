@@ -78,13 +78,16 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
   (`--screenshot`, `--default-background-color=00000000`, `--force-device-scale-factor=1`,
   viewport/approved_px exactos 1186x246, 976x198, 1370x864, 1800x266 y 920x318, wrapper HTML con
   `img` al tamano de viewport) e ingeridos en `Docs/art/ui/ballpass/approved/`:
-  `ui_ballpass_title_01@2x.png` sha256 `4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a`,
-  `ui_ballpass_tabs_01@2x.png` sha256 `be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a`,
-  `ui_ballpass_island_01@2x.png` sha256 `aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484`,
-  `ui_ballpass_dock_01@2x.png` sha256 `bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f`,
-  `ui_ballpass_btn_01@2x.png` sha256 `cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43`.
-  (El design nombraba Chrome 159.0.8154.108; la build instalada al rasterizar P1a fue
-  159.0.8154.112.) El downscale 2x es exacto y sin recorte (`fit cover`, aspect identico).
+  `ui_ballpass_title_01@2x.png` sha256 `042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6`,
+  `ui_ballpass_tabs_01@2x.png` sha256 `71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c`,
+  `ui_ballpass_island_01@2x.png` sha256 `e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b`,
+  `ui_ballpass_dock_01@2x.png` sha256 `e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9`,
+  `ui_ballpass_btn_01@2x.png` sha256 `d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f`.
+  (El design nombraba Chrome 159.0.8154.108; la build instalada al rasterizar fue
+  159.0.8154.112.) Nota P3: los rasters P1a habian quedado dibujados a 1x en la esquina
+  superior izquierda del lienzo @2x (el `img` del wrapper no llenaba el viewport); en P3 se
+  re-rasterizaron a 2x real con el `img` al tamano completo del viewport y se reconstruyeron
+  las 5 piezas. El downscale 2x es exacto y sin recorte (`fit cover`, aspect identico).
 - Slots placeholder: `ui_ballpass_title_01` (`slot wordmark`, recipe `placeholder-bars-v1`) lleva 1
   barra bone `#E2D0C2` 412x39 rx 19.5 en la placa, que representa el wordmark; el wordmark legal la
   reemplaza en el mismo piece id/path/px. No se inventa texto en las imagenes.
@@ -332,7 +335,7 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_title_01@2x.png",
-        "approved_sha256": "4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a",
+        "approved_sha256": "042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
@@ -392,7 +395,7 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_tabs_01@2x.png",
-        "approved_sha256": "be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a",
+        "approved_sha256": "71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
@@ -452,7 +455,7 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_island_01@2x.png",
-        "approved_sha256": "aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484",
+        "approved_sha256": "e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
@@ -512,7 +515,7 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_dock_01@2x.png",
-        "approved_sha256": "bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f",
+        "approved_sha256": "e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
@@ -577,7 +580,7 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_btn_01@2x.png",
-        "approved_sha256": "cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43",
+        "approved_sha256": "d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",

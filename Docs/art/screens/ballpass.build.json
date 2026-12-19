@@ -18,9 +18,9 @@
         460,
         159
       ],
-      "sha256": "8f6eb34514fd8ea0d433eec93feee8fb64ac7b2c7103a935099ece6223dcb803",
+      "sha256": "8d827f889abb26198ac552f52c672b0125aa437ad2f5eb85d950e0dfdb799f7e",
       "source": "svg",
-      "source_sha256": "cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43"
+      "source_sha256": "d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f"
     },
     "ui_ballpass_dock_01": {
       "guid": "2173dbe7-d1f5-4e37-20f7-8bedbad9655f",
@@ -29,9 +29,9 @@
         900,
         133
       ],
-      "sha256": "d15520d74af81f519f8d88a34b4fabfbe37a1b03f0ed17f3a4ea9159ac67f6e8",
+      "sha256": "b159da1d7d9da412c8de58e635e0873a1c069c49ec54490762639314a5ae069a",
       "source": "svg",
-      "source_sha256": "bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f"
+      "source_sha256": "e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9"
     },
     "ui_ballpass_island_01": {
       "guid": "0c224a84-c643-13bd-f638-99775bc6655d",
@@ -40,9 +40,9 @@
         685,
         432
       ],
-      "sha256": "da5653ce479e3f47d4c2eecb2a77fe0fb543ef9f062457a438a3302c30fd7238",
+      "sha256": "fee541c7627a5d13a9f34f2063cf99171c5fa579645ff9f73fb18a36941b5756",
       "source": "svg",
-      "source_sha256": "aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484"
+      "source_sha256": "e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b"
     },
     "ui_ballpass_tabs_01": {
       "guid": "8f264f0d-26d3-c028-97da-93f2496114ef",
@@ -51,9 +51,9 @@
         488,
         99
       ],
-      "sha256": "6fc4307d0b3fae6dee2bd4fd96d02e1a3e0ac48114dd587922fe38c31c42775a",
+      "sha256": "5f5e84e38b3bd9b742efe8733f8ac5eaffe8ca5786d7f93cb9026b53f1360473",
       "source": "svg",
-      "source_sha256": "be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a"
+      "source_sha256": "71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c"
     },
     "ui_ballpass_title_01": {
       "guid": "92d3c71a-5c6d-8927-088b-ed22f2690c27",
@@ -62,9 +62,9 @@
         593,
         123
       ],
-      "sha256": "2057de06595001a2a5a73b4ae4e7bdea11f877043c410a5ef23e1170080f7949",
+      "sha256": "b61f2c06953f5964785066e97176fe884bebad95f72f9e73f76de04ff5c14436",
       "source": "svg",
-      "source_sha256": "4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a"
+      "source_sha256": "042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6"
     }
   },
   "screen": "ballpass"

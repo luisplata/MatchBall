@@ -53,11 +53,11 @@ Layer). Los 4 candidatos se copian byte a byte a esta carpeta como `bg_candidate
 
 | Pieza | Fuente SVG | viewBox | Raster aprobado @2x | sha256 raster | px entrega |
 |---|---|---|---|---|---|
-| `ui_ballpass_title_01` | `Docs/art/ui/ballpass/src/ui_ballpass_title_01.svg` | `0 0 593 123` | `ui_ballpass_title_01@2x.png` 1186x246 | `4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a` | 593x123 (cover) |
-| `ui_ballpass_tabs_01` | `Docs/art/ui/ballpass/src/ui_ballpass_tabs_01.svg` | `0 0 488 99` | `ui_ballpass_tabs_01@2x.png` 976x198 | `be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a` | 488x99 (cover) |
-| `ui_ballpass_island_01` | `Docs/art/ui/ballpass/src/ui_ballpass_island_01.svg` | `0 0 685 432` | `ui_ballpass_island_01@2x.png` 1370x864 | `aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484` | 685x432 (cover) |
-| `ui_ballpass_dock_01` | `Docs/art/ui/ballpass/src/ui_ballpass_dock_01.svg` | `0 0 900 133` | `ui_ballpass_dock_01@2x.png` 1800x266 | `bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f` | 900x133 (cover) |
-| `ui_ballpass_btn_01` | `Docs/art/ui/ballpass/src/ui_ballpass_btn_01.svg` | `0 0 460 159` | `ui_ballpass_btn_01@2x.png` 920x318 | `cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43` | 460x159 (cover) |
+| `ui_ballpass_title_01` | `Docs/art/ui/ballpass/src/ui_ballpass_title_01.svg` | `0 0 593 123` | `ui_ballpass_title_01@2x.png` 1186x246 | `042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6` | 593x123 (cover) |
+| `ui_ballpass_tabs_01` | `Docs/art/ui/ballpass/src/ui_ballpass_tabs_01.svg` | `0 0 488 99` | `ui_ballpass_tabs_01@2x.png` 976x198 | `71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c` | 488x99 (cover) |
+| `ui_ballpass_island_01` | `Docs/art/ui/ballpass/src/ui_ballpass_island_01.svg` | `0 0 685 432` | `ui_ballpass_island_01@2x.png` 1370x864 | `e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b` | 685x432 (cover) |
+| `ui_ballpass_dock_01` | `Docs/art/ui/ballpass/src/ui_ballpass_dock_01.svg` | `0 0 900 133` | `ui_ballpass_dock_01@2x.png` 1800x266 | `e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9` | 900x133 (cover) |
+| `ui_ballpass_btn_01` | `Docs/art/ui/ballpass/src/ui_ballpass_btn_01.svg` | `0 0 460 159` | `ui_ballpass_btn_01@2x.png` 920x318 | `d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f` | 460x159 (cover) |
 
 (El design nombraba Chrome 159.0.8154.108; la build instalada al rasterizar P1a fue
 159.0.8154.112.) sha256 de las fuentes SVG: title
@@ -71,18 +71,21 @@ carpeta como `ballpass_<pieza>_preview_2x.png`. **0 CU** en las 5 piezas SVG. Ni
 texto: el unico slot placeholder es la barra bone del wordmark en `ui_ballpass_title_01` (slot
 `wordmark`, recipe `placeholder-bars-v1`, 1 barra `#E2D0C2` 412x39 rx 19.5). El downscale 2x es
 exacto y sin recorte (`fit cover`, aspect identico). Rasters @2x RGBA con esquinas alpha 0 y
-bbox opaco >= 22.5%.
+bbox opaco >= 22.5% (corregidos en P3: cobertura opaca real 0.9213 / 0.7283 / 0.8184 /
+0.9977 / 0.9104 y bbox casi full canvas; los rasters P1a estaban dibujados a 1x en la
+esquina superior izquierda del lienzo @2x y se re-rasterizaron a 2x con wrapper `img` al
+tamano completo del viewport).
 
 ## Piezas aprobadas — GUID, sha y review URL
 
 | id | px | GUID (contrato 8-4-4-4-12) | GUID .meta (32 hex) | sha256 aprobado | review_url |
 |---|---|---|---|---|---|
 | `ui_ballpass_backdrop_01` | 1080x1920 | `26a5a3fd-ecd3-b87f-6265-252572866da7` | `26a5a3fdecd3b87f6265252572866da7` | `82db7c517ad6eb20a06e8f58f3d3a3b2383d8011cad0531abf3541ae9bc168c3` | <https://luisplata.github.io/MatchBall/v22/bg_candidate_a_ac69ae0a.png> |
-| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | `92d3c71a5c6d8927088bed22f2690c27` | `4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a` | <https://luisplata.github.io/MatchBall/v22/ballpass_title_preview_2x.png> |
-| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | `8f264f0d26d3c02897da93f2496114ef` | `be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a` | <https://luisplata.github.io/MatchBall/v22/ballpass_tabs_preview_2x.png> |
-| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | `0c224a84c64313bdf63899775bc6655d` | `aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484` | <https://luisplata.github.io/MatchBall/v22/ballpass_island_preview_2x.png> |
-| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | `2173dbe7d1f54e3720f78bedbad9655f` | `bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f` | <https://luisplata.github.io/MatchBall/v22/ballpass_dock_preview_2x.png> |
-| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | `936ce9ad20da4c0ce59ed9a6fa1705ac` | `cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43` | <https://luisplata.github.io/MatchBall/v22/ballpass_btn_preview_2x.png> |
+| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | `92d3c71a5c6d8927088bed22f2690c27` | `042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6` | <https://luisplata.github.io/MatchBall/v22/ballpass_title_preview_2x.png> |
+| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | `8f264f0d26d3c02897da93f2496114ef` | `71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c` | <https://luisplata.github.io/MatchBall/v22/ballpass_tabs_preview_2x.png> |
+| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | `0c224a84c64313bdf63899775bc6655d` | `e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b` | <https://luisplata.github.io/MatchBall/v22/ballpass_island_preview_2x.png> |
+| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | `2173dbe7d1f54e3720f78bedbad9655f` | `e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9` | <https://luisplata.github.io/MatchBall/v22/ballpass_dock_preview_2x.png> |
+| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | `936ce9ad20da4c0ce59ed9a6fa1705ac` | `d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f` | <https://luisplata.github.io/MatchBall/v22/ballpass_btn_preview_2x.png> |
 
 GUID deterministico = `md5("darkvoid.screenkit/v1:ballpass:<piece_id>")`. Cada pieza registra en
 el contrato `approval.state = approved`, `approved_by = "maintainer (auto-delegated)"`,
@@ -98,11 +101,11 @@ del PNG aprobado `ui_ballpass_backdrop_01.png`.
 | `bg_candidate_b_a6472427.png` | 1080x1920 | Copia byte-identica del candidato Layer B | `c5836fcfbc035dbedab9f81f4bdfe4558151c6baa7be1be3e419e8c190aa072f` |
 | `bg_candidate_c_53fd80e7.png` | 1080x1920 | Copia byte-identica del candidato Layer C | `4244e5ee715b51e35f0dfffc1328637acaedd1eb6e69983b8d3f54d3ee583464` |
 | `bg_candidate_d_6c668c54.png` | 1080x1920 | Copia byte-identica del candidato Layer D | `e8713bc9329616e0f16c211693314d1cec74ed97e69ca799e3c9515ac6e6cc0b` |
-| `ballpass_title_preview_2x.png` | 1186x246 | Copia byte-identica del raster aprobado `ui_ballpass_title_01@2x.png` (placa pill oscura + 1 barra bone placeholder, sin texto) | `4929ab61887763730ced4f31d461c053a50384ed950af0f692df68c00753ff6a` |
-| `ballpass_tabs_preview_2x.png` | 976x198 | Copia byte-identica del raster aprobado `ui_ballpass_tabs_01@2x.png` (pestana naranja + oscura, squiggles/dots abstractos) | `be064e5a884c4ba1e9c8b1e558319a26b74d3c3959709fdab3f18016a1d7e77a` |
-| `ballpass_island_preview_2x.png` | 1370x864 | Copia byte-identica del raster aprobado `ui_ballpass_island_01@2x.png` (blob marmolado + anillo bone + 5 nodos) | `aeb23c46e302614b6f4efd672cb8eda654c8381a345e298bd504c1c116721484` |
-| `ballpass_dock_preview_2x.png` | 1800x266 | Copia byte-identica del raster aprobado `ui_ballpass_dock_01@2x.png` (banda plum + specks) | `bf8357443bba361bb493c9fcc9be63f9e9eb6a053dde22de8af8bd8ae2293d6f` |
-| `ballpass_btn_preview_2x.png` | 920x318 | Copia byte-identica del raster aprobado `ui_ballpass_btn_01@2x.png` (pill naranja glossy + check bone) | `cf7db8ec5f2171d455920194e406d8102a53b15cf2084983cfb0de3f0470ef43` |
+| `ballpass_title_preview_2x.png` | 1186x246 | Copia byte-identica del raster aprobado `ui_ballpass_title_01@2x.png` (placa pill oscura + 1 barra bone placeholder, sin texto) | `042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6` |
+| `ballpass_tabs_preview_2x.png` | 976x198 | Copia byte-identica del raster aprobado `ui_ballpass_tabs_01@2x.png` (pestana naranja + oscura, squiggles/dots abstractos) | `71ab27f9097b1e1d5ec64db4064e7832ec404e2c12f67096cbca61501016741c` |
+| `ballpass_island_preview_2x.png` | 1370x864 | Copia byte-identica del raster aprobado `ui_ballpass_island_01@2x.png` (blob marmolado + anillo bone + 5 nodos) | `e41b7c6421ba729bf8e270f9b18303518115018c52a33132d6717a825c0fd58b` |
+| `ballpass_dock_preview_2x.png` | 1800x266 | Copia byte-identica del raster aprobado `ui_ballpass_dock_01@2x.png` (banda plum + specks) | `e98d066ab3482e8ecf97537bfdec61135d18575e65a05710d1739c8d647906a9` |
+| `ballpass_btn_preview_2x.png` | 920x318 | Copia byte-identica del raster aprobado `ui_ballpass_btn_01@2x.png` (pill naranja glossy + check bone) | `d1dbd9d306eefdc2a7573d6216c01feef8a962a638c33c679ec37e9038155c2f` |
 
 Estado de las piezas: backdrop **aprobado** (candidato A), SVG **aprobadas**
 (`maintainer (auto-delegated)`, 2026-12-18). Este wave v22 es evidencia de aprobacion (P1b): la
@@ -117,11 +120,11 @@ Construidas en P2 (2026-12-18) con `build_screen.py --screen ballpass`: 6 PNG en
 | id | px | GUID (contrato 8-4-4-4-12) | sha256 construido |
 |---|---|---|---|
 | `ui_ballpass_backdrop_01` | 1080x1920 | `26a5a3fd-ecd3-b87f-6265-252572866da7` | `107ead202b6082034e4aa808dcd756855e95977c0d436e5fc2447577092f4676` |
-| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | `2057de06595001a2a5a73b4ae4e7bdea11f877043c410a5ef23e1170080f7949` |
-| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | `6fc4307d0b3fae6dee2bd4fd96d02e1a3e0ac48114dd587922fe38c31c42775a` |
-| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | `da5653ce479e3f47d4c2eecb2a77fe0fb543ef9f062457a438a3302c30fd7238` |
-| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | `d15520d74af81f519f8d88a34b4fabfbe37a1b03f0ed17f3a4ea9159ac67f6e8` |
-| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | `8f6eb34514fd8ea0d433eec93feee8fb64ac7b2c7103a935099ece6223dcb803` |
+| `ui_ballpass_title_01` | 593x123 | `92d3c71a-5c6d-8927-088b-ed22f2690c27` | `b61f2c06953f5964785066e97176fe884bebad95f72f9e73f76de04ff5c14436` |
+| `ui_ballpass_tabs_01` | 488x99 | `8f264f0d-26d3-c028-97da-93f2496114ef` | `5f5e84e38b3bd9b742efe8733f8ac5eaffe8ca5786d7f93cb9026b53f1360473` |
+| `ui_ballpass_island_01` | 685x432 | `0c224a84-c643-13bd-f638-99775bc6655d` | `fee541c7627a5d13a9f34f2063cf99171c5fa579645ff9f73fb18a36941b5756` |
+| `ui_ballpass_dock_01` | 900x133 | `2173dbe7-d1f5-4e37-20f7-8bedbad9655f` | `b159da1d7d9da412c8de58e635e0873a1c069c49ec54490762639314a5ae069a` |
+| `ui_ballpass_btn_01` | 460x159 | `936ce9ad-20da-4c0c-e59e-d9a6fa1705ac` | `8d827f889abb26198ac552f52c672b0125aa437ad2f5eb85d950e0dfdb799f7e` |
 
 ## Alcance y limitaciones (A1-A9)
 
