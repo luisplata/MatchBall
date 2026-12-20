@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v57: MatchIntro produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .checker { background:repeating-conic-gradient(#3a2a40 0% 25%, #2a1f2f 0% 50%) 50% / 20px 20px; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v57: MatchIntro produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Produccion aprobada de la pantalla <b>MatchIntro</b> (overlay de indicador
+  de modo e inicio de partida, <code>TimeLineToStart/Canva/Canvas</code> de
+  <code>Assets/Scenes/Game.unity</code>; change <code>matchintro</code>): concepto
+  <b>compuesto</b> 0 CU = backdrop aprobado de Partida (copia byte a byte) + 3 piezas SVG @2x
+  con Chrome headless (burst 640x640, count plate 440x300, mode plate 860x170) + TMP vivos
+  restilados (conteos 64pt, GameMode 36pt con wrap). <b>Estado: aprobado</b> por pieza &mdash;
+  maintainer (auto-delegated), 2026-12-20. <b>Presupuesto: 0 CU</b>. Contrato:
+  <code>Docs/art/screens/matchintro.md</code> (4 piezas, 4 nodos, 18 probes, 51
+  <code>preserve_docs</code>). Notas: <a href="reuse-notes.md?v=57">reuse-notes.md</a> &middot;
+  Verificacion: <a href="../v58-verify/index.html?v=57">v58-verify/index.html</a> &middot;
+  Galeria general: <a href="../index.html?v=57">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide checker"><a href="matchintro_backdrop_preview.png?v=57" target="_blank"><img src="matchintro_backdrop_preview.png?v=57" alt="Backdrop 1080x1920"></a><figcaption><b>backdrop &mdash; <code>ui_matchintro_backdrop_01</code> (entrega 1080x1920 opaco)</b>Estado: aprobado (copia byte a byte de <code>Docs/art/ui/partida/approved/ui_partida_backdrop_01.png</code>, sha256 f300c337...). Ground plum + blobs naranja/magenta/teal de borde; reinterpretacion declarada del fondo legacy BG.jpeg. GUID <code>e204b71d-95f6-0463-ccea-682e662ba753</code>. fit cover 1080x1920 no-op (0 CU).</figcaption></figure>
+    <figure class="checker"><a href="matchintro_burst_preview_2x.png?v=57" target="_blank"><img src="matchintro_burst_preview_2x.png?v=57" alt="burst 640x640 @2x"></a><figcaption><b>burst &mdash; <code>ui_matchintro_burst_01</code> (entrega 640x640 cutout)</b>Estado: aprobado (copia byte a byte). Halo radial peach/pink r300 + ticks teal izq / magenta der / bone abajo (14x34 rx7) + 4 dots del abanico inferior. Sin texto. GUID <code>34a81757-7d5f-e058-41ef-f95fe55da157</code>.</figcaption></figure>
+    <figure class="checker"><a href="matchintro_count_plate_preview_2x.png?v=57" target="_blank"><img src="matchintro_count_plate_preview_2x.png?v=57" alt="count_plate 440x300 @2x"></a><figcaption><b>count_plate &mdash; <code>ui_matchintro_count_plate_01</code> (entrega 440x300 cutout)</b>Estado: aprobado (copia byte a byte). Panel plum #3E2C44 rx64 con contorno ink w6, hairline bone w2.5, tick teal arriba y dots magenta laterales. Reemplaza al placeholder del velo. GUID <code>194f3de0-7568-83c4-96b4-256c7dc18bda</code>.</figcaption></figure>
+    <figure class="wide checker"><a href="matchintro_mode_plate_preview_2x.png?v=57" target="_blank"><img src="matchintro_mode_plate_preview_2x.png?v=57" alt="mode_plate 860x170 @2x"></a><figcaption><b>mode_plate &mdash; <code>ui_matchintro_mode_plate_01</code> (entrega 860x170 cutout)</b>Estado: aprobado (copia byte a byte). Ribbon pill plum con contorno ink w6, hairline bone, pill teal arriba-izq y pill magenta arriba-der; zona central libre para el GameMode vivo (36pt, 1-2 lineas). GUID <code>7172d998-0b2e-c657-56f9-e6092a2126de</code>.</figcaption></figure>
+  </div>
+</body>
+</html>

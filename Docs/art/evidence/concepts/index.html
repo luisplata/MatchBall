@@ -26,6 +26,30 @@
   <p class="lead">UI en SVG, sin personaje. Tocá una imagen para verla completa.<br>
   <span style="color:#6f6478">Preview temporal</span></p>
 
+  <h2>v57 — MatchIntro produccion (Screen Kit v1.4)</h2>
+  <p class="lead">Produccion aprobada de la pantalla <b>MatchIntro</b> (overlay de indicador de
+  modo e inicio de partida de <code>Assets/Scenes/Game.unity</code>, subarbol
+  <code>TimeLineToStart/Canva/Canvas</code> order 20; change <code>matchintro</code>).
+  Concepto <b>compuesto</b> 0 CU (sin corrida Layer): backdrop aprobado de Partida
+  (<code>ui_partida_backdrop_01</code>, copia byte a byte, sha256 f300c337...) + <b>3 piezas
+  SVG @2x</b> con Chrome headless (burst 640x640, count plate 440x300, mode plate 860x170) +
+  TMP vivos restilados (5 conteos "Start in 5..1" 64pt bone-light; <code>GameMode</code> 36pt
+  con wrap en RT 800x150 y preview "Game Mode: First to 100 points win"). <b>Estado:
+  aprobado</b> &mdash; maintainer (auto-delegated), 2026-12-20. Contrato:
+  <code>Docs/art/screens/matchintro.md</code> (4 piezas, 4 nodos, 18 probes, 51
+  <code>preserve_docs</code>); retira el placeholder <code>game_board_zone_veil_01.png</code>
+  (ultima fila <code>cableado</code> NEW -> <code>sin_slot</code>) y saca <code>BG.jpeg</code>
+  de <code>Game.unity</code>. Verificacion:
+  <a href="v58-verify/index.html?v=57">v58-verify/index.html</a> &middot; notas:
+  <a href="v57/reuse-notes.md?v=57">v57/reuse-notes.md</a> &middot; pagina de la wave:
+  <a href="v57/index.html?v=57">v57/index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="v57/matchintro_backdrop_preview.png?v=57" target="_blank"><img src="v57/matchintro_backdrop_preview.png?v=57" alt="matchintro backdrop 1080x1920"></a><figcaption><b>backdrop &mdash; ui_matchintro_backdrop_01 (1080x1920 opaco)</b>Copia byte a byte del backdrop aprobado de Partida (ground plum + blobs naranja/magenta/teal en los bordes); 0 CU.</figcaption></figure>
+    <figure><a href="v57/matchintro_burst_preview_2x.png?v=57" target="_blank"><img src="v57/matchintro_burst_preview_2x.png?v=57" alt="matchintro burst 640x640"></a><figcaption><b>burst &mdash; ui_matchintro_burst_01 (640x640 cutout)</b>Halo radial peach/pink r300 + ticks teal izq / magenta der / bone abajo + dots del abanico inferior. Sin texto.</figcaption></figure>
+    <figure><a href="v57/matchintro_count_plate_preview_2x.png?v=57" target="_blank"><img src="v57/matchintro_count_plate_preview_2x.png?v=57" alt="matchintro count plate 440x300"></a><figcaption><b>count_plate &mdash; ui_matchintro_count_plate_01 (440x300 cutout)</b>Panel plum rx64, contorno ink w6, hairline bone, tick teal arriba y dots magenta laterales; reemplaza al placeholder del velo.</figcaption></figure>
+    <figure><a href="v57/matchintro_mode_plate_preview_2x.png?v=57" target="_blank"><img src="v57/matchintro_mode_plate_preview_2x.png?v=57" alt="matchintro mode plate 860x170"></a><figcaption><b>mode_plate &mdash; ui_matchintro_mode_plate_01 (860x170 cutout)</b>Ribbon pill plum con pills teal/magenta arriba; zona central libre para el GameMode vivo 36pt (1-2 lineas).</figcaption></figure>
+  </div>
+
   <h2>v56-logo-match-b — Variantes de Match B (Layer, img2img)</h2>
   <p class="lead">Variantes del candidato elegido <b>Match B</b> (<code>match_candidate_b_9bd48a29.jpg</code>, <a href="v55-logo-match/index.html?v=56">v55-logo-match</a>) generadas en <b>Layer</b> con <code>init_image</code> = la propia Match B (<code>9bd48a29-d5c3-4556-abfb-8fc9e3187842</code>) + LoRA de estilo <code>matchballance-style-v1</code> <code>9c9955ea-f521-4fe1-b43e-9f11f699709d</code> peso 1.0, <code>flux</code>: <b>2 corridas</b> <code>run_model</code> de 4 variantes = <b>6.8 CU</b> reales (3.4 c/u; PNG 1024x1024; balance 245.03363 &rarr; 238.23363). <b>Base</b> (prompt original): A, B, C y D <b>sin caras</b> (C suma un disco naranja gloss en el broche; D mas estrellado y con confeti). <b>Alt</b> (prompt variante): A, B y C traen caritas (rompen "sin personaje"); D <b>sin caras</b> con goteo naranja/magenta. <b>Estado: candidatos</b> &mdash; falta elegir. Notas y prompts: <a href="v56-logo-match-b/reuse-notes.md?v=56">v56-logo-match-b/reuse-notes.md</a> &middot; pagina de la wave: <a href="v56-logo-match-b/index.html?v=56">v56-logo-match-b/index.html</a>.</p>
   <div class="grid">
