@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v47: candidatos de logo (emblema + wordmark)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:30px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.03em; padding:1px 7px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+  .ok { background:#0d5e63; color:#d8ffff; }
+  .bad { background:#6b1024; color:#ffd7de; }
+  .warn { background:#5a3a00; color:#ffe9bf; }
+  code { color:#e7dce9; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v47: candidatos de logo (emblema + wordmark)</h1>
+  <p class="lead">Candidatos de logo generados en <b>Layer</b> para el change <code>game-logo</code> (exploracion <code>sdd/explore/game-logo-store-screens</code>):
+  workspace <code>f961d473-cc56-4193-aad7-e2a65c0d24f4</code>, reference set de estilo <code>9c9955ea-f521-4fe1-b43e-9f11f699709d</code>
+  (<code>matchballance-style-v1</code>, LoRA sobre <code>flux</code>, peso 1.0). <b>2 corridas <code>run_model</code></b> de 4 variantes
+  = <b>6.8 CU</b> reales (3.4 + 3.4; balance 285.83363 &rarr; 279.03363): <b>Lote 1</b> emblema / icono de app 1024x1024 sin texto;
+  <b>Lote 2</b> wordmark "MATCHBALLANCE" (flux devolvio 1024x1024 aunque se pidio 3:2). <b>Estado: candidatos</b> &mdash; falta elegir
+  uno (o pedir otra ronda). El icono actual de compliance (<code>store-icon-512.png</code>) va primero solo como referencia.
+  Galeria general: <a href="../index.html?v=47">index.html</a> &middot; notas: <a href="reuse-notes.md?v=47">reuse-notes.md</a>.</p>
+
+  <div class="grid">
+    <figure><a href="current_app_icon_512.png?v=47" target="_blank"><img src="current_app_icon_512.png?v=47" alt="Icono actual de compliance 512x512"></a><figcaption><b>Hoy (referencia, no candidato)</b><code>Docs/release/assets/store-icon-512.png</code>, 512x512 RGBA: cuadrado verde #22B14C con dos circulos rojos/azules. Es el icono de cumplimiento de la retirada de Play (nov-2026), no una marca.</figcaption></figure>
+  </div>
+
+  <h2>Lote 1 &mdash; Emblema / icono de app (1024x1024, sin texto)</h2>
+  <p class="lead">Prompt: icono de app para puzzle <i>MatchBallance</i>, emblema centrado sobre fondo ink-plum, dos bolas glossy (magenta #EC0E4D y teal #09A9B0) con contorno tinta y brillo bone, balanceandose sobre un balancin bone inclinado con anillo de splash naranja (#F17B10) detras; margen generoso para safe zone adaptativa; sin texto/letras/numeros/cara/personaje/escenario/marco. Inferencia <code>ef18802d-cd5d-484e-896e-2e303ab8d344</code>.</p>
+  <div class="grid">
+    <figure><a href="emblem_candidate_a_378d60da.jpg?v=47" target="_blank"><img src="emblem_candidate_a_378d60da.jpg?v=47" alt="Emblema candidato A"></a><figcaption><b>Emblema A &mdash; 378d60da</b>Dos bolas (magenta con manchas naranja; teal con carita) sobre balancin oscuro con charco naranja/magenta; fondo magenta, marco oscuro fino. La bola teal trae carita y hay una marca circular minima abajo a la derecha (se podria recortar).</figcaption></figure>
+    <figure><a href="emblem_candidate_b_5d20b47f.jpg?v=47" target="_blank"><img src="emblem_candidate_b_5d20b47f.jpg?v=47" alt="Emblema candidato B"></a><figcaption><b>Emblema B &mdash; 5d20b47f</b>Formato icono redondeado (esquinas blancas fuera del radio) con dos bolas personaje con caritas sobre balancin naranja, splats y estrellas; fondo plum. Muy iconico, pero rompe la regla "sin personaje" y las esquinas no son full-bleed.</figcaption></figure>
+    <figure><a href="emblem_candidate_c_8eb8b15f.jpg?v=47" target="_blank"><img src="emblem_candidate_c_8eb8b15f.jpg?v=47" alt="Emblema candidato C"></a><figcaption><b>Emblema C &mdash; 8eb8b15f</b>Bola magenta con carita y bola teal con pelo/llamas y carita sobre balancin naranja, charco magenta; fondo plum. Personaje marcado (dos caras).</figcaption></figure>
+    <figure><a href="emblem_candidate_d_8dbe4b98.jpg?v=47" target="_blank"><img src="emblem_candidate_d_8dbe4b98.jpg?v=47" alt="Emblema candidato D"></a><figcaption><b>Emblema D &mdash; 8dbe4b98</b>Dos bolas de vidrio (magenta con continentes violetas, teal con brillos) sobre balancin naranja con base y explosion de tinta; nubes magenta/naranja en las esquinas; fondo plum. <span class="tag ok">sin caras</span> <span class="tag warn">composicion llena el cuadro</span></figcaption></figure>
+  </div>
+
+  <h2>Lote 2 &mdash; Wordmark "MATCHBALLANCE" (1024x1024)</h2>
+  <p class="lead">Prompt: wordmark <i>"MATCHBALLANCE"</i> en una palabra, letras cartoon gruesas magenta/naranja/teal con contorno ink, brillos bone y sombra, bola glossy arriba como marca, splats y estrellas, fondo plum; sin otro texto/marco/personaje. Inferencia <code>588fc771-5332-4c82-b911-217dfa119116</code>.</p>
+  <div class="grid">
+    <figure><a href="wordmark_candidate_a_011d3195.jpg?v=47" target="_blank"><img src="wordmark_candidate_a_011d3195.jpg?v=47" alt="Wordmark candidato A"></a><figcaption><b>Wordmark A &mdash; 011d3195</b>"MATCH" naranja + "BALLANCE" teal, una palabra, legible; bola-splash magenta detras de BALL y bola superior; contorno tinta; fondo plum con halo circular. <span class="tag ok">texto correcto</span></figcaption></figure>
+    <figure><a href="wordmark_candidate_b_9684956f.jpg?v=47" target="_blank"><img src="wordmark_candidate_b_9684956f.jpg?v=47" alt="Wordmark candidato B"></a><figcaption><b>Wordmark B &mdash; 9684956f</b>Letras deformadas por los splats: no se lee "MATCHBALLANCE". <span class="tag bad">ilegible</span></figcaption></figure>
+    <figure><a href="wordmark_candidate_c_560ca638.jpg?v=47" target="_blank"><img src="wordmark_candidate_c_560ca638.jpg?v=47" alt="Wordmark candidato C"></a><figcaption><b>Wordmark C &mdash; 560ca638</b>Dice "MALLANCE" (faltan "MATCHB"): texto incorrecto. <span class="tag bad">texto incorrecto</span></figcaption></figure>
+    <figure><a href="wordmark_candidate_d_be988ebf.jpg?v=47" target="_blank"><img src="wordmark_candidate_d_be988ebf.jpg?v=47" alt="Wordmark candidato D"></a><figcaption><b>Wordmark D &mdash; be988ebf</b>Lockup en dos lineas: "MATCH" naranja grande + "Ballance" en script teal debajo, bola arriba y bola-punto; legible. <span class="tag ok">texto correcto</span> <span class="tag warn">dos palabras</span></figcaption></figure>
+  </div>
+</body>
+</html>
