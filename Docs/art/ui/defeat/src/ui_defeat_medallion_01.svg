@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 660" width="660" height="660">
+  <title>MatchBallance Defeat medallion - concentric ink rings with teal/orange/pink liquid marble disc, no text</title>
+  <defs>
+    <clipPath id="discClip"><circle cx="330" cy="330" r="262.5"/></clipPath>
+  </defs>
+  <g clip-path="url(#discClip)">
+    <rect x="0" y="0" width="660" height="660" fill="#1E9C9E"/>
+    <!-- subtle teal shading away from the swirl lock -->
+    <path d="M 590 330 C 570 400 520 470 430 520 C 470 450 500 390 560 360 Z" fill="#178A8C" opacity="0.55"/>
+    <path d="M 380 70 C 430 80 470 100 500 140 C 450 110 410 100 370 98 Z" fill="#28A9AB" opacity="0.5"/>
+    <!-- marble liquid blobs -->
+    <path d="M 188 112 C 198.33 108 218.67 98.67 232 100 C 245.33 101.33 259.33 110 268 120 C 276.67 130 283.33 146.67 284 160 C 284.67 173.33 278 189.67 272 200 C 266 210.33 258 217 248 222 C 238 227 224 230.33 212 230 C 200 229.67 186.33 226.67 176 220 C 165.67 213.33 153 201.67 150 190 C 147 178.33 154.67 161 158 150 C 161.33 139 165 130.33 170 124 C 175 117.67 177.67 116 188 112 Z" fill="#EE761F" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 320 442 C 331.67 436.67 345.83 432.67 360 432 C 374.17 431.33 390.83 433.67 405 438 C 419.17 442.33 435.5 449 445 458 C 454.5 467 460.83 481.33 462 492 C 463.17 502.67 458.33 514 452 522 C 445.67 530 435.67 536.33 424 540 C 412.33 543.67 396 544 382 544 C 368 544 353.33 543 340 540 C 326.67 537 311.33 533.33 302 526 C 292.67 518.67 286 506.33 284 496 C 282 485.67 284 473 290 464 C 296 455 308.33 447.33 320 442 Z" fill="#EE761F" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 420 238 C 431 230.67 449.5 226.67 462 228 C 474.5 229.33 486 236.67 495 246 C 504 255.33 511.17 270 516 284 C 520.83 298 525 315 524 330 C 523 345 517.67 361.67 510 374 C 502.33 386.33 490 397.67 478 404 C 466 410.33 450.33 413 438 412 C 425.67 411 412.67 406 404 398 C 395.33 390 389.33 377 386 364 C 382.67 351 382.33 335.33 384 320 C 385.67 304.67 390 285.67 396 272 C 402 258.33 409 245.33 420 238 Z" fill="#D7174F" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 148 384 C 159 377 176 369.33 190 368 C 204 366.67 220 370.67 232 376 C 244 381.33 255.33 389.67 262 400 C 268.67 410.33 272.67 425 272 438 C 271.33 451 265.33 466.67 258 478 C 250.67 489.33 239.67 499.33 228 506 C 216.33 512.67 201.33 517 188 518 C 174.67 519 159.67 517 148 512 C 136.33 507 124 498.67 118 488 C 112 477.33 111 461 112 448 C 113 435 118 420.67 124 410 C 130 399.33 137 391 148 384 Z" fill="#D7174F" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 338 128 C 343.67 123.33 354.33 119 362 120 C 369.67 121 379.33 127.67 384 134 C 388.67 140.33 391 150.33 390 158 C 389 165.67 384.33 175.33 378 180 C 371.67 184.67 359.67 187.33 352 186 C 344.33 184.67 336 178.33 332 172 C 328 165.67 327 155.33 328 148 C 329 140.67 332.33 132.67 338 128 Z" fill="#EE761F" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 128 286 C 133.67 281.67 145.67 275.67 154 276 C 162.33 276.33 172.67 282.33 178 288 C 183.33 293.67 186.67 302.33 186 310 C 185.33 317.67 180 328.67 174 334 C 168 339.33 158 343 150 342 C 142 341 131 334.67 126 328 C 121 321.33 119.67 309 120 302 C 120.33 295 122.33 290.33 128 286 Z" fill="#EC1853" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 540 190 C 546.67 184.33 559 185 566 188 C 573 191 580 200 582 208 C 584 216 582 228.67 578 236 C 574 243.33 565 250.67 558 252 C 551 253.33 541.33 249 536 244 C 530.67 239 525.33 231 526 222 C 526.67 213 533.33 195.67 540 190 Z" fill="#EC1853" stroke="#1D1012" stroke-width="7" stroke-linejoin="round"/>
+    <!-- gloss accents on the pink blobs -->
+    <ellipse cx="452" cy="262" rx="22" ry="7" fill="#FF9DB0" opacity="0.55" transform="rotate(-24 452 262)"/>
+    <ellipse cx="182" cy="398" rx="20" ry="6" fill="#FF9DB0" opacity="0.5" transform="rotate(14 182 398)"/>
+    <ellipse cx="226" cy="128" rx="18" ry="6" fill="#FFB27A" opacity="0.5" transform="rotate(-18 226 128)"/>
+    <!-- ink cracks -->
+    <path d="M 128 248 C 172 292 214 318 262 330 C 322 342 376 328 424 296 C 456 274 484 244 514 216" fill="none" stroke="#1D1012" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 250 470 C 292 484 330 502 352 532" fill="none" stroke="#1D1012" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 470 400 C 492 440 470 480 438 506" fill="none" stroke="#1D1012" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 316 300 C 306 264 318 214 352 176 C 380 148 410 132 440 126" fill="none" stroke="#1D1012" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 140 190 C 170 150 206 130 250 128 C 282 126 308 136 330 150" fill="none" stroke="#1D1012" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 430 350 C 470 366 510 350 540 316" fill="none" stroke="#1D1012" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 205 330 C 226 352 228 388 214 420" fill="none" stroke="#1D1012" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="360" cy="240" r="13" fill="#1D1012"/>
+    <circle cx="212" cy="306" r="9" fill="#1D1012"/>
+    <circle cx="480" cy="460" r="9" fill="#1D1012"/>
+    <circle cx="420" cy="140" r="8" fill="#1D1012"/>
+    <circle cx="286" cy="410" r="7" fill="#1D1012"/>
+  </g>
+  <!-- ink rings: rim of disc, thin, middle, exterior -->
+  <circle cx="330" cy="330" r="268" fill="none" stroke="#1D0E13" stroke-width="11"/>
+  <circle cx="330" cy="330" r="291" fill="none" stroke="#1D0E13" stroke-width="8"/>
+  <circle cx="330" cy="330" r="304" fill="none" stroke="#1D0E13" stroke-width="10"/>
+  <circle cx="330" cy="330" r="325" fill="none" stroke="#1D0E13" stroke-width="10"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 205" width="522" height="205">
+  <title>MatchBallance Defeat primary pill - glossy hot-magenta pill with ink border and shadow, no text</title>
+  <defs>
+    <linearGradient id="primaryGrad" gradientUnits="userSpaceOnUse" x1="0" y1="22.4" x2="0" y2="158.5"><stop offset="0" stop-color="#FF739B"/><stop offset="0.25" stop-color="#F0356B"/><stop offset="0.55" stop-color="#EA1450"/><stop offset="1" stop-color="#B7164C"/></linearGradient>
+    <clipPath id="primaryClip"><rect x="19.2" y="22.4" width="482" height="136.1" rx="58"/></clipPath>
+  </defs>
+  <!-- soft shadow -->
+  <rect x="14" y="40" width="494" height="158" rx="66" fill="#1E0E12" opacity="0.45"/>
+  <!-- ink contour + gradient body -->
+  <rect x="11" y="13" width="500" height="154" rx="66" fill="#1E0E12"/>
+  <rect x="19.2" y="22.4" width="482" height="136.1" rx="58" fill="url(#primaryGrad)"/>
+  <g clip-path="url(#primaryClip)">
+    <!-- top gloss band and bubbles (clear of the body lock) -->
+    <path d="M 22 60 C 44 34 120 28 230 28 C 350 28 430 32 470 44 C 440 42 330 40 220 40 C 130 40 66 44 40 54 Z" fill="#FF739B" opacity="0.55"/>
+    <ellipse cx="82" cy="40" rx="24" ry="7" fill="#FFB6CA" opacity="0.6" transform="rotate(-6 82 40)"/>
+    <ellipse cx="116" cy="36" rx="13" ry="5" fill="#FFB6CA" opacity="0.5" transform="rotate(-6 116 36)"/>
+    <path d="M 30 128 C 90 148 250 152 420 144 C 470 140 492 132 500 124 L 502 160 L 20 160 Z" fill="#B7164C" opacity="0.5"/>
+  </g>
+  <path d="M 44 68 C 72 36 128 26 196 25" fill="none" stroke="#FFC2D2" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+</svg>
