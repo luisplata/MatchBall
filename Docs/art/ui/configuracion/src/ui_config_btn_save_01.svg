@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 126" width="367" height="126">
+  <title>MatchBallance Config save pill - glossy orange pill with ink contour and shadow, no text</title>
+  <defs>
+    <linearGradient id="saveGrad" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="98">
+      <stop offset="0" stop-color="#FF9A4D"/>
+      <stop offset="0.28" stop-color="#F78A35"/>
+      <stop offset="0.72" stop-color="#EF7313"/>
+      <stop offset="1" stop-color="#DE6208"/>
+    </linearGradient>
+    <clipPath id="saveClip">
+      <rect x="17" y="16" width="333" height="82" rx="41"/>
+    </clipPath>
+  </defs>
+  <rect x="14" y="30" width="342" height="92" rx="55" fill="#1E0E19" opacity="0.35"/>
+  <rect x="3" y="2" width="361" height="110" rx="55" fill="#1E0E19"/>
+  <rect x="17" y="16" width="333" height="82" rx="41" fill="url(#saveGrad)"/>
+  <g clip-path="url(#saveClip)">
+    <path d="M 20 44 C 60 26 180 24 320 30 C 280 30 120 32 40 42 Z" fill="#FFB37A" opacity="0.85"/>
+    <ellipse cx="122" cy="34" rx="22" ry="6" fill="#FFD8B8" opacity="0.85" transform="rotate(-5 122 34)"/>
+    <ellipse cx="160" cy="31" rx="11" ry="4" fill="#FFD8B8" opacity="0.7" transform="rotate(-5 160 31)"/>
+    <path d="M 24 92 C 90 104 260 104 340 92 L 346 102 L 18 102 Z" fill="#C95805" opacity="0.5"/>
+  </g>
+  <rect x="17" y="16" width="333" height="82" rx="41" fill="none" stroke="#160A13" stroke-width="3" opacity="0.35"/>
+</svg>

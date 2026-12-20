@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 108" width="178" height="108">
+  <title>MatchBallance Config back blob - bone playdough blob with ink contour, no text</title>
+  <defs>
+    <linearGradient id="backGrad" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="96">
+      <stop offset="0" stop-color="#EFE3DC"/>
+      <stop offset="0.45" stop-color="#DAC9C1"/>
+      <stop offset="1" stop-color="#C9B6AE"/>
+    </linearGradient>
+  </defs>
+  <path d="M 34.0 12.0 C 47.3 7.7 73.7 5.3 92.0 6.0 C 110.3 6.7 131.3 9.7 144.0 16.0 C 156.7 22.3 164.7 33.3 168.0 44.0 C 171.3 54.7 170.0 71.0 164.0 80.0 C 158.0 89.0 147.0 94.3 132.0 98.0 C 117.0 101.7 90.7 103.0 74.0 102.0 C 57.3 101.0 42.7 98.0 32.0 92.0 C 21.3 86.0 13.3 76.0 10.0 66.0 C 6.7 56.0 8.0 41.0 12.0 32.0 C 16.0 23.0 20.7 16.3 34.0 12.0 Z" fill="#1E0E19"/>
+  <path d="M 38.0 23.0 C 49.2 19.7 75.3 17.5 92.0 18.0 C 108.7 18.5 127.2 21.0 138.0 26.0 C 148.8 31.0 154.5 39.7 157.0 48.0 C 159.5 56.3 158.2 69.2 153.0 76.0 C 147.8 82.8 138.8 86.3 126.0 89.0 C 113.2 91.7 90.0 92.8 76.0 92.0 C 62.0 91.2 50.8 88.7 42.0 84.0 C 33.2 79.3 25.8 71.7 23.0 64.0 C 20.2 56.3 22.5 44.8 25.0 38.0 C 27.5 31.2 26.8 26.3 38.0 23.0 Z" fill="url(#backGrad)"/>
+  <ellipse cx="56" cy="32" rx="20" ry="6" fill="#F8F0EA" opacity="0.85" transform="rotate(-8 56 32)"/>
+  <path d="M 40 82 C 70 90 112 90 144 80 C 122 92 66 94 40 86 Z" fill="#B9A399" opacity="0.55"/>
+</svg>

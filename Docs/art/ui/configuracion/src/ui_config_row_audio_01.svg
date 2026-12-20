@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 86" width="590" height="86">
+  <title>MatchBallance Config audio row - bone label pill with teal wavy rail, dark track and teal knob, no text</title>
+  <defs>
+    <linearGradient id="pillGrad" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="62">
+      <stop offset="0" stop-color="#E8DCD5"/>
+      <stop offset="0.4" stop-color="#D8C9C1"/>
+      <stop offset="1" stop-color="#C4B3AB"/>
+    </linearGradient>
+    <linearGradient id="railGrad" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="66">
+      <stop offset="0" stop-color="#12B4BC"/>
+      <stop offset="0.55" stop-color="#0FAEB6"/>
+      <stop offset="1" stop-color="#0A9AA6"/>
+    </linearGradient>
+    <radialGradient id="knobGrad" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#8AD8DA"/>
+      <stop offset="0.5" stop-color="#0AB1B9"/>
+      <stop offset="1" stop-color="#0A9AA6"/>
+    </radialGradient>
+  </defs>
+  <!-- label pill -->
+  <rect x="5" y="24" width="144" height="38" rx="19" fill="url(#pillGrad)"/>
+  <rect x="16" y="28" width="110" height="5" rx="2.5" fill="#E8DCD5" opacity="0.8"/>
+  <!-- dark track -->
+  <rect x="430" y="29" width="153" height="28" rx="14" fill="#241B30"/>
+  <!-- rail -->
+  <path d="M 190.0 43.0 C 210.2 43.0 225.8 38.0 246.0 38.0 C 266.2 38.0 281.8 48.0 302.0 48.0 C 322.2 48.0 337.8 38.0 358.0 38.0 C 378.2 38.0 393.8 48.0 414.0 48.0 C 434.2 48.0 449.8 38.0 470.0 38.0" fill="none" stroke="#1E0E19" stroke-width="49" stroke-linecap="round"/>
+  <path d="M 190.0 43.0 C 210.2 43.0 225.8 38.0 246.0 38.0 C 266.2 38.0 281.8 48.0 302.0 48.0 C 322.2 48.0 337.8 38.0 358.0 38.0 C 378.2 38.0 393.8 48.0 414.0 48.0 C 434.2 48.0 449.8 38.0 470.0 38.0" fill="none" stroke="url(#railGrad)" stroke-width="38" stroke-linecap="round"/>
+  <path d="M 196.0 33.0 C 216.2 33.0 231.8 28.0 252.0 28.0" fill="none" stroke="#5CC9CC" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 316.0 33.0 C 336.5 33.0 352.5 28.0 373.0 28.0 C 393.5 28.0 409.5 38.0 430.0 38.0" fill="none" stroke="#5CC9CC" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <!-- knob -->
+  <circle cx="459" cy="43" r="30" fill="#1E0E19"/>
+  <circle cx="459" cy="43" r="24" fill="url(#knobGrad)"/>
+  <ellipse cx="450" cy="34" rx="8" ry="4" fill="#6CC7C8" opacity="0.85" transform="rotate(-24 450 34)"/>
+</svg>

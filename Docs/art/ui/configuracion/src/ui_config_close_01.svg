@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 144" width="138" height="144">
+  <title>MatchBallance Config close badge - organic ink badge with magenta rim and bone X, no text</title>
+  <defs>
+    <linearGradient id="closeBg" gradientUnits="userSpaceOnUse" x1="20" y1="16" x2="118" y2="132">
+      <stop offset="0" stop-color="#481629"/>
+      <stop offset="0.55" stop-color="#3A1226"/>
+      <stop offset="1" stop-color="#2B0D1C"/>
+    </linearGradient>
+  </defs>
+  <path d="M 70.0 8.0 C 80.0 7.7 91.3 8.3 100.0 12.0 C 108.7 15.7 117.0 21.3 122.0 30.0 C 127.0 38.7 129.7 51.7 130.0 64.0 C 130.3 76.3 129.0 93.3 124.0 104.0 C 119.0 114.7 109.3 122.7 100.0 128.0 C 90.7 133.3 78.7 136.0 68.0 136.0 C 57.3 136.0 45.0 133.0 36.0 128.0 C 27.0 123.0 18.7 115.7 14.0 106.0 C 9.3 96.3 7.7 82.0 8.0 70.0 C 8.3 58.0 10.7 43.3 16.0 34.0 C 21.3 24.7 31.0 18.3 40.0 14.0 C 49.0 9.7 60.0 8.3 70.0 8.0 Z" fill="#1E0E19" stroke="#1E0E19" stroke-width="8"/>
+  <path d="M 70.0 20.0 C 78.3 19.7 89.0 20.7 96.0 24.0 C 103.0 27.3 108.7 33.0 112.0 40.0 C 115.3 47.0 116.0 56.7 116.0 66.0 C 116.0 75.3 115.7 87.7 112.0 96.0 C 108.3 104.3 101.3 111.7 94.0 116.0 C 86.7 120.3 76.7 122.3 68.0 122.0 C 59.3 121.7 49.0 118.3 42.0 114.0 C 35.0 109.7 29.0 103.7 26.0 96.0 C 23.0 88.3 23.3 77.0 24.0 68.0 C 24.7 59.0 26.3 49.0 30.0 42.0 C 33.7 35.0 39.3 29.7 46.0 26.0 C 52.7 22.3 61.7 20.3 70.0 20.0 Z" fill="url(#closeBg)" stroke="#D81A52" stroke-width="8"/>
+  <path d="M 34 37 L 104 107 M 104 37 L 34 107" fill="none" stroke="#1E0E19" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 34 37 L 104 107 M 104 37 L 34 107" fill="none" stroke="#DBCBC4" stroke-width="18" stroke-linecap="round"/>
+</svg>

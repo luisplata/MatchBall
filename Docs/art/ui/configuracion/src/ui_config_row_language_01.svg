@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 86" width="590" height="86">
+  <title>MatchBallance Config language row - bone label pill with orange wavy rail and orange knob, no text</title>
+  <defs>
+    <linearGradient id="pillGrad2" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="62">
+      <stop offset="0" stop-color="#E8DCD5"/>
+      <stop offset="0.4" stop-color="#D8C9C1"/>
+      <stop offset="1" stop-color="#C4B3AB"/>
+    </linearGradient>
+    <linearGradient id="railGrad2" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="66">
+      <stop offset="0" stop-color="#F08A3E"/>
+      <stop offset="0.55" stop-color="#EC7A1E"/>
+      <stop offset="1" stop-color="#DE6A0E"/>
+    </linearGradient>
+    <radialGradient id="knobGrad2" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#F9A45C"/>
+      <stop offset="0.55" stop-color="#EA7116"/>
+      <stop offset="1" stop-color="#D9610C"/>
+    </radialGradient>
+  </defs>
+  <rect x="5" y="24" width="144" height="38" rx="19" fill="url(#pillGrad2)"/>
+  <rect x="16" y="28" width="110" height="5" rx="2.5" fill="#E8DCD5" opacity="0.8"/>
+  <path d="M 190.0 43.0 C 216.6 43.0 237.4 38.0 264.0 38.0 C 290.6 38.0 311.4 48.0 338.0 48.0 C 364.6 48.0 385.4 38.0 412.0 38.0 C 438.6 38.0 459.4 48.0 486.0 48.0 C 512.6 48.0 533.4 38.0 560.0 38.0" fill="none" stroke="#1E0E19" stroke-width="49" stroke-linecap="round"/>
+  <path d="M 190.0 43.0 C 216.6 43.0 237.4 38.0 264.0 38.0 C 290.6 38.0 311.4 48.0 338.0 48.0 C 364.6 48.0 385.4 38.0 412.0 38.0 C 438.6 38.0 459.4 48.0 486.0 48.0 C 512.6 48.0 533.4 38.0 560.0 38.0" fill="none" stroke="url(#railGrad2)" stroke-width="38" stroke-linecap="round"/>
+  <path d="M 196.0 33.0 C 215.4 33.0 230.6 28.0 250.0 28.0" fill="none" stroke="#F8A263" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 330.0 33.0 C 348.0 33.0 362.0 28.0 380.0 28.0 C 398.0 28.0 412.0 38.0 430.0 38.0" fill="none" stroke="#F8A263" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="326" cy="43" r="30" fill="#1E0E19"/>
+  <circle cx="326" cy="43" r="24" fill="url(#knobGrad2)"/>
+  <ellipse cx="317" cy="34" rx="8" ry="4" fill="#F9B377" opacity="0.85" transform="rotate(-24 317 34)"/>
+</svg>

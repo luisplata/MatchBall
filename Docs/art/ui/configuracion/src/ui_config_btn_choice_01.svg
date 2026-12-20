@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 84" width="520" height="84">
+  <title>MatchBallance Config language choice pill - bone pill with ink contour and gloss, no text</title>
+  <defs>
+    <linearGradient id="choiceGrad" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="72">
+      <stop offset="0" stop-color="#EFE5DE"/>
+      <stop offset="0.5" stop-color="#DCCBC3"/>
+      <stop offset="1" stop-color="#CDBAB2"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="516" height="80" rx="40" fill="#1E0E19"/>
+  <rect x="12" y="12" width="496" height="60" rx="30" fill="url(#choiceGrad)"/>
+  <path d="M 30 27 C 120 16 400 16 490 27 C 420 24 110 24 40 31 Z" fill="#FAF4F0" opacity="0.85"/>
+  <path d="M 34 68 C 130 76 390 76 486 68 C 400 74 120 74 42 70 Z" fill="#BFABA3" opacity="0.75"/>
+  <rect x="12" y="12" width="496" height="60" rx="30" fill="none" stroke="#160A13" stroke-width="3" opacity="0.3"/>
+</svg>
