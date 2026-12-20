@@ -349,11 +349,13 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   placa+logo, halo, rail/fill y ready pill). Sin `place`.
 - Probes: **16 probes (27 entradas = 11 "both" x 2 estados + 5 solo profile)**; rects en
   espacio de canvas (centro 0,0 = centro del canvas 900x1900, `s=1`), `left = 450 + x - w/2`,
-  `top = H/2 - y - h/2`. Rangos nominales y min_fraction en el bloque json (11 both: backdrop
-  ground L/R abajo, blob lateral naranja, placa cuerpo, placa acentos magenta/teal, halo arco
-  teal columna central .40, rail track, fill teal, ready pill cuerpo y barra bone; 5 profile:
-  card rims naranja/teal .65, avatar rings naranja/teal .8, VS borde naranja .55). Rect/rangos
-  se afinan contra las baselines reales en P3 sin tocar la escena.
+  `top = H/2 - y - h/2`. Rect y rangos finales en el bloque json, afinados contra las
+  baselines reales en P3 sin tocar escena ni piezas (11 both: backdrop ground L/R en la banda
+  libre entre halo y rail `[-+220,-520]`, blob lateral naranja, placa cuerpo, placa acentos
+  magenta/teal en el interior del rect fuera del mini-gloss, halo arco teal columna central
+  .40, rail track, fill teal, ready pill cuerpo fuera de la barra y barra bone fuera del
+  highlight; 5 profile: card rims naranja/teal, avatar rings naranja/teal sobre el aro visible
+  r 96..108, VS borde naranja .55). Detalle medido en `Docs/art/verify/lobby/README.md`.
 
 ## Supersede y ledger
 
@@ -2049,10 +2051,10 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
       {
         "state": "lobby_profile",
         "rect": [
-          -300,
-          -740,
-          24,
-          12
+          -220,
+          -520,
+          20,
+          10
         ],
         "rgb": [
           [
@@ -2069,15 +2071,15 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
           ]
         ],
         "min_fraction": 0.8,
-        "why": "backdrop ground L | backdrop ground plum abajo-izq (visible 900x1600, candidate B)"
+        "why": "backdrop ground L | backdrop ground plum en la banda libre entre halo y rail, izq (visible 900x1600, candidate B)"
       },
       {
         "state": "lobby_profile",
         "rect": [
-          300,
-          -740,
-          24,
-          12
+          220,
+          -520,
+          20,
+          10
         ],
         "rgb": [
           [
@@ -2094,7 +2096,7 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
           ]
         ],
         "min_fraction": 0.8,
-        "why": "backdrop ground R | backdrop ground plum abajo-der (visible 900x1600, candidate B)"
+        "why": "backdrop ground R | backdrop ground plum en la banda libre entre halo y rail, der (visible 900x1600, candidate B)"
       },
       {
         "state": "lobby_profile",
@@ -2132,552 +2134,552 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "rgb": [
           [
             36,
-            66
+            70
           ],
           [
             20,
-            46
-          ],
-          [
-            32,
-            62
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum)"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          -403,
-          647,
-          8,
-          6
-        ],
-        "rgb": [
-          [
-            190,
-            255
-          ],
-          [
-            5,
-            45
-          ],
-          [
-            60,
-            115
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          403,
-          647,
-          8,
-          6
-        ],
-        "rgb": [
-          [
-            0,
-            40
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            145,
-            200
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          0,
-          590,
-          20,
-          8
-        ],
-        "rgb": [
-          [
-            0,
-            60
-          ],
-          [
-            105,
-            185
-          ],
-          [
-            120,
-            195
-          ]
-        ],
-        "min_fraction": 0.4,
-        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (visible en ambos estados)"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          200,
-          -580,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            22,
-            48
-          ],
-          [
-            8,
-            28
-          ],
-          [
-            18,
-            42
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "rail track oscuro | rail countdown cuerpo oscuro"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          -150,
-          -580,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            20,
-            150
-          ],
-          [
-            160,
-            215
-          ],
-          [
-            165,
-            215
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "fill teal (valor 0.65 authored) | fill teal countdown (sliced, valor 0.65 authored)"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          -120,
-          -690,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            215,
-            255
-          ],
-          [
-            95,
-            150
-          ],
-          [
-            0,
-            45
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "ready pill cuerpo naranja | ready pill cuerpo naranja"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          0,
-          -690,
-          40,
-          10
-        ],
-        "rgb": [
-          [
-            230,
-            255
-          ],
-          [
-            210,
-            245
-          ],
-          [
-            190,
-            230
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "ready pill barra bone | ready pill barra placeholder bone"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -300,
-          -740,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            24,
-            64
-          ],
-          [
-            0,
-            28
-          ],
-          [
-            24,
-            56
-          ]
-        ],
-        "min_fraction": 0.8,
-        "why": "backdrop ground L | backdrop ground plum abajo-izq (visible 900x1600, candidate B)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          300,
-          -740,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            24,
-            64
-          ],
-          [
-            0,
-            28
-          ],
-          [
-            24,
-            56
-          ]
-        ],
-        "min_fraction": 0.8,
-        "why": "backdrop ground R | backdrop ground plum abajo-der (visible 900x1600, candidate B)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -430,
-          520,
-          16,
-          20
-        ],
-        "rgb": [
-          [
-            200,
-            255
-          ],
-          [
-            55,
-            130
-          ],
-          [
-            0,
-            45
-          ]
-        ],
-        "min_fraction": 0.8,
-        "why": "backdrop blob lateral | backdrop blob naranja lateral izq (candidate B medido 225,82,6)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -60,
-          758,
-          20,
-          8
-        ],
-        "rgb": [
-          [
-            36,
-            66
-          ],
-          [
-            20,
-            46
-          ],
-          [
-            32,
-            62
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -403,
-          647,
-          8,
-          6
-        ],
-        "rgb": [
-          [
-            190,
-            255
-          ],
-          [
-            5,
-            45
-          ],
-          [
-            60,
-            115
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          403,
-          647,
-          8,
-          6
-        ],
-        "rgb": [
-          [
-            0,
-            40
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            145,
-            200
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          0,
-          590,
-          20,
-          8
-        ],
-        "rgb": [
-          [
-            0,
-            60
-          ],
-          [
-            105,
-            185
-          ],
-          [
-            120,
-            195
-          ]
-        ],
-        "min_fraction": 0.4,
-        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (visible en ambos estados)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          200,
-          -580,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            22,
-            48
-          ],
-          [
-            8,
-            28
-          ],
-          [
-            18,
-            42
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "rail track oscuro | rail countdown cuerpo oscuro"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -150,
-          -580,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            20,
-            150
-          ],
-          [
-            160,
-            215
-          ],
-          [
-            165,
-            215
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "fill teal (valor 0.65 authored) | fill teal countdown (sliced, valor 0.65 authored)"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          -120,
-          -690,
-          24,
-          12
-        ],
-        "rgb": [
-          [
-            215,
-            255
-          ],
-          [
-            95,
-            150
-          ],
-          [
-            0,
-            45
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "ready pill cuerpo naranja | ready pill cuerpo naranja"
-      },
-      {
-        "state": "lobby_countdown",
-        "rect": [
-          0,
-          -690,
-          40,
-          10
-        ],
-        "rgb": [
-          [
-            230,
-            255
-          ],
-          [
-            210,
-            245
-          ],
-          [
-            190,
-            230
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "ready pill barra bone | ready pill barra placeholder bone"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          -356,
-          400,
-          8,
-          16
-        ],
-        "rgb": [
-          [
-            200,
-            255
-          ],
-          [
-            90,
-            150
-          ],
-          [
-            0,
-            45
-          ]
-        ],
-        "min_fraction": 0.65,
-        "why": "card rim izq naranja | player card izq rim naranja (card centro -194,370)"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          350,
-          400,
-          8,
-          16
-        ],
-        "rgb": [
-          [
-            0,
-            45
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            145,
-            200
-          ]
-        ],
-        "min_fraction": 0.65,
-        "why": "card rim der teal | player card der rim teal (card centro +194,370)"
-      },
-      {
-        "state": "lobby_profile",
-        "rect": [
-          -194,
-          575,
-          16,
-          8
-        ],
-        "rgb": [
-          [
-            200,
-            255
-          ],
-          [
-            90,
-            150
-          ],
-          [
-            0,
             50
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum + gloss)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          -369,
+          652,
+          14,
+          6
+        ],
+        "rgb": [
+          [
+            190,
+            255
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            60,
+            115
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (interior rect x 8..66 y 127..139, fuera de mini-gloss)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          368,
+          652,
+          12,
+          6
+        ],
+        "rgb": [
+          [
+            0,
+            40
+          ],
+          [
+            140,
+            195
+          ],
+          [
+            145,
+            200
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (interior rect x 774..830 y 127..139, fuera de mini-gloss)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          0,
+          590,
+          20,
+          8
+        ],
+        "rgb": [
+          [
+            0,
+            60
+          ],
+          [
+            105,
+            185
+          ],
+          [
+            120,
+            195
+          ]
+        ],
+        "min_fraction": 0.4,
+        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (visible en ambos estados; 0.738)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          200,
+          -580,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            22,
+            48
+          ],
+          [
+            8,
+            28
+          ],
+          [
+            18,
+            42
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "rail track oscuro | rail countdown cuerpo oscuro"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          -150,
+          -580,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            20,
+            150
+          ],
+          [
+            160,
+            215
+          ],
+          [
+            165,
+            215
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "fill teal (valor 0.65 authored) | fill teal countdown (sliced, valor 0.65 authored)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          -180,
+          -690,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            215,
+            255
+          ],
+          [
+            95,
+            150
+          ],
+          [
+            0,
+            45
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "ready pill cuerpo naranja | ready pill cuerpo naranja (fuera de la barra bone)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          0,
+          -693,
+          40,
+          8
+        ],
+        "rgb": [
+          [
+            230,
+            255
+          ],
+          [
+            210,
+            245
+          ],
+          [
+            190,
+            230
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "ready pill barra bone | ready pill barra placeholder bone (fuera del highlight)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -220,
+          -520,
+          20,
+          10
+        ],
+        "rgb": [
+          [
+            24,
+            64
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            24,
+            56
           ]
         ],
         "min_fraction": 0.8,
-        "why": "avatar ring izq naranja | avatar izq aro naranja (avatar centro -194,480)"
+        "why": "backdrop ground L | backdrop ground plum en la banda libre entre halo y rail, izq (visible 900x1600, candidate B)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          220,
+          -520,
+          20,
+          10
+        ],
+        "rgb": [
+          [
+            24,
+            64
+          ],
+          [
+            0,
+            28
+          ],
+          [
+            24,
+            56
+          ]
+        ],
+        "min_fraction": 0.8,
+        "why": "backdrop ground R | backdrop ground plum en la banda libre entre halo y rail, der (visible 900x1600, candidate B)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -430,
+          520,
+          16,
+          20
+        ],
+        "rgb": [
+          [
+            200,
+            255
+          ],
+          [
+            55,
+            130
+          ],
+          [
+            0,
+            45
+          ]
+        ],
+        "min_fraction": 0.8,
+        "why": "backdrop blob lateral | backdrop blob naranja lateral izq (candidate B medido 225,82,6)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -60,
+          758,
+          20,
+          8
+        ],
+        "rgb": [
+          [
+            36,
+            70
+          ],
+          [
+            20,
+            50
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum + gloss)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -369,
+          652,
+          14,
+          6
+        ],
+        "rgb": [
+          [
+            190,
+            255
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            60,
+            115
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (interior rect x 8..66 y 127..139, fuera de mini-gloss)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          368,
+          652,
+          12,
+          6
+        ],
+        "rgb": [
+          [
+            0,
+            40
+          ],
+          [
+            140,
+            195
+          ],
+          [
+            145,
+            200
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (interior rect x 774..830 y 127..139, fuera de mini-gloss)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          0,
+          590,
+          20,
+          8
+        ],
+        "rgb": [
+          [
+            0,
+            60
+          ],
+          [
+            105,
+            185
+          ],
+          [
+            120,
+            195
+          ]
+        ],
+        "min_fraction": 0.4,
+        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (visible en ambos estados; 0.738)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          200,
+          -580,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            22,
+            48
+          ],
+          [
+            8,
+            28
+          ],
+          [
+            18,
+            42
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "rail track oscuro | rail countdown cuerpo oscuro"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -150,
+          -580,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            20,
+            150
+          ],
+          [
+            160,
+            215
+          ],
+          [
+            165,
+            215
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "fill teal (valor 0.65 authored) | fill teal countdown (sliced, valor 0.65 authored)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          -180,
+          -690,
+          24,
+          12
+        ],
+        "rgb": [
+          [
+            215,
+            255
+          ],
+          [
+            95,
+            150
+          ],
+          [
+            0,
+            45
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "ready pill cuerpo naranja | ready pill cuerpo naranja (fuera de la barra bone)"
+      },
+      {
+        "state": "lobby_countdown",
+        "rect": [
+          0,
+          -693,
+          40,
+          8
+        ],
+        "rgb": [
+          [
+            230,
+            255
+          ],
+          [
+            210,
+            245
+          ],
+          [
+            190,
+            230
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "ready pill barra bone | ready pill barra placeholder bone (fuera del highlight)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          -355,
+          400,
+          6,
+          16
+        ],
+        "rgb": [
+          [
+            200,
+            255
+          ],
+          [
+            90,
+            150
+          ],
+          [
+            0,
+            45
+          ]
+        ],
+        "min_fraction": 0.65,
+        "why": "card rim izq naranja | player card izq rim naranja (card centro -192.5,370)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          355,
+          400,
+          6,
+          16
+        ],
+        "rgb": [
+          [
+            0,
+            45
+          ],
+          [
+            140,
+            195
+          ],
+          [
+            145,
+            200
+          ]
+        ],
+        "min_fraction": 0.65,
+        "why": "card rim der teal | player card der rim teal (card centro +195.5,370)"
+      },
+      {
+        "state": "lobby_profile",
+        "rect": [
+          -193,
+          581,
+          16,
+          6
+        ],
+        "rgb": [
+          [
+            200,
+            255
+          ],
+          [
+            90,
+            150
+          ],
+          [
+            0,
+            47
+          ]
+        ],
+        "min_fraction": 0.8,
+        "why": "avatar ring izq naranja | avatar izq aro naranjo visible r 96..108 (avatar centro -192.5,478.5)"
       },
       {
         "state": "lobby_profile",
         "rect": [
           194,
-          575,
+          581,
           16,
-          8
+          6
         ],
         "rgb": [
           [
@@ -2694,7 +2696,7 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
           ]
         ],
         "min_fraction": 0.8,
-        "why": "avatar ring der teal | avatar der aro teal (avatar centro +194,480)"
+        "why": "avatar ring der teal | avatar der aro teal visible r 96..108 (avatar centro +195.5,478.5)"
       },
       {
         "state": "lobby_profile",
