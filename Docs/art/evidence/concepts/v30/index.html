@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v30: Store produccion (Screen Kit v1.2)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v30: Store produccion (Screen Kit v1.2)</h1>
+  <p class="lead">Piezas SVG: <b>aprobadas</b> (0 CU) — maintainer (auto-delegated), 2026-12-19.
+  Concepto de referencia: <a href="../v15/store.jpg?v=30">v15/store.jpg</a> (562x1000, pagina plana
+  text-free: placa de titulo ink con drips teal/naranja y barra bone, 2 tabs —activo teal +
+  inactivo plum—, rejilla de cards 3x2 y back pill teal). Panel <code>Canvas/Store</code> de
+  <code>MainMenu.unity</code>: 3 SVG rasterizados @2x con Chrome headless (title 705x138, tabs
+  652x93, back pill 215x95) + backdrop composite reuse byte-identico de
+  <code>Docs/art/ui/bg/bg1.jpg</code> (<b>0 CU</b>, sin candidatos Layer; reinterpretacion
+  declarada: swirls mas densos que store.jpg, misma paleta de MainMenu). Sin texto horneado: los
+  labels viven en TMP de la escena y del prefab; sin cambios de C#. Notas de reuso y GUIDs:
+  <a href="reuse-notes.md?v=30">reuse-notes.md</a> · Galeria general:
+  <a href="../index.html?v=30">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="store_title_preview_2x.png?v=30" target="_blank"><img src="store_title_preview_2x.png?v=30" alt="title SVG @2x"></a><figcaption><b>title — ui_store_title_01 (entrega 705x138)</b>Estado: aprobado. SVG @2x 1410x276, origen Docs/art/ui/store/src/ui_store_title_01.svg. sha256 f4b33df7847fd805.</figcaption></figure>
+    <figure class="wide"><a href="store_tabs_preview_2x.png?v=30" target="_blank"><img src="store_tabs_preview_2x.png?v=30" alt="tabs SVG @2x"></a><figcaption><b>tabs — ui_store_tabs_01 (entrega 652x93)</b>Estado: aprobado. SVG @2x 1304x186, origen Docs/art/ui/store/src/ui_store_tabs_01.svg. sha256 6a29cf660315e46f.</figcaption></figure>
+    <figure class="wide"><a href="store_btn_back_preview_2x.png?v=30" target="_blank"><img src="store_btn_back_preview_2x.png?v=30" alt="btn_back SVG @2x"></a><figcaption><b>btn_back — ui_store_btn_back_01 (entrega 215x95)</b>Estado: aprobado. SVG @2x 430x190, origen Docs/art/ui/store/src/ui_store_btn_back_01.svg. sha256 55125b406e9a94ab.</figcaption></figure>
+  </div>
+</body>
+</html>
