@@ -16,13 +16,19 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Assets/Art/UI/Configuracion/` (`art_dir: "Configuracion"`): 14 SVG rasterizados @2x con
   Chrome headless + 1 backdrop composite **0 CU** (copia byte-identica de
   `Docs/art/ui/bg/bg1.jpg`, fondo aprobado de MainMenu). 30 nodos, 0 cambios de C# runtime.
-- Cada uno de los 4 roots es a la vez host del backdrop opaco full-stretch
-  (`ui_config_backdrop_01`, Image a color blanco `(1,1,1,1)` con `m_RaycastTarget 1`,
-  `m_Type 0`, `m_PreserveAspect 1`) y lleva un AspectRatioFitter nuevo (`EnvelopeParent`
-  `m_AspectMode 4`, `m_AspectRatio 0.5625`) que a 900x1900/1600/1950 cubre full-bleed
-  (1068.75x1900 / 900x1600 / 1096.875x1950; borde derecho a 900x1900 = -465.75, por debajo de -450: sigue
-  offscreen con x=-1000). La modalidad (bloqueo de raycast) se conserva via backdrop opaco; el
-  velo dim anterior desaparece.
+- Backdrop: cada root tiene un GO hijo `Backdrop` nuevo como PRIMER hijo (GO `2084000071`
+  Configuration, `2084000081` Audio, `2084000091` Language, `2084000101` Name; RT stretch
+  `0..1` en `(0,0)` con sizeDelta `0`; Image a color blanco `(1,1,1,1)` con
+  `m_RaycastTarget 1`, `m_Type 0`, `m_PreserveAspect 1`; AspectRatioFitter `EnvelopeParent`
+  `m_AspectMode 4`, `m_AspectRatio 0.5625` en el propio GO `Backdrop`). El fitter NO va en el
+  root: `AspectRatioFitter` (EnvelopeParent/FitInParent) fuerza `anchoredPosition = (0,0)` en
+  `UpdateRect`, lo que traeria el panel offscreen a pantalla en edit mode y romperia la captura
+  `menu` de MainMenu. Con el host hijo, el root conserva `m_AnchoredPosition {x: -1000, y: 0}` en
+  YAML y en memoria (offscreen en la captura de MainMenu), y al colocar el root en `(0,0)` el
+  host hijo mide 1068.75x1900 / 900x1600 / 1096.875x1950 a 900x1900/1600/1950 (full-bleed). La
+  modalidad (bloqueo de raycast) se conserva via backdrop opaco; la Image del root
+  (`1120369556`, `103128440`, `206345211`, `1075823800`) queda `m_Enabled 0`, raycast 0 y
+  `m_Sprite {fileID: 0}` (el velo dim anterior desaparece).
 - Card compartido `ui_config_card_01` (746x1108): hub `Contenedor` (`841790889`, RT
   `841790890` en `(0,-10)` card-local, centro canvas `(0,-10)`) e Image `841790891`; subpaneles
   `SubContainer` Images `144397354` (Audio), `184633019` (Language), `182085643` (Name). Los
@@ -71,10 +77,10 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 
 | Pieza | GO | Path | Image | Rect pos / extra |
 |---|---|---|---|---|
-| `ui_config_backdrop_01` | `1120369554` | `Canvas/Configuration` | `1120369556` | [-1000, 0] | |
-| `ui_config_backdrop_01` | `103128438` | `Canvas/AudioSettings` | `103128440` | [-1000, 0] | |
-| `ui_config_backdrop_01` | `206345209` | `Canvas/LanguageSettings` | `206345211` | [-1000, 0] | |
-| `ui_config_backdrop_01` | `1075823798` | `Canvas/NameSettings` | `1075823800` | [-1000, 0] | |
+| `ui_config_backdrop_01` | `2084000071` | `Canvas/Configuration/Backdrop` | `2084000074` | [0, 0] | |
+| `ui_config_backdrop_01` | `2084000081` | `Canvas/AudioSettings/Backdrop` | `2084000084` | [0, 0] | |
+| `ui_config_backdrop_01` | `2084000091` | `Canvas/LanguageSettings/Backdrop` | `2084000094` | [0, 0] | |
+| `ui_config_backdrop_01` | `2084000101` | `Canvas/NameSettings/Backdrop` | `2084000104` | [0, 0] | |
 | `ui_config_card_01` | `841790889` | `Canvas/Configuration/Contenedor` | `841790891` | [0, -10] | |
 | `ui_config_card_01` | `144397352` | `Canvas/AudioSettings/Contenedor/SubContainer` | `144397354` | [0, 0] | |
 | `ui_config_card_01` | `184633017` | `Canvas/LanguageSettings/Contenedor/SubContainer` | `184633019` | [0, 0] | |
@@ -102,9 +108,9 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 | `ui_config_btn_choice_01` | `2064233250` | `Canvas/LanguageSettings/Contenedor/SubContainer/Button_Lang_It` | `2064233254` | [0, 30] | button `2064233253` label `Italiano` |
 | `ui_config_btn_choice_01` | `550532076` | `Canvas/LanguageSettings/Contenedor/SubContainer/Button_Lang_Es` | `550532080` | [0, -80] | button `550532079` label `"Espa\xF1ol"` |
 
-- Fitters: `2084000051` en GO `1120369554`, `2084000052` en `103128438`, `2084000053` en
-  `206345209`, `2084000054` en `1075823798` (script `86710e43...`, `m_AspectMode 4`,
-  `m_AspectRatio 0.5625`).
+- Fitters: `2084000075` en GO `2084000071` (Backdrop de Configuration), `2084000085` en
+  `2084000081`, `2084000095` en `2084000091`, `2084000105` en `2084000101` (script
+  `86710e43...`, `m_AspectMode 4`, `m_AspectRatio 0.5625`).
 - Tabla de labels TMP (14 nodos + 5 textos sueltos):
 
 | TMP | GO | Texto | Tam | Estilo | Color | Alineacion |
@@ -210,22 +216,27 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 
 ## Wiring e invariantes
 
-- `preserve_docs`: 298 docs (269 existentes de los 4 subarboles del modal,
-  verificados contra el YAML, + 29 docs nuevos `2084000001-004`, `2084000011-014`,
-  `2084000021-024`, `2084000031-034`, `2084000041-044`, `2084000051-054`, `2084000061-065`).
+- `preserve_docs`: 314 docs (269 existentes de los 4 subarboles del modal,
+  verificados contra el YAML, + 45 docs nuevos `2084000001-004`, `2084000011-014`,
+  `2084000021-024`, `2084000031-034`, `2084000041-044`, `2084000061-065`, `2084000071-075`,
+  `2084000081-085`, `2084000091-095`, `2084000101-105`).
   NO incluye docs de MainMenu ajenos (chrome del menu, otros paneles) ni `Docs/art/screens/mainmenu.md`.
-- `expected_fields`: 59 docs congelados (Canvas/CanvasScaler/Raycaster, offscreen de los
+- `expected_fields`: 75 docs congelados (Canvas/CanvasScaler/Raycaster, offscreen de los
   4 roots, scripts de config, layout card/SubContainer/masks/legacy, botones clave, Slider,
   textos fuera de nodos y RTs de labels). La lista exacta esta en el json.
 - `canvases`: Canvas `1765404667` ScreenSpaceCamera orden 0, camara `180168347`, plane 100,
   scaler `[900, 1900, 0]`.
-- `tap_sfx_markers`: 13 marcadores `sfx_ui_tap` existentes del modal (el CloseButton nuevo no
-  lleva Sfx; su Hide usa `SfxPanelClose`). `inactive_gos`: `454307744`, `1664421656`,
+- `tap_sfx_markers`: 10 marcadores UiTapSfxMarker (`sfx_ui_tap`) existentes del modal (los
+  Returns usan `sfx_ui_back` y los roots `SfxControllerClickDown` `ecc1bd80`, que no son markers;
+  el CloseButton nuevo no lleva Sfx propio). `inactive_gos`: `454307744`, `1664421656`,
   `581823169`, `1404499340`, `1416102043`.
 - `forbidden_guids_in_scene`: los 5 GUID retirados por P2b (`Contenedor_UI` `a311ebcc...`,
   `SubContenedor_UI` `a4767d84...`, `Close_Button` `805f51fe...`, pressed `77843b73...`,
   disabled `41cd8dac...`). `BG.jpeg` (`ed2b35ab...`), `Button_UI` (`8febf562...`) y
   `GameTitle.png` (`da6c5630...`) siguen compartidos con MainMenu y NO se retiran.
+- `m_Children` de los 4 roots: PRIMER hijo el Backdrop y luego el Contenedor:
+  `1120369555` -> `[2084000072, 841790890]`; `103128439` -> `[2084000082, 1414379972]`;
+  `206345210` -> `[2084000092, 1493277600]`; `1075823799` -> `[2084000102, 1388347820]`.
 - `m_Children` nuevos como PRIMER hijo de cada SubContainer RT: `873601623` ->
   `[2084000002, 2084000062, 454307745, 213342510, 1664421657, 984918522, 581823170, 336654288, 193579649]`;
   `144397353` -> `[2084000022, 1575804754, 2026725272, 1648868242, 2005384088, 1299254315, 1003244650, 585494304]`;
@@ -1055,10 +1066,10 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   "nodes": [
     {
       "piece": "ui_config_backdrop_01",
-      "go": 1120369554,
-      "path": "Canvas/Configuration",
+      "go": 2084000071,
+      "path": "Canvas/Configuration/Backdrop",
       "component": "Image",
-      "file_id": 1120369556,
+      "file_id": 2084000074,
       "field": "m_Sprite",
       "file_id_ref": 21300000,
       "color": [
@@ -1078,7 +1089,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "pos": [
-          -1000,
+          0,
           0
         ],
         "sizeDelta": [
@@ -1091,18 +1102,18 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "fitter": {
-        "go": 1120369554,
-        "component": 2084000051,
+        "go": 2084000071,
+        "component": 2084000075,
         "aspectMode": 4,
         "aspectRatio": 0.5625
       }
     },
     {
       "piece": "ui_config_backdrop_01",
-      "go": 103128438,
-      "path": "Canvas/AudioSettings",
+      "go": 2084000081,
+      "path": "Canvas/AudioSettings/Backdrop",
       "component": "Image",
-      "file_id": 103128440,
+      "file_id": 2084000084,
       "field": "m_Sprite",
       "file_id_ref": 21300000,
       "color": [
@@ -1122,7 +1133,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "pos": [
-          -1000,
+          0,
           0
         ],
         "sizeDelta": [
@@ -1135,18 +1146,18 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "fitter": {
-        "go": 103128438,
-        "component": 2084000052,
+        "go": 2084000081,
+        "component": 2084000085,
         "aspectMode": 4,
         "aspectRatio": 0.5625
       }
     },
     {
       "piece": "ui_config_backdrop_01",
-      "go": 206345209,
-      "path": "Canvas/LanguageSettings",
+      "go": 2084000091,
+      "path": "Canvas/LanguageSettings/Backdrop",
       "component": "Image",
-      "file_id": 206345211,
+      "file_id": 2084000094,
       "field": "m_Sprite",
       "file_id_ref": 21300000,
       "color": [
@@ -1166,7 +1177,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "pos": [
-          -1000,
+          0,
           0
         ],
         "sizeDelta": [
@@ -1179,18 +1190,18 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "fitter": {
-        "go": 206345209,
-        "component": 2084000053,
+        "go": 2084000091,
+        "component": 2084000095,
         "aspectMode": 4,
         "aspectRatio": 0.5625
       }
     },
     {
       "piece": "ui_config_backdrop_01",
-      "go": 1075823798,
-      "path": "Canvas/NameSettings",
+      "go": 2084000101,
+      "path": "Canvas/NameSettings/Backdrop",
       "component": "Image",
-      "file_id": 1075823800,
+      "file_id": 2084000104,
       "field": "m_Sprite",
       "file_id_ref": 21300000,
       "color": [
@@ -1210,7 +1221,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "pos": [
-          -1000,
+          0,
           0
         ],
         "sizeDelta": [
@@ -1223,8 +1234,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "fitter": {
-        "go": 1075823798,
-        "component": 2084000054,
+        "go": 2084000101,
+        "component": 2084000105,
         "aspectMode": 4,
         "aspectRatio": 0.5625
       }
@@ -2513,16 +2524,13 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       213342514,
       984918526,
       336654292,
-      193579653,
-      103128443,
-      206345214,
-      1075823803,
       2005384089,
       1299254316,
-      2026725273,
-      1174561615,
-      1864346201,
-      1234136658
+      1234136658,
+      1820442320,
+      2117098448,
+      2064233252,
+      550532078
     ],
     "inactive_gos": [
       454307744,
@@ -2806,15 +2814,31 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       2084000042,
       2084000043,
       2084000044,
-      2084000051,
-      2084000052,
-      2084000053,
-      2084000054,
       2084000061,
       2084000062,
       2084000063,
       2084000064,
       2084000065,
+      2084000071,
+      2084000072,
+      2084000073,
+      2084000074,
+      2084000075,
+      2084000081,
+      2084000082,
+      2084000083,
+      2084000084,
+      2084000085,
+      2084000091,
+      2084000092,
+      2084000093,
+      2084000094,
+      2084000095,
+      2084000101,
+      2084000102,
+      2084000103,
+      2084000104,
+      2084000105,
       2117098446,
       2117098447,
       2117098448,
@@ -2950,6 +2974,94 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_Enabled": "0",
         "m_RaycastTarget": "0",
         "m_Sprite": "{fileID: 0}"
+      },
+      "1120369556": {
+        "m_Enabled": "0",
+        "m_RaycastTarget": "0",
+        "m_Sprite": "{fileID: 0}"
+      },
+      "103128440": {
+        "m_Enabled": "0",
+        "m_RaycastTarget": "0",
+        "m_Sprite": "{fileID: 0}"
+      },
+      "206345211": {
+        "m_Enabled": "0",
+        "m_RaycastTarget": "0",
+        "m_Sprite": "{fileID: 0}"
+      },
+      "1075823800": {
+        "m_Enabled": "0",
+        "m_RaycastTarget": "0",
+        "m_Sprite": "{fileID: 0}"
+      },
+      "2084000072": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084000074": {
+        "m_Color": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_RaycastTarget": "1",
+        "m_Type": "0",
+        "m_PreserveAspect": "1"
+      },
+      "2084000075": {
+        "m_AspectMode": "4",
+        "m_AspectRatio": "0.5625"
+      },
+      "2084000082": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084000084": {
+        "m_Color": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_RaycastTarget": "1",
+        "m_Type": "0",
+        "m_PreserveAspect": "1"
+      },
+      "2084000085": {
+        "m_AspectMode": "4",
+        "m_AspectRatio": "0.5625"
+      },
+      "2084000092": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084000094": {
+        "m_Color": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_RaycastTarget": "1",
+        "m_Type": "0",
+        "m_PreserveAspect": "1"
+      },
+      "2084000095": {
+        "m_AspectMode": "4",
+        "m_AspectRatio": "0.5625"
+      },
+      "2084000102": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084000104": {
+        "m_Color": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_RaycastTarget": "1",
+        "m_Type": "0",
+        "m_PreserveAspect": "1"
+      },
+      "2084000105": {
+        "m_AspectMode": "4",
+        "m_AspectRatio": "0.5625"
       },
       "454307744": {
         "m_IsActive": "0"
