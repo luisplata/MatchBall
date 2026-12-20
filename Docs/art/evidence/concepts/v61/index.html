@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v61: BallPass Reward produccion (Screen Kit v1.3)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .checker { background:repeating-conic-gradient(#3a2a40 0% 25%, #2a1f2f 0% 50%) 50% / 20px 20px; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v61: BallPass Reward produccion (Screen Kit v1.3)</h1>
+  <p class="lead">Produccion aprobada de la pantalla <b>BallPass Reward</b> (fila de premio
+  de la lista de BallPass, <code>Assets/Prefabs/BallPass/ExampleToPass.prefab</code>; change
+  <code>ballpass-rewards</code>): concepto <b>compuesto</b> 0 CU = backdrop aprobado de
+  BallPass (copia byte a byte) + 5 piezas SVG @2x con Chrome headless (card 860x310, card
+  cleared 860x310, claimed 860x310, rail 350x25, rail fill 320x14) en el lenguaje de cards de
+  <a href="../v15/ballpass.jpg?v=61">v15/ballpass.jpg</a>, reinterpretado en horizontal a la
+  celda runtime 900x350. <b>Estado: aprobado</b> por pieza &mdash; maintainer (auto-delegated),
+  2026-12-20. <b>Presupuesto: 0 CU</b>. Contrato:
+  <code>Docs/art/screens/ballpassreward.md</code> (6 piezas, 4 nodos, 58
+  <code>preserve_docs</code>, 16 probes). Notas: <a href="reuse-notes.md?v=61">reuse-notes.md</a> &middot;
+  Verificacion: <a href="../v62-verify/index.html?v=61">v62-verify/index.html</a> &middot;
+  Galeria general: <a href="../index.html?v=61">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide checker"><a href="ballpassreward_backdrop_preview.png?v=61" target="_blank"><img src="ballpassreward_backdrop_preview.png?v=61" alt="Backdrop 1080x1920"></a><figcaption><b>backdrop &mdash; <code>ui_ballpassreward_backdrop_01</code> (entrega 1080x1920 opaco)</b>Estado: aprobado (copia byte a byte de <code>Docs/art/ui/ballpass/approved/ui_ballpass_backdrop_01.png</code>, sha256 <code>82db7c51...c168c3</code>). Solo fondo de <code>capture.stage</code>; no cableado al prefab. GUID <code>e84987e0-cab7-6331-4f4e-421225399674</code>. fit cover 1080x1920 no-op (0 CU).</figcaption></figure>
+    <figure class="wide checker"><a href="ballpassreward_card_preview_2x.png?v=61" target="_blank"><img src="ballpassreward_card_preview_2x.png?v=61" alt="card 860x310 @2x"></a><figcaption><b>card &mdash; <code>ui_ballpassreward_card_01</code> (entrega 860x310 cutout)</b>Estado: aprobado (copia byte a byte). Card bloqueado/en curso: contorno ink, cuerpo plum marmol, canal de riel, well oscuro libre, pestana de nivel con barra plum y medallon con candado bone. Sin texto. GUID <code>66837851-a052-37a8-15d3-53738809af3e</code>.</figcaption></figure>
+    <figure class="wide checker"><a href="ballpassreward_card_cleared_preview_2x.png?v=61" target="_blank"><img src="ballpassreward_card_cleared_preview_2x.png?v=61" alt="card cleared 860x310 @2x"></a><figcaption><b>card_cleared &mdash; <code>ui_ballpassreward_card_cleared_01</code> (entrega 860x310 cutout)</b>Estado: aprobado (copia byte a byte). Card reclamable: rim naranja, panel maroon marmol, well con rim naranja, pestana con barra teal y medallon teal con check bone. Se monta en el GO <code>level</code> (<code>claimedIcon</code>). GUID <code>c414f98f-671d-6002-489d-e491dadcabfa</code>.</figcaption></figure>
+    <figure class="wide checker"><a href="ballpassreward_claimed_preview_2x.png?v=61" target="_blank"><img src="ballpassreward_claimed_preview_2x.png?v=61" alt="claimed 860x310 @2x"></a><figcaption><b>claimed &mdash; <code>ui_ballpassreward_claimed_01</code> (entrega 860x310 cutout)</b>Estado: aprobado (copia byte a byte). Overlay de reclamado: velo ink alpha 0.44, rim magenta, disco oscuro y check magenta grande con contorno ink y brillo bone; se monta en el GO <code>Claim</code>. GUID <code>2a6eec62-8321-3ab1-ed26-83d604538114</code>.</figcaption></figure>
+    <figure class="checker"><a href="ballpassreward_rail_preview_2x.png?v=61" target="_blank"><img src="ballpassreward_rail_preview_2x.png?v=61" alt="rail 350x25 @2x"></a><figcaption><b>rail &mdash; <code>ui_ballpassreward_rail_01</code> (entrega 350x25 cutout)</b>Estado: aprobado (copia byte a byte). Ranura capsula ink-plum con gloss inferior; va en <code>Slider/Background</code> (rotado -90). GUID <code>3112ef7c-63a7-a6a5-40ab-33e7bc5d474a</code>.</figcaption></figure>
+    <figure class="checker"><a href="ballpassreward_rail_fill_preview_2x.png?v=61" target="_blank"><img src="ballpassreward_rail_fill_preview_2x.png?v=61" alt="rail fill 320x14 @2x"></a><figcaption><b>rail_fill &mdash; <code>ui_ballpassreward_rail_fill_01</code> (entrega 320x14 cutout)</b>Estado: aprobado (copia byte a byte). Capsula naranja glossy con gloss bone; <code>sprite.border [7,0,7,0]</code> y <code>m_Type 1</code> Sliced en <code>Slider/Fill Area/Fill</code> (<code>sprite_fields</code>). GUID <code>650bb944-b74f-cdfa-4771-5383ae6478c6</code>.</figcaption></figure>
+  </div>
+</body>
+</html>
