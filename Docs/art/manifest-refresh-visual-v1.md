@@ -197,7 +197,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_common_btn_large_01.png` | 360×67 | REPLACE | — | sin 9-slice hoy · origen: `Assets/Sprites/Button_BG.png` |
 | `ui_common_panel_container_01.png` | 248×194 | REPLACE | 14/11/11/12 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/Contenedor_UI.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_common_panel_subcontainer_01.png` | 312×197 | REPLACE | 12/11/8/7 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/SubContenedor_UI.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
-| `ui_common_card_01.png` | 152×206 | REPLACE | — | compartida BallPass + Store (rol doble, ver §6) · origen: `Assets/Sprites/Card.png` |
+| `ui_common_card_01.png` | 152×206 | REPLACE | — | compartida BallPass + Store (rol doble, ver §6) · origen: `Assets/Sprites/Card.png` · retirada: Store (screen-kit v1.2) reestilo el panel Store de MainMenu.unity y StoreElement.prefab y la reemplazo por `ui_store_*` + built-ins; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_common_divider_01.png` | 43×455 | REPLACE | — | hoy huérfana: esta fila la PROMUEVE (ver triaje) · origen: `Assets/Sprites/Separador.png` |
 | `ui_common_logo_game_01.png` | 340×63 | REPLACE | — | origen: `Assets/Sprites/GameTitle.png` |
 | `ui_common_logo_title_01.png` | 1399×208 | REPLACE | — | origen: `Assets/Sprites/title.png` |
@@ -227,7 +227,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_matching_bg_01.png` | 2048×2048 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG_Search_Single.jpeg` |
 | `ui_result_win_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/YouWin.png` · retirada: Victory reestilo WinPanel (screen-kit v1.2) y la reemplazo por las piezas ui_victory_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_result_lose_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/GameOver.png` · retirada: Defeat reestilo GameOverPanel (screen-kit v1.2) y la reemplazo por las piezas ui_defeat_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
-| `ui_store_placeholder_01.png` | 176×189 | REPLACE | — | vive FUERA de Assets/Sprites; referenciado por Prefabs/Store/StoreElement.prefab · origen: `Assets/StoreExample.png` |
+| `ui_store_placeholder_01.png` | 176×189 | REPLACE | — | vive FUERA de Assets/Sprites; referenciado por Prefabs/Store/StoreElement.prefab · origen: `Assets/StoreExample.png` · retirada: Store (screen-kit v1.2) restilo StoreElement.prefab y la reemplazo por el built-in UISprite del prefab; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 
 ### G — Héroes (7)
 

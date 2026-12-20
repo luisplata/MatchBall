@@ -30,7 +30,7 @@
 | `ui_common_btn_primary_disabled_01.png` | NEW | 124x25 | GENERATED | `(nuevo)` |
 | `ui_common_btn_primary_normal_01.png` | REPLACE | 124x25 | con_pantalla | `Assets/Sprites/Button_UI.png` |
 | `ui_common_btn_primary_pressed_01.png` | NEW | 124x25 | GENERATED | `(nuevo)` |
-| `ui_common_card_01.png` | REPLACE | 152x206 | con_pantalla | `Assets/Sprites/Card.png` |
+| `ui_common_card_01.png` | REPLACE | 152x206 | sin_pantalla | `Assets/Sprites/Card.png` (retirada: Store usa `ui_store_*` + prefab built-ins) |
 | `ui_common_divider_01.png` | REPLACE | 43x455 | sin_pantalla | `Assets/Sprites/Separador.png` |
 | `ui_common_loader_01.png` | REPLACE | 180x180 | con_pantalla | `Assets/Sprites/Loader anim.png` |
 | `ui_common_logo_game_01.png` | REPLACE | 340x63 | con_pantalla | `Assets/Sprites/GameTitle.png` |
@@ -88,7 +88,7 @@
 | `ui_pass_state_lock_01.png` | REPLACE | 23x26 | sin_pantalla | `Assets/Sprites/CheckLock.png` |
 | `ui_result_lose_01.png` | REPLACE | 360x800 | sin_pantalla | `Assets/Sprites/GameOver.png` (retirada: Defeat usa `ui_defeat_*`) |
 | `ui_result_win_01.png` | REPLACE | 360x800 | sin_pantalla | `Assets/Sprites/YouWin.png` (retirada: Victory usa `ui_victory_*`) |
-| `ui_store_placeholder_01.png` | REPLACE | 176x189 | con_pantalla | `Assets/StoreExample.png` |
+| `ui_store_placeholder_01.png` | REPLACE | 176x189 | sin_pantalla | `Assets/StoreExample.png` (retirada: Store usa prefab built-ins) |
 | `ui_tutorial_btn_continue_normal_01.png` | NEW | 280x84 | GENERATED | `(nuevo)` |
 | `ui_tutorial_btn_continue_pressed_01.png` | NEW | 280x84 | GENERATED | `(nuevo)` |
 | `ui_tutorial_btn_retry_normal_01.png` | NEW | 220x64 | GENERATED | `(nuevo)` |

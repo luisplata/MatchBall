@@ -210,6 +210,22 @@ ORPHAN_MOTIVO = {
         "los subpaneles Audio/Language/Name en MainMenu.unity y reemplazo Close_Button.png por "
         "ui_config_btn_back_01 (su unico consumidor). No es cobertura ni deuda de pantalla; si "
         "una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+# Las dos siguientes entran RETIRADAS por el restyle de Store (screen-kit v1.2): el panel Store de
+# MainMenu.unity y StoreElement.prefab se restilan con el contrato store y reemplazan Card.png /
+# StoreExample.png por las piezas ui_store_* y los built-ins del prefab (sus unicos
+# consumidores); sus GUID ya no tienen consumidor. Si una pantalla vuelve a usar su GUID,
+# ORPHAN-STALE lo acusa y esta declaracion se retira.
+    "ui_common_card_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (store) restilo el panel Store de "
+        "MainMenu.unity y StoreElement.prefab con las piezas ui_store_* y built-ins, y reemplazo "
+        "Card.png por el prefab restilizado (su unico consumidor). No es cobertura ni deuda de "
+        "pantalla; si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta "
+        "declaracion se retira.",
+    "ui_store_placeholder_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (store) restilo StoreElement.prefab "
+        "en MainMenu.unity y reemplazo StoreExample.png por el built-in UISprite del prefab "
+        "restilizado (su unico consumidor). No es cobertura ni deuda de pantalla; si una "
+        "pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }
 
 
