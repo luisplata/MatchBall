@@ -252,6 +252,23 @@ ORPHAN_MOTIVO = {
         "PowerUpsSelectorPanel.prefab en horizontal y reemplazo Btn_Friends.png por el built-in "
         "UISprite del prefab (su unico consumidor). Si una pantalla vuelve a usar su GUID, "
         "ORPHAN-STALE lo acusa.",
+# Las dos siguientes entran RETIRADAS por el restyle de la lista de premios de BallPass
+# (ballpass-rewards): ExampleToPass.prefab reemplazo Separador_ballpass_levels.png por las
+# piezas ui_ballpassreward_card/rail/claimed_01 y Check.png por
+# ui_ballpassreward_card_cleared/claimed_01 (sus unicos consumidores); sus GUID ya no tienen
+# consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion
+# se retira.
+    "ui_pass_separator_level_01.png":
+        "0 referencias por GUID: retirada. El restyle de la lista de premios (ballpass-rewards) "
+        "reemplazo Separador_ballpass_levels.png por las piezas ui_ballpassreward_card/rail/"
+        "claimed_01 en ExampleToPass.prefab (su unico consumidor). No es cobertura ni deuda de "
+        "pantalla; si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta "
+        "declaracion se retira.",
+    "ui_pass_state_check_01.png":
+        "0 referencias por GUID: retirada. El restyle de la lista de premios (ballpass-rewards) "
+        "reemplazo Check.png por las piezas ui_ballpassreward_card_cleared/claimed_01 en "
+        "ExampleToPass.prefab (su unico consumidor). No es cobertura ni deuda de pantalla; si "
+        "una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }
 
 
