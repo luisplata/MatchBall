@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v29-verify: Configuracion en Unity (capturas reales de MainMenu.unity)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v29-verify: Configuracion en Unity (capturas reales de MainMenu.unity)</h1>
+  <p class="lead">Capturas del juego renderizadas por la camara de <code>Assets/Scenes/MainMenu.unity</code> (edit mode, RenderTexture, kit v1.2): 4 estados acumulativos <b>configuracion</b> (hub), <b>configuracion_audio</b>, <b>configuracion_language</b> y <b>configuracion_name</b> con <code>show: [1765404667]</code>, <code>hide: []</code> y <code>place</code> en memoria (hub/subpaneles de x=-1000 a 0; staging solo-captura de Yes/No en (-120,190)/(120,190)) a 900x1900, 900x1600 y 900x1950. Sobre el concepto aprobado <a href="../v15/settings.jpg?v=29">v15/settings.jpg</a>: backdrop composite reuse byte-identico de <code>Docs/art/ui/bg/bg1.jpg</code> (0 CU), card plum compartida, placa naranja/bone, badge X, filas Audio/Language/Rename, toggles ON/OFF, slider con fill solido teal, capsula Name, pills naranja Save/Return, bone blob Return y pills de idioma; labels TMP vivos, sin texto horneado, sin C# nuevo. El concepto es una pagina plana y el runtime hub + 3 subpaneles (mapeo declarado). Baselines, tolerancias y 28 probes medidos en <code>Docs/art/verify/configuracion/README.md</code>; PNG completo en <code>Docs/art/verify/configuracion/capture</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v15/settings.jpg?v=29" target="_blank"><img src="../v15/settings.jpg?v=29" alt="Concept v15 aprobado configuracion"></a><figcaption><b>Concept aprobado — v15</b>Referencia visual (562x1000), pagina unica aplanada; sin texto horneado.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_900x1900.jpg?v=29" target="_blank"><img src="configuracion_900x1900.jpg?v=29" alt="Hub — configuracion 900x1900"></a><figcaption><b>Hub — configuracion 900x1900</b>Authoring 9:19: backdrop full-bleed, card plum, placa "SETTINGS" 44 pt, X, filas Audio/Language/Rename y pill "Return" 38 pt.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_900x1600.jpg?v=29" target="_blank"><img src="configuracion_900x1600.jpg?v=29" alt="Hub — configuracion 900x1600"></a><figcaption><b>Hub — configuracion 900x1600</b>Safe core 9:16: backdrop encaja exacto, chrome centrado sin recorte.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_900x1950.jpg?v=29" target="_blank"><img src="configuracion_900x1950.jpg?v=29" alt="Hub — configuracion 900x1950"></a><figcaption><b>Hub — configuracion 900x1950</b>9:19.5: backdrop full-bleed, mismo centro sin estirar.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_audio_900x1900.jpg?v=29" target="_blank"><img src="configuracion_audio_900x1900.jpg?v=29" alt="Audio — configuracion_audio 900x1900"></a><figcaption><b>Audio — configuracion_audio 900x1900</b>Subpanel Audio: toggles ON/OFF (Yes/No estacionados solo en captura), slider con fill teal al 65% y knob, bone blob Return.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_language_900x1900.jpg?v=29" target="_blank"><img src="configuracion_language_900x1900.jpg?v=29" alt="Language — configuracion_language 900x1900"></a><figcaption><b>Language — configuracion_language 900x1900</b>Subpanel Language: 4 pills English / Frances [sic] / Italiano / Espanol 32 pt, bone blob Return.</figcaption></figure>
+    <figure class="phone"><a href="configuracion_name_900x1900.jpg?v=29" target="_blank"><img src="configuracion_name_900x1900.jpg?v=29" alt="Name — configuracion_name 900x1900"></a><figcaption><b>Name — configuracion_name 900x1900</b>Subpanel Name: capsula con InputField (placeholder italic), pill naranja "Save" 38 pt y bone blob Return.</figcaption></figure>
+  </div>
+</body>
+</html>
