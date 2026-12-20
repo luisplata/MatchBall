@@ -1,0 +1,60 @@
+{
+  "pieces": {
+    "ui_partida_backdrop_01": {
+      "guid": "6374eb32-a3aa-7149-e555-66671fafa2b3",
+      "output": "Assets/Art/UI/Partida/ui_partida_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "c41a085f782e3a552881a05ac455e713c8a4e7050d6576e154dfab474e935d6b",
+      "source": "layer",
+      "source_sha256": "f300c337f0e35069cd096c7cc43abbff5025ed5905a5882d139ba06d2d44e879"
+    },
+    "ui_partida_plate_left_01": {
+      "guid": "98f52ef4-afb3-b0b3-8cd9-658aefc60797",
+      "output": "Assets/Art/UI/Partida/ui_partida_plate_left_01.png",
+      "px": [
+        325,
+        141
+      ],
+      "sha256": "b7738a639880c67c5b7a02d6f472fb57ffc8cec4eccd3a2bf7d85cbbc298aa9d",
+      "source": "svg",
+      "source_sha256": "1babea3243deac73bc594c7163e13a87463e7b2a64df4f186e5cc8cd47f6e75d"
+    },
+    "ui_partida_plate_right_01": {
+      "guid": "12fdb8c7-5cff-a275-b1a1-b95b0f6c0d2c",
+      "output": "Assets/Art/UI/Partida/ui_partida_plate_right_01.png",
+      "px": [
+        325,
+        141
+      ],
+      "sha256": "ae9108e261c7dd24f58f1f9010fe122caacbe04cba9132eb5980be5330077409",
+      "source": "svg",
+      "source_sha256": "cc25c28786b0f73ee0e524236e4d4e166452e97d9a5770787ed0934d4279ce66"
+    },
+    "ui_partida_powerup_ornament_01": {
+      "guid": "2ff6ed7e-dcaa-9b13-169c-bd68393445dc",
+      "output": "Assets/Art/UI/Partida/ui_partida_powerup_ornament_01.png",
+      "px": [
+        240,
+        240
+      ],
+      "sha256": "4e6af2aa5b6568cfd479bfa14b31fffb9b9dc4406e1d09cb8e49cefa7ec07d06",
+      "source": "svg",
+      "source_sha256": "36d8eb60a10aed34e1d45de0913e9ff450afab108688e2dc871c5865f553f27e"
+    },
+    "ui_partida_star_badge_01": {
+      "guid": "3df5bc30-567f-3b1d-49cc-ccd7a4f68e89",
+      "output": "Assets/Art/UI/Partida/ui_partida_star_badge_01.png",
+      "px": [
+        80,
+        80
+      ],
+      "sha256": "6681ae0e53d5a810450f557719fbb91db439dd59935ac0d74532c984d0eb7ddf",
+      "source": "svg",
+      "source_sha256": "2821c677a75654a389710a9c1937cf64894c766b07c3de79b12f35af72d32bd1"
+    }
+  },
+  "screen": "partida"
+}
