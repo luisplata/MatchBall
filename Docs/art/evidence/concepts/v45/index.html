@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v45: Matching produccion vertical (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v45: Matching produccion vertical (Screen Kit v1.4)</h1>
+  <p class="lead">Piezas de produccion de Matching <b>vertical</b> (PvE; change <code>matching-pve</code>,
+  corrige el layout horizontal de v36/v37/v38-verify): backdrop Layer <b>1080x1920</b> (1 corrida
+  <code>run_model</code>, 4 candidatos, <b>6.8 CU</b> reales, cap 24; candidato <b>A</b> aprobado,
+  balance 292.63363 &rarr; 285.83363) + 2 piezas SVG nuevas rasterizadas @2x con Chrome headless
+  (0 CU) &mdash; halo vertical 448x320 y cancel pill vertical 424x156 &mdash; + 4 piezas cuadradas
+  reusadas sin cambio de <a href="../v37/index.html?v=45">v37</a> (ring_left/right 340x340, vs
+  150x150, loader 230x230). <b>Estado: aprobado</b> por pieza &mdash; maintainer (auto-delegated),
+  2026-12-20. Contrato: <code>Docs/art/screens/matching.md</code> (7 piezas, 7 nodos, escaler
+  900x1900 match 0, LetterBoxer x9 y19, captura <code>matching_search</code> en 900x1900 /
+  900x1600 / 900x1950). Concepto contractual: <a href="../v13/matching.jpg?v=45">v13/matching.jpg</a>
+  (562x1000 vertical). Notas de reuso: <a href="reuse-notes.md?v=45">reuse-notes.md</a> &middot;
+  Galeria general: <a href="../index.html?v=45">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/matching.jpg?v=45" target="_blank"><img src="../v13/matching.jpg?v=45" alt="Concept v13 Matching vertical"></a><figcaption><b>Concept aprobado — v13</b>562x1000 vertical; referencia contractual (reference.wave v13).</figcaption></figure>
+    <figure class="phone"><a href="matching_backdrop_preview.png?v=45" target="_blank"><img src="matching_backdrop_preview.png?v=45" alt="Backdrop aprobado 1080x1920"></a><figcaption><b>Backdrop — <code>ui_matching_backdrop_vertical_01</code> (entrega 1080x1920 opaco)</b>Estado: aprobado. Layer candidato A <code>ee76c4ba-3203-4de0-bdd5-938ede657aa6</code> (copia byte a byte); GUID <code>74088d2a-cc7f-c350-1a5c-53e23f147ed5</code>, sha256 fb4643aba5681284.... Ground ink-plum, columna central libre (blob 0.000), splats magenta/naranja/teal en bordes y 4 esquinas.</figcaption></figure>
+    <figure><a href="bg_candidate_b_0c2c0e4b.png?v=45" target="_blank"><img src="bg_candidate_b_0c2c0e4b.png?v=45" alt="Backdrop candidato B"></a><figcaption><b>Candidato B</b>1080x1920 — <code>0c2c0e4b-db44-4291-8183-e61e24956dea</code>; columna (46.2,7.9,39.8) blob 0.001, bordes 0.344, esquinas 0.394; drip magenta detras del centro del Title (descartado).</figcaption></figure>
+    <figure><a href="bg_candidate_c_cb7bfbe8.png?v=45" target="_blank"><img src="bg_candidate_c_cb7bfbe8.png?v=45" alt="Backdrop candidato C"></a><figcaption><b>Candidato C</b>1080x1920 — <code>cb7bfbe8-3fec-45fc-b6da-7e1ed20301bb</code>; columna (40.2,8.7,41.8) blob 0.001, bordes 0.460, esquinas 0.487, contraste 32.8; blob magenta superior-der invade x +80..+151 del Title (descartado).</figcaption></figure>
+    <figure><a href="bg_candidate_d_63858ad1.png?v=45" target="_blank"><img src="bg_candidate_d_63858ad1.png?v=45" alt="Backdrop candidato D"></a><figcaption><b>Candidato D</b>1080x1920 — <code>63858ad1-b2f7-4da6-8c91-f69370db609d</code>; columna (46.4,7.4,47.7) blob 0.002 con glow magenta/violeta en el centro, Title 44.9% (descartado).</figcaption></figure>
+    <figure class="wide"><a href="matching_halo_vertical_preview_2x.png?v=45" target="_blank"><img src="matching_halo_vertical_preview_2x.png?v=45" alt="halo vertical SVG @2x"></a><figcaption><b>halo_vertical — <code>ui_matching_halo_vertical_01</code> (entrega 448x320 cutout)</b>Estado: aprobado. SVG @2x 896x640, origen <code>Docs/art/ui/matching/src/ui_matching_halo_vertical_01.svg</code>; 10 crescentes bone/gris/teal alrededor de un centro vacio + 36 dots de polvo en anillo eliptico y 12 sobre anillos r 145..154; sin los 3 dots grandes (los aporta el loader).</figcaption></figure>
+    <figure class="wide"><a href="matching_cancel_pill_vertical_preview_2x.png?v=45" target="_blank"><img src="matching_cancel_pill_vertical_preview_2x.png?v=45" alt="cancel pill vertical SVG @2x"></a><figcaption><b>cancel_pill_vertical — <code>ui_matching_cancel_pill_vertical_01</code> (entrega 424x156 cutout)</b>Estado: aprobado. SVG @2x 848x312, origen <code>ui_matching_cancel_pill_vertical_01.svg</code>; pill glossy hot-magenta (cuerpo 424x146, rx 73) con contorno/sombra ink y barra placeholder bone 240x58; decorativa (sin texto, icono ni handler).</figcaption></figure>
+  </div>
+</body>
+</html>
