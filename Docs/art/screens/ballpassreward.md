@@ -183,11 +183,13 @@ del prefab (`hierarchy_paths`) y se verifica en `load_contract`.
   `Docs/art/verify/ballpassreward/capture/<state>_<W>x<H>.png`; frescas en
   `Temp/screen-captures/ballpassreward/`.
 - Diff: `pixel_tolerance 16`, `bad_ratio_max 0.005`, `mean_abs_max 2.0`; sin hashes de
-  captura (DRL-4). 16 probes (15 nominales + B1 de backdrop opcional) con `min_fraction 0.9`.
+  captura (DRL-4). 15 probes nominales con `min_fraction 0.9` (el B1 de backdrop opcional se
+  midio en P3 y se descarto: el encuadre del backdrop con EnvelopeParent no es estable entre
+  900x1600 y 900x1900/1950; ver `Docs/art/verify/ballpassreward/README.md`).
 - Metodo de los probes: medidos en P1a por simulacion de la composicion desde los rasters @2x
-  aprobados (card/cleared/claimed 1:1 en unidades de canvas, riel rotado -90 y fill 320x14,
-  backdrop con el mapeo EnvelopeParent en los 3 tamanos) y a confirmar/ajustar en P3 sobre las
-  baselines reales. Ajustes P1a declarados: el probe 9 se mide en `[351, 114, 14, 14]`
+  aprobados (card/cleared/claimed 1:1 en unidades de canvas, riel rotado -90 y fill 320x14) y
+  confirmados en P3 sobre las 9 baselines reales (15/15 pasan sin cambiar rangos; el B1 de
+  backdrop se descarto). Ajustes P1a declarados: el probe 9 se mide en `[351, 114, 14, 14]`
   (svg 774..788 x 34..48, interior teal del medallon) porque el rect nominal `[338,110]`
   caia sobre el borde ink; el probe 10 usa altura 2 (`[-332, 77, 40, 2]`) para que el mapeo
   a pixel sea entero en los 3 tamanos (el nominal de alto 3 redondeaba distinto a 900x1950).
@@ -1459,31 +1461,6 @@ del prefab (`hierarchy_paths`) y se verifica en `load_contract`.
         ],
         "min_fraction": 0.9,
         "why": "cuerpo maroon atenuado por velo 0.44: maroon*0.56 + veil #1A0B14*0.44"
-      },
-      {
-        "state": "reward_locked",
-        "rect": [
-          -395,
-          600,
-          60,
-          60
-        ],
-        "rgb": [
-          [
-            166,
-            255
-          ],
-          [
-            0,
-            36
-          ],
-          [
-            58,
-            107
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "backdrop ground/naranja arriba de la card (estable en los 3 tamanos con EnvelopeParent; descartar si P3 no coincide)"
       }
     ]
   }
