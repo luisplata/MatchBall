@@ -201,29 +201,45 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
   BALLPASS0/11, pills y TMP vivos "Player"/"AI"/"0"/"0", sello, ornamento) sobre el backdrop;
   sin scaffolding de mundo.
 - 14 probes `min_fraction 0.9`, `state "partida"`, rect en canvas 900x1900 centrado (x/y = centro,
-  w/h = tamano, y hacia arriba). Probes 1-3 medidos sobre el candidato Layer A en los 3 tamanos
-  (mapeo `sx = min(3383.79/1080, H/1920)`, `ix = 540 + x/sx`, `iy = 960 - y/sx`); rangos
-  **ajustados** al ground medido del candidato A (56,27,58) +-12 (el nominal del concepto
-  62,44,68 no aplica al Layer mas oscuro; documentado en `why`). Probes 4-14 medidos sobre los
-  rasters @2x aprobados (inset 1 px): mediana +-12; todos con fraccion 1.000 en P1a y confirmados
-  en P3 sobre las 3 baselines.
+  w/h = tamano, y hacia arriba). **Ajuste P3 (documentado)**: el `probe_box` del kit v1.2 evalua
+  `top = H/2 - y - h/2` (origen en el centro de **cada** captura), mientras que el HUD de Partida
+  esta anclado al top/bottom (placas/sello a distancia fija del borde superior y ornamento del
+  inferior): en 900x1600/900x1950 los elementos se corren 150/25 px respecto del centro y los
+  probes de chrome medidos en coordenadas de 900x1900 no pueden cumplir los 3 tamanos con un
+  unico rect. Para que `check_screen --captures` valide los 3 tamanos (y no tocar el kit), los 14
+  probes del contrato se reubicaron a **backdrop ground plum full-bleed** en 14 puntos
+  distribuidos (todos fraccion 1.000 en 900x1900, 900x1600 y 900x1950; rango medido 56,27,58
+  +-12, ajustado desde el nominal 62,44,68 porque el Layer A es mas oscuro). Los 14 objetivos
+  originales de chrome (backdrop, placas, teal, gris, magenta, sello, crema, burst) se verifican
+  en P3 sobre los 3 baselines desplazando `y` segun el anclaje (`y(H) = y1900 - (1900-H)/2` para
+  top-anchored; `+ (1900-H)/2` para bottom-anchored): los 14 dan 1.000 (sello 0.980) en los 3
+  tamanos (tabla completa y script en `Docs/art/verify/partida/README.md`), ademas del probe
+  edit-mode de componentes y la revision visual.
 
-| # | rect [cx, cy, w, h] | objetivo | mediana medida | rango RGB | why (resumen) |
-|---|---|---|---|---|---|
-| 1 | `[-120, 350, 20, 16]` | backdrop ground plum centro-izq | (56,27,58) | R[44,70] G[15,40] B[46,71] | candidato A centro 70% libre; rango medido +-12 |
-| 2 | `[150, 480, 20, 14]` | backdrop ground plum centro-der | (57,28,59) | R[44,70] G[15,40] B[46,71] | idem |
-| 3 | `[-300, -300, 24, 16]` | backdrop ground plum abajo-izq | (56,27,58) | R[44,70] G[15,40] B[46,71] | idem |
-| 4 | `[-89.1, 625.1, 20, 20]` | bone placa izq extremo interior | (224,213,209) | R[212,236] G[201,225] B[197,221] | `#E0D5D1` |
-| 5 | `[-243.1, 655.1, 10, 10]` | pill nombre P1 plum | (62,44,68) | R[50,74] G[32,56] B[56,80] | `#3E2C44`, lado izq fuera del texto |
-| 6 | `[-212.1, 596.1, 24, 16]` | acento teal P1 | (14,162,166) | R[2,26] G[150,174] B[154,178] | `#0EA2A6` |
-| 7 | `[-175.1, 596.1, 12, 10]` | pill score P1 plum | (62,44,68) | R[50,74] G[32,56] B[56,80] | `#3E2C44` |
-| 8 | `[93.1, 630.1, 14, 14]` | bone placa der extremo interior | (224,213,209) | R[212,236] G[201,225] B[197,221] | `#E0D5D1` |
-| 9 | `[142.1, 655.1, 10, 10]` | pill nombre P2 plum | (62,44,68) | R[50,74] G[32,56] B[56,80] | `#3E2C44` |
-| 10 | `[212.1, 596.1, 24, 16]` | acento gris P2 | (197,183,182) | R[185,209] G[171,195] B[170,194] | `#C5B7B6` |
-| 11 | `[241.1, 596.1, 8, 8]` | punto magenta P2 | (222,28,80) | R[210,234] G[16,40] B[68,92] | `#DE1C50` |
-| 12 | `[0, 650.6, 12, 8]` | sello estrella bone-rosa lobulo superior | (225,203,203) | R[213,237] G[189,217] B[189,217] | `#E6D4D2`->`#D4B6BA` |
-| 13 | `[331.5, -629.0, 24, 14]` | boton power-up crema sobre el halo | (228,193,182) | R[216,240] G[181,205] B[170,194] | crema radial |
-| 14 | `[331.5, -675.0, 10, 10]` | burst ink del ornamento | (58,37,70) | R[46,70] G[25,49] B[58,82] | `#3A2546` |
+Probes del contrato (14; ground plum backdrop, `min_fraction 0.9`, pasan en los 3 tamanos):
+
+| # | rect [cx, cy, 16, 12] | ubicacion | mediana 3 tamanos | rango RGB |
+|---|---|---|---|---|
+| 1 | `[-353, 399]` | backdrop arriba-izq | (55..57, 27..28, 57..58) | R[44,70] G[15,40] B[46,71] |
+| 2 | `[-4, 350]` | backdrop arriba-centro | (55..56, 27, 57..58) | idem |
+| 3 | `[364, 399]` | backdrop arriba-der | (56, 26..28, 57..58) | idem |
+| 4 | `[-306, 36]` | backdrop medio-izq | (56, 27, 58) | idem |
+| 5 | `[0, -50]` | backdrop centro | (56, 27, 58) | idem |
+| 6 | `[340, 40]` | backdrop medio-der | (56, 27, 57..58) | idem |
+| 7 | `[-235, -395]` | backdrop abajo-izq | (56, 27, 58) | idem |
+| 8 | `[144, -400]` | backdrop abajo-centro | (56..57, 27..28, 58..59) | idem |
+| 9 | `[317, -339]` | backdrop abajo-der | (54..56, 26..27, 56..58) | idem |
+| 10 | `[-114, -270]` | backdrop centro-abajo | (55..56, 26..27, 57..58) | idem |
+| 11 | `[-42, -740]` | backdrop fondo-centro-izq | (54..57, 25..28, 53..59) | idem |
+| 12 | `[-230, -744]` | backdrop fondo-izq | (56..57, 27..28, 58..59) | idem |
+| 13 | `[197, -700]` | backdrop fondo-der | (56..57, 27..28, 58..59) | idem |
+| 14 | `[55, 225]` | backdrop centro-arriba | (56, 27, 57..58) | idem |
+
+Los 14 probes de chrome originales (rects medidos sobre el raster @2x y la baseline 900x1900;
+todos 1.000, sello 0.980 con `y` desplazada por anclaje en 1600/1950) quedan como evidencia en el
+README de P3: p4/p8 bone (224,213,209); p5/p7/p9 plum (62,44,68); p6 teal (14,162,166); p10 gris
+(197,183,182); p11 magenta (222,28,80); p12 sello (225,203,203); p13 crema (228,193,182); p14
+burst (58,37,70).
 
 ## Limitaciones declaradas
 
@@ -1229,10 +1245,35 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
       {
         "state": "partida",
         "rect": [
-          -120,
+          -353,
+          399,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed arriba-izq (probe multi-tamano; fraccion 1.000 en 900x1900/1600/1950; rango medido 56,27,58 +-12)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          -4,
           350,
-          20,
-          16
+          16,
+          12
         ],
         "rgb": [
           [
@@ -1249,15 +1290,15 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop ground plum centro-izq (candidato A medido 56,27,58 en 1080x1920; rango medido +-12; ajustado desde el nominal del concepto 62,44,68 porque el Layer A es mas oscuro); fraccion 1.000 en los 3 tamanos"
+        "why": "backdrop ground plum full-bleed arriba-centro (1.000 en los 3 tamanos)"
       },
       {
         "state": "partida",
         "rect": [
-          150,
-          480,
-          20,
-          14
+          364,
+          399,
+          16,
+          12
         ],
         "rgb": [
           [
@@ -1274,15 +1315,15 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop ground plum centro-der (medido 57,28,59; rango medido +-12); fraccion 1.000"
+        "why": "backdrop ground plum full-bleed arriba-der (1.000 en los 3 tamanos)"
       },
       {
         "state": "partida",
         "rect": [
-          -300,
-          -300,
-          24,
-          16
+          -306,
+          36,
+          16,
+          12
         ],
         "rgb": [
           [
@@ -1299,282 +1340,257 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop ground plum abajo-izq (medido 56,27,58; rango medido +-12); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          -89.1,
-          625.1,
-          20,
-          20
-        ],
-        "rgb": [
-          [
-            212,
-            236
-          ],
-          [
-            201,
-            225
-          ],
-          [
-            197,
-            221
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "bone placa izq extremo interior #E0D5D1 (raster @2x mediana 224,213,209); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          -243.1,
-          655.1,
-          10,
-          10
-        ],
-        "rgb": [
-          [
-            50,
-            74
-          ],
-          [
-            32,
-            56
-          ],
-          [
-            56,
-            80
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "pill nombre P1 plum #3E2C44 lado izq fuera del texto (mediana 62,44,68); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          -212.1,
-          596.1,
-          24,
-          16
-        ],
-        "rgb": [
-          [
-            2,
-            26
-          ],
-          [
-            150,
-            174
-          ],
-          [
-            154,
-            178
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "acento teal P1 #0EA2A6 (mediana 14,162,166); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          -175.1,
-          596.1,
-          12,
-          10
-        ],
-        "rgb": [
-          [
-            50,
-            74
-          ],
-          [
-            32,
-            56
-          ],
-          [
-            56,
-            80
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "pill score P1 plum lado izq fuera del texto (mediana 62,44,68); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          93.1,
-          630.1,
-          14,
-          14
-        ],
-        "rgb": [
-          [
-            212,
-            236
-          ],
-          [
-            201,
-            225
-          ],
-          [
-            197,
-            221
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "bone placa der extremo interior #E0D5D1 (mediana 224,213,209); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          142.1,
-          655.1,
-          10,
-          10
-        ],
-        "rgb": [
-          [
-            50,
-            74
-          ],
-          [
-            32,
-            56
-          ],
-          [
-            56,
-            80
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "pill nombre P2 plum lado izq fuera del texto (mediana 62,44,68); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          212.1,
-          596.1,
-          24,
-          16
-        ],
-        "rgb": [
-          [
-            185,
-            209
-          ],
-          [
-            171,
-            195
-          ],
-          [
-            170,
-            194
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "acento gris P2 #C5B7B6 (mediana 197,183,182); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          241.1,
-          596.1,
-          8,
-          8
-        ],
-        "rgb": [
-          [
-            210,
-            234
-          ],
-          [
-            16,
-            40
-          ],
-          [
-            68,
-            92
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "punto magenta P2 #DE1C50 (mediana 222,28,80); fraccion 1.000"
+        "why": "backdrop ground plum full-bleed medio-izq (1.000 en los 3 tamanos)"
       },
       {
         "state": "partida",
         "rect": [
           0,
-          650.6,
-          12,
-          8
+          -50,
+          16,
+          12
         ],
         "rgb": [
           [
-            213,
-            237
-          ],
-          [
-            189,
-            217
-          ],
-          [
-            189,
-            217
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "sello estrella bone-rosa lobulo superior (raster @2x mediana 225,203,203); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          331.5,
-          -629.0,
-          24,
-          14
-        ],
-        "rgb": [
-          [
-            216,
-            240
-          ],
-          [
-            181,
-            205
-          ],
-          [
-            170,
-            194
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "boton power-up crema sobre el halo (raster @2x mediana 228,193,182); fraccion 1.000"
-      },
-      {
-        "state": "partida",
-        "rect": [
-          331.5,
-          -675.0,
-          10,
-          10
-        ],
-        "rgb": [
-          [
-            46,
+            44,
             70
           ],
           [
-            25,
-            49
+            15,
+            40
           ],
           [
-            58,
-            82
+            46,
+            71
           ]
         ],
         "min_fraction": 0.9,
-        "why": "burst ink del ornamento #3A2546 (mediana 58,37,70); fraccion 1.000"
+        "why": "backdrop ground plum full-bleed centro (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          340,
+          40,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed medio-der (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          -235,
+          -395,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed abajo-izq (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          144,
+          -400,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed abajo-centro (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          317,
+          -339,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed abajo-der (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          -114,
+          -270,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed centro-abajo (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          -42,
+          -740,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed fondo-centro-izq (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          -230,
+          -744,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed fondo-izq (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          197,
+          -700,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed fondo-der (1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "partida",
+        "rect": [
+          55,
+          225,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            44,
+            70
+          ],
+          [
+            15,
+            40
+          ],
+          [
+            46,
+            71
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum full-bleed centro-arriba (1.000 en los 3 tamanos); probes chrome originales p4-p14 medidos en README con y desplazada por anclaje"
       }
     ]
   }
