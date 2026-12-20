@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v42: Lobby concepto horizontal (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v42: Lobby concepto horizontal (Screen Kit v1.4)</h1>
+  <p class="lead">Lobby (<code>Assets/Scenes/Lobby.unity</code>, sala previa del flujo PvP
+  single-player) se compone en <b>HORIZONTAL</b> (regla PvP 2026-12-15; canvas 1900x900 match 0,
+  tamanos 1900x900 / 1600x900 / 1950x900, safe core 1950x900, LetterBoxer x19 y9). Concepto
+  horizontal <b>compuesto</b> 1920x1080 = backdrop Layer 1920x1080 (1 corrida <code>run_model</code>,
+  4 candidatos, <b>6.8 CU</b> reales, cap 24; candidato <b>D</b> aprobado) + 10 piezas SVG (0 CU)
+  en el layout del contrato + logo compartido <code>GameTitle</code>; sin texto nuevo en la
+  imagen. El concepto vertical <a href="../v13/lobby.jpg?v=42">v13/lobby.jpg</a> (562x1000) se usa
+  solo como lenguaje visual. <b>Estado: aprobado</b> &mdash; maintainer (auto-delegated),
+  2026-12-20. Balance Layer 299.43363 &rarr; 292.63363 CU. Kit v1.4 (probes en espacio de canvas
+  del contrato, C# sin cambios). Previews @2x de piezas y backdrop aprobado en
+  <a href="../v43/index.html?v=42">v43</a>; contrato <code>Docs/art/screens/lobby.md</code>
+  (11 piezas, 10 nodos + 1 sprite_fields, 2 estados <code>lobby_profile</code> /
+  <code>lobby_countdown</code>); notas: <a href="reuse-notes.md?v=42">v42/reuse-notes.md</a> &middot;
+  Galeria general: <a href="../index.html?v=42">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="lobby_horizontal_concept.png?v=42" target="_blank"><img src="lobby_horizontal_concept.png?v=42" alt="Lobby horizontal compuesto estado profile 1920x1080"></a><figcaption><b>Concepto horizontal compuesto &mdash; APROBADO</b>1920x1080: backdrop D + halo de arcos punteados + placa de titulo + logo GameTitle + 2 cards 400x500 en x +-520 con avatares plasma 180x180 (aros naranja/teal) + burst VS sin letras 190x190 + countdown rail/fill (0.65 authored) + ready pill naranja decorativa. Los TMP vivos ("Player"/"NPC"/"Vs") y el interior del prefab selector se revisan en las capturas v44-verify y el smoke.</figcaption></figure>
+    <figure class="wide"><a href="bg_candidate_d_0c2a21dc.png?v=42" target="_blank"><img src="bg_candidate_d_0c2a21dc.png?v=42" alt="Backdrop candidato D aprobado"></a><figcaption><b>Backdrop candidato D &mdash; APROBADO</b>1920x1080 RGB &mdash; <code>0c2a21dc-e6ee-460d-93bc-21b480dc614d</code>; centro 70% calmo (39.3,9.5,41.1), blob 0.000, bordes 0.591, 4 esquinas saturadas; copia byte a byte como <code>ui_lobby_backdrop_01</code>.</figcaption></figure>
+    <figure class=""><a href="bg_candidate_a_069a5ac2.png?v=42" target="_blank"><img src="bg_candidate_a_069a5ac2.png?v=42" alt="Backdrop candidato A"></a><figcaption><b>Candidato A</b>1920x1080 &mdash; <code>069a5ac2-17e5-4980-941b-7f7fdcb858f0</code>; centro (48.1,13.1,46.7), blob 0.009, bordes 0.549; blob cerca de la probe inferior derecha.</figcaption></figure>
+    <figure class=""><a href="bg_candidate_b_e8fba414.png?v=42" target="_blank"><img src="bg_candidate_b_e8fba414.png?v=42" alt="Backdrop candidato B"></a><figcaption><b>Candidato B</b>1920x1080 &mdash; <code>e8fba414-44b3-47b0-b68c-203e88cfcfd5</code>; centro muy oscuro (34.7,5.6,36.6), bordes 0.323; 2 esquinas oscuras y blob con cara en sup-der (descartado).</figcaption></figure>
+    <figure class=""><a href="bg_candidate_c_9efcf240.png?v=42" target="_blank"><img src="bg_candidate_c_9efcf240.png?v=42" alt="Backdrop candidato C"></a><figcaption><b>Candidato C</b>1920x1080 &mdash; <code>9efcf240-7080-44ba-ae79-12d2c085218e</code>; centro (39.8,9.7,47.5), blob 0.001, bordes 0.421; esquinas sin teal.</figcaption></figure>
+    <figure class="wide"><a href="lobby_title_plate_preview_2x.png?v=42" target="_blank"><img src="lobby_title_plate_preview_2x.png?v=42" alt="title_plate SVG @2x"></a><figcaption><b>title_plate &mdash; <code>ui_lobby_title_plate_01</code> (entrega 840x150 cutout)</b>Estado: aprobado. SVG @2x 1680x300; placa plum rx 40, contorno ink, gloss, acentos magenta (izq) y teal (der) en esquinas bajas; zonas planas para logo (px 25..215) y TMP (px 230..770).</figcaption></figure>
+    <figure class="wide"><a href="lobby_row_halo_preview_2x.png?v=42" target="_blank"><img src="lobby_row_halo_preview_2x.png?v=42" alt="row_halo SVG @2x"></a><figcaption><b>row_halo &mdash; <code>ui_lobby_row_halo_01</code> (entrega 1500x520 cutout)</b>Estado: aprobado. SVG @2x 3000x1040; elipses punteadas concentricas teal/magenta/bone + corchetes laterales magenta/teal + destellos; centro transparente.</figcaption></figure>
+    <figure class=""><a href="lobby_player_card_left_preview_2x.png?v=42" target="_blank"><img src="lobby_player_card_left_preview_2x.png?v=42" alt="player_card_left SVG @2x"></a><figcaption><b>player_card_left &mdash; <code>ui_lobby_player_card_left_01</code> (entrega 400x500 cutout)</b>Estado: aprobado. SVG @2x 800x1000; card plum rx 32, contorno ink, rim grueso naranja con gloss, zona plana oscura para avatar+nombre.</figcaption></figure>
+    <figure class=""><a href="lobby_player_card_right_preview_2x.png?v=42" target="_blank"><img src="lobby_player_card_right_preview_2x.png?v=42" alt="player_card_right SVG @2x"></a><figcaption><b>player_card_right &mdash; <code>ui_lobby_player_card_right_01</code> (entrega 400x500 cutout)</b>Estado: aprobado. SVG @2x 800x1000; idem con rim grueso teal.</figcaption></figure>
+    <figure class=""><a href="lobby_avatar_left_preview_2x.png?v=42" target="_blank"><img src="lobby_avatar_left_preview_2x.png?v=42" alt="avatar_left SVG @2x"></a><figcaption><b>avatar_left &mdash; <code>ui_lobby_avatar_left_01</code> (entrega 180x180 cutout)</b>Estado: aprobado. SVG @2x 360x360; aro naranja w 16 + contorno ink y gloss; disco plasma swirl magenta/teal/crema/plum.</figcaption></figure>
+    <figure class=""><a href="lobby_avatar_right_preview_2x.png?v=42" target="_blank"><img src="lobby_avatar_right_preview_2x.png?v=42" alt="avatar_right SVG @2x"></a><figcaption><b>avatar_right &mdash; <code>ui_lobby_avatar_right_01</code> (entrega 180x180 cutout)</b>Estado: aprobado. SVG @2x 360x360; aro teal; disco plasma swirl naranja/magenta/plum/crema.</figcaption></figure>
+    <figure class=""><a href="lobby_vs_preview_2x.png?v=42" target="_blank"><img src="lobby_vs_preview_2x.png?v=42" alt="vs SVG @2x"></a><figcaption><b>vs &mdash; <code>ui_lobby_vs_01</code> (entrega 190x190 cutout)</b>Estado: aprobado. SVG @2x 380x380; burst 8 puntas ink con borde naranja + nucleo radial + 2 slashes bone; sin letras (el TMP "Vs" va encima).</figcaption></figure>
+    <figure class="wide"><a href="lobby_countdown_rail_preview_2x.png?v=42" target="_blank"><img src="lobby_countdown_rail_preview_2x.png?v=42" alt="countdown_rail SVG @2x"></a><figcaption><b>countdown_rail &mdash; <code>ui_lobby_countdown_rail_01</code> (entrega 560x56 cutout)</b>Estado: aprobado. SVG @2x 1120x112; pill ink/plum oscuro con rim teal, sombra interna y gloss; sin texto.</figcaption></figure>
+    <figure class="wide"><a href="lobby_countdown_fill_preview_2x.png?v=42" target="_blank"><img src="lobby_countdown_fill_preview_2x.png?v=42" alt="countdown_fill SVG @2x"></a><figcaption><b>countdown_fill &mdash; <code>ui_lobby_countdown_fill_01</code> (entrega 560x56 cutout, sliced 28/0/28/0)</b>Estado: aprobado. SVG @2x 1120x112; pill teal &rarr; mint con gloss bone superior; el centro se estira y las puntas redondeadas se conservan.</figcaption></figure>
+    <figure class="wide"><a href="lobby_ready_pill_preview_2x.png?v=42" target="_blank"><img src="lobby_ready_pill_preview_2x.png?v=42" alt="ready_pill SVG @2x"></a><figcaption><b>ready_pill &mdash; <code>ui_lobby_ready_pill_01</code> (entrega 340x80 cutout)</b>Estado: aprobado. SVG @2x 680x160; pill glossy naranja con contorno+shadow ink y barra placeholder bone 180x24; decorativa (sin boton Listo).</figcaption></figure>
+  </div>
+</body>
+</html>
