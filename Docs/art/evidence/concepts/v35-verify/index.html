@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v35-verify: Instrucciones en Unity (capturas reales del prefab TutorialOverlay)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v35-verify: Instrucciones en Unity (capturas reales del prefab TutorialOverlay)</h1>
+  <p class="lead">Capturas edit-mode del overlay del tutorial renderizadas por <code>UiScreenCapture</code>
+  <b>kit v1.3</b> (target <code>.prefab</code>, escena temporal en memoria, RenderTexture): 4 estados acumulativos
+  por path sobre <code>Assets/Prefabs/UI/TutorialOverlay.prefab</code> instanciado bajo un Canvas 900x1900
+  con <code>capture.stage</code> (backdrop composite reuse byte-identico de BallPass, 0 CU) &mdash;
+  <b>step_drop</b>, <b>step_balance</b>, <b>step_close</b> y <b>retry</b> &mdash; a 900x1900, 900x1600 y 900x1950
+  (12 baselines en <code>Docs/art/verify/instrucciones/capture</code>). Sobre el concepto aprobado
+  <a href="../v15/tutorial.jpg?v=35">v15/tutorial.jpg</a> (panel full-page ilustrativo) con alcance <b>A+</b>:
+  lenguaje visual v15 (plum/ink, marco negro, pantalla bokeh, mano teal, dots naranja/magenta/teal, pill naranja
+  glossy, skip bone+knob, danger strip ambar) sobre la burbuja real 400x520 (no modal), 4 dots, manos
+  world-anchored, Skip hermano root y Retry/Danger restilados &mdash; sin texto horneado, sin C# runtime, sin tocar
+  <code>Game.unity</code>. 17 probes medidos (16/17 sin cambios; probe 15 reubicado en P3), 10/10 negativos, probe
+  edit-mode MCP y smoke Play real (Game.unity con <code>TutorialMode=1</code>: paso Drop con tablero, burbuja,
+  mano, Skip y DangerStrip). Baselines, probes, negativos, limitaciones y regresiones en
+  <code>Docs/art/verify/instrucciones/README.md</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v15/tutorial.jpg?v=35" target="_blank"><img src="../v15/tutorial.jpg?v=35" alt="Concept v15 aprobado instrucciones"></a><figcaption><b>Concept aprobado — v15</b>Referencia visual (562x1000), panel rectangular full-page ilustrativo.</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_step_drop_900x1900.jpg?v=35" target="_blank"><img src="instrucciones_step_drop_900x1900.jpg?v=35" alt="Drop — step_drop 900x1900"></a><figcaption><b>Drop — step_drop 900x1900</b>Authoring 9:19: backdrop composite BallPass, burbuja plum con marco ink y bokeh, dots active magenta + 3 normal teal, copy "SOLTÁ UNA BOLA", mano izquierda teal + caption pill, Skip bone+knob.</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_step_drop_900x1600.jpg?v=35" target="_blank"><img src="instrucciones_step_drop_900x1600.jpg?v=35" alt="Drop — step_drop 900x1600"></a><figcaption><b>Drop — step_drop 900x1600</b>Safe core 9:16: backdrop encaja exacto 900x1600, Skip sube con el ancla inferior (y -452..-396).</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_step_drop_900x1950.jpg?v=35" target="_blank"><img src="instrucciones_step_drop_900x1950.jpg?v=35" alt="Drop — step_drop 900x1950"></a><figcaption><b>Drop — step_drop 900x1950</b>9:19.5: backdrop full-bleed 1096.875x1950, Skip baja con el ancla inferior (y -627..-571).</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_step_balance_900x1900.jpg?v=35" target="_blank"><img src="instrucciones_step_balance_900x1900.jpg?v=35" alt="Balance — step_balance 900x1900"></a><figcaption><b>Balance — step_balance 900x1900</b>Copy "MANTENÉ EL EQUILIBRIO", CalloutRight (mano derecha espejo real + caption "DERECHA >") en [320,-150]; en edit-mode el callout se superpone a la burbuja (en Play PlacePanel la mueve junto al tablero).</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_step_close_900x1900.jpg?v=35" target="_blank"><img src="instrucciones_step_close_900x1900.jpg?v=35" alt="Close — step_close 900x1900"></a><figcaption><b>Close — step_close 900x1900</b>Velo dim ink 0.8 sobre el backdrop, copy "LISTO" y pill naranja glossy "Continuar" (ink 34); sin callouts.</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_retry_900x1900.jpg?v=35" target="_blank"><img src="instrucciones_retry_900x1900.jpg?v=35" alt="Retry — retry 900x1900"></a><figcaption><b>Retry — retry 900x1900</b>Velo dim + modal 780x420 (plum, marco ink, bokeh) con copy "CASI…" y pill naranja "Reintentar"; Skip visible.</figcaption></figure>
+    <figure class="phone"><a href="instrucciones_play_smoke.jpg?v=35" target="_blank"><img src="instrucciones_play_smoke.jpg?v=35" alt="Smoke Play tutorial"></a><figcaption><b>Smoke Play — Game.unity (TutorialMode=1)</b>Paso Drop en runtime real: tablero + HUD Player 0, burbuja restilada junto al tablero (PlacePanel), mano izquierda, Skip y DangerStrip restilado ("Si sigues así, se reinicia el intento."). ScreenCapture 900x1900.</figcaption></figure>
+  </div>
+</body>
+</html>
