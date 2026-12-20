@@ -1,0 +1,71 @@
+{
+  "pieces": {
+    "ui_victory_backdrop_01": {
+      "guid": "896ec97c-d719-4bd1-ee56-a74f5ee11395",
+      "output": "Assets/Art/UI/Victory/ui_victory_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "f4bb0ee746ee413caa7a2b75924c5e17b320d060982292fd89701ff89265f7b1",
+      "source": "layer",
+      "source_sha256": "3b5eb286372877791b2ef5292e348675e7636deb583eaca8b193c136b0b49d6e"
+    },
+    "ui_victory_btn_primary_01": {
+      "guid": "bf02044f-4f25-4654-37f7-9b18c6101675",
+      "output": "Assets/Art/UI/Victory/ui_victory_btn_primary_01.png",
+      "px": [
+        552,
+        157
+      ],
+      "sha256": "2e9ccac5a47dbd1082d173c68ea813864b8c355de8dbefe3a2f7b96f7f623a19",
+      "source": "svg",
+      "source_sha256": "ac54b3ac56bfcecfeef3f00c440ac2578aad11a3a2a16fa807f1733903c26f79"
+    },
+    "ui_victory_btn_secondary_01": {
+      "guid": "51d883f1-8502-9525-de8f-93fb8fc1c99a",
+      "output": "Assets/Art/UI/Victory/ui_victory_btn_secondary_01.png",
+      "px": [
+        292,
+        88
+      ],
+      "sha256": "7c4adb7a2e038cfe2213c72cc7efced33fe268913ee8d237b7f2d2655141c43d",
+      "source": "svg",
+      "source_sha256": "fe4c7a3c9ba25f674501cf4b6e520d54ce6d01bbc640d47f48bf50153bee4848"
+    },
+    "ui_victory_coins_01": {
+      "guid": "791c9541-9827-c361-a003-cd124d4bc3c3",
+      "output": "Assets/Art/UI/Victory/ui_victory_coins_01.png",
+      "px": [
+        562,
+        180
+      ],
+      "sha256": "1678b33805875d2fceabd0f04710ea6831ab289afc1f8977811f18cd98cf3288",
+      "source": "svg",
+      "source_sha256": "f6985bb5e7ff0cd80c7aec65c19ab8d9536d5c6fa3182c1aec45189cf1ec2d5a"
+    },
+    "ui_victory_medallion_01": {
+      "guid": "02397101-733a-10e3-94dd-376ef4395578",
+      "output": "Assets/Art/UI/Victory/ui_victory_medallion_01.png",
+      "px": [
+        657,
+        657
+      ],
+      "sha256": "fd9011a39f2a1872033988d833f8647131d36386cca15ec33bb952db34a00e8e",
+      "source": "svg",
+      "source_sha256": "9101e97c15df33a30d637ac31979a94737ea443b48d0d8a5ca27f3a6935332bb"
+    },
+    "ui_victory_title_01": {
+      "guid": "ebee493d-5172-7e85-2e2e-8431fd22c778",
+      "output": "Assets/Art/UI/Victory/ui_victory_title_01.png",
+      "px": [
+        750,
+        286
+      ],
+      "sha256": "ce513efc43f8bc3fc018c3c7c7c209d66445962ef0f6ad4576438bf7fa394c1d",
+      "source": "svg",
+      "source_sha256": "c6efa4700b521db41e934bf05f62e2910a57edb3f0b3d39be6d057b6628524e7"
+    }
+  },
+  "screen": "victory"
+}
