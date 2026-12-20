@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v24: Victory produccion (Screen Kit v1.2)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F17B10; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v24: Victory produccion (Screen Kit v1.2)</h1>
+  <p class="lead">Fondo Layer: candidato <b>A aprobado</b> (elegido; 6.8 CU, cap 24, balance 333.43 -&gt; 326.63). Piezas SVG: <b>aprobadas</b> (0 CU) — maintainer (auto-delegated), 2026-12-19.
+  Concepto de referencia: <a href="../v14/victory.jpg?v=24">v14/victory.jpg</a> (562x1000). Panel `WinPanel` de `Game.unity`: backdrop opaco full-bleed, placa con barra bone placeholder del titulo, medallon (anillo trenzado + disco plum), 3 monedas decorativas con barras bone, pill primaria "Continue" y pill secundaria "Duplicate coins" (TMP en Unity).
+  Notas de reuso y GUIDs: <a href="reuse-notes.md?v=24">reuse-notes.md</a> · Galeria general: <a href="../index.html?v=24">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="bg_candidate_a_aef4b2f3.png?v=24" target="_blank"><img src="bg_candidate_a_aef4b2f3.png?v=24" alt="Fondo Victory candidato A"></a><figcaption><b>Fondo — candidato A (elegido)</b>Estado: aprobado. 1080x1920, Layer id aef4b2f3, 6.8 CU (costo de la corrida de 4 variantes), sha256 3b5eb286.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_b_3dec2ae6.png?v=24" target="_blank"><img src="bg_candidate_b_3dec2ae6.png?v=24" alt="Fondo Victory candidato B"></a><figcaption><b>Fondo — candidato B</b>Estado: candidato. 1080x1920, Layer id 3dec2ae6, incluido en la corrida de 6.8 CU, sha256 85351cfb.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_c_9fd2154c.png?v=24" target="_blank"><img src="bg_candidate_c_9fd2154c.png?v=24" alt="Fondo Victory candidato C"></a><figcaption><b>Fondo — candidato C</b>Estado: candidato. 1080x1920, Layer id 9fd2154c, incluido en la corrida de 6.8 CU, sha256 b6531645.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_d_c67c509a.png?v=24" target="_blank"><img src="bg_candidate_d_c67c509a.png?v=24" alt="Fondo Victory candidato D"></a><figcaption><b>Fondo — candidato D</b>Estado: candidato. 1080x1920, Layer id c67c509a, incluido en la corrida de 6.8 CU, sha256 581e0314.</figcaption></figure>
+    <figure class="wide"><a href="victory_title_preview_2x.png?v=24" target="_blank"><img src="victory_title_preview_2x.png?v=24" alt="Title Victory SVG @2x"></a><figcaption><b>Title — ui_victory_title_01 (entrega 750x286)</b>Estado: aprobado. SVG @2x 1500x572, origen Docs/art/ui/victory/src/ui_victory_title_01.svg. Placa slab naranja ondulada con rim hot-pink, contorno ink, gloss, drips y confeti; 1 barra bone-light placeholder del titulo (398x66), sin texto.</figcaption></figure>
+    <figure class="wide"><a href="victory_medallion_preview_2x.png?v=24" target="_blank"><img src="victory_medallion_preview_2x.png?v=24" alt="Medallion Victory SVG @2x"></a><figcaption><b>Medallon — ui_victory_medallion_01 (entrega 657x657)</b>Estado: aprobado. SVG @2x 1314x1314, origen Docs/art/ui/victory/src/ui_victory_medallion_01.svg. Anillo trenzado teal/magenta/bone en canal ink + disco plum con swirl sutil, sin personaje.</figcaption></figure>
+    <figure class="wide"><a href="victory_coins_preview_2x.png?v=24" target="_blank"><img src="victory_coins_preview_2x.png?v=24" alt="Coins Victory SVG @2x"></a><figcaption><b>Monedas — ui_victory_coins_01 (entrega 562x180)</b>Estado: aprobado. SVG @2x 1124x360, origen Docs/art/ui/victory/src/ui_victory_coins_01.svg. 3 tokens r70 con anillos hot-pink/naranja-dorado/teal y nucleo dorado + 3 barras bone-light decorativas, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="victory_btn_primary_preview_2x.png?v=24" target="_blank"><img src="victory_btn_primary_preview_2x.png?v=24" alt="Primary button Victory SVG @2x"></a><figcaption><b>Pill primaria — ui_victory_btn_primary_01 (entrega 552x157)</b>Estado: aprobado. SVG @2x 1104x314, origen Docs/art/ui/victory/src/ui_victory_btn_primary_01.svg. Pill naranja glossy con halo y borde ink, sin texto; label TMP "Continue" 50 pt en Unity.</figcaption></figure>
+    <figure class="wide"><a href="victory_btn_secondary_preview_2x.png?v=24" target="_blank"><img src="victory_btn_secondary_preview_2x.png?v=24" alt="Secondary button Victory SVG @2x"></a><figcaption><b>Pill secundaria — ui_victory_btn_secondary_01 (entrega 292x88)</b>Estado: aprobado. SVG @2x 584x176, origen Docs/art/ui/victory/src/ui_victory_btn_secondary_01.svg. Pill bicolor plum/teal con borde ink y gloss sutil, sin texto; label TMP "Duplicate coins" 32 pt en Unity.</figcaption></figure>
+  </div>
+</body>
+</html>
