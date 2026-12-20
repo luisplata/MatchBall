@@ -195,8 +195,8 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_common_btn_primary_pressed_01.png` | TBD | NEW | 7/6/5/7 | mismo canvas y borde que normal |
 | `ui_common_btn_primary_disabled_01.png` | TBD | NEW | 7/6/5/7 | mismo canvas y borde que normal |
 | `ui_common_btn_large_01.png` | 360×67 | REPLACE | — | sin 9-slice hoy · origen: `Assets/Sprites/Button_BG.png` |
-| `ui_common_panel_container_01.png` | 248×194 | REPLACE | 14/11/11/12 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/Contenedor_UI.png` |
-| `ui_common_panel_subcontainer_01.png` | 312×197 | REPLACE | 12/11/8/7 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/SubContenedor_UI.png` |
+| `ui_common_panel_container_01.png` | 248×194 | REPLACE | 14/11/11/12 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/Contenedor_UI.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
+| `ui_common_panel_subcontainer_01.png` | 312×197 | REPLACE | 12/11/8/7 | 9-slice ya declarado en el .meta: conservarlo · origen: `Assets/Sprites/SubContenedor_UI.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_common_card_01.png` | 152×206 | REPLACE | — | compartida BallPass + Store (rol doble, ver §6) · origen: `Assets/Sprites/Card.png` |
 | `ui_common_divider_01.png` | 43×455 | REPLACE | — | hoy huérfana: esta fila la PROMUEVE (ver triaje) · origen: `Assets/Sprites/Separador.png` |
 | `ui_common_logo_game_01.png` | 340×63 | REPLACE | — | origen: `Assets/Sprites/GameTitle.png` |
@@ -212,7 +212,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_menu_btn_friends_01.png` | 48×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Friends.png` |
 | `ui_menu_btn_help_01.png` | 28×28 | REPLACE | — | origen: `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_back_01.png` | 28×29 | REPLACE | — | origen: `Assets/Sprites/Btn_Back.png` |
-| `ui_menu_btn_close_01.png` | 24×24 | REPLACE | — | origen: `Assets/Sprites/Close_Button.png` |
+| `ui_menu_btn_close_01.png` | 24×24 | REPLACE | — | origen: `Assets/Sprites/Close_Button.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_menu_tab_rules_normal_01.png` | 165×36 | REPLACE | — | origen: `Assets/Sprites/RulesNormal.png` |
 | `ui_menu_tab_rules_active_01.png` | 165×36 | REPLACE | — | origen: `Assets/Sprites/RulesClicked.png` |
 | `ui_menu_tab_powerups_normal_01.png` | 165×36 | REPLACE | — | misma textura que carga el slot del HUD: un archivo, dos roles · origen: `Assets/Sprites/PowerUpsNormal.png` |

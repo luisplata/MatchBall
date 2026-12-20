@@ -35,8 +35,8 @@
 | `ui_common_loader_01.png` | REPLACE | 180x180 | con_pantalla | `Assets/Sprites/Loader anim.png` |
 | `ui_common_logo_game_01.png` | REPLACE | 340x63 | con_pantalla | `Assets/Sprites/GameTitle.png` |
 | `ui_common_logo_title_01.png` | REPLACE | 1399x208 | con_pantalla | `Assets/Sprites/title.png` |
-| `ui_common_panel_container_01.png` | REPLACE | 248x194 | con_pantalla | `Assets/Sprites/Contenedor_UI.png` |
-| `ui_common_panel_subcontainer_01.png` | REPLACE | 312x197 | con_pantalla | `Assets/Sprites/SubContenedor_UI.png` |
+| `ui_common_panel_container_01.png` | REPLACE | 248x194 | sin_pantalla | `Assets/Sprites/Contenedor_UI.png` (retirada: Configuracion usa `ui_config_*`) |
+| `ui_common_panel_subcontainer_01.png` | REPLACE | 312x197 | sin_pantalla | `Assets/Sprites/SubContenedor_UI.png` (retirada: Configuracion usa `ui_config_*`) |
 | `ui_hud_avatar_frame_ai_01.png` | NEW | 160x160 | GENERATED | `(nuevo)` |
 | `ui_hud_avatar_frame_player_01.png` | NEW | 160x160 | GENERATED | `(nuevo)` |
 | `ui_hud_btn_powerup_slot_active_01.png` | REPLACE | 165x36 | con_pantalla | `Assets/Sprites/PowerUpsClicked.png` |
@@ -57,7 +57,7 @@
 | `ui_menu_bg_panel_01.png` | NEW | 1024x813 | GENERATED | `(nuevo)` |
 | `ui_menu_btn_back_01.png` | REPLACE | 28x29 | con_pantalla | `Assets/Sprites/Btn_Back.png` |
 | `ui_menu_btn_ballpass_01.png` | REPLACE | 60x44 | sin_pantalla | `Assets/Sprites/Ballpass.png` (retirada: MainMenu usa `ui_mainmenu_btn_ballpass_01.png`) |
-| `ui_menu_btn_close_01.png` | REPLACE | 24x24 | con_pantalla | `Assets/Sprites/Close_Button.png` |
+| `ui_menu_btn_close_01.png` | REPLACE | 24x24 | sin_pantalla | `Assets/Sprites/Close_Button.png` (retirada: Configuracion usa `ui_config_*`) |
 | `ui_menu_btn_friends_01.png` | REPLACE | 48x48 | con_pantalla | `Assets/Sprites/Btn_Friends.png` |
 | `ui_menu_btn_help_01.png` | REPLACE | 28x28 | con_pantalla | `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_home_01.png` | REPLACE | 60x44 | con_pantalla | `Assets/Sprites/Home.png` |

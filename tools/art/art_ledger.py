@@ -184,11 +184,32 @@ ORPHAN_MOTIVO = {
         "Game.unity y reemplazo la ilustracion legacy YouWin.png por las piezas ui_victory_* "
         "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve "
         "a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+# Las tres siguientes entran RETIRADAS por el restyle de Configuracion (screen-kit v1.2): el
+# modal Configuration y los subpaneles Audio/Language/Name de MainMenu.unity los reestila el
+# contrato configuracion y reemplaza Contenedor_UI.png / SubContenedor_UI.png por
+# ui_config_card_01 y Close_Button.png por ui_config_btn_back_01 (sus unicos consumidores); sus
+# GUID ya no tienen consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y
+# esta declaracion se retira.
     "ui_result_lose_01.png":
         "0 referencias por GUID: retirada. El screen-kit (defeat) reestilo GameOverPanel en "
         "Game.unity y reemplazo la ilustracion legacy GameOver.png por las piezas ui_defeat_* "
         "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve "
         "a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_common_panel_container_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (configuracion) reestilo Configuration y "
+        "los subpaneles Audio/Language/Name en MainMenu.unity y reemplazo Contenedor_UI.png por "
+        "ui_config_card_01 (su unico consumidor). No es cobertura ni deuda de pantalla; si una "
+        "pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_common_panel_subcontainer_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (configuracion) reestilo Configuration y "
+        "los subpaneles Audio/Language/Name en MainMenu.unity y reemplazo SubContenedor_UI.png "
+        "por ui_config_card_01 (su unico consumidor). No es cobertura ni deuda de pantalla; si "
+        "una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_menu_btn_close_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (configuracion) reestilo Configuration y "
+        "los subpaneles Audio/Language/Name en MainMenu.unity y reemplazo Close_Button.png por "
+        "ui_config_btn_back_01 (su unico consumidor). No es cobertura ni deuda de pantalla; si "
+        "una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }
 
 
