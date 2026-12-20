@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 157" width="552" height="157">
+  <title>MatchBallance Victory primary pill - glossy orange pill with ink border and halo, no text</title>
+  <defs>
+    <linearGradient id="pillOrange" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="143">
+      <stop offset="0" stop-color="#F8941F"/>
+      <stop offset="0.25" stop-color="#F17B10"/>
+      <stop offset="0.55" stop-color="#E96F0C"/>
+      <stop offset="1" stop-color="#C84803"/>
+    </linearGradient>
+    <clipPath id="pillClip"><rect x="14" y="14" width="524" height="129" rx="64.5" ry="64.5"/></clipPath>
+  </defs>
+  <!-- 1. halo -->
+  <rect x="2" y="2" width="548" height="153" rx="76.5" ry="76.5" fill="#F17B10" opacity="0.18"/>
+  <!-- 2. ink border + orange body -->
+  <rect x="6" y="6" width="540" height="145" rx="72.5" ry="72.5" fill="#1A0E10"/>
+  <rect x="14" y="14" width="524" height="129" rx="64.5" ry="64.5" fill="url(#pillOrange)"/>
+  <g clip-path="url(#pillClip)">
+    <path d="M 0 116 Q 138 134 276 126 Q 414 118 552 112 L 552 157 L 0 157 Z" fill="#B84202" opacity="0.45"/>
+    <path d="M 44 56 Q 78 26 216 24 Q 380 20 428 32 Q 446 40 422 46 Q 300 42 152 50 Q 76 54 52 62 Q 40 64 44 56 Z" fill="#FFE0B8" opacity="0.55"/>
+    <ellipse cx="466" cy="34" rx="26" ry="7" fill="#FFF0D4" opacity="0.55"/>
+    <path d="M 84 24 Q 220 12 360 20" fill="none" stroke="#FFD2A0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

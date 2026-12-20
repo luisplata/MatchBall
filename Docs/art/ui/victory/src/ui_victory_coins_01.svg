@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 562 180" width="562" height="180">
+  <title>MatchBallance Victory coin tokens - three round tokens with hot-pink, gold-orange and teal rings, gold core, bone bars, no text</title>
+  <defs>
+    <linearGradient id="coreGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE066"/>
+      <stop offset="0.45" stop-color="#FFC22E"/>
+      <stop offset="1" stop-color="#F08A1C"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC64A"/>
+      <stop offset="1" stop-color="#F17B10"/>
+    </linearGradient>
+    <clipPath id="coreClip0"><circle cx="71" cy="71" r="37"/></clipPath>
+    <clipPath id="coreClip1"><circle cx="281" cy="71" r="37"/></clipPath>
+    <clipPath id="coreClip2"><circle cx="491" cy="71" r="37"/></clipPath>
+  </defs>
+  <!-- token 1 at (71, 71) r70 -->
+  <circle cx="71" cy="71" r="70" fill="#1A0E10"/>
+  <circle cx="71" cy="71" r="66" fill="#EC0E4D"/>
+  <circle cx="71" cy="71" r="58" fill="#1A0E10"/>
+  <circle cx="71" cy="71" r="56" fill="url(#goldRing)"/>
+  <circle cx="71" cy="71" r="47" fill="#1A0E10"/>
+  <circle cx="71" cy="71" r="45" fill="#09A9B0"/>
+  <circle cx="71" cy="71" r="39" fill="#1A0E10"/>
+  <circle cx="71" cy="71" r="37" fill="url(#coreGold)"/>
+  <g clip-path="url(#coreClip0)">
+    <path d="M 31 84 Q 71 112 111 84 L 111 120 L 31 120 Z" fill="#C9600E" opacity="0.35"/>
+    <ellipse cx="59" cy="56" rx="11" ry="5" fill="#FFF3C4" opacity="0.6" transform="rotate(-18 59 56)"/>
+  </g>
+  <path d="M 31 22 A 56 56 0 0 1 57 30" fill="none" stroke="#FFA3BD" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <!-- token 2 at (281, 71) r70 -->
+  <circle cx="281" cy="71" r="70" fill="#1A0E10"/>
+  <circle cx="281" cy="71" r="66" fill="#EC0E4D"/>
+  <circle cx="281" cy="71" r="58" fill="#1A0E10"/>
+  <circle cx="281" cy="71" r="56" fill="url(#goldRing)"/>
+  <circle cx="281" cy="71" r="47" fill="#1A0E10"/>
+  <circle cx="281" cy="71" r="45" fill="#09A9B0"/>
+  <circle cx="281" cy="71" r="39" fill="#1A0E10"/>
+  <circle cx="281" cy="71" r="37" fill="url(#coreGold)"/>
+  <g clip-path="url(#coreClip1)">
+    <path d="M 241 84 Q 281 112 321 84 L 321 120 L 241 120 Z" fill="#C9600E" opacity="0.35"/>
+    <ellipse cx="269" cy="56" rx="11" ry="5" fill="#FFF3C4" opacity="0.6" transform="rotate(-18 269 56)"/>
+  </g>
+  <path d="M 241 22 A 56 56 0 0 1 267 30" fill="none" stroke="#FFA3BD" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <!-- token 3 at (491, 71) r70 -->
+  <circle cx="491" cy="71" r="70" fill="#1A0E10"/>
+  <circle cx="491" cy="71" r="66" fill="#EC0E4D"/>
+  <circle cx="491" cy="71" r="58" fill="#1A0E10"/>
+  <circle cx="491" cy="71" r="56" fill="url(#goldRing)"/>
+  <circle cx="491" cy="71" r="47" fill="#1A0E10"/>
+  <circle cx="491" cy="71" r="45" fill="#09A9B0"/>
+  <circle cx="491" cy="71" r="39" fill="#1A0E10"/>
+  <circle cx="491" cy="71" r="37" fill="url(#coreGold)"/>
+  <g clip-path="url(#coreClip2)">
+    <path d="M 451 84 Q 491 112 531 84 L 531 120 L 451 120 Z" fill="#C9600E" opacity="0.35"/>
+    <ellipse cx="479" cy="56" rx="11" ry="5" fill="#FFF3C4" opacity="0.6" transform="rotate(-18 479 56)"/>
+  </g>
+  <path d="M 451 22 A 56 56 0 0 1 477 30" fill="none" stroke="#FFA3BD" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <!-- sparkles -->
+  <path d="M 187 40 L 179.83 42.83 L 177 50 L 174.17 42.83 L 167 40 L 174.17 37.17 L 177 30 L 179.83 37.17 Z" fill="#FBE6D3" stroke="#1A0E10" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M 395.73 46.18 L 388.8 47 L 384.82 52.73 L 384 45.8 L 378.27 41.82 L 385.2 41 L 389.18 35.27 L 390 42.2 Z" fill="#EC0E4D" stroke="#1A0E10" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="184" cy="112" r="3.5" fill="#09A9B0"/>
+  <circle cx="378" cy="108" r="3.5" fill="#FBE6D3"/>
+  <circle cx="196" cy="58" r="3" fill="#EC0E4D"/>
+  <circle cx="368" cy="68" r="3" fill="#09A9B0"/>
+  <path d="M 186 137 L 191 144 L 186 151 L 181 144 Z" fill="#09A9B0" stroke="#1A0E10" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 376 133 L 381 140 L 376 147 L 371 140 Z" fill="#FBE6D3" stroke="#1A0E10" stroke-width="2" stroke-linejoin="round"/>
+  <!-- bone bars 72x16 rx8 at y164 -->
+  <rect x="35" y="164" width="72" height="16" rx="8" ry="8" fill="#FBE6D3"/>
+  <rect x="245" y="164" width="72" height="16" rx="8" ry="8" fill="#FBE6D3"/>
+  <rect x="455" y="164" width="72" height="16" rx="8" ry="8" fill="#FBE6D3"/>
+</svg>
