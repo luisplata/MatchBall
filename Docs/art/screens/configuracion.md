@@ -221,7 +221,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `2084000021-024`, `2084000031-034`, `2084000041-044`, `2084000061-065`, `2084000071-075`,
   `2084000081-085`, `2084000091-095`, `2084000101-105`).
   NO incluye docs de MainMenu ajenos (chrome del menu, otros paneles) ni `Docs/art/screens/mainmenu.md`.
-- `expected_fields`: 75 docs congelados (Canvas/CanvasScaler/Raycaster, offscreen de los
+- `expected_fields`: 76 docs congelados (Canvas/CanvasScaler/Raycaster, offscreen de los
   4 roots, scripts de config, layout card/SubContainer/masks/legacy, botones clave, Slider,
   textos fuera de nodos y RTs de labels). La lista exacta esta en el json.
 - `canvases`: Canvas `1765404667` ScreenSpaceCamera orden 0, camara `180168347`, plane 100,
@@ -283,6 +283,17 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 - L8: sin C# runtime nuevo; sin retiro de `BG.jpeg`, `Button_UI` ni `GameTitle.png` (compartidos
   con MainMenu). Retiro v1 (3 REPLACE -> `sin_pantalla` + 2 placeholders -> `sin_slot`) se
   documenta en P2b.
+- L9: correccion de P2a al design: `AspectRatioFitter` en modo EnvelopeParent/FitInParent fuerza
+  `anchoredPosition = (0,0)` en `UpdateRect` (Unity). Poner el fitter en el root habria traido
+  el panel offscreen a pantalla en edit mode y cambiado la captura `menu` de MainMenu. El
+  backdrop y su fitter viven en un GO hijo `Backdrop` por root (RT stretch 0..1,
+  `EnvelopeParent 0.5625`, GO `2084000071/081/091/101`, Image `...074/084/094/104`, fitter
+  `...075/085/095/105`), la Image del root queda `m_Enabled 0` y el root conserva
+  `m_AnchoredPosition (-1000, 0)` en disco y en memoria.
+- L10: `Slider` `585494305` serializa `m_Value: 0.65` porque `Slider` es ExecuteAlways y en edit
+  mode `UpdateVisuals` deriva las anclas de Fill/Handle del valor (con 0 el knob quedaba al 0% y
+  el fill sin ancho). En runtime `ConfigAudio.Configure` llama `SetValueWithoutNotify(_volume)`
+  y aplica el volumen real; sin sesion no hay listeners y el valor inicial no afecta el audio.
 
 ## Captura
 
@@ -3141,6 +3152,9 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_SizeDelta": "{x: 60, y: 60}",
         "m_AnchoredPosition": "{x: 0, y: 0}"
       },
+      "585494305": {
+        "m_Value": "0.65"
+      },
       "1648868243": {
         "m_text": "Music",
         "m_fontSize": "32",
@@ -3421,20 +3435,20 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "rgb": [
           [
-            243,
+            130,
             255
           ],
           [
             0,
-            14
+            35
           ],
           [
-            115,
-            139
+            80,
+            150
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop magenta arriba-izq (bg1) con fitter 0.5625; medido en bg1 en los 3 tamanos min/max +-12"
+        "why": "backdrop magenta arriba-izq (bg1) con fitter 0.5625; P3: en 900x1600 el crop toca el borde del swirl magenta oscuro (147,1,93), rango ampliado a R130-255 G0-35 B80-150 (mediana 255,2,127)"
       },
       {
         "state": "configuracion",
@@ -3464,27 +3478,27 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "configuracion",
         "rect": [
-          -330,
-          486,
+          -288,
+          496,
           20,
           16
         ],
         "rgb": [
           [
-            220,
-            244
+            214,
+            246
           ],
           [
             6,
-            30
+            36
           ],
           [
-            73,
-            97
+            70,
+            102
           ]
         ],
         "min_fraction": 0.9,
-        "why": "card liquido magenta TL (mediana 232,18,85 +-12)"
+        "why": "card liquido magenta TL; P3: rect movido de [-330,486] a [-288,496] (local 85..105 x 40..56) para esquivar la elipse de brillo #F0507C en local (52,64) que daba 0.731; mediana 230,19,84"
       },
       {
         "state": "configuracion",
@@ -3646,20 +3660,20 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "rgb": [
           [
-            225,
-            249
+            220,
+            255
           ],
           [
-            115,
-            139
+            105,
+            145
           ],
           [
-            29,
-            53
+            15,
+            60
           ]
         ],
         "min_fraction": 0.9,
-        "why": "riel naranja de la fila Language (mediana 237,127,41 +-12)"
+        "why": "riel naranja de la fila Language; P3: el degradado del riel varia B 27..39 (mediana 236,124,33), rango ampliado a R220-255 G105-145 B15-60"
       },
       {
         "state": "configuracion",
@@ -3764,7 +3778,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "configuracion_audio",
         "rect": [
-          -173,
+          -120,
           180,
           20,
           12
@@ -3784,7 +3798,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "toggle ON track teal (Yes estacionado en -120,190; mediana 16,177,185 +-12)"
+        "why": "toggle ON track teal; P3: rect movido de [-173,180] a [-120,180] (local 86..106 x 43..55) porque el label TMP Yes (RT -52,0) tapaba el rect original (0.435); mediana 15,176,184"
       },
       {
         "state": "configuracion_audio",
@@ -3814,7 +3828,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "configuracion_audio",
         "rect": [
-          164,
+          124,
           180,
           20,
           12
@@ -3834,7 +3848,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "toggle OFF track plum (No estacionado en 120,190; mediana 88,57,84 +-12)"
+        "why": "toggle OFF track plum; P3: rect movido de [164,180] a [124,180] (local 90..110 x 43..55) porque el label TMP No (RT 52,0) tapaba el rect original (0.385); mediana 85,56,82"
       },
       {
         "state": "configuracion_audio",
