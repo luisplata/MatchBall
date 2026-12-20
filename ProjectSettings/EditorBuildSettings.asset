@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PvPPowerUps.unity
     guid: cd7d553a1d5043047a155cb7c5bbf6fe
+  - enabled: 1
+    path: Assets/Scenes/PvPResult.unity
+    guid: ff5e3a2af3878a2f3ef5ca72755cb038
   m_configObjects:
     com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: f5d698cf661a6d34ab7ffaff41be99c6, type: 2}
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 3a051021530da5f49bab11d8fc5e362d, type: 2}

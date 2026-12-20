@@ -25,6 +25,8 @@ namespace Presentation.UI
 
         private void Start()
         {
+            // PvP flow is landscape: lock it while the splash is still opaque.
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
             // The splash is already opaque when this scene loads: fade it out and only then let the
             // presentation start, so nothing appears behind it.
             ServiceLocator.Instance.GetService<ITransitionService>()
@@ -77,6 +79,8 @@ namespace Presentation.UI
             }
 
             _isNavigating = true;
+            // Every exit (Confirm -> Game, Cancel -> MainMenu) restores the app's portrait default.
+            Screen.orientation = ScreenOrientation.Portrait;
             ServiceLocator.Instance.GetService<ITransitionService>()
                 .ShowSplashScreen(() => SceneManager.LoadScene(sceneName));
         }

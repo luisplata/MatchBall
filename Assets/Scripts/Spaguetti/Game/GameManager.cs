@@ -264,6 +264,23 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         // for local PvP is that a result resolves in both directions and no account is credited.
         bool playerWon = result.Winner == Player1;
 
+        if (_isLocalPvP)
+        {
+            // Local PvP resolves on its own horizontal screen: no Win/GameOver panel, no XP, no wallet.
+            var storage = ServiceLocator.Instance.GetService<IStorageData>();
+            storage.SaveDataGlobal(GlobalData.PvPWinner, playerWon ? "1" : "2");
+            storage.SaveDataGlobal(GlobalData.PvPScoreLeft, Player1.GetCoins().ToString());
+            storage.SaveDataGlobal(GlobalData.PvPScoreRight, (player2.GetPlayer()?.GetCoins() ?? 0).ToString());
+            ServiceLocator.Instance.GetService<IMusicController>().PlayMusic(playerWon ? "music_win" : "music_lose");
+            Player1.GameOver();
+            player2.GetPlayer()?.GameOver();
+            // The rotation starts under the splash so the vertical board is never shown sideways.
+            Screen.orientation = ScreenOrientation.LandscapeLeft;
+            ServiceLocator.Instance.GetService<ITransitionService>()
+                .ShowSplashScreen(() => SceneManager.LoadScene("PvPResult"));
+            return;
+        }
+
         if (playerWon)
         {
             youWinPanel.SetActive(true);

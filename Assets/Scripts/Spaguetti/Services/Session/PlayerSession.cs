@@ -493,7 +493,16 @@ public enum GlobalData
     TutorialCompleted,
 
     /// <summary>Transient: set to "1" right before loading Game, consumed on read by GameManager.</summary>
-    LocalPvP
+    LocalPvP,
+
+    /// <summary>Transient: "1" = P1 (left) won, "2" = P2 (right) won. Written by GameManager, consumed by PvPResultScreen.</summary>
+    PvPWinner,
+
+    /// <summary>Transient: final P1 (left) match score (GetCoins).</summary>
+    PvPScoreLeft,
+
+    /// <summary>Transient: final P2 (right) match score (GetCoins).</summary>
+    PvPScoreRight
 }
 
 public enum GameMode

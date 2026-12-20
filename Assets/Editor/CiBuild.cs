@@ -111,6 +111,7 @@ public static class CiBuild
             "Assets/Scenes/Matching.unity",
             "Assets/Scenes/Lobby.unity",
             "Assets/Scenes/PvPPowerUps.unity",
+            "Assets/Scenes/PvPResult.unity",
             "Assets/Scenes/Login.unity",
         };
     }
