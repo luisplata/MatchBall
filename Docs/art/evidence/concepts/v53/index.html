@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v53: GameOptions concepto compuesto (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:300px; margin:0 auto; }
+  figure.phone img { max-width:300px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v53: GameOptions concepto compuesto (Screen Kit v1.4)</h1>
+  <p class="lead">Concepto compuesto de la pantalla <b>GameOptions</b> (seleccion de modo,
+  panel <code>Canvas/GameOptions</code> de <code>Assets/Scenes/MainMenu.unity</code>; change
+  <code>gameoptions</code>): backdrop composite <b>bg1</b> (copia byte a byte, 0 CU) + 4 piezas
+  SVG @2x con Chrome headless + 2 pills composite (copias de <code>norm/orange.png</code> y
+  <code>norm/teal.png</code>) + TMP vivos (barras bone placeholder en el concepto; sin texto
+  horneado). <b>Presupuesto: 0 CU</b> (sin llamadas Layer). Aprobacion: maintainer
+  (auto-delegated), 2026-12-20. Contrato: <code>Docs/art/screens/gameoptions.md</code>
+  (7 piezas, 7 nodos, 16 probes, 170 <code>preserve_docs</code>). Notas:
+  <a href="reuse-notes.md?v=53">reuse-notes.md</a> &middot; Produccion:
+  <a href="../v54/index.html?v=53">v54/index.html</a> &middot; Galeria general:
+  <a href="../index.html?v=53">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="gameoptions_concept_900x1900.png?v=53" target="_blank"><img src="gameoptions_concept_900x1900.png?v=53" alt="GameOptions concepto 900x1900"></a><figcaption><b>Concepto compuesto 900x1900</b>bg1 full-bleed (fitter 0.5625) + placa ink con TMP "SELECT MODE" (barra), CardSingle magenta con 3 bolas, CardMulti plum con 2 bolas + badge VS, Play pills naranja/teal, Back pill teal con flecha izquierda; sin personajes.</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_pieces_sheet.png?v=53" target="_blank"><img src="gameoptions_pieces_sheet.png?v=53" alt="GameOptions piezas aprobadas"></a><figcaption><b>Piezas aprobadas (contacto)</b>TitlePlate 760x148, CardSingle 820x480, CardMulti 820x480, Play pills 340x143 (norm/orange y norm/teal), ButtonBack 215x95; todas sin texto ni personajes.</figcaption></figure>
+  </div>
+</body>
+</html>

@@ -26,6 +26,22 @@
   <p class="lead">UI en SVG, sin personaje. Tocá una imagen para verla completa.<br>
   <span style="color:#6f6478">Preview temporal</span></p>
 
+  <h2>v53 — GameOptions concepto compuesto (Screen Kit v1.4)</h2>
+  <p class="lead">Concepto compuesto de <b>GameOptions</b> (seleccion de modo, panel
+  <code>Canvas/GameOptions</code> de <code>Assets/Scenes/MainMenu.unity</code>; change
+  <code>gameoptions</code>): backdrop composite <b>bg1</b> (copia byte a byte, 0 CU) + 4 SVG
+  @2x Chrome headless + 2 pills composite (norm/orange, norm/teal) + barras bone placeholder
+  donde van los TMP vivos (sin texto horneado en las piezas). Sin personajes. Contrato
+  <code>Docs/art/screens/gameoptions.md</code> (7 piezas, 7 nodos, 16 probes). Presupuesto
+  <b>0 CU</b>; aprobacion maintainer (auto-delegated) 2026-12-20. Notas:
+  <a href="v53/reuse-notes.md?v=53">v53/reuse-notes.md</a> &middot; pagina de la wave:
+  <a href="v53/index.html?v=53">v53/index.html</a> &middot; produccion:
+  <a href="v54/index.html?v=53">v54/index.html</a>.</p>
+  <div class="grid">
+    <figure><a href="v53/gameoptions_concept_900x1900.png?v=53" target="_blank"><img src="v53/gameoptions_concept_900x1900.png?v=53" alt="GameOptions concepto 900x1900"></a><figcaption><b>GameOptions concepto 900x1900</b>bg1 full-bleed (fitter 0.5625) + placa ink "SELECT MODE" (barra), CardSingle magenta (3 bolas), CardMulti plum (2 bolas + badge VS), Play pills naranja/teal, Back pill teal; sin personajes.</figcaption></figure>
+    <figure><a href="v53/gameoptions_pieces_sheet.png?v=53" target="_blank"><img src="v53/gameoptions_pieces_sheet.png?v=53" alt="GameOptions piezas aprobadas"></a><figcaption><b>Piezas aprobadas (contacto)</b>TitlePlate 760x148, CardSingle/CardMulti 820x480, Play pills 340x143, ButtonBack 215x95; sin texto ni personajes.</figcaption></figure>
+  </div>
+
   <h2>v52-verify — Resultado PvP en Unity (capturas reales horizontales, kit v1.4)</h2>
   <p class="lead">Capturas edit-mode de <code>Assets/Scenes/PvPResult.unity</code> (escena nueva
   horizontal, buildIndex 7; change <code>pvp-result</code>) renderizadas por
