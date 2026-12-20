@@ -21,7 +21,7 @@
   `Check.png` v1), que se retiran del prefab en P2 (0 referencias por GUID).
 - Aprobacion: `maintainer (auto-delegated)`, **2026-12-20** por pieza. Contrato:
   `Docs/art/screens/ballpassreward.md` (6 piezas, 4 nodos, 58 `preserve_docs`, 37 docs en
-  `expected_fields`, 1 `sprite_fields`, 16 probes). Verificacion:
+  `expected_fields`, 1 `sprite_fields`, 15 probes). Verificacion:
   <https://luisplata.github.io/MatchBall/v62-verify/index.html>.
 
 ## Contenido (copias byte a byte del aprobado en `Docs/art/ui/ballpassreward/approved/`)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v62-verify: BallPass Reward en Unity (capturas reales)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v62-verify: BallPass Reward en Unity (capturas reales)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Prefabs/BallPass/ExampleToPass.prefab</code>
+  (change <code>ballpass-rewards</code>) renderizadas por <code>UiScreenCapture</code> con el
+  contrato <code>Docs/art/screens/ballpassreward.md</code> (kit <b>v1.3</b> target .prefab, sin
+  cambios de kit): <b>3 estados</b> <code>reward_locked</code> / <code>reward_claimable</code> /
+  <code>reward_claimed</code> x <b>3 tamanos</b> 900x1900, 900x1600, 900x1950 = <b>9
+  baselines</b> en <code>Docs/art/verify/ballpassreward/capture</code> (frescas
+  byte-identicas; 15 probes x 3 tamanos PASS, minimo 1.000). Se ve: backdrop aprobado de
+  BallPass (composite 0 CU) + card 860x310 centrada sobre la celda 900x350 con chrome SVG v15
+  (card plum marmol + candado bone + pestana + riel ranura; card_cleared maroon + rim naranja +
+  check teal + riel lleno; claimed con velo ink + check magenta) y el TMP vivo "99" encima.
+  <b>Smoke Play</b> real via Unity MCP (Login -&gt; StartGame -&gt; MainMenu -&gt; BallPass, con
+  documento QA level 5/exp 30 restaurado al salir): 10 filas con iconos Addressables reales
+  (BALLPASS1 / BOLAS ESPECIALES*), fila actual con slider parcial 0.30 (fill 96x14), filas
+  futuras bloqueadas con candado y riel vacio, claim de la fila 3 -&gt; velo + check magenta;
+  drag de scroll OK; ver <code>Docs/art/verify/ballpassreward/README.md</code> (probes,
+  negativos, limitaciones y regresiones). Notas:
+  <a href="reuse-notes.md?v=62">reuse-notes.md</a> &middot; produccion:
+  <a href="../v61/index.html?v=62">v61/index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="ballpassreward_reward_locked_900x1900.jpg?v=62" target="_blank"><img src="ballpassreward_reward_locked_900x1900.jpg?v=62" alt="reward_locked 900x1900"></a><figcaption><b>reward_locked — 900x1900</b>Card plum marmol + candado bone + pestana con "99" + riel ranura vacio, sin icono/texto de valor.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimable_900x1900.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimable_900x1900.jpg?v=62" alt="reward_claimable 900x1900"></a><figcaption><b>reward_claimable — 900x1900</b>Card_cleared maroon + rim naranja + medallon teal con check bone + riel lleno naranja + "99".</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimed_900x1900.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimed_900x1900.jpg?v=62" alt="reward_claimed 900x1900"></a><figcaption><b>reward_claimed — 900x1900</b>+ velo ink 0.44 + check magenta grande con contorno ink y brillo bone; riel lleno y "99" dibujan encima del velo.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_locked_900x1600.jpg?v=62" target="_blank"><img src="ballpassreward_reward_locked_900x1600.jpg?v=62" alt="reward_locked 900x1600"></a><figcaption><b>reward_locked — 900x1600 (safe core)</b>Backdrop exacto 900x1600; card y riel centrados a s=1.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimable_900x1600.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimable_900x1600.jpg?v=62" alt="reward_claimable 900x1600"></a><figcaption><b>reward_claimable — 900x1600</b>Mismo encuadre, estado reclamable.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimed_900x1600.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimed_900x1600.jpg?v=62" alt="reward_claimed 900x1600"></a><figcaption><b>reward_claimed — 900x1600</b>Mismo encuadre, estado reclamado.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_locked_900x1950.jpg?v=62" target="_blank"><img src="ballpassreward_reward_locked_900x1950.jpg?v=62" alt="reward_locked 900x1950"></a><figcaption><b>reward_locked — 900x1950</b>Backdrop 1096.875x1950; card centrada.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimable_900x1950.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimable_900x1950.jpg?v=62" alt="reward_claimable 900x1950"></a><figcaption><b>reward_claimable — 900x1950</b>Mismo encuadre, estado reclamable.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_reward_claimed_900x1950.jpg?v=62" target="_blank"><img src="ballpassreward_reward_claimed_900x1950.jpg?v=62" alt="reward_claimed 900x1950"></a><figcaption><b>reward_claimed — 900x1950</b>Mismo encuadre, estado reclamado.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_play_smoke_01_top.jpg?v=62" target="_blank"><img src="ballpassreward_play_smoke_01_top.jpg?v=62" alt="Smoke Play: filas 1-4"></a><figcaption><b>Smoke Play — filas 1-4 (claimable/claimed)</b>10 filas en Play (QA level 5/exp 30): iconos Addressables reales, textos de valor, fila 2 reclamada (velo + check magenta).</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_play_smoke_02_current_locked.jpg?v=62" target="_blank"><img src="ballpassreward_play_smoke_02_current_locked.jpg?v=62" alt="Smoke Play: fila actual y futuras"></a><figcaption><b>Smoke Play — fila 5 actual + filas 6-8 bloqueadas</b>Slider parcial 0.30 (fill 96x14) en la actual; futuras con candado bone y riel vacio.</figcaption></figure>
+    <figure class="phone"><a href="ballpassreward_play_smoke_03_claimed.jpg?v=62" target="_blank"><img src="ballpassreward_play_smoke_03_claimed.jpg?v=62" alt="Smoke Play: fila 3 reclamada"></a><figcaption><b>Smoke Play — fila 3 tras reclamar</b>Claim de "Power Up Ice x 5": velo + check magenta sobre el icono, texto atenuado; 2 filas reclamadas.</figcaption></figure>
+  </div>
+</body>
+</html>
