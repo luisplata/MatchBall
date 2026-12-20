@@ -148,28 +148,31 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   del fitter entre 1900/1600/1950; recolocados a mesetas estables medidas sobre bg1 simulado
   a los 3 tamanos); probe 10 (bola naranja: rect 6u a la derecha, el nominal tocaba el
   antialias del stroke ink -> 0.940); probe 16 (asta de flecha: rect 5u arriba a `y=-670`,
-  porque el nominal en `y=-675` invadia la sombra `#045F66` bajo el asta).
+  porque el nominal en `y=-675` invadia la sombra `#045F66` bajo el asta). Ajuste P3: probe 4
+  movido de `[432,-23,24,14]` (sim 0.914 al 1600; captura real 0.839 por el filtrado bilineal
+  de Unity en el borde del swirl) a la meseta solida `[350,0,24,12]` (1.000 en los 3
+  tamanos); el resto de los rects/rangos no cambio.
 - Tabla de probes (16; rect canvas 900x1900 centrado `[x,y,w,h]`, estado `gameoptions`;
-  medianas y fracciones P1a sobre simulacion de los 3 tamanos, confirmadas en P3):
+  medianas y fracciones medidas en P3 sobre las 3 baselines de `Docs/art/verify/gameoptions/capture/`):
 
 | # | rect | objetivo | mediana RGB (1900/1600/1950) | rango RGB | fraccion (1900/1600/1950) |
 |---|---|---|---|---|---|
-| 1 | `[-348, 727, 24, 14]` | backdrop bg1 magenta sup-izq | (156,21,97)/(156,21,97)/(157,21,97) | `[[120, 195], [0, 60], [60, 135]]` | 0.973/0.982/1.000 |
-| 2 | `[-340, 0, 20, 10]` | backdrop bg1 plum izq-medio | (44,15,35)/(46,15,36)/(44,15,35) | `[[25, 80], [5, 42], [18, 68]]` | 1.000/1.000/1.000 |
-| 3 | `[40, -775, 20, 10]` | backdrop bg1 teal inferior | (25,187,171)/(23,185,171)/(27,183,169) | `[[0, 70], [145, 220], [140, 205]]` | 0.965/1.000/0.945 |
-| 4 | `[432, -23, 24, 14]` | backdrop bg1 plum der-medio | (53,18,42)/(44,15,35)/(53,18,42) | `[[20, 85], [2, 45], [10, 72]]` | 1.000/0.914/1.000 |
+| 1 | `[-348, 727, 24, 14]` | backdrop bg1 magenta sup-izq | (156,21,97)/(156,21,97)/(157,21,97) | `[[120, 195], [0, 60], [60, 135]]` | 1.000/0.938/1.000 |
+| 2 | `[-340, 0, 20, 10]` | backdrop bg1 plum izq-medio | (44,15,35)/(45,15,35)/(44,15,36) | `[[25, 80], [5, 42], [18, 68]]` | 1.000/1.000/1.000 |
+| 3 | `[40, -775, 20, 10]` | backdrop bg1 teal inferior | (25,187,171)/(23,185,171)/(27,183,169) | `[[0, 70], [145, 220], [140, 205]]` | 0.950/1.000/0.980 |
+| 4 | `[350, 0, 24, 12]` | backdrop bg1 plum der-medio | (53,18,42)/(53,18,42)/(53,18,42) | `[[20, 85], [2, 45], [10, 72]]` | 1.000/1.000/1.000 |
 | 5 | `[-300, 632, 30, 14]` | title placa ink | (27,15,17) | `[[8, 50], [3, 35], [3, 35]]` | 1.000/1.000/1.000 |
-| 6 | `[-350, 692, 14, 10]` | title drip teal TL | (12,172,178) | `[[0, 95], [140, 220], [140, 225]]` | 1.000/1.000/1.000 |
+| 6 | `[-350, 692, 14, 10]` | title drip teal TL | (11,172,177) | `[[0, 95], [140, 220], [140, 225]]` | 1.000/1.000/1.000 |
 | 7 | `[-350, 596, 16, 10]` | title drip naranja BL | (246,118,19) | `[[205, 255], [80, 155], [0, 65]]` | 1.000/1.000/1.000 |
-| 8 | `[-352, 323, 24, 14]` | CardSingle body magenta | (209,27,82) | `[[175, 245], [0, 62], [50, 125]]` | 1.000/1.000/1.000 |
+| 8 | `[-352, 323, 24, 14]` | CardSingle body magenta | (209,26,82) | `[[175, 245], [0, 62], [50, 125]]` | 1.000/1.000/1.000 |
 | 9 | `[-12, 269, 24, 16]` | CardSingle bola teal | (9,169,176) | `[[0, 60], [135, 205], [140, 210]]` | 1.000/1.000/1.000 |
 | 10 | `[-116, 247, 24, 16]` | CardSingle bola naranja | (241,123,16) | `[[205, 255], [95, 155], [0, 60]]` | 1.000/1.000/1.000 |
-| 11 | `[-90, 96, 24, 12]` | Play single pill naranja | (235,100,8) | `[[205, 255], [70, 135], [0, 45]]` | 1.000/1.000/1.000 |
-| 12 | `[-352, -197, 24, 14]` | CardMulti body plum | (73,48,75) | `[[52, 95], [32, 68], [54, 98]]` | 1.000/1.000/1.000 |
+| 11 | `[-90, 96, 24, 12]` | Play single pill naranja | (235,99,8) | `[[205, 255], [70, 135], [0, 45]]` | 1.000/1.000/1.000 |
+| 12 | `[-352, -197, 24, 14]` | CardMulti body plum | (72,48,75) | `[[52, 95], [32, 68], [54, 98]]` | 1.000/1.000/1.000 |
 | 13 | `[-110, -258, 24, 16]` | CardMulti bola naranja | (241,123,16) | `[[205, 255], [95, 155], [0, 60]]` | 1.000/1.000/1.000 |
 | 14 | `[86, -259, 24, 16]` | CardMulti bola magenta | (236,14,77) | `[[200, 255], [0, 55], [45, 115]]` | 1.000/1.000/1.000 |
-| 15 | `[-90, -414, 24, 12]` | Play multi pill teal | (15,155,158) | `[[0, 55], [125, 190], [125, 190]]` | 1.000/1.000/1.000 |
-| 16 | `[-12, -670, 14, 8]` | ButtonBack asta flecha bone | (226,212,206) | `[[185, 245], [175, 235], [170, 235]]` | 1.000/1.000/1.000 |
+| 15 | `[-90, -414, 24, 12]` | Play multi pill teal | (14,155,157) | `[[0, 55], [125, 190], [125, 190]]` | 1.000/1.000/1.000 |
+| 16 | `[-12, -670, 14, 8]` | ButtonBack asta flecha bone | (227,213,206) | `[[185, 245], [175, 235], [170, 235]]` | 0.991/0.991/0.991 |
 
 - Limitaciones y mapeo honesto (declaradas): (1) `Container` legacy (`859516042`) queda
   dormido (`m_IsActive 0`) con TODO su subarbol y referencias (`title.png`, `VS.png`,
@@ -1462,7 +1465,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop bg1 magenta sup-izq (fitter 0.5625, medido 3 tamanos; 1900/1600/1950): (156,21,97)/(156,21,97)/(157,21,97); fraccion 0.973/0.982/1.000 P1a movio el rect nominal [-408,755,16,10] (caia sobre swirls naranja/oscuros al reescalar el fitter en 1600/1950) a la meseta magenta del strip superior."
+        "why": "backdrop bg1 magenta sup-izq (fitter 0.5625; 1900/1600/1950): (156,21,97)/(156,21,97)/(157,21,97); fraccion 1.000/0.938/1.000 P1a movio el rect nominal [-408,755,16,10] (caia sobre swirls naranja/oscuros al reescalar el fitter en 1600/1950) a la meseta magenta del strip superior."
       },
       {
         "state": "gameoptions",
@@ -1487,7 +1490,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop bg1 plum oscuro izq-medio (gap entre cards; bg1 real es plum alli): (44,15,35)/(46,15,36)/(44,15,35); fraccion 1.000/1.000/1.000 P1a movio el rect nominal [-436,-5,12,10] (en bg1 real esa zona es plum oscuro con un swirl teal al 1600, no slate-teal) a la meseta plum del gap."
+        "why": "backdrop bg1 plum oscuro izq-medio (gap entre cards; bg1 real es plum alli): (44,15,35)/(45,15,35)/(44,15,36); fraccion 1.000/1.000/1.000 P1a movio el rect nominal [-436,-5,12,10] (en bg1 real esa zona es plum oscuro con un swirl teal al 1600, no slate-teal) a la meseta plum del gap."
       },
       {
         "state": "gameoptions",
@@ -1512,15 +1515,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop bg1 teal inferior (blob teal solido; 1900/1600/1950): (25,187,171)/(23,185,171)/(27,183,169); fraccion 0.965/1.000/0.945 P1a movio el rect nominal [-436,-305,12,10] (zona de swirls cambiantes con el fitter) al blob teal solido inferior."
+        "why": "backdrop bg1 teal inferior (blob teal solido; 1900/1600/1950): (25,187,171)/(23,185,171)/(27,183,169); fraccion 0.950/1.000/0.980 P1a movio el rect nominal [-436,-305,12,10] (zona de swirls cambiantes con el fitter) al blob teal solido inferior."
       },
       {
         "state": "gameoptions",
         "rect": [
-          432,
-          -23,
+          350,
+          0,
           24,
-          14
+          12
         ],
         "rgb": [
           [
@@ -1537,7 +1540,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "backdrop bg1 plum oscuro der-medio (bg1 real es plum en el borde der): (53,18,42)/(44,15,35)/(53,18,42); fraccion 1.000/0.914/1.000 P1a movio el rect nominal [422,-5,12,10] (swirls oscuros) a la meseta plum del borde derecho."
+        "why": "backdrop bg1 plum oscuro der-medio (gap entre cards, lado derecho): (53,18,42)/(53,18,42)/(53,18,42); fraccion 1.000/1.000/1.000 P1a movio el rect nominal [422,-5,12,10] (swirls oscuros) a la meseta plum del borde derecho [432,-23,24,14]; P3 lo corrio a [350,0,24,12] a 1600 (sim 0.914 pero captura real 0.839 por el filtrado bilineal de Unity en el borde del swirl)."
       },
       {
         "state": "gameoptions",
@@ -1587,7 +1590,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "title drip teal TL #0FB0B8->#05A5A5: mediana (12,172,178); fraccion 1.000"
+        "why": "title drip teal TL #0FB0B8->#05A5A5: mediana (11,172,177); fraccion 1.000"
       },
       {
         "state": "gameoptions",
@@ -1637,7 +1640,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardSingle body magenta #DC2C5C->#CE1650: mediana (209,27,82); fraccion 1.000"
+        "why": "CardSingle body magenta #DC2C5C->#CE1650: mediana (209,26,82); fraccion 1.000"
       },
       {
         "state": "gameoptions",
@@ -1712,7 +1715,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "Play single pill naranja (norm/orange.png 500x210 -> 340x143 caja 68..92,75..87): mediana (235,100,8); fraccion 1.000"
+        "why": "Play single pill naranja (norm/orange.png 500x210 -> 340x143 caja 68..92,75..87): mediana (235,99,8); fraccion 1.000"
       },
       {
         "state": "gameoptions",
@@ -1737,7 +1740,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardMulti body plum #5A3B5B->#432D46: mediana (73,48,75); fraccion 1.000"
+        "why": "CardMulti body plum #5A3B5B->#432D46: mediana (72,48,75); fraccion 1.000"
       },
       {
         "state": "gameoptions",
@@ -1812,7 +1815,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "Play multi pill teal (norm/teal.png 500x210 -> 340x143 caja 68..92,75..87): mediana (15,155,158); fraccion 1.000"
+        "why": "Play multi pill teal (norm/teal.png 500x210 -> 340x143 caja 68..92,75..87): mediana (14,155,157); fraccion 1.000"
       },
       {
         "state": "gameoptions",
@@ -1837,7 +1840,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           ]
         ],
         "min_fraction": 0.9,
-        "why": "ButtonBack asta de flecha bone #E2D4CE (local x92.5..106.5 y43.5..51.5): mediana (226,212,206); fraccion 1.000 P1a movio el rect 5u arriba a y=-670 (nominal [-12,-675,14,8] invadia la sombra #045F66 bajo el asta: ~0.55)."
+        "why": "ButtonBack asta de flecha bone #E2D4CE (local x92.5..106.5 y43.5..51.5): mediana (227,213,206); fraccion 0.991 P1a movio el rect 5u arriba a y=-670 (nominal [-12,-675,14,8] invadia la sombra #045F66 bajo el asta: ~0.55)."
       }
     ]
   }
