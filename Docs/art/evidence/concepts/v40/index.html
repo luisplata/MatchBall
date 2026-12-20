@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v40: Power-ups produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v40: Power-ups produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Piezas de produccion de Power-ups (horizontal, regla PvP 2026-12-15): backdrop
+  Layer <b>1920x1080</b> (candidato A aprobado en <a href="../v39/index.html?v=40">v39</a>,
+  6.8 CU) + 4 piezas SVG rasterizadas @2x con Chrome headless (0 CU) &mdash; placa de titulo
+  840x150, halo de fila 1400x420, panel de jugador 700x400 y burst VS sin letras 190x190.
+  <b>Estado: aprobado</b> por pieza &mdash; maintainer (auto-delegated), 2026-12-20. Contrato:
+  <code>Docs/art/screens/powerups.md</code> (5 piezas, 6 nodos, 2 estados
+  <code>powerups_profile</code> / <code>powerups_selector</code> en 1900x900 / 1600x900 /
+  1950x900). Composicion horizontal de referencia:
+  <a href="../v39/powerups_horizontal_concept.png?v=40">v39/powerups_horizontal_concept.png</a>.
+  Notas de reuso: <a href="../v39/reuse-notes.md?v=40">v39/reuse-notes.md</a> &middot;
+  Galeria general: <a href="../index.html?v=40">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="powerups_backdrop_preview.png?v=40" target="_blank"><img src="powerups_backdrop_preview.png?v=40" alt="Backdrop aprobado 1920x1080"></a><figcaption><b>Backdrop &mdash; <code>ui_powerups_backdrop_01</code> (entrega 1920x1080 opaco)</b>Estado: aprobado. Layer candidato A <code>4ea9b49a-b1e3-4899-b047-4a0bc645f17f</code> (copia byte a byte); GUID <code>15553868-fe29-3c67-5eb0-215fa56ea5b3</code>, sha256 5db657bb13a56e12.... Ground ink/plum, swirls y splats magenta/naranja/teal en bordes y 4 esquinas, centro 70% libre.</figcaption></figure>
+    <figure class="wide"><a href="powerups_title_plate_preview_2x.png?v=40" target="_blank"><img src="powerups_title_plate_preview_2x.png?v=40" alt="title_plate SVG @2x"></a><figcaption><b>title_plate &mdash; <code>ui_powerups_title_plate_01</code> (entrega 840x150 cutout)</b>Estado: aprobado. SVG @2x 1680x300, origen <code>Docs/art/ui/powerups/src/ui_powerups_title_plate_01.svg</code>; placa plum redondeada rx 42, contorno ink, gloss, acentos magenta/teal en esquinas bajas; zonas planas para logo (px 25..215) y TMP (px 230..770).</figcaption></figure>
+    <figure class="wide"><a href="powerups_row_halo_preview_2x.png?v=40" target="_blank"><img src="powerups_row_halo_preview_2x.png?v=40" alt="row_halo SVG @2x"></a><figcaption><b>row_halo &mdash; <code>ui_powerups_row_halo_01</code> (entrega 1400x420 cutout)</b>Estado: aprobado. SVG @2x 2800x840, origen <code>ui_powerups_row_halo_01.svg</code>; arcos punteados concentricos teal/magenta/bone + corchetes laterales magenta/teal + destellos; centro transparente.</figcaption></figure>
+    <figure class="wide"><a href="powerups_player_panel_preview_2x.png?v=40" target="_blank"><img src="powerups_player_panel_preview_2x.png?v=40" alt="player_panel SVG @2x"></a><figcaption><b>player_panel &mdash; <code>ui_powerups_player_panel_01</code> (entrega 700x400 cutout)</b>Estado: aprobado. SVG @2x 1400x800, origen <code>ui_powerups_player_panel_01.svg</code>; panel plum redondeado rx 34, contorno ink, rim interno teal, bokeh suave en esquinas, recuadro interno plano oscuro para avatar/nombre.</figcaption></figure>
+    <figure class=""><a href="powerups_vs_preview_2x.png?v=40" target="_blank"><img src="powerups_vs_preview_2x.png?v=40" alt="vs SVG @2x"></a><figcaption><b>vs &mdash; <code>ui_powerups_vs_01</code> (entrega 190x190 cutout)</b>Estado: aprobado. SVG @2x 380x380, origen <code>ui_powerups_vs_01.svg</code>; burst 8 puntas ink con borde naranja + nucleo radial naranja/magenta + 2 slashes cruzados bone; sin letras (el TMP "Vs" va encima).</figcaption></figure>
+  </div>
+</body>
+</html>
