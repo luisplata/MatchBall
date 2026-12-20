@@ -32,6 +32,13 @@ namespace Presentation.UI
             if (!string.IsNullOrWhiteSpace(session?.playerName)) nameLeft.text = session.playerName;
         }
 
+        private void Start()
+        {
+            // The screen loads behind the opaque splash started by GameManager: lift it now that
+            // Awake has already written the winner and scores, so the result is never hidden.
+            ServiceLocator.Instance.GetService<ITransitionService>().HideSplashScreen();
+        }
+
         private static void ApplyScore(TMP_Text label, IStorageData storage, GlobalData key)
         {
             var raw = storage.LoadDataGlobal(key);
