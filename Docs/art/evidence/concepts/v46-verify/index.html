@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v46-verify: Matching en Unity (capturas reales verticales, kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:260px; margin:0 auto; }
+  figure.phone img { max-width:260px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v46-verify: Matching en Unity (capturas reales verticales, kit v1.4)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/Matching.unity</code> renderizadas por
+  <code>UiScreenCapture</code> (misma ruta RenderTexture WxH; <b>0 cambios de C#</b>; kit <b>v1.4</b>
+  sin cambios = probes en espacio de canvas derivados del escaler del contrato
+  <code>[900, 1900, 0]</code>, <code>s = W/900 = 1.000</code>, 43/43 selftests). Layout
+  <b>VERTICAL</b> (Matching es PvE-only; change <code>matching-pve</code>, corrige el layout
+  horizontal de v36/v37/v38-verify): CanvasScaler 900x1900 match 0, LetterBoxer x9 y19, backdrop
+  Layer 1080x1920 con AspectRatioFitter EnvelopeParent 0.5625, <b>1 estado</b>
+  <code>matching_search</code> a <b>900x1900</b> (9:19), <b>900x1600</b> (9:16, safe core) y
+  <b>900x1950</b> (9:19.5) &mdash; 3 baselines en <code>Docs/art/verify/matching/capture</code>,
+  diff 0.00%, 12/12 probes en los 3 tamanos. Sobre el concepto aprobado
+  <a href="../v13/matching.jpg?v=46">v13/matching.jpg</a> (562x1000): backdrop candidato A
+  (columna central libre, blob 0.000), logo compartido GameTitle arriba, TMP "LOOKING FOR RIVAL",
+  anillos plasma 340x340 en (-251,404) / (251,404), burst VS sin letras en (0,404), halo vertical
+  448x320 de crescentes + polvo, loader orbital 3 dots 230x230 en (0,0), pill glossy 424x156 con
+  barra bone 240x58 en (0,-342). El <b>smoke Play</b> real (prelude dev) muestra la pantalla
+  vertical <b>full-bleed</b> (canvas 900x1900 == Game view 900x1900, sin banda 19:9), loader
+  girando ~200 grados/s y auto-avance a Lobby. 4 piezas cuadradas reusadas de
+  <a href="../v37/index.html?v=46">v37</a>; 3 horizontales retiradas del contrato/manifiesto/ledger.
+  8/8 negativos estaticos + 4/4 de captura, probe edit-mode MCP, invariantes de escena (14 docs
+  editados, 0 nuevos). Baselines, probes, negativos, limitaciones y regresiones en
+  <code>Docs/art/verify/matching/README.md</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/matching.jpg?v=46" target="_blank"><img src="../v13/matching.jpg?v=46" alt="Concept v13 Matching vertical"></a><figcaption><b>Concept aprobado &mdash; v13</b>562x1000 vertical; referencia contractual (reference.wave v13).</figcaption></figure>
+    <figure class="phone"><a href="matching_search_900x1900.jpg?v=46" target="_blank"><img src="matching_search_900x1900.jpg?v=46" alt="Matching search 900x1900"></a><figcaption><b>matching_search &mdash; 900x1900 (authoring, 9:19)</b>Backdrop full-bleed (BG rect 1068.75x1900, recorte lateral 84.4/side), logo, TMP "LOOKING / FOR RIVAL", anillos magenta/teal, VS sin letras, halo + loader, pill.</figcaption></figure>
+    <figure class="phone"><a href="matching_search_900x1600.jpg?v=46" target="_blank"><img src="matching_search_900x1600.jpg?v=46" alt="Matching search 900x1600"></a><figcaption><b>matching_search &mdash; 900x1600 (9:16, safe core)</b>Backdrop 1080x1920 encaje exacto (1.2 px fuente/u); contenido x -421..421, y -420..772 en safe core 900x1600 (margen 29/28).</figcaption></figure>
+    <figure class="phone"><a href="matching_search_900x1950.jpg?v=46" target="_blank"><img src="matching_search_900x1950.jpg?v=46" alt="Matching search 900x1950"></a><figcaption><b>matching_search &mdash; 900x1950 (9:19.5)</b>BG rect 1096.875x1950, recorte lateral 98.4/side; layout centrado; pill a 28 u del borde inferior del safe core.</figcaption></figure>
+    <figure class="phone"><a href="matching_play_smoke.jpg?v=46" target="_blank"><img src="matching_play_smoke.jpg?v=46" alt="Smoke Play Matching vertical"></a><figcaption><b>Smoke Play &mdash; Game view 900x1900 (prelude dev)</b>Pantalla vertical full-bleed sin matte (canvas 900x1900, cam.rect 1x1): backdrop, logo, TMP, anillos, VS, halo + loader girado, pill. Loader ~200 grados/s; auto-avance a Lobby (Panel activo t=49.88 &rarr; Lobby t=58.27).</figcaption></figure>
+  </div>
+</body>
+</html>
