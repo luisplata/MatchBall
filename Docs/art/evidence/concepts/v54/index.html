@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v54: GameOptions produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v54: GameOptions produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Produccion aprobada de la pantalla <b>GameOptions</b> (seleccion de modo,
+  panel <code>Canvas/GameOptions</code> de <code>Assets/Scenes/MainMenu.unity</code>; change
+  <code>gameoptions</code>): backdrop composite <b>bg1</b> (copia byte a byte, 0 CU) + 2 pills
+  composite (copias de <code>norm/orange.png</code> y <code>norm/teal.png</code>) + 4 piezas
+  SVG @2x con Chrome headless (title plate 760x148, card single 820x480, card multi 820x480,
+  btn back 215x95). <b>Estado: aprobado</b> por pieza &mdash; maintainer (auto-delegated),
+  2026-12-20. <b>Presupuesto: 0 CU</b>. Contrato: <code>Docs/art/screens/gameoptions.md</code>
+  (7 piezas, 7 nodos, 16 probes, 170 <code>preserve_docs</code>). Notas:
+  <a href="reuse-notes.md?v=54">reuse-notes.md</a> &middot; Concepto:
+  <a href="../v53/index.html?v=54">v53/index.html</a> &middot; Verificacion:
+  <a href="../v55-verify/index.html?v=54">v55-verify/index.html</a> &middot; Galeria general:
+  <a href="../index.html?v=54">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="gameoptions_backdrop_preview.png?v=54" target="_blank"><img src="gameoptions_backdrop_preview.png?v=54" alt="Backdrop bg1 1080x1920"></a><figcaption><b>backdrop &mdash; <code>ui_gameoptions_backdrop_01</code> (entrega 1080x1920 opaco)</b>Estado: aprobado. Copia byte a byte de <code>Docs/art/ui/bg/bg1.jpg</code> (sha256 238e6194...); preview PNG del jpg aprobado. GUID <code>de8e44ec-966e-2a97-dd25-ea31571e4ccc</code>. fit cover 1088x1920 -> 1080x1920 (0 CU).</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_title_preview_2x.png?v=54" target="_blank"><img src="gameoptions_title_preview_2x.png?v=54" alt="title 760x148 @2x"></a><figcaption><b>title &mdash; <code>ui_gameoptions_title_01</code> (entrega 760x148 cutout)</b>Estado: aprobado (copia byte a byte). placa ink #1B0F11 rx40, rim #2A1A1E, gloss 5%, drips teal TL/TR y naranja BL/BR con ink 5u; zona central libre para el TMP "SELECT MODE". GUID <code>eadfc693-8309-624f-e364-f5ab2a37574b</code>.</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_card_single_preview_2x.png?v=54" target="_blank"><img src="gameoptions_card_single_preview_2x.png?v=54" alt="card_single 820x480 @2x"></a><figcaption><b>card_single &mdash; <code>ui_gameoptions_card_single_01</code> (entrega 820x480 cutout)</b>Estado: aprobado (copia byte a byte). card magenta #DC2C5C->#CE1650->#980A34 rx48 con outer ink, highlight, medallon de 3 bolas (naranja/magenta/teal), sin personajes ni texto. GUID <code>dce3614f-1f53-7a55-787f-78461d441392</code>.</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_card_multi_preview_2x.png?v=54" target="_blank"><img src="gameoptions_card_multi_preview_2x.png?v=54" alt="card_multi 820x480 @2x"></a><figcaption><b>card_multi &mdash; <code>ui_gameoptions_card_multi_01</code> (entrega 820x480 cutout)</b>Estado: aprobado (copia byte a byte). card plum #5A3B5B->#432D46->#3C2742, liquidos teal TL/BR, 2 bolas + badge VS ink con rim bone y rayo bone (sin letras). GUID <code>190a3235-7c89-eda4-6924-b17b80c9dd6b</code>.</figcaption></figure>
+    <figure><a href="gameoptions_btn_play_single_preview.png?v=54" target="_blank"><img src="gameoptions_btn_play_single_preview.png?v=54" alt="btn_play_single 340x143"></a><figcaption><b>btn_play_single &mdash; <code>ui_gameoptions_btn_play_single_01</code> (entrega 340x143 cutout)</b>Estado: aprobado. Copia byte a byte de <code>norm/orange.png</code> (500x210, sha256 dd631abd...); build fit stretch -> 340x143. GUID <code>ec2a80d1-61ef-41f8-38dd-c6f20ce48c6e</code>.</figcaption></figure>
+    <figure><a href="gameoptions_btn_play_multi_preview.png?v=54" target="_blank"><img src="gameoptions_btn_play_multi_preview.png?v=54" alt="btn_play_multi 340x143"></a><figcaption><b>btn_play_multi &mdash; <code>ui_gameoptions_btn_play_multi_01</code> (entrega 340x143 cutout)</b>Estado: aprobado. Copia byte a byte de <code>norm/teal.png</code> (500x210, sha256 7671e333...); build fit stretch -> 340x143. GUID <code>80fdee4a-bcee-cd4d-ea6b-7530dc8f1e11</code>.</figcaption></figure>
+    <figure><a href="gameoptions_btn_back_preview_2x.png?v=54" target="_blank"><img src="gameoptions_btn_back_preview_2x.png?v=54" alt="btn_back 215x95 @2x"></a><figcaption><b>btn_back &mdash; <code>ui_gameoptions_btn_back_01</code> (entrega 215x95 cutout)</b>Estado: aprobado (copia byte a byte). pill teal glossy espejo de store con flecha bone hacia la IZQUIERDA. GUID <code>54bd2c22-de88-5c43-5c00-378c996778f9</code>.</figcaption></figure>
+  </div>
+</body>
+</html>
