@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>MatchBallance Partida power-up ornament - cream radial button with peach-pink halo and ink burst, decorative no text</title>
+  <defs>
+    <radialGradient id="halo" cx="120" cy="120" r="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A8A" stop-opacity="0.85"/>
+      <stop offset="0.66" stop-color="#F25C86" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#F25C86" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crema" cx="120" cy="120" r="66.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4C4B0"/>
+      <stop offset="0.55" stop-color="#E6C0B4"/>
+      <stop offset="0.8" stop-color="#E2C2B8"/>
+      <stop offset="1" stop-color="#FBF1E9"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="118" fill="url(#halo)"/>
+  <circle cx="120" cy="120" r="66.5" fill="url(#crema)"/>
+  <path d="M 137.68,137.68 L 120.00,127.00 L 91.72,148.28 L 113.00,120.00 L 103.03,103.03 L 120.00,113.00 L 139.09,100.91 L 127.00,120.00 Z" fill="#3A2546"/>
+  <ellipse cx="120" cy="87.5" rx="3.4" ry="4.4" fill="#3A2546"/>
+  <ellipse cx="80.5" cy="111" rx="3.6" ry="3.0" fill="#3A2546"/>
+  <ellipse cx="151.5" cy="87" rx="3.6" ry="3.0" fill="#3A2546"/>
+  <ellipse cx="165" cy="122" rx="3.0" ry="3.6" fill="#3A2546"/>
+  <ellipse cx="149.5" cy="151" rx="3.6" ry="3.2" fill="#3A2546"/>
+</svg>

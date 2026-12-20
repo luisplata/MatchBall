@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 141" width="325" height="141">
+  <title>MatchBallance Partida HUD plate right - bone stadium medallion ring, plum name and score pills, grey accent and magenta dot</title>
+  <!-- stadium plate: bone fill, ink contour 5 drawn inside -->
+  <rect x="2.5" y="2.5" width="320" height="136" rx="68" fill="#E0D5D1" stroke="#22141C" stroke-width="5"/>
+  <!-- medallion at (254.5,70.5): bone ring, ink line, dark hole r56 for live avatar -->
+  <circle cx="254.5" cy="70.5" r="68" fill="#E0D5D1" stroke="#22141C" stroke-width="5"/>
+<circle cx="254.5" cy="70.5" r="59.5" fill="#22141C"/>
+<circle cx="254.5" cy="70.5" r="56" fill="#2A1726"/>
+  <!-- name pill (65,20)-(189,60) rx20 plum -->
+  <rect x="65" y="20" width="124" height="40" rx="20" fill="#3E2C44"/>
+  <!-- score row y79..119: plum score pill (43,79)-(125,119) rx20, grey accent (127,79)-(169,119) rx20, magenta dot (177,99) r7.5 -->
+  <rect x="43" y="79" width="82" height="40" rx="20" fill="#3E2C44"/>
+  <rect x="127" y="79" width="42" height="40" rx="20" fill="#C5B7B6"/>
+  <circle cx="177" cy="99" r="7.5" fill="#DE1C50"/>
+</svg>

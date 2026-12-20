@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <title>MatchBallance Partida star badge - eight-lobed bone-rose seal with cut star, no text</title>
+  <defs>
+    <linearGradient id="sealGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6D4D2"/>
+      <stop offset="1" stop-color="#D4B6BA"/>
+    </linearGradient>
+  </defs>
+  <path d="M 53.70 6.93 C 51.13 -1.53 28.87 -1.53 26.30 6.93 C 18.50 2.76 2.76 18.50 6.93 26.30 C -1.53 28.87 -1.53 51.13 6.93 53.70 C 2.76 61.50 18.50 77.24 26.30 73.07 C 28.87 81.53 51.13 81.53 53.70 73.07 C 61.50 77.24 77.24 61.50 73.07 53.70 C 81.53 51.13 81.53 28.87 73.07 26.30 C 77.24 18.50 61.50 2.76 53.70 6.93 Z" fill="url(#sealGrad)" stroke="#22141C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 40.00,21.00 L 35.00,33.12 L 21.93,34.13 L 31.92,42.63 L 28.83,55.37 L 40.00,48.50 L 51.17,55.37 L 48.08,42.63 L 58.07,34.13 L 45.00,33.12 Z" fill="#3E2C44"/>
+</svg>
