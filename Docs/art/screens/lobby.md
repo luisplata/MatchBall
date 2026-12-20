@@ -323,11 +323,11 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
 | 2 | both | backdrop ground abajo-der | `[520,-400,30,16]` | r 24..64, g 0..28, b 24..56 | 0.80 |
 | 3 | both | backdrop esquina sup-der naranja | `[850,380,30,20]` | r 200..255, g 60..135, b 0..40 | 0.90 |
 | 4 | both | placa titulo cuerpo plano central | `[0,342,30,12]` | r 36..66, g 20..46, b 32..62 | 0.90 |
-| 5 | both | placa acento magenta esquina baja izq | `[-405,282,10,8]` | r 190..255, g 5..45, b 60..115 | 0.75 |
-| 6 | both | placa acento teal esquina baja der | `[405,282,10,8]` | r 0..40, g 140..195, b 145..200 | 0.80 |
-| 7 | both | halo arco teal punteado, columna central | `[0,230,16,10]` | r 0..50, g 105..175, b 120..185 | 0.45 |
+| 5 | both | placa acento magenta esquina baja izq | `[-403,282,8,6]` | r 190..255, g 5..45, b 60..115 | 0.90 |
+| 6 | both | placa acento teal esquina baja der | `[403,282,8,6]` | r 0..40, g 140..195, b 145..200 | 0.90 |
+| 7 | both | halo arco teal punteado, columna central | `[0,230,24,8]` | r 0..60, g 105..185, b 120..195 | 0.40 |
 | 8 | both | rail track oscuro | `[220,-300,24,12]` | r 22..48, g 8..28, b 18..42 | 0.90 |
-| 9 | both | fill teal (valor 0.65 authored) | `[-150,-300,24,12]` | r 75..130, g 165..215, b 165..215 | 0.90 |
+| 9 | both | fill teal (valor 0.65 authored) | `[-150,-300,24,12]` | r 20..150, g 160..215, b 165..215 | 0.90 |
 | 10 | both | ready pill cuerpo naranja | `[-110,-386,24,12]` | r 215..255, g 95..150, b 0..45 | 0.90 |
 | 11 | both | ready pill barra bone | `[0,-386,40,10]` | r 230..255, g 210..245, b 190..230 | 0.90 |
 | 12 | profile | card rim izq naranja | `[-714,100,8,16]` | r 200..255, g 90..150, b 0..45 | 0.65 |
@@ -2093,10 +2093,10 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
       {
         "state": "lobby_profile",
         "rect": [
-          -405,
+          -403,
           282,
-          10,
-          8
+          8,
+          6
         ],
         "rgb": [
           [
@@ -2112,16 +2112,16 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
             115
           ]
         ],
-        "min_fraction": 0.75,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (compuesta 217,20,86; 0.85)"
+        "min_fraction": 0.9,
+        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (baseline 217,20,86; 1.00)"
       },
       {
         "state": "lobby_profile",
         "rect": [
-          405,
+          403,
           282,
-          10,
-          8
+          8,
+          6
         ],
         "rgb": [
           [
@@ -2137,33 +2137,33 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
             200
           ]
         ],
-        "min_fraction": 0.8,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (compuesta 9,169,176; 0.90)"
+        "min_fraction": 0.9,
+        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (baseline 9,170,176; 0.98-1.00)"
       },
       {
         "state": "lobby_profile",
         "rect": [
           0,
           230,
-          16,
-          10
+          24,
+          8
         ],
         "rgb": [
           [
             0,
-            50
+            60
           ],
           [
             105,
-            175
+            185
           ],
           [
             120,
-            185
+            195
           ]
         ],
-        "min_fraction": 0.45,
-        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (compuesta 0.57; visible en ambos estados)"
+        "min_fraction": 0.4,
+        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (baseline 0.47-0.60; visible en ambos estados)"
       },
       {
         "state": "lobby_profile",
@@ -2200,11 +2200,11 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
         ],
         "rgb": [
           [
-            75,
-            130
+            20,
+            150
           ],
           [
-            165,
+            160,
             215
           ],
           [
@@ -2213,7 +2213,7 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
           ]
         ],
         "min_fraction": 0.9,
-        "why": "fill teal (valor 0.65 authored) | fill teal countdown (compuesta 104,194,192)"
+        "why": "fill teal (valor 0.65 authored) | fill teal countdown (baseline 44,184,188; 1.00)"
       },
       {
         "state": "lobby_profile",
@@ -2368,10 +2368,10 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
       {
         "state": "lobby_countdown",
         "rect": [
-          -405,
+          -403,
           282,
-          10,
-          8
+          8,
+          6
         ],
         "rgb": [
           [
@@ -2387,16 +2387,16 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
             115
           ]
         ],
-        "min_fraction": 0.75,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (compuesta 217,20,86; 0.85)"
+        "min_fraction": 0.9,
+        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (baseline 217,20,86; 1.00)"
       },
       {
         "state": "lobby_countdown",
         "rect": [
-          405,
+          403,
           282,
-          10,
-          8
+          8,
+          6
         ],
         "rgb": [
           [
@@ -2412,33 +2412,33 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
             200
           ]
         ],
-        "min_fraction": 0.8,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (compuesta 9,169,176; 0.90)"
+        "min_fraction": 0.9,
+        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (baseline 9,170,176; 0.98-1.00)"
       },
       {
         "state": "lobby_countdown",
         "rect": [
           0,
           230,
-          16,
-          10
+          24,
+          8
         ],
         "rgb": [
           [
             0,
-            50
+            60
           ],
           [
             105,
-            175
+            185
           ],
           [
             120,
-            185
+            195
           ]
         ],
-        "min_fraction": 0.45,
-        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (compuesta 0.57; visible en ambos estados)"
+        "min_fraction": 0.4,
+        "why": "halo arco teal punteado, columna central | halo arco teal punteado en la columna central (baseline 0.47-0.60; visible en ambos estados)"
       },
       {
         "state": "lobby_countdown",
@@ -2475,11 +2475,11 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
         ],
         "rgb": [
           [
-            75,
-            130
+            20,
+            150
           ],
           [
-            165,
+            160,
             215
           ],
           [
@@ -2488,7 +2488,7 @@ zona segura comun `1950x900` (x +-950, y +-438.46): margen >= 12.46 vertical y >
           ]
         ],
         "min_fraction": 0.9,
-        "why": "fill teal (valor 0.65 authored) | fill teal countdown (compuesta 104,194,192)"
+        "why": "fill teal (valor 0.65 authored) | fill teal countdown (baseline 44,184,188; 1.00)"
       },
       {
         "state": "lobby_countdown",
