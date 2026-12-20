@@ -74,8 +74,8 @@ Columnas: **archivo** (`<nombre>.png`) · **px** actuales leídos del archivo ·
 
 | archivo | px | estado | 9-slice | nota / origen |
 |---|---|---|---|---|
-| `ui_tutorial_dim_01.png` | TBD | NEW | — | canvas de entrega 4×4, BLANCO plano para tintar (hoy la Image no tiene sprite: negro α 0.72). Nace con GUID nuevo: no hay archivo ni `.meta` que conservar |
-| `ui_tutorial_bubble_body_01.png` | TBD | NEW | 48/56/48/56 | cuerpo de la burbuja = el panel 400×520 (compacto 320×240); marco 9-slice |
+| `ui_tutorial_dim_01.png` | TBD | NEW | — | canvas de entrega 4×4, BLANCO plano para tintar (hoy la Image no tiene sprite: negro α 0.72). Nace con GUID nuevo: no hay archivo ni `.meta` que conservar · retirada: instrucciones la reemplazo por ui_instrucciones_dim_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_bubble_body_01.png` | TBD | NEW | 48/56/48/56 | cuerpo de la burbuja = el panel 400×520 (compacto 320×240); marco 9-slice · retirada: instrucciones la reemplazo por ui_instrucciones_panel_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 | `ui_tutorial_bubble_tail_left_01.png` | TBD | NEW | — | cola apuntando al tablero del jugador; el panel vive a su derecha. Sin versión _right |
 | `ui_tutorial_caption_pill_01.png` | TBD | NEW | 24/16/24/16 | fondo del < IZQUIERDA / DERECHA > bajo la mano |
 | `ui_tutorial_spotlight_ring_01.png` | TBD | NEW | — | px propuesto 512×512. Se entrega pero NO se cablea en este cambio (falta masking) |
@@ -83,20 +83,20 @@ Columnas: **archivo** (`<nombre>.png`) · **px** actuales leídos del archivo ·
 | `ui_tutorial_hand_tap_01.png` | TBD | NEW | — | px propuesto 160×200, loop 1/3; pivote en la punta del dedo |
 | `ui_tutorial_hand_tap_02.png` | TBD | NEW | — | px propuesto 160×200, loop 2/3 |
 | `ui_tutorial_hand_tap_03.png` | TBD | NEW | — | px propuesto 160×200, loop 3/3 |
-| `ui_tutorial_hand_point_left_01.png` | TBD | NEW | — | px propuesto 160×200, pose estática: la que se cablea hoy |
-| `ui_tutorial_hand_point_right_01.png` | TBD | NEW | — | px propuesto 160×200. Espejo REAL: NUNCA scale.x = -1 (invertiría sombra y badge) |
+| `ui_tutorial_hand_point_left_01.png` | TBD | NEW | — | px propuesto 160×200, pose estática: la que se cablea hoy · retirada: instrucciones la reemplazo por ui_instrucciones_hand_left_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_hand_point_right_01.png` | TBD | NEW | — | px propuesto 160×200. Espejo REAL: NUNCA scale.x = -1 (invertiría sombra y badge) · retirada: instrucciones la reemplazo por ui_instrucciones_hand_right_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 | `ui_tutorial_icon_star_01.png` | TBD | NEW | — | px propuesto 64×64, badge de la mano |
-| `ui_tutorial_step_dot_normal_01.png` | TBD | NEW | — | px propuesto 28×28, punto pendiente |
-| `ui_tutorial_step_dot_active_01.png` | TBD | NEW | — | px propuesto 28×28, punto actual |
-| `ui_tutorial_step_dot_done_01.png` | TBD | NEW | — | px propuesto 28×28, punto completado |
-| `ui_tutorial_btn_skip_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 120×56 (hoy Image plano de color, sin sprite, dibujado 180×80). Nace con GUID nuevo |
-| `ui_tutorial_btn_skip_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal |
-| `ui_tutorial_btn_continue_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 280×84 (hoy Image plano verde (0.16, 0.55, 0.35), sin sprite). Nace con GUID nuevo |
-| `ui_tutorial_btn_continue_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal |
-| `ui_tutorial_btn_retry_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 220×64 (hoy Image plano, sin sprite). Nace con GUID nuevo |
-| `ui_tutorial_btn_retry_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal |
-| `ui_tutorial_panel_retry_01.png` | TBD | NEW | 32/32/32/32 | canvas de entrega 780×420 (hoy Image plano (0.08, 0.09, 0.13, 0.98), sin sprite). Nace con GUID nuevo |
-| `ui_tutorial_icon_danger_01.png` | TBD | NEW | — | px propuesto 48×48, acompaña «Si sigues así…» |
+| `ui_tutorial_step_dot_normal_01.png` | TBD | NEW | — | px propuesto 28×28, punto pendiente · retirada: instrucciones la reemplazo por ui_instrucciones_dot_normal_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_step_dot_active_01.png` | TBD | NEW | — | px propuesto 28×28, punto actual · retirada: instrucciones la reemplazo por ui_instrucciones_dot_active_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_step_dot_done_01.png` | TBD | NEW | — | px propuesto 28×28, punto completado · retirada: instrucciones la reemplazo por ui_instrucciones_dot_done_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_skip_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 120×56 (hoy Image plano de color, sin sprite, dibujado 180×80). Nace con GUID nuevo · retirada: instrucciones la reemplazo por ui_instrucciones_btn_skip_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_skip_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal · retirada: instrucciones la reemplazo por ui_instrucciones_btn_skip_01.png (boton ColorTint) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_continue_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 280×84 (hoy Image plano verde (0.16, 0.55, 0.35), sin sprite). Nace con GUID nuevo · retirada: instrucciones la reemplazo por ui_instrucciones_btn_primary_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_continue_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal · retirada: instrucciones la reemplazo por ui_instrucciones_btn_primary_01.png (boton ColorTint) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_retry_normal_01.png` | TBD | NEW | 12/12/12/12 | canvas de entrega 220×64 (hoy Image plano, sin sprite). Nace con GUID nuevo · retirada: instrucciones la reemplazo por ui_instrucciones_btn_primary_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_btn_retry_pressed_01.png` | TBD | NEW | 12/12/12/12 | mismo canvas que normal · retirada: instrucciones la reemplazo por ui_instrucciones_btn_primary_01.png (boton ColorTint) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_panel_retry_01.png` | TBD | NEW | 32/32/32/32 | canvas de entrega 780×420 (hoy Image plano (0.08, 0.09, 0.13, 0.98), sin sprite). Nace con GUID nuevo · retirada: instrucciones la reemplazo por ui_instrucciones_panel_retry_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
+| `ui_tutorial_icon_danger_01.png` | TBD | NEW | — | px propuesto 48×48, acompaña «Si sigues así…» · retirada: instrucciones la reemplazo por ui_instrucciones_danger_strip_01.png (screen-kit v1.3) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 
 ### B — HUD de partida (12)
 

@@ -1,7 +1,7 @@
 # Placeholders v1 — mapa pieza → slot
 
 Una fila por pieza del cohorte NEW (§9 de `manifest-refresh-visual-v1.md`), 36 en total:
-**16 `cableado` + 17 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
+**2 `cableado` + 32 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
 (`ball_state_frozen_01.png`, cableada), 37 filas en el bloque. Es la **única** fuente del
 cableado: una pieza que no está acá no se cablea, y todo `nodo` tiene que resolver en su `asset`.
 
@@ -59,9 +59,21 @@ estado del boton maestro `Button_UI` (124x25, border 7/6/5/7 - el mismo contrato
 `Docs/art/captures/placeholders-v1/` quedan; las 2 filas salen de
 `Docs/art/evidence/captures-v1.md` (18 -> 16 capturas).
 
-Tras configuracion quedan **5** `Selectable` con `m_Transition: 2` en el proyecto:
-`TutorialOverlay` skip/continue/retry y `MainMenu` `RulesBtn`/`PowerUpBtn`; ninguno esta en este
-mapa. Los consumidores restantes de `Button_UI` siguen en ColorTint.
+## Tutorial retirado tras instrucciones (declarado)
+
+`TutorialOverlay.prefab` se restilo con el Screen Kit v1.3 (`instrucciones`, target `.prefab`):
+las 15 piezas v1 que estaban `cableado` en `TutorialOverlay/Dim`, `Panel/Bubble`, `CalloutLeft/Hand`,
+`CalloutRight/Hand`, `Panel/Dots`, `SkipButton`, `ContinueButton`, `RetryButton`, `RetryPanel` y
+`Panel/DangerStrip` pasan a `sin_slot` (su `m_Sprite`/campos `TutorialStepDots` y los dos
+`m_SpriteState.m_PressedSprite` fueron reemplazados por los GUIDs `ui_instrucciones_*_01`; los 3
+botones pasaron a ColorTint `m_Transition: 1` con `m_PressedSprite` vacio). Los PNG v1, sus `.meta`
+y las 15 capturas historicas en `Docs/art/captures/placeholders-v1/` quedan; las 15 filas salen de
+`Docs/art/evidence/captures-v1.md` (16 -> 1 captura: `game_board_zone_veil_01.png`). Las filas
+`bloqueado` (tail, caption pill, spotlight fill) y las `sin_slot` previas quedan igual.
+
+Tras instrucciones quedan **2** `Selectable` con `m_Transition: 2` en el proyecto:
+`MainMenu` `RulesBtn`/`PowerUpBtn`; ninguno esta en este mapa. Los consumidores restantes de
+`Button_UI` y de los botones del tutorial siguen en ColorTint.
 
 ## Piezas que §9 promete y la topología no sostiene
 
@@ -80,8 +92,8 @@ otro velo, se corrige esa celda y el checker vuelve a pasar sin tocar código.
 
 ```csv
 pieza,slot_tipo,asset,nodo,componente,campo,estado,tint_original,transition_original,captura
-ui_tutorial_dim_01.png,image+tinte_design,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Dim,Image,m_Sprite,cableado,0/0/0/0.72,-,ui_tutorial_dim_01.png
-ui_tutorial_bubble_body_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/Bubble,Image,m_Sprite,cableado,0.07/0.08/0.12/0.92,-,ui_tutorial_bubble_body_01.png
+ui_tutorial_dim_01.png,image+tinte_design,-,-,-,-,sin_slot,-,-,
+ui_tutorial_bubble_body_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_tutorial_bubble_tail_left_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/Bubble/Tail,Image,m_Sprite,bloqueado,0.07/0.08/0.12/0.92,-,
 ui_tutorial_caption_pill_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/CalloutLeft/CaptionPill,Image,m_Sprite,bloqueado,0.07/0.08/0.12/0.9,-,
 ui_tutorial_spotlight_ring_01.png,image,-,-,-,-,sin_slot,-,-,
@@ -89,20 +101,20 @@ ui_tutorial_spotlight_fill_01.png,image,-,-,-,-,bloqueado,-,-,
 ui_tutorial_hand_tap_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_tutorial_hand_tap_02.png,image,-,-,-,-,sin_slot,-,-,
 ui_tutorial_hand_tap_03.png,image,-,-,-,-,sin_slot,-,-,
-ui_tutorial_hand_point_left_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/CalloutLeft/Hand,Image,m_Sprite,cableado,1/1/1/0.85,-,ui_tutorial_hand_point_left_01.png
-ui_tutorial_hand_point_right_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/CalloutRight/Hand,Image,m_Sprite,cableado,1/1/1/0.85,-,ui_tutorial_hand_point_right_01.png
+ui_tutorial_hand_point_left_01.png,image,-,-,-,-,sin_slot,-,-,
+ui_tutorial_hand_point_right_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_tutorial_icon_star_01.png,image,-,-,-,-,sin_slot,-,-,
-ui_tutorial_step_dot_normal_01.png,serialized_sprite_field,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/Dots,TutorialStepDots,normalSprite,cableado,-,-,ui_tutorial_step_dot_normal_01.png
-ui_tutorial_step_dot_active_01.png,serialized_sprite_field,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/Dots,TutorialStepDots,activeSprite,cableado,-,-,ui_tutorial_step_dot_active_01.png
-ui_tutorial_step_dot_done_01.png,serialized_sprite_field,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/Dots,TutorialStepDots,doneSprite,cableado,-,-,ui_tutorial_step_dot_done_01.png
-ui_tutorial_btn_skip_normal_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/SkipButton,Image,m_Sprite,cableado,0.18/0.2/0.28/0.9,-,ui_tutorial_btn_skip_normal_01.png
-ui_tutorial_btn_skip_pressed_01.png,selectable_state,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/SkipButton,Button,m_SpriteState.m_PressedSprite,cableado,0.18/0.2/0.28/0.9,1,ui_tutorial_btn_skip_pressed_01.png
-ui_tutorial_btn_continue_normal_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/CloseGroup/ContinueButton,Image,m_Sprite,cableado,0.16/0.55/0.35/0.95,-,ui_tutorial_btn_continue_normal_01.png
-ui_tutorial_btn_continue_pressed_01.png,selectable_state,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/CloseGroup/ContinueButton,Button,m_SpriteState.m_PressedSprite,cableado,0.16/0.55/0.35/0.95,1,ui_tutorial_btn_continue_pressed_01.png
-ui_tutorial_btn_retry_normal_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/RetryPanel/RetryButton,Image,m_Sprite,cableado,0.16/0.55/0.35/0.95,-,ui_tutorial_btn_retry_normal_01.png
-ui_tutorial_btn_retry_pressed_01.png,selectable_state,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/RetryPanel/RetryButton,Button,m_SpriteState.m_PressedSprite,cableado,0.16/0.55/0.35/0.95,1,ui_tutorial_btn_retry_pressed_01.png
-ui_tutorial_panel_retry_01.png,image,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/RetryPanel,Image,m_Sprite,cableado,0.08/0.09/0.13/0.98,-,ui_tutorial_panel_retry_01.png
-ui_tutorial_icon_danger_01.png,image+alfa_host,Assets/Prefabs/UI/TutorialOverlay.prefab,TutorialOverlay/Panel/DangerStrip,Image,m_Sprite,cableado,1/0.7/0.2/0.12,-,ui_tutorial_icon_danger_01.png
+ui_tutorial_step_dot_normal_01.png,serialized_sprite_field,-,-,-,-,sin_slot,-,-,
+ui_tutorial_step_dot_active_01.png,serialized_sprite_field,-,-,-,-,sin_slot,-,-,
+ui_tutorial_step_dot_done_01.png,serialized_sprite_field,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_skip_normal_01.png,image+alfa_host,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_skip_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_continue_normal_01.png,image+alfa_host,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_continue_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_retry_normal_01.png,image+alfa_host,-,-,-,-,sin_slot,-,-,
+ui_tutorial_btn_retry_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
+ui_tutorial_panel_retry_01.png,image,-,-,-,-,sin_slot,-,-,
+ui_tutorial_icon_danger_01.png,image+alfa_host,-,-,-,-,sin_slot,-,-,
 ui_hud_btn_settings_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
 ui_hud_avatar_frame_player_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_avatar_frame_ai_01.png,image,-,-,-,-,sin_slot,-,-,
@@ -121,9 +133,11 @@ ui_menu_btn_play_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
 
 ## Capturas (`Docs/art/captures/placeholders-v1/`)
 
-**18 PNG**: 16 corresponden a una fila `cableado` que declara `captura` y 2 son las capturas historicas
-de las variantes retiradas `ui_common_btn_primary_pressed_01`/`disabled_01`, con el nombre de su pieza y el
-tamaño del recorte del nodo. Las 4 panorámicas de host que había acá se retiraron con el rig:
+**18 PNG**: 1 corresponde a una fila `cableado` que declara `captura`
+(`game_board_zone_veil_01.png`) y 17 son capturas historicas: las 15 piezas del tutorial retiradas
+tras instrucciones (`ui_tutorial_*`) y las 2 variantes retiradas
+`ui_common_btn_primary_pressed_01`/`disabled_01`, con el nombre de su pieza y el tamaño del
+recorte del nodo. Las 4 panorámicas de host que había acá se retiraron con el rig:
 nada las regeneraba, y una captura que sólo se puede mirar no es evidencia (DRL-3).
 
 Rig: `Assets/Editor/ArtContract/ArtCaptureRig.cs` (`BatchCapture`, entrypoint único). Método:

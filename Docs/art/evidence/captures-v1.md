@@ -34,21 +34,6 @@ El marco completo no se versiona: `CaptureSwapDrill` emite `before.png` y `after
 
 ```csv
 pieza,px,marco,bbox,colores
-ui_tutorial_dim_01.png,900x1900,900x1900,"0,0,900,1900",14338
-ui_tutorial_bubble_body_01.png,401x521,900x1900,"461,906,401,521",6887
-ui_tutorial_hand_point_left_01.png,160x200,900x1900,"370,850,160,200",844
-ui_tutorial_hand_point_right_01.png,160x200,900x1900,"370,850,160,200",770
-ui_tutorial_step_dot_normal_01.png,29x28,900x1900,"667,930,29,28",17
-ui_tutorial_step_dot_active_01.png,28x28,900x1900,"627,930,28,28",12
-ui_tutorial_step_dot_done_01.png,28x28,900x1900,"587,930,28,28",7
-ui_tutorial_btn_skip_normal_01.png,122x57,900x1900,"484,1495,122,57",855
-ui_tutorial_btn_skip_pressed_01.png,122x57,900x1900,"484,1495,122,57",852
-ui_tutorial_btn_continue_normal_01.png,280x85,900x1900,"521,1258,280,85",915
-ui_tutorial_btn_continue_pressed_01.png,280x85,900x1900,"521,1258,280,85",936
-ui_tutorial_btn_retry_normal_01.png,280x84,900x1900,"310,1060,280,84",2051
-ui_tutorial_btn_retry_pressed_01.png,280x84,900x1900,"310,1060,280,84",2156
-ui_tutorial_panel_retry_01.png,781x420,900x1900,"59,740,781,420",3298
-ui_tutorial_icon_danger_01.png,353x44,900x1900,"484,1206,353,44",1839
 game_board_zone_veil_01.png,288x146,900x1900,"306,877,288,146",278
 ```
 
