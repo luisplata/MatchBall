@@ -208,21 +208,22 @@ y +-438.46): margen >= 15 vertical y >= 220 horizontal.
 - Probes (11) en unidades de canvas centradas; el kit v1.4 los mapea con `s = W/1900`
   (`refW 1900, refH 900, match 0`): p. ej. `[-560,45,100,60]` mapea a `(340,375,440,435)` en
   1900x900, `(286,387,371,437)` en 1600x900 y `(349,373,452,435)` en 1950x900. Rangos medidos
-  sobre la compuesta 1920x1080 (candidato C; se afinan contra los baselines en P3):
+  sobre la compuesta 1920x1080 (candidato C) y confirmados/afinados sobre los 3 baselines reales
+  (masa en `Docs/art/verify/matching/capture`; fraccion = 1900x900 / 1950x900 / 1600x900):
 
-| # | Que | rect | rgb | min | medido compuesta |
+| # | Que | rect | rgb | min | medido baseline |
 |---|---|---|---|---|---|
-| 1 | backdrop ground arriba-izq | `[-280,150,40,24]` | r 32..66, g 8..26, b 38..72 | 0.90 | 48,16,56 |
-| 2 | backdrop ground arriba-der | `[280,150,40,24]` | r 32..66, g 8..26, b 38..72 | 0.90 | 49,17,56 |
-| 3 | backdrop ground abajo-izq | `[-420,-340,30,20]` | r 32..66, g 8..26, b 38..72 | 0.90 | 49,17,56 |
-| 4 | backdrop blob naranja sup-der | `[820,380,30,20]` | r 175..255, g 65..150, b 0..62 | 0.40 | 0.51 naranja |
-| 5 | anillo izq banda magenta | `[-560,200,16,10]` | r 215..255, g 18..85, b 78..135 | 0.90 | 247,51,108 (1.00) |
-| 6 | anillo der banda teal | `[560,200,16,10]` | r 12..72, g 175..235, b 185..245 | 0.90 | 40,206,214 (1.00) |
-| 7 | VS borde naranja punta sup | `[0,112,12,8]` | r 185..255, g 85..165, b 0..50 | 0.60 | 0.65 naranja |
-| 8 | halo corchete izq teal | `[-262,-166,10,8]` | r 0..75, g 125..195, b 125..195 | 0.50 | 0.00 en nominal (rect a -220 en P3) |
-| 9 | loader dot teal superior | `[0,-74,10,10]` | r 0..65, g 135..205, b 140..205 | 0.70 | 0.82 |
-| 10 | pill magenta cuerpo | `[-150,-360,30,16]` | r 195..255, g 0..65, b 45..115 | 0.90 | 228,14,75 (1.00) |
-| 11 | pill barra bone | `[0,-360,50,12]` | r 225..255, g 205..250, b 185..240 | 0.90 | 252,234,218 (1.00) |
+| 1 | backdrop ground arriba-izq | `[-280,150,40,24]` | r 32..66, g 8..26, b 38..72 | 0.90 | 48,16,55 (1.000/1.000/1.000) |
+| 2 | backdrop ground arriba-der | `[280,150,40,24]` | r 32..66, g 8..26, b 38..72 | 0.90 | 49,17,56 (1.000/1.000/1.000) |
+| 3 | backdrop ground abajo-izq | `[-420,-340,30,20]` | r 32..66, g 8..26, b 38..72 | 0.90 | 49,17,56 (1.000/1.000/1.000) |
+| 4 | backdrop blob naranja sup-der | `[820,380,30,20]` | r 175..255, g 65..150, b 0..62 | 0.40 | naranja 0.525/0.518/0.517 |
+| 5 | anillo izq banda magenta | `[-560,200,16,10]` | r 215..255, g 18..85, b 78..135 | 0.90 | 247,51,108 (1.000/1.000/1.000) |
+| 6 | anillo der banda teal | `[560,200,16,10]` | r 12..72, g 175..235, b 185..245 | 0.90 | 40,206,214 (1.000/1.000/1.000) |
+| 7 | VS borde naranja punta sup | `[0,112,12,8]` | r 185..255, g 85..165, b 0..50 | 0.55 | naranja 0.646/0.646/0.586 (bajado de 0.60 por 1600x900) |
+| 8 | halo corchete izq teal (arco r 220) | `[-221,-166,8,8]` | r 0..80, g 100..200, b 100..200 | 0.80 | 0.875/0.875/0.929 (rect nominal -262 dado en ground: movido al corchete) |
+| 9 | loader dot teal superior | `[0,-74,10,10]` | r 0..65, g 135..205, b 140..205 | 0.70 | 0.850/0.850/0.833 |
+| 10 | pill magenta cuerpo | `[-150,-360,30,16]` | r 195..255, g 0..65, b 45..115 | 0.90 | 227,13,74 (1.000/1.000/1.000) |
+| 11 | pill barra bone | `[0,-360,50,12]` | r 225..255, g 205..250, b 185..240 | 0.90 | 252,234,217 (1.000/1.000/1.000) |
 
 ## Desviaciones declaradas
 
@@ -242,8 +243,11 @@ y +-438.46): margen >= 15 vertical y >= 220 horizontal.
   invertido.
 - **Concepto horizontal**: definido por el design como composicion [backdrop Layer + piezas
   SVG] (`v36/matching_horizontal_concept.png`), no como jpg AI previo; ahorra 6.8 CU.
-- **Probes 4, 7, 8, 9**: rects/rangos nominales medidos sobre la compuesta; se afinan contra
-  los baselines reales en P3 (el rect nominal 8 cae en ground y se corre al corchete).
+- **Probes 4, 7, 8, 9 (afinado en P3)**: medidos sobre la compuesta y re-medidos sobre los 3
+  baselines reales (ver tabla); el rect nominal 8 (`[-262,-166,10,8]`) caia en ground y se
+  movio al corchete teal r 220 (`[-221,-166,8,8]`, rango r 0..80, g/b 100..200, min 0.80); el
+  probe 7 bajo su minimo de 0.60 a 0.55 porque en 1600x900 la punta del burst escala a 0.586.
+  Resto de probes y rangos: sin cambios respecto del nominal.
 
 ```json
 {
@@ -1475,33 +1479,33 @@ y +-438.46): margen >= 15 vertical y >= 220 horizontal.
             50
           ]
         ],
-        "min_fraction": 0.6,
-        "why": "VS borde naranja en la punta superior (compuesta 0.65)"
+        "min_fraction": 0.55,
+        "why": "VS borde naranja en la punta superior (baselines P3: 0.646/0.646/0.586 en 1900/1950/1600; compuesta 0.65)"
       },
       {
         "state": "matching_search",
         "rect": [
-          -262,
+          -221,
           -166,
-          10,
+          8,
           8
         ],
         "rgb": [
           [
             0,
-            75
+            80
           ],
           [
-            125,
-            195
+            100,
+            200
           ],
           [
-            125,
-            195
+            100,
+            200
           ]
         ],
-        "min_fraction": 0.5,
-        "why": "halo corchete izq teal (nominal; rect afinado en P3)"
+        "min_fraction": 0.8,
+        "why": "halo corchete izq teal, arco r 220 en x -221 (baselines P3: 0.875/0.875/0.929 en 1900/1950/1600; rect nominal -262 caia en ground)"
       },
       {
         "state": "matching_search",
