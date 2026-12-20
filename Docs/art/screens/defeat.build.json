@@ -1,0 +1,71 @@
+{
+  "pieces": {
+    "ui_defeat_backdrop_01": {
+      "guid": "28bcc1b7-4d01-a482-b2a9-618b30fbc288",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "74930abe6c07b9beb67023725d3f73b44bdb92f1e36864bfad4414488889c0a1",
+      "source": "layer",
+      "source_sha256": "e193cee5fcac5b8e5db657862cbce13e3536e61ec34c51ec807ed1a10d663f00"
+    },
+    "ui_defeat_btn_primary_01": {
+      "guid": "4fbed11a-264c-6618-c17c-53cabf6bf387",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_btn_primary_01.png",
+      "px": [
+        522,
+        205
+      ],
+      "sha256": "78d65efb0a3792691381e97d6e1def8b2a9bdd29cb71088f9eb242779922d924",
+      "source": "svg",
+      "source_sha256": "bda83fafe0094060528901ec40830c2c8d703de939f52557d383d666b1b8f356"
+    },
+    "ui_defeat_btn_secondary_01": {
+      "guid": "7945b35b-9e14-5f28-c129-449ea272c485",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_btn_secondary_01.png",
+      "px": [
+        304,
+        128
+      ],
+      "sha256": "d8439d61c22ab6a781c0baebb48ee7488baa2be0feef95b5871b52840d932430",
+      "source": "svg",
+      "source_sha256": "c2b38abd37c65c6d41dada7f9f35120c755c7cbf11c4cf257ada6bef089d51d2"
+    },
+    "ui_defeat_medallion_01": {
+      "guid": "ee418406-0f9d-f45e-864e-4a1c878fffd2",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_medallion_01.png",
+      "px": [
+        660,
+        660
+      ],
+      "sha256": "3af5aef610af3f6a55412bf6ba56cafc9b5628ff7e09bc6e9826ab0279fcb456",
+      "source": "svg",
+      "source_sha256": "7498e796ac9b6286806866d0fa2a592723058fe82b74b43b7a022ef3fed4845c"
+    },
+    "ui_defeat_title_01": {
+      "guid": "759b614a-73bf-e44a-d402-be2b441757b9",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_title_01.png",
+      "px": [
+        810,
+        327
+      ],
+      "sha256": "c5a0ab5cd2d6ccdb6d16b6405519cd8fe2c906f476359733f1479b03cc12e3fd",
+      "source": "svg",
+      "source_sha256": "36acb1553b9c1448ccfd2c32489e07e4fb1aca02f7fefa46c9a7e3e83df9340c"
+    },
+    "ui_defeat_tokens_01": {
+      "guid": "a7143b57-8831-2d32-2b81-846d2fa31222",
+      "output": "Assets/Art/UI/Defeat/ui_defeat_tokens_01.png",
+      "px": [
+        530,
+        160
+      ],
+      "sha256": "9f35fe6d4a47c7437a95802f7fc5546ab95738584fa3ccc816f6c9d36ca3704b",
+      "source": "svg",
+      "source_sha256": "f1be1a733a33159d616d25f41c9f5b88e9ae3ff3f45c645d20e10606435c71c6"
+    }
+  },
+  "screen": "defeat"
+}
