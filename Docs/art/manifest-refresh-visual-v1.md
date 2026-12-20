@@ -226,7 +226,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_login_bg_01.png` | 1024×1024 | REPLACE | — | migrado a PNG en S2c-format (mismo px, RGBA8) · origen: `Assets/Sprites/BG_V2.png` · retirada: Login la reemplazo por `ui_splash_bg_01.png` (screen-kit Splash) y su GUID no tiene consumidor -> `rol=sin_pantalla` en `provenance-v1.csv` |
 | `ui_matching_bg_01.png` | 2048×2048 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG_Search_Single.jpeg` |
 | `ui_result_win_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/YouWin.png` · retirada: Victory reestilo WinPanel (screen-kit v1.2) y la reemplazo por las piezas ui_victory_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
-| `ui_result_lose_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/GameOver.png` |
+| `ui_result_lose_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/GameOver.png` · retirada: Defeat reestilo GameOverPanel (screen-kit v1.2) y la reemplazo por las piezas ui_defeat_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_store_placeholder_01.png` | 176×189 | REPLACE | — | vive FUERA de Assets/Sprites; referenciado por Prefabs/Store/StoreElement.prefab · origen: `Assets/StoreExample.png` |
 
 ### G — Héroes (7)

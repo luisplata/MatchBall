@@ -113,6 +113,10 @@ CAPTURE_EXCEPTIONS = {
 # YouWin.png (WinPanel, su unico consumidor) la reemplazan las piezas ui_victory_* y su GUID ya no
 # tiene consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta
 # declaracion se retira.
+# La siguiente entra RETIRADA por el restyle de Derrota (defeat, screen-kit v1.2): la ilustracion
+# legacy GameOver.png (GameOverPanel, su unico consumidor) la reemplazan las piezas ui_defeat_* y su
+# GUID ya no tiene consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta
+# declaracion se retira.
 ORPHAN_MOTIVO = {
     "game_board_balance_base_01.png":
         "0 referencias por GUID: el tablero arma la barra con balance_bar_left/right_01 y "
@@ -178,6 +182,11 @@ ORPHAN_MOTIVO = {
     "ui_result_win_01.png":
         "0 referencias por GUID: retirada. El screen-kit (victory) reestilo WinPanel en "
         "Game.unity y reemplazo la ilustracion legacy YouWin.png por las piezas ui_victory_* "
+        "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve "
+        "a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+    "ui_result_lose_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (defeat) reestilo GameOverPanel en "
+        "Game.unity y reemplazo la ilustracion legacy GameOver.png por las piezas ui_defeat_* "
         "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve "
         "a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }

@@ -86,7 +86,7 @@
 | `ui_pass_separator_page_01.png` | REPLACE | 360x8 | sin_pantalla | `Assets/Sprites/Separador_ballpass.png` (retirada: BallPass usa `ui_ballpass_island_01.png`) |
 | `ui_pass_state_check_01.png` | REPLACE | 23x26 | con_pantalla | `Assets/Sprites/Check.png` |
 | `ui_pass_state_lock_01.png` | REPLACE | 23x26 | sin_pantalla | `Assets/Sprites/CheckLock.png` |
-| `ui_result_lose_01.png` | REPLACE | 360x800 | con_pantalla | `Assets/Sprites/GameOver.png` |
+| `ui_result_lose_01.png` | REPLACE | 360x800 | sin_pantalla | `Assets/Sprites/GameOver.png` (retirada: Defeat usa `ui_defeat_*`) |
 | `ui_result_win_01.png` | REPLACE | 360x800 | sin_pantalla | `Assets/Sprites/YouWin.png` (retirada: Victory usa `ui_victory_*`) |
 | `ui_store_placeholder_01.png` | REPLACE | 176x189 | con_pantalla | `Assets/StoreExample.png` |
 | `ui_tutorial_btn_continue_normal_01.png` | NEW | 280x84 | GENERATED | `(nuevo)` |
