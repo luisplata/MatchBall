@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="1400" height="420">
+  <title>MatchBallance power-ups row halo - concentric dashed ellipses teal magenta bone, lateral brackets and sparkles, transparent centre, no text</title>
+  <defs>
+    <radialGradient id="haloGlow" cx="700" cy="210" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0.55" stop-color="#D91456" stop-opacity="0"/>
+      <stop offset="1" stop-color="#D91456" stop-opacity="0.08"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="700" cy="210" rx="640" ry="170" fill="url(#haloGlow)"/>
+  <ellipse cx="700" cy="210" rx="640" ry="168" fill="none" stroke="#09A9B0" stroke-width="6" stroke-dasharray="26 20" stroke-linecap="round" opacity="0.85"/>
+  <ellipse cx="700" cy="210" rx="568" ry="144" fill="none" stroke="#D91456" stroke-width="5" stroke-dasharray="16 22" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="700" cy="210" rx="496" ry="118" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-dasharray="6 18" stroke-linecap="round" opacity="0.45"/>
+  <ellipse cx="700" cy="210" rx="424" ry="92" fill="none" stroke="#09A9B0" stroke-width="4" stroke-dasharray="30 26" stroke-linecap="round" opacity="0.55"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 132 108 Q 92 108 92 150 L 92 270 Q 92 312 132 312" stroke="#D91456" stroke-width="9" opacity="0.9"/>
+    <path d="M 160 132 Q 118 132 118 170 L 118 250 Q 118 288 160 288" stroke="#FBE6D3" stroke-width="3" opacity="0.55"/>
+    <path d="M 1268 108 Q 1308 108 1308 150 L 1308 270 Q 1308 312 1268 312" stroke="#09A9B0" stroke-width="9" opacity="0.9"/>
+    <path d="M 1240 132 Q 1282 132 1282 170 L 1282 250 Q 1282 288 1240 288" stroke="#FBE6D3" stroke-width="3" opacity="0.55"/>
+  </g>
+  <g>
+    <circle cx="132" cy="108" r="7" fill="#D91456"/>
+    <circle cx="132" cy="312" r="7" fill="#D91456"/>
+    <circle cx="1268" cy="108" r="7" fill="#09A9B0"/>
+    <circle cx="1268" cy="312" r="7" fill="#09A9B0"/>
+  </g>
+  <g>
+    <path d="M 222 58 l 4 9 l 9 4 l -9 4 l -4 9 l -4 -9 l -9 -4 l 9 -4 Z" fill="#FBE6D3" opacity="0.85"/>
+    <path d="M 1178 358 l 4 9 l 9 4 l -9 4 l -4 9 l -4 -9 l -9 -4 l 9 -4 Z" fill="#6FC8C7" opacity="0.9"/>
+    <path d="M 690 20 l 3.4 7.6 l 7.6 3.4 l -7.6 3.4 l -3.4 7.6 l -3.4 -7.6 l -7.6 -3.4 l 7.6 -3.4 Z" fill="#FBE6D3" opacity="0.8"/>
+    <path d="M 710 372 l 3 6.8 l 6.8 3 l -6.8 3 l -3 6.8 l -3 -6.8 l -6.8 -3 l 6.8 -3 Z" fill="#D91456" opacity="0.85"/>
+    <circle cx="346" cy="92" r="3" fill="#09A9B0"/>
+    <circle cx="1054" cy="328" r="3" fill="#D91456"/>
+    <circle cx="1050" cy="90" r="2.4" fill="#FBE6D3" opacity="0.7"/>
+    <circle cx="350" cy="330" r="2.4" fill="#FBE6D3" opacity="0.7"/>
+  </g>
+</svg>

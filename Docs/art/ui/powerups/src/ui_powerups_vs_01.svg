@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" width="190" height="190">
+  <title>MatchBallance power-ups versus burst - ink 8-point burst with orange edge and two bone slashes, no letters</title>
+  <defs>
+    <radialGradient id="vsCore" cx="95" cy="95" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F17B10"/>
+      <stop offset="0.55" stop-color="#D91456"/>
+      <stop offset="1" stop-color="#1A0A0F"/>
+    </radialGradient>
+  </defs>
+  <polygon points="184.00,95.00 131.96,79.69 157.93,32.07 110.31,58.04 95.00,6.00 79.69,58.04 32.07,32.07 58.04,79.69 6.00,95.00 58.04,110.31 32.07,157.93 79.69,131.96 95.00,184.00 110.31,131.96 157.93,157.93 131.96,110.31" fill="#1A0A0F" stroke="#F17B10" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="151.00,95.00 118.10,85.43 134.60,55.40 104.57,71.90 95.00,39.00 85.43,71.90 55.40,55.40 71.90,85.43 39.00,95.00 71.90,104.57 55.40,134.60 85.43,118.10 95.00,151.00 104.57,118.10 134.60,134.60 118.10,104.57" fill="#2E1220"/>
+  <circle cx="95" cy="95" r="40" fill="url(#vsCore)" opacity="0.85"/>
+  <g stroke="#FBE6D3" stroke-width="9" stroke-linecap="round" opacity="0.94">
+    <path d="M 62 128 L 128 62"/>
+    <path d="M 62 62 L 128 128"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 150" width="840" height="150">
+  <title>MatchBallance power-ups title plate - dark plum rounded plate, ink outline, neon corner accents, flat logo and title zones, no text</title>
+  <defs>
+    <linearGradient id="plateBody" x1="0" y1="6" x2="0" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A2334"/>
+      <stop offset="0.55" stop-color="#32202F"/>
+      <stop offset="1" stop-color="#2D1A2B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="832" height="142" rx="42" fill="url(#plateBody)" stroke="#1A0A0F" stroke-width="6"/>
+  <path d="M 46 10 L 794 10 Q 826 10 830 42 L 830 44 Q 806 26 770 26 L 70 26 Q 34 26 10 44 L 10 42 Q 14 10 46 10 Z" fill="#FBE6D3" opacity="0.06"/>
+  <rect x="14" y="13" width="812" height="124" rx="34" fill="none" stroke="#53324A" stroke-width="2" opacity="0.75"/>
+  <g>
+    <rect x="16" y="124" width="36" height="6" rx="3" fill="#D91456"/>
+    <rect x="18" y="116" width="12" height="4" rx="2" fill="#D91456" opacity="0.7"/>
+    <circle cx="18" cy="22" r="2.4" fill="#D91456"/>
+    <circle cx="27" cy="14" r="1.4" fill="#FBE6D3" opacity="0.75"/>
+    <circle cx="15" cy="132" r="1.6" fill="#F17B10" opacity="0.85"/>
+  </g>
+  <g>
+    <rect x="788" y="124" width="36" height="6" rx="3" fill="#09A9B0"/>
+    <rect x="810" y="116" width="12" height="4" rx="2" fill="#09A9B0" opacity="0.7"/>
+    <circle cx="822" cy="22" r="2.4" fill="#09A9B0"/>
+    <circle cx="813" cy="14" r="1.4" fill="#6FC8C7" opacity="0.85"/>
+    <circle cx="825" cy="132" r="1.6" fill="#FBE6D3" opacity="0.7"/>
+  </g>
+</svg>
