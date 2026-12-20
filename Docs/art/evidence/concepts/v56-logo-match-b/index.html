@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v56-logo-match-b: variantes de Match B (Layer)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:30px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  code { color:#e7dce9; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v56-logo-match-b: variantes de Match B (Layer)</h1>
+  <p class="lead">Variantes del candidato elegido por el usuario, <b>Match B</b> (<code>match_candidate_b_9bd48a29.jpg</code>, wave
+  <a href="../v55-logo-match/index.html?v=56">v55-logo-match</a>): dos bolas magenta #EC0E4D y teal #09A9B0 con contorno tinta #1A0E10
+  unidas por un broche naranja #F17B10 tipo pieza encajada, fondo plum #46324F. Generadas en <b>Layer</b> con <code>init_image</code>
+  (la propia Match B, <code>file_id 9bd48a29-d5c3-4556-abfb-8fc9e3187842</code>) + LoRA de estilo <code>matchballance-style-v1</code>
+  <code>9c9955ea-f521-4fe1-b43e-9f11f699709d</code> peso 1.0, <code>flux</code>: <b>2 corridas</b> <code>run_model</code> de 4 variantes
+  = <b>6.8 CU</b> reales (3.4 c/u; PNG 1024x1024; balance 245.03363 &rarr; 238.23363). <b>Base</b>: mismo prompt original (img2img).
+  <b>Alt</b>: prompt variante (broche naranja grueso, brillos bone en medialuna, confeti). <b>Estado: candidatos</b> &mdash; falta elegir.
+  Notas y prompts exactos: <a href="reuse-notes.md?v=56">reuse-notes.md</a> &middot; galeria general: <a href="../index.html?v=56">index.html</a>.</p>
+
+  <h2>Original elegido &mdash; Match B (v55)</h2>
+  <div class="grid">
+    <figure><a href="matchb_original_9bd48a29.jpg?v=56" target="_blank"><img src="matchb_original_9bd48a29.jpg?v=56" alt="Match B original elegido"></a><figcaption><b>Match B original &mdash; 9bd48a29</b>Referencia: dos bolas con contorno tinta grueso unidas por salpicadura naranja tipo pieza encajada; gotas; fondo plum. Sin caras.</figcaption></figure>
+  </div>
+
+  <h2>Base &mdash; img2img con el prompt original (4)</h2>
+  <p class="lead">Mismos parametros y prompt que Match B + <code>guidance_files: [{file_id: 9bd48a29..., type: "init_image"}]</code>. Inferencia <code>44304fa7-f475-45c4-9b7f-310c549fa3a2</code>.</p>
+  <div class="grid">
+    <figure><a href="matchb_base_a_3edce65d.png?v=56" target="_blank"><img src="matchb_base_a_3edce65d.png?v=56" alt="Variante base A"></a><figcaption><b>Base A &mdash; 3edce65d</b>Match B mas grande y limpia: magenta con mancha naranja/violeta, teal con brillo bone, broche naranja al centro, gotas arriba/abajo. Sin caras.</figcaption></figure>
+    <figure><a href="matchb_base_b_1dce944f.png?v=56" target="_blank"><img src="matchb_base_b_1dce944f.png?v=56" alt="Variante base B"></a><figcaption><b>Base B &mdash; 1dce944f</b>Casi identica a la original: encaje naranja al centro, gotas y chispas; variacion sutil de manchas. Sin caras.</figcaption></figure>
+    <figure><a href="matchb_base_c_57ac3eed.png?v=56" target="_blank"><img src="matchb_base_c_57ac3eed.png?v=56" alt="Variante base C"></a><figcaption><b>Base C &mdash; 57ac3eed</b>Igual pero con un disco naranja gloss extra en el centro del broche (como una bolita chica en el encaje). Sin caras.</figcaption></figure>
+    <figure><a href="matchb_base_d_da729482.png?v=56" target="_blank"><img src="matchb_base_d_da729482.png?v=56" alt="Variante base D"></a><figcaption><b>Base D &mdash; da729482</b>Broche naranja mas estrellado, mas gotas y confeti; manchas violetas/bone en ambas bolas. Sin caras.</figcaption></figure>
+  </div>
+
+  <h2>Alt &mdash; img2img con prompt variante (4)</h2>
+  <p class="lead">Prompt variante: broche naranja grueso con dientes de pieza, goteo naranja del broche, brillos bone en medialuna y confeti magenta/teal. Inferencia <code>a95c8a09-f83c-4d52-b973-03c61815f2f1</code>.</p>
+  <div class="grid">
+    <figure><a href="matchb_alt_a_4b2e5ef4.png?v=56" target="_blank"><img src="matchb_alt_a_4b2e5ef4.png?v=56" alt="Variante alt A"></a><figcaption><b>Alt A &mdash; 4b2e5ef4</b>Trae caritas (ojos y boca) en ambas bolas; lindo pero rompe la regla "sin personaje".</figcaption></figure>
+    <figure><a href="matchb_alt_b_fc78919b.png?v=56" target="_blank"><img src="matchb_alt_b_fc78919b.png?v=56" alt="Variante alt B"></a><figcaption><b>Alt B &mdash; fc78919b</b>Caritas minimas (ojos cerrados y sonrisa); rompe "sin personaje".</figcaption></figure>
+    <figure><a href="matchb_alt_c_2f92afa9.png?v=56" target="_blank"><img src="matchb_alt_c_2f92afa9.png?v=56" alt="Variante alt C"></a><figcaption><b>Alt C &mdash; 2f92afa9</b>Cara sonriente grande en la teal y ojito en la magenta; rompe "sin personaje".</figcaption></figure>
+    <figure><a href="matchb_alt_d_9dc337ab.png?v=56" target="_blank"><img src="matchb_alt_d_9dc337ab.png?v=56" alt="Variante alt D"></a><figcaption><b>Alt D &mdash; 9dc337ab</b>Sin caras: magenta con mancha naranja gloss, teal con brillo bone, broche naranja y goteo naranja/magenta; fondo plum.</figcaption></figure>
+  </div>
+</body>
+</html>
