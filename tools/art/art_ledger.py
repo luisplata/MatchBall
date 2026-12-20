@@ -226,6 +226,22 @@ ORPHAN_MOTIVO = {
         "en MainMenu.unity y reemplazo StoreExample.png por el built-in UISprite del prefab "
         "restilizado (su unico consumidor). No es cobertura ni deuda de pantalla; si una "
         "pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+# Las dos siguientes entran RETIRADAS por el restyle de Matching (screen-kit v1.4): la
+# escena Matching.unity se recompone en horizontal y reemplaza BG_Search_Single.jpeg y
+# Loader anim.png por ui_matching_backdrop_01.png y ui_matching_loader_01.png (sus unicos
+# consumidores); sus GUID ya no tienen consumidor. Si una pantalla vuelve a usar su GUID,
+# ORPHAN-STALE lo acusa y esta declaracion se retira.
+    "ui_matching_bg_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (matching) reestilo Matching.unity en "
+        "horizontal y reemplazo el fondo legacy BG_Search_Single.jpeg por "
+        "ui_matching_backdrop_01.png (su unico consumidor). No es cobertura ni deuda de "
+        "pantalla; si una pantalla vuelve a usar su GUID, ORPHAN-STALE lo acusa y esta "
+        "declaracion se retira.",
+    "ui_common_loader_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (matching) reestilo Matching.unity en "
+        "horizontal y reemplazo el loader legacy Loader anim.png por ui_matching_loader_01.png "
+        "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a "
+        "usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
 }
 
 

@@ -32,7 +32,7 @@
 | `ui_common_btn_primary_pressed_01.png` | NEW | 124x25 | GENERATED | `(nuevo)` |
 | `ui_common_card_01.png` | REPLACE | 152x206 | sin_pantalla | `Assets/Sprites/Card.png` (retirada: Store usa `ui_store_*` + prefab built-ins) |
 | `ui_common_divider_01.png` | REPLACE | 43x455 | sin_pantalla | `Assets/Sprites/Separador.png` |
-| `ui_common_loader_01.png` | REPLACE | 180x180 | con_pantalla | `Assets/Sprites/Loader anim.png` |
+| `ui_common_loader_01.png` | REPLACE | 180x180 | sin_pantalla | `Assets/Sprites/Loader anim.png` (retirada: Matching usa `ui_matching_loader_01.png`) |
 | `ui_common_logo_game_01.png` | REPLACE | 340x63 | con_pantalla | `Assets/Sprites/GameTitle.png` |
 | `ui_common_logo_title_01.png` | REPLACE | 1399x208 | con_pantalla | `Assets/Sprites/title.png` |
 | `ui_common_panel_container_01.png` | REPLACE | 248x194 | sin_pantalla | `Assets/Sprites/Contenedor_UI.png` (retirada: Configuracion usa `ui_config_*`) |
@@ -50,7 +50,7 @@
 | `ui_hud_score_pill_ai_01.png` | NEW | 220x72 | GENERATED | `(nuevo)` |
 | `ui_hud_score_pill_player_01.png` | NEW | 220x72 | GENERATED | `(nuevo)` |
 | `ui_login_bg_01.png` | REPLACE | 1024x1024 | sin_pantalla | `Assets/Sprites/BG_V2.png` (retirada: Login usa `ui_splash_bg_01.png`) |
-| `ui_matching_bg_01.png` | REPLACE | 2048x2048 | con_pantalla | `Assets/Sprites/BG_Search_Single.jpeg` |
+| `ui_matching_bg_01.png` | REPLACE | 2048x2048 | sin_pantalla | `Assets/Sprites/BG_Search_Single.jpeg` (retirada: Matching usa `ui_matching_backdrop_01.png`) |
 | `ui_menu_avatar_npc_01.png` | REPLACE | 1024x1024 | con_pantalla | `Assets/Sprites/NpcAvatar.png` |
 | `ui_menu_avatar_player_01.png` | REPLACE | 1344x768 | con_pantalla | `Assets/Sprites/PlayerAvatar.png` |
 | `ui_menu_bg_01.png` | REPLACE | 1087x1928 | con_pantalla | `Assets/Sprites/BG.jpeg` |

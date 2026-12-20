@@ -201,7 +201,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_common_divider_01.png` | 43×455 | REPLACE | — | hoy huérfana: esta fila la PROMUEVE (ver triaje) · origen: `Assets/Sprites/Separador.png` |
 | `ui_common_logo_game_01.png` | 340×63 | REPLACE | — | origen: `Assets/Sprites/GameTitle.png` |
 | `ui_common_logo_title_01.png` | 1399×208 | REPLACE | — | origen: `Assets/Sprites/title.png` |
-| `ui_common_loader_01.png` | 180×180 | REPLACE | — | frame de la animación de carga · origen: `Assets/Sprites/Loader anim.png` |
+| `ui_common_loader_01.png` | 180×180 | REPLACE | — | frame de la animación de carga · origen: `Assets/Sprites/Loader anim.png` · retirada: Matching reestilo Matching.unity en horizontal (screen-kit v1.4) y la reemplazo por ui_matching_loader_01.png; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_menu_bg_01.png` | 1087×1928 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG.jpeg` |
 | `ui_menu_bg_panel_01.png` | TBD | NEW | — | canvas de entrega **1024×813** (aspecto 1,2596 = la caja `MainMenu/Contenedor` 683,86×542,92). **NO es un recorte de `ui_menu_bg_01`**: es arte de panel propio, dibujado con cover-fit adentro de la caja (ver §6) |
 | `ui_menu_btn_play_normal_01.png` | 140×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Play.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_play_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
@@ -224,7 +224,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_menu_rules_illustration_01.png` | 1024×1024 | REPLACE | — | origen: `Assets/Sprites/profileRules.png` |
 | `ui_menu_icon_vs_01.png` | 31×18 | REPLACE | — | origen: `Assets/Sprites/VS.png` |
 | `ui_login_bg_01.png` | 1024×1024 | REPLACE | — | migrado a PNG en S2c-format (mismo px, RGBA8) · origen: `Assets/Sprites/BG_V2.png` · retirada: Login la reemplazo por `ui_splash_bg_01.png` (screen-kit Splash) y su GUID no tiene consumidor -> `rol=sin_pantalla` en `provenance-v1.csv` |
-| `ui_matching_bg_01.png` | 2048×2048 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG_Search_Single.jpeg` |
+| `ui_matching_bg_01.png` | 2048×2048 | REPLACE | — | hoy JPG: entregar PNG al MISMO px · origen: `Assets/Sprites/BG_Search_Single.jpeg` · retirada: Matching reestilo Matching.unity en horizontal (screen-kit v1.4) y la reemplazo por ui_matching_backdrop_01.png; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_result_win_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/YouWin.png` · retirada: Victory reestilo WinPanel (screen-kit v1.2) y la reemplazo por las piezas ui_victory_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_result_lose_01.png` | 360×800 | REPLACE | — | origen: `Assets/Sprites/GameOver.png` · retirada: Defeat reestilo GameOverPanel (screen-kit v1.2) y la reemplazo por las piezas ui_defeat_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_store_placeholder_01.png` | 176×189 | REPLACE | — | vive FUERA de Assets/Sprites; referenciado por Prefabs/Store/StoreElement.prefab · origen: `Assets/StoreExample.png` · retirada: Store (screen-kit v1.2) restilo StoreElement.prefab y la reemplazo por el built-in UISprite del prefab; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
