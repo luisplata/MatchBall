@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v51: Resultado PvP horizontal produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v51: Resultado PvP horizontal produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Produccion aprobada de la pantalla nueva <b>Resultado PvP</b>
+  (<code>pvpresult</code>, change <code>pvp-result</code>): backdrop Layer <b>1920x1080</b>
+  (candidato <b>D</b> <code>83772444-9078-4451-93f3-f44144de5254</code>, 1 corrida
+  <code>run_model</code>, 4 candidatos, <b>6.8 CU</b> reales, cap 24; balance 272.23363 &rarr;
+  265.43363) + 11 piezas SVG rasterizadas @2x con Chrome headless (0 CU). <b>Estado: aprobado</b>
+  por pieza &mdash; maintainer (auto-delegated), 2026-12-20. Contrato:
+  <code>Docs/art/screens/pvpresult.md</code> (12 piezas, 16 nodos, escaler 1900x900 match 0,
+  LetterBoxer x19 y9, captura <code>pvpresult_left_wins</code>/<code>pvpresult_right_wins</code>
+  en 1900x900 / 1600x900 / 1950x900). Notas: <a href="reuse-notes.md?v=51">reuse-notes.md</a>
+  &middot; Concepto: <a href="../v50/index.html?v=51">v50/index.html</a> &middot; Galeria general:
+  <a href="../index.html?v=51">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="pvpresult_backdrop_preview.png?v=51" target="_blank"><img src="pvpresult_backdrop_preview.png?v=51" alt="Backdrop aprobado 1920x1080"></a><figcaption><b>Backdrop &mdash; <code>ui_pvpresult_backdrop_01</code> (entrega 1920x1080 opaco)</b>Estado: aprobado. Layer candidato D <code>83772444-9078-4451-93f3-f44144de5254</code> (copia byte a byte); GUID <code>14032a72-1bda-19b8-e609-db946b315ebf</code>, sha256 d2753e5bae63a10.... Ground plum/ink, full-bleed, centro calmo (content blob 1.9%), swirls magenta/naranja/teal en bordes y 4 esquinas.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_title_plate_preview_2x.png?v=51" target="_blank"><img src="pvpresult_title_plate_preview_2x.png?v=51" alt="title_plate 840x150"></a><figcaption><b>title_plate &mdash; <code>ui_pvpresult_title_plate_01</code> (entrega 840x150 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). placa plum rx 44, contorno ink, gloss, acentos magenta izq / teal der; zonas planas logo px 25..215 y TMP px 230..770; sin texto.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_player_card_left_preview_2x.png?v=51" target="_blank"><img src="pvpresult_player_card_left_preview_2x.png?v=51" alt="player_card_left 440x520"></a><figcaption><b>player_card_left &mdash; <code>ui_pvpresult_player_card_left_01</code> (entrega 440x520 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). card plum rx 32, contorno ink w 7, interior oscuro plano, rim naranja #F47615 w 10 con gloss, chevron hacia el centro (derecha).</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_player_card_right_preview_2x.png?v=51" target="_blank"><img src="pvpresult_player_card_right_preview_2x.png?v=51" alt="player_card_right 440x520"></a><figcaption><b>player_card_right &mdash; <code>ui_pvpresult_player_card_right_01</code> (entrega 440x520 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). espejo con rim teal #09A9B0 w 10 y chevron hacia el centro (izquierda).</figcaption></figure>
+    <figure><a href="pvpresult_avatar_left_preview_2x.png?v=51" target="_blank"><img src="pvpresult_avatar_left_preview_2x.png?v=51" alt="avatar_left 200x200"></a><figcaption><b>avatar_left &mdash; <code>ui_pvpresult_avatar_left_01</code> (entrega 200x200 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). disco plasma, aro naranja w 18, swirl magenta/teal/crema; sin personaje.</figcaption></figure>
+    <figure><a href="pvpresult_avatar_right_preview_2x.png?v=51" target="_blank"><img src="pvpresult_avatar_right_preview_2x.png?v=51" alt="avatar_right 200x200"></a><figcaption><b>avatar_right &mdash; <code>ui_pvpresult_avatar_right_01</code> (entrega 200x200 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). aro teal, swirl naranja/magenta/plum/crema.</figcaption></figure>
+    <figure><a href="pvpresult_vs_preview_2x.png?v=51" target="_blank"><img src="pvpresult_vs_preview_2x.png?v=51" alt="vs 190x190"></a><figcaption><b>vs &mdash; <code>ui_pvpresult_vs_01</code> (entrega 190x190 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). burst ink 8 puntas, borde naranja w 5, slashes bone; SIN letras.</figcaption></figure>
+    <figure><a href="pvpresult_score_pill_preview_2x.png?v=51" target="_blank"><img src="pvpresult_score_pill_preview_2x.png?v=51" alt="score_pill 240x90"></a><figcaption><b>score_pill &mdash; <code>ui_pvpresult_score_pill_01</code> (entrega 240x90 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). pill rx 24, cuerpo ink/plum oscuro, rim bone w 3, gloss; centro plano para digitos.</figcaption></figure>
+    <figure><a href="pvpresult_winner_glow_preview_2x.png?v=51" target="_blank"><img src="pvpresult_winner_glow_preview_2x.png?v=51" alt="winner_glow 600x680"></a><figcaption><b>winner_glow &mdash; <code>ui_pvpresult_winner_glow_01</code> (entrega 600x680 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). aura dorada/naranja (#FFC93C/#F2A81A/#F47615) en marco con rayos, blur; centro transparente (mask hole) y fuera transparente.</figcaption></figure>
+    <figure><a href="pvpresult_crown_preview_2x.png?v=51" target="_blank"><img src="pvpresult_crown_preview_2x.png?v=51" alt="crown 150x104"></a><figcaption><b>crown &mdash; <code>ui_pvpresult_crown_01</code> (entrega 150x104 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). corona dorada (#FFC93C/#F2A81A/#FBE6D3) con contorno ink 6u, banda, gemas y specks; sin texto.</figcaption></figure>
+    <figure><a href="pvpresult_card_dim_preview_2x.png?v=51" target="_blank"><img src="pvpresult_card_dim_preview_2x.png?v=51" alt="card_dim 440x520"></a><figcaption><b>card_dim &mdash; <code>ui_pvpresult_card_dim_01</code> (entrega 440x520 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). velo rx 32 ink/plum alpha 0.60..0.68 con borde sutil; oscurece la card perdedora.</figcaption></figure>
+    <figure><a href="pvpresult_btn_primary_preview_2x.png?v=51" target="_blank"><img src="pvpresult_btn_primary_preview_2x.png?v=51" alt="btn_primary 520x140"></a><figcaption><b>btn_primary &mdash; <code>ui_pvpresult_btn_primary_01</code> (entrega 520x140 cutout)</b>Estado: aprobado (copia byte a byte del aprobado). pill glossy naranja (#F47615/#F17B10) con contorno ink, halo y gloss bone; misma familia que ui_victory_btn_primary_01; sin texto.</figcaption></figure>
+  </div>
+</body>
+</html>
