@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="340" height="80">
-  <title>MatchBallance lobby ready pill - glossy orange pill with ink outline and shadow, bone placeholder bar, no text</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 104" width="480" height="104">
+  <title>MatchBallance lobby ready pill vertical - glossy orange pill with ink outline and shadow, bone placeholder bar, no text</title>
   <defs>
-    <linearGradient id="lobbyReadyGrad" x1="0" y1="6" x2="0" y2="74" gradientUnits="userSpaceOnUse">
+    <linearGradient id="lobbyReadyGradV" x1="0" y1="6" x2="0" y2="98" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#F47615"/>
       <stop offset="0.55" stop-color="#F17B10"/>
       <stop offset="1" stop-color="#D9640E"/>
     </linearGradient>
   </defs>
-  <rect x="5" y="7" width="330" height="69" rx="34" fill="#1A0A0F"/>
-  <rect x="5" y="4" width="330" height="68" rx="34" fill="url(#lobbyReadyGrad)" stroke="#1A0A0F" stroke-width="4"/>
-  <path d="M 38 12 L 302 12 Q 320 12 322 28 Q 286 18 170 18 Q 54 18 18 28 Q 20 12 38 12 Z" fill="#FBE6D3" opacity="0.4"/>
-  <path d="M 16 54 Q 170 68 324 54 Q 310 70 170 70 Q 30 70 16 54 Z" fill="#1A0A0F" opacity="0.18"/>
-  <rect x="80" y="28" width="180" height="24" rx="12" fill="#FBE6D3"/>
-  <rect x="90" y="31" width="100" height="4" rx="2" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="7" y="9" width="466" height="92" rx="44" fill="#1A0A0F"/>
+  <rect x="7" y="5" width="466" height="94" rx="44" fill="url(#lobbyReadyGradV)" stroke="#1A0A0F" stroke-width="5"/>
+  <path d="M 54 17 L 426 17 Q 452 17 454 38 Q 398 28 240 28 Q 82 28 26 38 Q 28 17 54 17 Z" fill="#FBE6D3" opacity="0.4"/>
+  <path d="M 22 72 Q 240 96 458 72 Q 440 96 240 96 Q 40 96 22 72 Z" fill="#1A0A0F" opacity="0.18"/>
+  <rect x="120" y="38" width="240" height="28" rx="14" fill="#FBE6D3"/>
+  <rect x="136" y="43" width="130" height="5" rx="2.5" fill="#FFFFFF" opacity="0.55"/>
 </svg>
