@@ -1,0 +1,137 @@
+{
+  "pieces": {
+    "ui_instrucciones_backdrop_01": {
+      "guid": "ac8fd19a-cd6f-4059-8aa4-dff15ba42429",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "107ead202b6082034e4aa808dcd756855e95977c0d436e5fc2447577092f4676",
+      "source": "composite",
+      "source_sha256": "82db7c517ad6eb20a06e8f58f3d3a3b2383d8011cad0531abf3541ae9bc168c3"
+    },
+    "ui_instrucciones_btn_primary_01": {
+      "guid": "63d7f0e0-f9df-fbbb-51df-c8edb1fa61d0",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_btn_primary_01.png",
+      "px": [
+        280,
+        84
+      ],
+      "sha256": "ff94966f88a23cffebad8ea62bebf15ef78d9ad47f8f6e89f4f4e973062c7af6",
+      "source": "svg",
+      "source_sha256": "90eb10c5e80fad13ad7bad9ce65a2cd85aff73747fdc0081640a44729af5d405"
+    },
+    "ui_instrucciones_btn_skip_01": {
+      "guid": "458d8fb9-ca5d-8f94-ec59-d0eae35f1f50",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_btn_skip_01.png",
+      "px": [
+        120,
+        56
+      ],
+      "sha256": "592af4f74abb85535426d66b426bcafdf141dab7a15659a38a4a9e8adbb72914",
+      "source": "svg",
+      "source_sha256": "28ff7ea549b5b674d7b1609d1ef90ebde9ebea10d02a5330103f123d3197fd50"
+    },
+    "ui_instrucciones_danger_strip_01": {
+      "guid": "d164da24-22db-2665-feee-f4c90d3b2c6a",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_danger_strip_01.png",
+      "px": [
+        352,
+        44
+      ],
+      "sha256": "5be9c09d43bed2a1b88c1155d31c646fd2c5098f5e60545362f32528d71973bd",
+      "source": "svg",
+      "source_sha256": "4d4c2bdbcfd083b5b98e0de941c714f02783d8b3cd43d914d0d6636767b2e464"
+    },
+    "ui_instrucciones_dim_01": {
+      "guid": "769fd68d-c7e8-6409-3f47-52d5f5d727f6",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_dim_01.png",
+      "px": [
+        64,
+        64
+      ],
+      "sha256": "374fe4a45f4383c09f2e1e1eea67f181174ecff066671f867b563eba0119e772",
+      "source": "svg",
+      "source_sha256": "00cd6d5e87e4d580ac2524d55267889a04943eafe5cd46c96506e559c5370846"
+    },
+    "ui_instrucciones_dot_active_01": {
+      "guid": "ad83e233-2a8c-1de9-d7a3-eff8185f74b2",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_dot_active_01.png",
+      "px": [
+        28,
+        28
+      ],
+      "sha256": "f74589e426deb6d102a649be3e95c3429688b6a0c1e7c967ad1518e0221dfd0c",
+      "source": "svg",
+      "source_sha256": "10aef0628817130e2e96a0e9fdc7ac4d7938b85539fe86aaf2d27083069946a1"
+    },
+    "ui_instrucciones_dot_done_01": {
+      "guid": "e9463540-3e55-8b48-e30d-5b102bc6a4fe",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_dot_done_01.png",
+      "px": [
+        28,
+        28
+      ],
+      "sha256": "e158cfe9cbc4d09d2d1f7c7748ce1ad545e6e09383e59fc9af98e3c7be76d2a3",
+      "source": "svg",
+      "source_sha256": "c471fa970b93fe1f6c53ba862fedcd2356f83a149deedd7136840f933820a738"
+    },
+    "ui_instrucciones_dot_normal_01": {
+      "guid": "ba9c759f-57f9-396c-2b60-1e40d7ed8d12",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_dot_normal_01.png",
+      "px": [
+        28,
+        28
+      ],
+      "sha256": "88dbd3cbbd1e14dba542757a01b759c8c5453b864833e18554fbae99d37d7a74",
+      "source": "svg",
+      "source_sha256": "9c401eb5d53f1913c7c6335e4fe2d74a590558d06db1a3cc012df9ad0895eb94"
+    },
+    "ui_instrucciones_hand_left_01": {
+      "guid": "2073a715-ae6f-3a2e-92ae-d59691714c88",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_hand_left_01.png",
+      "px": [
+        160,
+        200
+      ],
+      "sha256": "aaf879618643a511cd7577b29c3c09cfdfa6364c74013ce9978ce9e7cc5d1868",
+      "source": "svg",
+      "source_sha256": "d621ed7b9758f4851c95ae651b862a857fc61c38503ae4f0ef3da2077ffc8657"
+    },
+    "ui_instrucciones_hand_right_01": {
+      "guid": "7499121f-f853-53b9-e59f-38008d7efaf8",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_hand_right_01.png",
+      "px": [
+        160,
+        200
+      ],
+      "sha256": "a5dba86c8cf6a94986c8176ba551d29cc1cf126d730e97688d174a48ef7ee400",
+      "source": "svg",
+      "source_sha256": "20434f4a324e59b9a31e01a88a62a89c33f69c4fc3bea6ce475ee583360a8f2b"
+    },
+    "ui_instrucciones_panel_01": {
+      "guid": "b34cb45b-7862-c690-368e-c2bc9dfc15b2",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_panel_01.png",
+      "px": [
+        400,
+        520
+      ],
+      "sha256": "d4fb218cb73b1f0410d4b630e20f53dce54974085c6f7b94b31b81048ad1a996",
+      "source": "svg",
+      "source_sha256": "7fbd42aefc782b76f7bba8536a68f1d89f3b7c9815e2ed415b3d82ba80b5790c"
+    },
+    "ui_instrucciones_panel_retry_01": {
+      "guid": "3b1ba221-4c72-fcf3-bcc3-48b78e40128a",
+      "output": "Assets/Art/UI/Instrucciones/ui_instrucciones_panel_retry_01.png",
+      "px": [
+        780,
+        420
+      ],
+      "sha256": "2391b42bf77beb7c128bac94e33211c8fddeea01becd06f762a4c7857cc16f6d",
+      "source": "svg",
+      "source_sha256": "cf48fd6bcc0363475fdd00c29c3e12c5bdfafffaf8399dbb5a375848127b7078"
+    }
+  },
+  "screen": "instrucciones"
+}

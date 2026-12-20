@@ -22,7 +22,7 @@ para humanos + un unico bloque cercado json (abajo). El formato y las reglas viv
   `TutorialOverlay.cs`, `TutorialController.cs`, `TutorialStepDots.cs`, `TutorialWorldAnchor.cs`
   y `TutorialProjection.cs` no se tocan; `Game.unity` no se toca (la instancia hereda el prefab).
 - Prefab: 143 docs (36 GameObject, 36 RectTransform, 39 MonoBehaviour, 32 CanvasRenderer), sin
-  Canvas ni nested prefabs. El parche P2 cambia solo arte/tintas/labels/transiciones (20 docs);
+  Canvas ni nested prefabs. El parche P2 cambia solo arte/tintas/labels/transiciones (22 docs);
   jerarquia, nombres, GOs, RTs (salvo el RT del label del Skip), componentes, scripts y todos los
   campos serializados de `TutorialOverlay` y `TutorialController` quedan intactos.
 - 12 piezas en `Assets/Art/UI/Instrucciones/` (`art_dir: "Instrucciones"`): 11 SVG rasterizados
@@ -135,7 +135,7 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
 - `preserve_docs`: los **143 docs** del prefab (36 GameObject + 36 RectTransform + 39
   MonoBehaviour + 32 CanvasRenderer), verificados contra el YAML: cada componente pertenece a su GO
   y figura en su `m_Component`. No se agrega ni borra ningun doc ni id.
-- `expected_fields` (20 docs congelados): `TutorialOverlay` `7473347558362500881` (las 15
+- `expected_fields` (17 docs congelados): `TutorialOverlay` `7473347558362500881` (las 15
   referencias: dim, panel, tail, retryPanel, dropGroup, matchGroup, balanceGroup, closeGroup, dots,
   calloutLeft, calloutRight, dangerHint, skipButton, continueButton, retryButton); `TutorialController`
   `6464391718865314838` (overlay, `graphicsDelaySeconds 1.2`; el override 10 de `Game.unity` no se
