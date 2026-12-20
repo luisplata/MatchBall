@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v60-typography: correccion de e y s minusculas (MatchBallance Display v1.1)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:30px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  code { color:#e7dce9; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v60-typography: correccion de e y s minusculas (MatchBallance Display v1.1)</h1>
+  <p class="lead">Correccion pedida sobre la v1 (<a href="../v59-typography/index.html?v=60">v59-typography</a>):
+  la <b>e</b> y la <b>s</b> minusculas no funcionaban. Que se hizo (0 CU, vectorial; mismo pipeline
+  <b>svg-mcp</b> + <b>fontTools 4.69.1</b> + <b>TMP Font Asset</b>): <b>e</b> rediseñada con bowl
+  mas ancho (rx 158 / ry 176), abertura inferior derecha visible y barra media mas fina (radio 44,
+  counters arriba/abajo legibles); <b>s</b> rediseñada con correccion optica (radio de trazo 64,
+  dos bandas rx 132 / ry 96) para que tenga counters visibles en x-height 500 en vez de quedar
+  como un blob. El resto de los glifos no cambio (142/142 en el atlas, sin faltantes). Hoja
+  SVG re-exportada de <b>svg-mcp</b> (ahora 10 filas, 2400x2760, completa) y especimen TMP real
+  re-renderizado en Unity. Fuente TTF y <code>MatchBallance Display SDF.asset</code> actualizados
+  en el repo (mismo GUID <code>e8d387e46e6028b44be7d3f70cf99724</code>). Notas:
+  <a href="reuse-notes.md?v=60">reuse-notes.md</a> &middot; galeria general:
+  <a href="../index.html?v=60">index.html</a>.</p>
+
+  <h2>Antes (v59, v1)</h2>
+  <div class="grid">
+    <figure><a href="before_v59_display-sheet.png?v=60" target="_blank"><img src="before_v59_display-sheet.png?v=60" alt="Hoja v59 antes de la correccion"></a><figcaption><b>v59 (antes) &mdash; hoja de glifos</b>La e parecia un globo con muesca y la s quedaba como blob sin counters (filas abcdefghijklm / nopqrstuvwxyz).</figcaption></figure>
+    <figure><a href="before_v59_unity_tmp_specimen.png?v=60" target="_blank"><img src="before_v59_unity_tmp_specimen.png?v=60" alt="Especimen Unity TMP v59 antes"></a><figcaption><b>v59 (antes) &mdash; Unity TMP</b>Asi se veia "Elegí tus power-ups" en el Editor.</figcaption></figure>
+  </div>
+
+  <h2>Ahora (v60, v1.1)</h2>
+  <div class="grid">
+    <figure><a href="display-sheet.png?v=60" target="_blank"><img src="display-sheet.png?v=60" alt="Hoja v60 corregida"></a><figcaption><b>v60 (corregida) &mdash; hoja de glifos (svg-mcp, 2400x2760)</b>e y s nuevas; se agrego fila "settings / store / save / ssss / ese" para revisarlas. La hoja ahora entra completa (10 filas).</figcaption></figure>
+    <figure><a href="unity_tmp_specimen.png?v=60" target="_blank"><img src="unity_tmp_specimen.png?v=60" alt="Especimen Unity TMP v60"></a><figcaption><b>v60 (corregida) &mdash; Unity TMP real (1600x900)</b>"e s e s e s", "Elegí tus power-ups", "Espectacular", "settings / store / save / sound / score / ssss", "Capece / ese / siete / sol / sabor / Elvis", acentos y digitos.</figcaption></figure>
+  </div>
+
+  <h2>Descarga</h2>
+  <p class="lead"><a href="MatchBallanceDisplay-Regular.ttf?v=60">MatchBallanceDisplay-Regular.ttf</a> (v1.1, 142 glifos, 28 KB) &middot; <a href="display-sheet.svg?v=60">display-sheet.svg</a></p>
+</body>
+</html>

@@ -220,7 +220,11 @@ def L_d():
     return ring(-135, 250, 135, 168, S) + capsule(0, B, 0, T)
 
 def L_e():
-    return band_arc(135, 250, 140, 168, 320, 40) + capsule(5, 250, 265, 250)
+    # bowl ancho con abertura inferior derecha (300..10 grados) y barra media mas fina
+    cx, rx, ry = 140.0, 158.0, 176.0
+    c = band_arc(cx, 250, rx, ry, 300, 10)
+    c += capsule(cx - rx + 70, 262, cx + rx - 4, 262, 44)
+    return c
 
 def L_f():
     return (capsule(0, B, 0, T-20) + band_arc(60, T-60, 60, 60, 180, 15)
@@ -271,11 +275,14 @@ def L_r():
     return capsule(0, B, 0, X) + band_arc(125, 293, 125, 125, 180, 60)
 
 def L_s():
-    c = band_arc(0, 342, 125, 76, 250, 30)
-    c += band_arc(0, 158, 125, 76, 80, -160)
-    pA = (125*math.cos(rad(250)), 342 + 76*math.sin(rad(250)))
-    pB = (125*math.cos(rad(80)), 158 + 76*math.sin(rad(80)))
-    c += capsule(pA[0], pA[1], pB[0], pB[1])
+    # trazo 64 (correccion optica): dos bandas con counters visibles en x-height 500
+    r, rx, ry = 64.0, 132.0, 96.0
+    yU, yL = 338.0, 162.0
+    c = band_arc(0, yU, rx, ry, 250, 30, r)
+    c += band_arc(0, yL, rx, ry, 80, -160, r)
+    pA = (rx*math.cos(rad(250)), yU + ry*math.sin(rad(250)))
+    pB = (rx*math.cos(rad(80)), yL + ry*math.sin(rad(80)))
+    c += capsule(pA[0], pA[1], pB[0], pB[1], r)
     return c
 
 def L_t():

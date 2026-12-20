@@ -1,4 +1,8 @@
-# Tipografia de marca — MatchBallance Display (v1)
+# Tipografia de marca — MatchBallance Display (v1.1)
+
+> v1.1 (2026-12-20): se rediseñaron la **e** y la **s** minusculas (e con abertura inferior
+> derecha y barra media mas fina; s con trazo 64 y counters visibles). TTF y TMP Font Asset
+> actualizados en el mismo path/GUID; wave de revision `Docs/art/evidence/concepts/v60-typography/`.
 
 Tipografia display propia del juego, derivada del **Wordmark C** elegido por el cliente en la
 ronda 2 de logos (`Docs/art/evidence/concepts/v50-logo/wordmark_candidate_c_d52d04f3.jpg`:
@@ -12,7 +16,7 @@ diseno vectorial propio compilado a TTF.
 | Fuente TTF | `Assets/Fonts/MatchBallance/MatchBallanceDisplay-Regular.ttf` | 142 glifos; GUID `411d5dc79df86154c977fbaa5dcebd93` |
 | TMP Font Asset SDF | `Assets/Fonts/MatchBallance/MatchBallance Display SDF.asset` | estatico, atlas 2048x2048, sampling 90pt, padding 9, SDFAA; 142 glifos; GUID `e8d387e46e6028b44be7d3f70cf99724` |
 | Generador | `tools/art/typography/build_typography.py` | contornos cubicos propios (capsulas/bandas de arco/anillos) -> TTF con fontTools 4.69.1 |
-| Hoja SVG (svg-mcp) | `Docs/art/typography/display-sheet.svg` (+ `.png`) | dibujada en el canvas de **svg-mcp** (`draw_path` por fila, `export`), 2400x2300 |
+| Hoja SVG (svg-mcp) | `Docs/art/typography/display-sheet.svg` (+ `.png`) | dibujada en el canvas de **svg-mcp** (`draw_path` por fila, `export`), 2400x2760 (10 filas) |
 | Especimen Unity TMP | `Docs/art/typography/unity_tmp_specimen.png` | render real 1600x900 con el Font Asset SDF en el Editor (TextMeshProUGUI + RenderTexture) |
 | Charset | `Docs/art/typography/charset.txt` | los 142 caracteres cargados en el atlas SDF |
 
