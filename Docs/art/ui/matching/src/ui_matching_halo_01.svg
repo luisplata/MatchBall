@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 244" width="580" height="244">
+  <title>MatchBallance Matching search halo - concentric dashed arcs and side brackets around an empty centre, no text</title>
+  <circle cx="290" cy="122" r="108" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-dasharray="6 14" stroke-linecap="round" opacity="0.4"/>
+  <circle cx="290" cy="122" r="96" fill="none" stroke="#09A9B0" stroke-width="5" stroke-dasharray="22 16" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="290" cy="122" r="78" fill="none" stroke="#EC0E4D" stroke-width="4" stroke-dasharray="12 18" stroke-linecap="round" opacity="0.68"/>
+  <circle cx="290" cy="122" r="60" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-dasharray="5 13" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 86.02 39.59 A 220.00 220.00 0 0 0 86.02 204.41" fill="none" stroke="#09A9B0" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 65.55 49.07 A 236.00 236.00 0 0 0 65.55 194.93" fill="none" stroke="#09A9B0" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 493.98 204.41 A 220.00 220.00 0 0 0 493.98 39.59" fill="none" stroke="#EC0E4D" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+  <path d="M 514.45 194.93 A 236.00 236.00 0 0 0 514.45 49.07" fill="none" stroke="#FBE6D3" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="86.02" cy="39.59" r="5" fill="#BFF5E4" opacity="0.9"/>
+  <circle cx="86.02" cy="204.41" r="5" fill="#BFF5E4" opacity="0.9"/>
+  <circle cx="493.98" cy="204.41" r="5" fill="#FFB0C2" opacity="0.9"/>
+  <circle cx="493.98" cy="39.59" r="5" fill="#FFB0C2" opacity="0.9"/>
+</svg>

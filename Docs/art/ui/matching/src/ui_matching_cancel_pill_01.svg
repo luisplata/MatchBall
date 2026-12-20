@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 126" width="400" height="126">
+  <title>MatchBallance Matching cancel pill - glossy hot-magenta pill with bone placeholder bar, decorative no text</title>
+  <defs>
+    <linearGradient id="pillBody" x1="0" y1="14" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8356E"/>
+      <stop offset="0.42" stop-color="#EC0E4D"/>
+      <stop offset="1" stop-color="#B40C3F"/>
+    </linearGradient>
+    <linearGradient id="pillGloss" x1="0" y1="20" x2="0" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="22" width="372" height="96" rx="48" fill="#1A0E10" opacity="0.55"/>
+  <rect x="10" y="14" width="380" height="96" rx="48" fill="url(#pillBody)" stroke="#1A0E10" stroke-width="5"/>
+  <rect x="34" y="22" width="332" height="30" rx="15" fill="url(#pillGloss)"/>
+  <ellipse cx="70" cy="31" rx="16" ry="5" fill="#FFFFFF" opacity="0.45" transform="rotate(-6 70 31)"/>
+  <rect x="90" y="46" width="220" height="34" rx="17" fill="#FBE6D3"/>
+  <rect x="102" y="52" width="196" height="8" rx="4" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="90" y="70" width="220" height="6" rx="3" fill="#D9BFA8" opacity="0.5"/>
+</svg>
