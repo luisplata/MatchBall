@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v32: Partida produccion (Screen Kit v1.2)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  code { color:#E2D0D0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v32: Partida produccion (Screen Kit v1.2)</h1>
+  <p class="lead">Piezas <b>aprobadas</b> — maintainer (auto-delegated), 2026-12-19.
+  Concepto de referencia: <a href="../v14/game.jpg?v=32">v14/game.jpg</a> (562x1000, "Partida (solo
+  los elementos de UI)": dos placas HUD bone con medallon de avatar, pills oscuras de nombre y
+  score, sello estrella central, ornamento power-up abajo-der y backdrop plum con blobs en bordes).
+  HUD de <code>Canvas_UI_In_Game</code> + backdrop <code>Canvas_BG/bg</code> de
+  <code>Assets/Scenes/Game.unity</code>: <b>4 SVG</b> rasterizados @2x con Chrome headless
+  (<code>ui_partida_plate_left_01</code> 325x141, <code>ui_partida_plate_right_01</code> 325x141,
+  <code>ui_partida_star_badge_01</code> 80x80, <code>ui_partida_powerup_ornament_01</code> 240x240)
+  + <b>1 fondo Layer</b> (candidatos a-d; <b>A aprobado</b>, Layer id 67af476a) 1080x1920.
+  Costo: <b>6.8 CU</b> Layer (cap 24, balance 319.83363 -&gt; 313.03363) + <b>0 CU</b> en los 4
+  SVG. Sin texto horneado: los labels viven en TMP vivos de la escena; sin cambios de C#; sin
+  retiro v1. Notas de reuso y GUIDs: <a href="reuse-notes.md?v=32">reuse-notes.md</a> · Galeria
+  general: <a href="../index.html?v=32">index.html</a>.</p>
+  <div class="grid">
+    <figure><a href="bg_candidate_a_67af476a.png?v=32" target="_blank"><img src="bg_candidate_a_67af476a.png?v=32" alt="Fondo Partida candidato A"></a><figcaption><b>Fondo — candidato A (elegido)</b>Estado: aprobado. 1080x1920, Layer id 67af476a, 6.8 CU (corrida de 4 variantes), sha256 f300c337. Ground plum oscuro central libre; blobs naranja/magenta/teal en los 4 bordes.</figcaption></figure>
+    <figure><a href="bg_candidate_b_09975ed1.png?v=32" target="_blank"><img src="bg_candidate_b_09975ed1.png?v=32" alt="Fondo Partida candidato B"></a><figcaption><b>Fondo — candidato B</b>Estado: candidato. 1080x1920, Layer id 09975ed1, incluido en la corrida de 6.8 CU, sha256 0e718acb. Blobs solo arriba/abajo, menos encuadre.</figcaption></figure>
+    <figure><a href="bg_candidate_c_826ceca0.png?v=32" target="_blank"><img src="bg_candidate_c_826ceca0.png?v=32" alt="Fondo Partida candidato C"></a><figcaption><b>Fondo — candidato C</b>Estado: candidato. 1080x1920, Layer id 826ceca0, incluido en la corrida de 6.8 CU, sha256 257f68ac. Blobs en esquinas; menos framing lateral.</figcaption></figure>
+    <figure><a href="bg_candidate_d_f734c485.png?v=32" target="_blank"><img src="bg_candidate_d_f734c485.png?v=32" alt="Fondo Partida candidato D"></a><figcaption><b>Fondo — candidato D</b>Estado: candidato. 1080x1920, Layer id f734c485, incluido en la corrida de 6.8 CU, sha256 aaef8cc7. Ground en gradiente diagonal y blobs a la derecha.</figcaption></figure>
+    <figure class="wide"><a href="partida_plate_left_preview_2x.png?v=32" target="_blank"><img src="partida_plate_left_preview_2x.png?v=32" alt="Plate left Partida SVG @2x"></a><figcaption><b>Placa HUD izq — ui_partida_plate_left_01 (entrega 325x141)</b>Estado: aprobado. SVG @2x 650x282, origen Docs/art/ui/partida/src/ui_partida_plate_left_01.svg. Estadio bone con contorno ink, medallon con aro bone + linea ink + hueco r56 (detras del avatar vivo BALLPASS0), pill nombre plum, acento teal + pill score plum, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="partida_plate_right_preview_2x.png?v=32" target="_blank"><img src="partida_plate_right_preview_2x.png?v=32" alt="Plate right Partida SVG @2x"></a><figcaption><b>Placa HUD der — ui_partida_plate_right_01 (entrega 325x141)</b>Estado: aprobado. SVG @2x 650x282, origen Docs/art/ui/partida/src/ui_partida_plate_right_01.svg. Espejo: medallon der (avatar vivo BALLPASS11), pill nombre plum, pill score plum + acento gris + punto magenta, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="partida_star_badge_preview_2x.png?v=32" target="_blank"><img src="partida_star_badge_preview_2x.png?v=32" alt="Star badge Partida SVG @2x"></a><figcaption><b>Sello estrella — ui_partida_star_badge_01 (entrega 80x80)</b>Estado: aprobado. SVG @2x 160x160, origen Docs/art/ui/partida/src/ui_partida_star_badge_01.svg. Sello festoneado de 8 lobulos bone-rosa con contorno ink y estrella de 5 puntas plum, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="partida_powerup_ornament_preview_2x.png?v=32" target="_blank"><img src="partida_powerup_ornament_preview_2x.png?v=32" alt="Power-up ornament Partida SVG @2x"></a><figcaption><b>Ornamento power-up — ui_partida_powerup_ornament_01 (entrega 240x240)</b>Estado: aprobado. SVG @2x 480x480, origen Docs/art/ui/partida/src/ui_partida_powerup_ornament_01.svg. Halo peach/pink radial, boton crema radial y burst ink con ticks; decorativo (raycast 0, sin Button; no hay boton HUD real de power-up en runtime), sin texto.</figcaption></figure>
+  </div>
+</body>
+</html>
