@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v26: Derrota produccion (Screen Kit v1.2)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v26: Derrota produccion (Screen Kit v1.2)</h1>
+  <p class="lead">Fondo Layer: candidato <b>A aprobado</b> (elegido; 6.8 CU, cap 24, balance 326.63 -&gt; 319.83). Piezas SVG: <b>aprobadas</b> (0 CU) — maintainer (auto-delegated), 2026-12-19.
+  Concepto de referencia: <a href="../v14/defeat.jpg?v=26">v14/defeat.jpg</a> (562x1000). Panel `GameOverPanel` de `Game.unity`: backdrop opaco full-bleed, placa magenta con barra bone placeholder del titulo, medallon de 4 anillos ink con disco marmolado teal, 3 fichas grises con barras bone, pill primaria "Continue" (50 pt ink) y pill secundaria "Duplicate coins" (32 pt ink) (TMP en Unity).
+  Notas de reuso y GUIDs: <a href="reuse-notes.md?v=26">reuse-notes.md</a> · Galeria general: <a href="../index.html?v=26">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="bg_candidate_a_1b6b1462.png?v=26" target="_blank"><img src="bg_candidate_a_1b6b1462.png?v=26" alt="Fondo Derrota candidato A"></a><figcaption><b>Fondo — candidato A (elegido)</b>Estado: aprobado. 1080x1920, Layer id 1b6b1462, 6.8 CU (costo de la corrida de 4 variantes), sha256 e193cee5.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_b_7ae0506b.png?v=26" target="_blank"><img src="bg_candidate_b_7ae0506b.png?v=26" alt="Fondo Derrota candidato B"></a><figcaption><b>Fondo — candidato B</b>Estado: candidato. 1080x1920, Layer id 7ae0506b, incluido en la corrida de 6.8 CU, sha256 972a20c3.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_c_33d2881f.png?v=26" target="_blank"><img src="bg_candidate_c_33d2881f.png?v=26" alt="Fondo Derrota candidato C"></a><figcaption><b>Fondo — candidato C</b>Estado: candidato. 1080x1920, Layer id 33d2881f, incluido en la corrida de 6.8 CU, sha256 d2174d6e.</figcaption></figure>
+    <figure class="phone"><a href="bg_candidate_d_d1af2af4.png?v=26" target="_blank"><img src="bg_candidate_d_d1af2af4.png?v=26" alt="Fondo Derrota candidato D"></a><figcaption><b>Fondo — candidato D</b>Estado: candidato. 1080x1920, Layer id d1af2af4, incluido en la corrida de 6.8 CU, sha256 26dd9d30.</figcaption></figure>
+    <figure class="wide"><a href="defeat_title_preview_2x.png?v=26" target="_blank"><img src="defeat_title_preview_2x.png?v=26" alt="Title Derrota SVG @2x"></a><figcaption><b>Title — ui_defeat_title_01 (entrega 810x327)</b>Estado: aprobado. SVG @2x 1620x654, origen Docs/art/ui/defeat/src/ui_defeat_title_01.svg. Placa slab magenta ondulada con rim hot-pink, contorno ink, gloss, espirales teal, splats naranja, blobs/drips y 1 barra bone placeholder del titulo (418x43), sin texto.</figcaption></figure>
+    <figure class="wide"><a href="defeat_medallion_preview_2x.png?v=26" target="_blank"><img src="defeat_medallion_preview_2x.png?v=26" alt="Medallion Derrota SVG @2x"></a><figcaption><b>Medallon — ui_defeat_medallion_01 (entrega 660x660)</b>Estado: aprobado. SVG @2x 1320x1320, origen Docs/art/ui/defeat/src/ui_defeat_medallion_01.svg. 4 anillos ink concentricos (r 262.5..330) + disco marmolado teal con blobs naranja/magenta y grietas ink, sin personaje.</figcaption></figure>
+    <figure class="wide"><a href="defeat_tokens_preview_2x.png?v=26" target="_blank"><img src="defeat_tokens_preview_2x.png?v=26" alt="Tokens Derrota SVG @2x"></a><figcaption><b>Fichas — ui_defeat_tokens_01 (entrega 530x160)</b>Estado: aprobado. SVG @2x 1060x320, origen Docs/art/ui/defeat/src/ui_defeat_tokens_01.svg. 3 fichas grises agrietadas (disco, ameba, escudo) con agujeros plum, gloss y 3 barras bone embebidas, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="defeat_btn_primary_preview_2x.png?v=26" target="_blank"><img src="defeat_btn_primary_preview_2x.png?v=26" alt="Primary button Derrota SVG @2x"></a><figcaption><b>Pill primaria — ui_defeat_btn_primary_01 (entrega 522x205)</b>Estado: aprobado. SVG @2x 1044x410, origen Docs/art/ui/defeat/src/ui_defeat_btn_primary_01.svg. Pill hot-magenta glossy con borde ink y sombra, sin texto; label TMP "Continue" 50 pt ink en Unity.</figcaption></figure>
+    <figure class="wide"><a href="defeat_btn_secondary_preview_2x.png?v=26" target="_blank"><img src="defeat_btn_secondary_preview_2x.png?v=26" alt="Secondary button Derrota SVG @2x"></a><figcaption><b>Pill secundaria — ui_defeat_btn_secondary_01 (entrega 304x128)</b>Estado: aprobado. SVG @2x 608x256, origen Docs/art/ui/defeat/src/ui_defeat_btn_secondary_01.svg. Pill gris-teal glossy con borde ink y sombra, sin texto; label TMP "Duplicate coins" 32 pt ink en Unity.</figcaption></figure>
+  </div>
+</body>
+</html>
