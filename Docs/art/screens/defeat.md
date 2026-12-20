@@ -222,7 +222,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   abajo-izquierda (`[-390,-560,30,16]`) porque el candidato aprobado tiene olas teal/slate en el
   tercio inferior que no son invariantes entre tamanos. Los 11 probes de piezas se midieron sobre
   los rasters @2x aprobados mapeando el rect de canvas al pixel del raster (`(canvas - pos + size/2)
-  * 2` con inset 2 px raster). Valores exactos: probe 4/9 (224,214,205); probe 5 (198,25,75);
+  * 2` con inset 2 px raster). En P3 el probe 7 paso de h=10 a h=8
+  (borde redondeado del box tomaba una fila antialias: 0.90 -> 1.00 en los 3 baselines); el resto de
+  probes se confirmo sobre los baselines (1.00 en los 3 tamanos). Valores exactos: probe 4/9 (224,214,205); probe 5 (198,25,75);
   probe 6 (30,156,158); probe 7/8 (29,14,19); probe 10/11 (157,135,137); probe 13 (122,158,158);
   probe 14 (103,141,144) con variacion 97..109/135..147/138..151. Lock de diseno respetados: probe
   6 (campo teal local 236..280 x 250..300), probe 10/11 (cuerpo mauve 233..249 x 51..67 y
@@ -1280,7 +1282,7 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
           0,
           362.5,
           12,
-          10
+          8
         ],
         "rgb": [
           [
@@ -1297,7 +1299,7 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
           ]
         ],
         "min_fraction": 0.9,
-        "why": "rim ink del medallon arriba (#1D0E13, r 262.5..273.5); medido del raster @2x: (29,14,19) exacto, rango +-12"
+        "why": "rim ink del medallon arriba (#1D0E13, r 262.5..273.5); medido del raster @2x: (29,14,19) exacto, rango +-12; rect h 10->8 en P3: con h=10 el borde redondeado del probe box tomaba una fila con antialias y daba fraccion 0.90 exacta en los 3 baselines; con h=8 da 1.00 (96/96) en los 3"
       },
       {
         "state": "defeat",
