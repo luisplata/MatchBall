@@ -2846,6 +2846,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1975300012}
+  - {fileID: 1975300002}
   - {fileID: 333017794}
   - {fileID: 7700000301}
   m_Father: {fileID: 1077409272}

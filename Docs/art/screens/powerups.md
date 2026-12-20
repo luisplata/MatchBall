@@ -161,9 +161,11 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   (EnvelopeParent), `m_AspectRatio 1.7777778`, `m_Enabled 1`, referenciado en `m_Component` de
   `1715925113`. El `PlayableDirector` `1077409268` solo hace Activation Track sobre `BG`.
 - `Filter` (`2128185473`): RT `2128185474` full-stretch (pos 0,0 size 0,0) para que
-  Filter-local == canvas; `m_Children` back->front: `[1975300012 (RowHalo), 333017794
-  (ShowProfile), 7700000301 (prefab RT)]`. Image `2128185475` -> `m_Enabled 0` (velo dim off;
-  backdrop opaco).
+  Filter-local == canvas; `m_Children` back->front: `[1975300012 (RowHalo), 1975300002
+  (TitlePlate), 333017794 (ShowProfile), 7700000301 (prefab RT)]`. TitlePlate va ANTES del
+  prefab instanciado: si queda despues, la placa tapa el TMP H1 "Elegi tus power-ups" del
+  prefab (el design omitia TitlePlate de la lista; corregido en P3 tras el smoke Play).
+  Image `2128185475` -> `m_Enabled 0` (velo dim off; backdrop opaco).
 - `Title` (`1080928503`): en `PvPPowerUps.unity` es hijo de `Canvas` (RT `1077409272`, se
   dibuja encima de `Filter`: el logo queda sobre la placa); se conserva su padre real de la
   escena (el design lo asumia bajo `Filter`). RT `1080928504` anchors `.5/.5`, pos `(-300,342)`,
@@ -297,6 +299,16 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   ambas escenas su Image esta deshabilitada por override (m_Enabled 0).
 - **Grilla Flexible**: `m_Constraint 0` (Flexible) con `m_ConstraintCount 1` irrelevante;
   hasta 5 celdas por fila en el ancho 1560 (hoy 0..4 tiles).
+- **Fila de tiles alineada arriba en el row container**: `ContentSizeFitter` (vertical
+  PreferredSize) reduce `Content` a 330 de alto (1 fila) y el `ScrollRect` normaliza
+  `anchoredPosition.y` a 0 (ancla superior): las celdas quedan centradas horizontalmente en
+  x 375/645/915/1185 (4 tiles) con centro y = **65** (no 30), ocupando y -100..230 dentro del
+  row container 1560x400 en (0,30) (y -170..230); el halo (0,30) 1400x420 sigue enmarcando la
+  fila. Se probo bajar `Content` a y -35 (centro 30) pero el `ScrollRect` lo clampa a 0; se
+  conserva el valor del design (pos 0,0).
+- **TitlePlate antes del prefab**: `Filter.m_Children` = [RowHalo, TitlePlate, ShowProfile,
+  prefab RT] (ver arriba); con la placa al final el TMP H1 del prefab quedaba oculto en el
+  smoke Play.
 - **rgba bone-light/ink**: `4226208767` real (design anotaba 4294698707 ARGB).
 - **Interior del selector no capturable** (AD-2): el prefab instanciado tiene CanvasGroup alpha
   0 serializado, Confirm/Cancel inactivos y 0 tiles en edit-mode; las baselines cubren backdrop,
