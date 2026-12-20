@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <title>MatchBallance Instrucciones bubble panel - plum rounded bubble, ink frame, inner plum screen with soft bokeh, no text</title>
+  <defs>
+    <clipPath id="panelClip">
+      <rect x="0" y="0" width="400" height="520" rx="26"/>
+    </clipPath>
+    <clipPath id="screenClip">
+      <rect x="16" y="16" width="368" height="488" rx="14"/>
+    </clipPath>
+    <filter id="bokehBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B2A3E"/>
+      <stop offset="1" stop-color="#352539"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#panelClip)">
+    <!-- outer plum body -->
+    <rect x="0" y="0" width="400" height="520" fill="url(#bodyGrad)"/>
+    <!-- ink frame (inset 6, rx 22) -->
+    <rect x="6" y="6" width="388" height="508" rx="22" fill="#1A0F13"/>
+    <!-- inner plum screen (inset 16, rx 14) -->
+    <rect x="16" y="16" width="368" height="488" rx="14" fill="#362839"/>
+    <!-- soft bokeh ovals inside the screen -->
+    <g clip-path="url(#screenClip)">
+      <g filter="url(#bokehBlur)">
+        <ellipse cx="52" cy="62" rx="40" ry="34" fill="#6B4167" opacity="0.30"/>
+        <ellipse cx="132" cy="52" rx="34" ry="30" fill="#7A3F66" opacity="0.22"/>
+        <ellipse cx="214" cy="60" rx="40" ry="34" fill="#5E3760" opacity="0.30"/>
+        <ellipse cx="300" cy="54" rx="36" ry="30" fill="#6B4167" opacity="0.26"/>
+        <ellipse cx="366" cy="78" rx="34" ry="38" fill="#1F6C74" opacity="0.26"/>
+        <ellipse cx="48" cy="140" rx="34" ry="38" fill="#84305C" opacity="0.24"/>
+        <ellipse cx="126" cy="128" rx="38" ry="32" fill="#5E3760" opacity="0.28"/>
+        <ellipse cx="214" cy="140" rx="36" ry="34" fill="#7D4467" opacity="0.24"/>
+        <ellipse cx="304" cy="134" rx="40" ry="34" fill="#693C63" opacity="0.30"/>
+        <ellipse cx="368" cy="160" rx="32" ry="36" fill="#8A4A22" opacity="0.22"/>
+        <ellipse cx="52" cy="222" rx="38" ry="34" fill="#5E3760" opacity="0.28"/>
+        <ellipse cx="136" cy="214" rx="34" ry="38" fill="#84305C" opacity="0.22"/>
+        <ellipse cx="220" cy="226" rx="40" ry="34" fill="#6B4167" opacity="0.26"/>
+        <ellipse cx="308" cy="218" rx="36" ry="34" fill="#1F6C74" opacity="0.24"/>
+        <ellipse cx="368" cy="250" rx="32" ry="36" fill="#5E3760" opacity="0.28"/>
+        <ellipse cx="48" cy="306" rx="36" ry="34" fill="#7D4467" opacity="0.24"/>
+        <ellipse cx="130" cy="300" rx="38" ry="34" fill="#5E3760" opacity="0.30"/>
+        <ellipse cx="216" cy="310" rx="36" ry="36" fill="#8A4A22" opacity="0.20"/>
+        <ellipse cx="302" cy="302" rx="38" ry="34" fill="#7D4467" opacity="0.26"/>
+        <ellipse cx="368" cy="334" rx="30" ry="34" fill="#84305C" opacity="0.22"/>
+        <ellipse cx="52" cy="390" rx="38" ry="34" fill="#1F6C74" opacity="0.24"/>
+        <ellipse cx="136" cy="384" rx="34" ry="36" fill="#6B4167" opacity="0.26"/>
+        <ellipse cx="220" cy="394" rx="40" ry="34" fill="#5E3760" opacity="0.30"/>
+        <ellipse cx="306" cy="386" rx="36" ry="34" fill="#7D4467" opacity="0.24"/>
+        <ellipse cx="366" cy="420" rx="32" ry="36" fill="#6B4167" opacity="0.28"/>
+        <ellipse cx="54" cy="470" rx="36" ry="30" fill="#5E3760" opacity="0.26"/>
+        <ellipse cx="140" cy="466" rx="38" ry="30" fill="#84305C" opacity="0.20"/>
+        <ellipse cx="226" cy="472" rx="36" ry="30" fill="#1F6C74" opacity="0.22"/>
+        <ellipse cx="310" cy="468" rx="36" ry="30" fill="#5E3760" opacity="0.28"/>
+      </g>
+      <!-- subtle inner rim -->
+      <rect x="16" y="16" width="368" height="488" rx="14" fill="none" stroke="#1A0F13" stroke-width="2.5" opacity="0.35"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420">
+  <title>MatchBallance Instrucciones retry modal - plum rounded modal, ink frame, inner plum screen with soft bokeh, empty center, no text</title>
+  <defs>
+    <clipPath id="retryClip">
+      <rect x="0" y="0" width="780" height="420" rx="36"/>
+    </clipPath>
+    <clipPath id="retryScreenClip">
+      <rect x="22" y="22" width="736" height="376" rx="20"/>
+    </clipPath>
+    <filter id="retryBokeh" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <linearGradient id="retryBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C2B3F"/>
+      <stop offset="1" stop-color="#342439"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#retryClip)">
+    <rect x="0" y="0" width="780" height="420" fill="url(#retryBody)"/>
+    <rect x="8" y="8" width="764" height="404" rx="28" fill="#1A0F13"/>
+    <rect x="22" y="22" width="736" height="376" rx="20" fill="#362839"/>
+    <g clip-path="url(#retryScreenClip)">
+      <g filter="url(#retryBokeh)">
+        <ellipse cx="74" cy="76" rx="52" ry="42" fill="#6B4167" opacity="0.28"/>
+        <ellipse cx="160" cy="56" rx="42" ry="34" fill="#84305C" opacity="0.20"/>
+        <ellipse cx="292" cy="62" rx="46" ry="36" fill="#5E3760" opacity="0.26"/>
+        <ellipse cx="482" cy="58" rx="46" ry="36" fill="#7D4467" opacity="0.22"/>
+        <ellipse cx="620" cy="64" rx="48" ry="38" fill="#1F6C74" opacity="0.22"/>
+        <ellipse cx="706" cy="84" rx="46" ry="42" fill="#6B4167" opacity="0.28"/>
+        <ellipse cx="62" cy="178" rx="46" ry="44" fill="#5E3760" opacity="0.26"/>
+        <ellipse cx="110" cy="264" rx="42" ry="40" fill="#84305C" opacity="0.20"/>
+        <ellipse cx="70" cy="350" rx="52" ry="38" fill="#1F6C74" opacity="0.22"/>
+        <ellipse cx="226" cy="368" rx="46" ry="34" fill="#5E3760" opacity="0.24"/>
+        <ellipse cx="390" cy="386" rx="52" ry="30" fill="#6B4167" opacity="0.20"/>
+        <ellipse cx="556" cy="370" rx="46" ry="34" fill="#8A4A22" opacity="0.18"/>
+        <ellipse cx="700" cy="352" rx="52" ry="38" fill="#6B4167" opacity="0.26"/>
+        <ellipse cx="726" cy="250" rx="40" ry="44" fill="#7D4467" opacity="0.24"/>
+        <ellipse cx="706" cy="154" rx="42" ry="38" fill="#84305C" opacity="0.20"/>
+      </g>
+      <rect x="22" y="22" width="736" height="376" rx="20" fill="none" stroke="#1A0F13" stroke-width="2.5" opacity="0.35"/>
+    </g>
+  </g>
+</svg>
