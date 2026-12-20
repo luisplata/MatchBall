@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v52-verify: Resultado PvP en Unity (kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v52-verify: Resultado PvP en Unity (kit v1.4)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/PvPResult.unity</code> (escena nueva
+  horizontal, buildIndex 7; change <code>pvp-result</code>) renderizadas por
+  <code>UiScreenCapture</code> con el contrato <code>Docs/art/screens/pvpresult.md</code>
+  (kit <b>v1.4</b> sin cambios; CanvasScaler 1900x900 match 0, LetterBoxer x19 y9, backdrop
+  Layer 1920x1080 con AspectRatioFitter EnvelopeParent 1.7777778): <b>2 estados</b>
+  <code>pvpresult_left_wins</code> / <code>pvpresult_right_wins</code> x <b>3 tamanos</b>
+  1900x900, 1600x900, 1950x900 = <b>6 baselines</b> en
+  <code>Docs/art/verify/pvpresult/capture</code> (frescas byte-identicas; 28 probes / 42
+  entradas PASS en los 3 tamanos). El ganador se marca solo con piezas: glow dorado + corona
+  sobre la card ganadora y velo dim sobre la perdedora (padres WinnerLeft/WinnerRight
+  inactivos en disco; estado de captura prende uno y apaga el otro). TMP vivos: logo
+  GameTitle, nombres "Player"/"Player 2", scores "0", "Vs" y "Continue". <b>Smoke Play</b>
+  real via prelude dev: ResolveGameOver P1/P2 gana, PvPResult directo con PvPWinner=2, sin flags
+  (izquierda por defecto), Continue -&gt; BallPass y Cancel de PvPPowerUps -&gt; MainMenu.
+  Honesto: en el Editor <code>Screen.orientation</code> es no-op (siempre Portrait) y el Game
+  view 900x1900 muestra la banda horizontal letterboxeada; el lock landscape en dispositivo es
+  limitacion manual documentada. Baselines, probes, negativos (11/11 estaticos, 4/4 captura),
+  limitaciones y regresiones: <code>Docs/art/verify/pvpresult/README.md</code>; notas:
+  <a href="reuse-notes.md?v=52">reuse-notes.md</a> &middot; produccion:
+  <a href="../v51/index.html?v=52">v51/index.html</a> &middot; concepto:
+  <a href="../v50/index.html?v=52">v50/index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="../v51/pvpresult_backdrop_preview.png?v=52" target="_blank"><img src="../v51/pvpresult_backdrop_preview.png?v=52" alt="Backdrop aprobado"></a><figcaption><b>Backdrop aprobado (1920x1080)</b>Layer candidato D <code>83772444-9078-4451-93f3-f44144de5254</code>; full-bleed, centro calmo.</figcaption></figure>
+    <figure><a href="pvpresult_left_wins_1900x900.jpg?v=52" target="_blank"><img src="pvpresult_left_wins_1900x900.jpg?v=52" alt="pvpresult_left_wins — 1900x900 (authoring)"></a><figcaption><b>pvpresult_left_wins — 1900x900 (authoring)</b>P1 gana: glow + corona en card izq, velo sobre card der, VS en (0,60), Continue, placa + logo; TMP vivos Player / Player 2 / 0 / 0 / Vs / Continue.</figcaption></figure>
+    <figure><a href="pvpresult_left_wins_1600x900.jpg?v=52" target="_blank"><img src="pvpresult_left_wins_1600x900.jpg?v=52" alt="pvpresult_left_wins — 1600x900 (16:9, safe core)"></a><figcaption><b>pvpresult_left_wins — 1600x900 (16:9, safe core)</b>Backdrop encaje exacto 1600x900; mismo layout centrado (s 0.842).</figcaption></figure>
+    <figure><a href="pvpresult_left_wins_1950x900.jpg?v=52" target="_blank"><img src="pvpresult_left_wins_1950x900.jpg?v=52" alt="pvpresult_left_wins — 1950x900 (19.5:9)"></a><figcaption><b>pvpresult_left_wins — 1950x900 (19.5:9)</b>Recorte vertical del backdrop (98.4/side arriba/abajo); contenido dentro del safe core 1950x900.</figcaption></figure>
+    <figure><a href="pvpresult_right_wins_1900x900.jpg?v=52" target="_blank"><img src="pvpresult_right_wins_1900x900.jpg?v=52" alt="pvpresult_right_wins — 1900x900"></a><figcaption><b>pvpresult_right_wins — 1900x900</b>P2 gana: glow + corona en card der, velo sobre card izq; mismo resto.</figcaption></figure>
+    <figure><a href="pvpresult_right_wins_1600x900.jpg?v=52" target="_blank"><img src="pvpresult_right_wins_1600x900.jpg?v=52" alt="pvpresult_right_wins — 1600x900"></a><figcaption><b>pvpresult_right_wins — 1600x900</b>Espejo a 16:9.</figcaption></figure>
+    <figure><a href="pvpresult_right_wins_1950x900.jpg?v=52" target="_blank"><img src="pvpresult_right_wins_1950x900.jpg?v=52" alt="pvpresult_right_wins — 1950x900"></a><figcaption><b>pvpresult_right_wins — 1950x900</b>Espejo a 19.5:9.</figcaption></figure>
+    <figure><a href="pvpresult_play_left_wins.jpg?v=52" target="_blank"><img src="pvpresult_play_left_wins.jpg?v=52" alt="Smoke Play — left_wins (GameManager P1 gana)"></a><figcaption><b>Smoke Play — left_wins (GameManager P1 gana)</b>Game view 900x1900: como el Editor no rota, la banda horizontal 19:9 va letterboxeada en el viewport; WinnerLeft activo, scores 100/40.</figcaption></figure>
+    <figure><a href="pvpresult_play_right_wins.jpg?v=52" target="_blank"><img src="pvpresult_play_right_wins.jpg?v=52" alt="Smoke Play — right_wins (PvPResult directo, PvPWinner=2)"></a><figcaption><b>Smoke Play — right_wins (PvPResult directo, PvPWinner=2)</b>WinnerRight activo, scores 13/27; claves consumidas y limpiadas.</figcaption></figure>
+    <figure><a href="pvpresult_play_after_continue_ballpass.jpg?v=52" target="_blank"><img src="pvpresult_play_after_continue_ballpass.jpg?v=52" alt="Smoke Play — Continue -> BallPass"></a><figcaption><b>Smoke Play — Continue -> BallPass</b>onClick.Invoke() x2 (guard): splash 1.5 s y BallPass activo; sin monedas ni XP.</figcaption></figure>
+    <figure><a href="pvpresult_play_default_left.jpg?v=52" target="_blank"><img src="pvpresult_play_default_left.jpg?v=52" alt="Smoke Play — sin flags (default izquierda)"></a><figcaption><b>Smoke Play — sin flags (default izquierda)</b>WinnerLeft activo, scores authored 0/0.</figcaption></figure>
+    <figure><a href="pvpresult_play_p2_via_gamemanager.jpg?v=52" target="_blank"><img src="pvpresult_play_p2_via_gamemanager.jpg?v=52" alt="Smoke Play — P2 gana via GameManager"></a><figcaption><b>Smoke Play — P2 gana via GameManager</b>ResolveGameOver(WinResult(P2,P1)): PvPWinner=2, scores 7/9, music_lose, WinnerRight activo.</figcaption></figure>
+  </div>
+</body>
+</html>
