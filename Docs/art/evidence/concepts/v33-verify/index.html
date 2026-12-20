@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v33-verify: Partida en Unity (capturas reales de Game.unity)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  code { color:#E2D0D0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v33-verify: Partida en Unity (capturas reales de Game.unity)</h1>
+  <p class="lead">Capturas del juego renderizadas por la camara de <code>Assets/Scenes/Game.unity</code>
+  (edit mode, RenderTexture, kit v1.2): estado unico <b>partida</b> con
+  <code>show: [1002574008]</code> (<code>Canvas_UI_In_Game</code>) y
+  <code>hide: [1594678063, 413823414]</code> (roots del mundo <code>Player (1)</code>/<code>Player (2)</code>;
+  scaffolding de SplitBalance/SlipScreen/Switch/sombras/BallsZone/BalanceArt oculto) a 900x1900,
+  900x1600 y 900x1950. Sobre el concepto aprobado <a href="../v14/game.jpg?v=33">v14/game.jpg</a>
+  (562x1000, "Partida (solo los elementos de UI)"): backdrop Layer candidato A (ground plum oscuro
+  central ~(56,27,58), blobs naranja/magenta/teal en los 4 bordes, 6.8 CU), placas HUD bone
+  325x141 con contorno ink y medallon (anillo + hueco r 56) con los avatares vivos
+  <code>BALLPASS0</code>/<code>BALLPASS11</code> (112 px), pills oscuras de nombre y score con TMP
+  vivos "Player"/"AI" (1400) y "0"/"0" (1600, bone-light <code>#FBE6D3</code>), acento teal
+  (<code>ui_partida_plate_left_01</code>), acento gris + punto magenta
+  (<code>ui_partida_plate_right_01</code>), sello festoneado con estrella
+  (<code>ui_partida_star_badge_01</code> 80x80 a 331.85 px del top) y ornamento power-up crema con
+  halo peach/pink y burst ink (<code>ui_partida_powerup_ornament_01</code> 240x240 bottom-right,
+  decorativo sin Button). HUD top-anchored a 325.45 px del top en los 3 tamanos; ornamento a
+  118.51 px del borde derecho y 275 px del inferior; Profile/Points concentricos para el flip PvP
+  local. Baselines, tolerancias, tabla de probes (ajuste P3: probes de backdrop multi-tamano +
+  tabla de chrome con <code>y</code> desplazada por anclaje; kit v1.2 evalua los probes desde el
+  centro de cada alto), negativos, probe edit-mode, smoke Play honesto y regresiones en
+  <code>Docs/art/verify/partida/README.md</code>; PNG completo en
+  <code>Docs/art/verify/partida/capture</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v14/game.jpg?v=33" target="_blank"><img src="../v14/game.jpg?v=33" alt="Concept v14 aprobado partida"></a><figcaption><b>Concept aprobado — v14</b>Referencia visual (562x1000): placas HUD, medallones, sello, ornamento power-up y backdrop (tablero/bolas ilustrativos, mundo v1 fuera de alcance).</figcaption></figure>
+    <figure class="phone"><a href="partida_900x1900.jpg?v=33" target="_blank"><img src="partida_900x1900.jpg?v=33" alt="Partida — partida 900x1900"></a><figcaption><b>Partida — partida 900x1900</b>Authoring 9:19: backdrop full-bleed (1068.75x1900), placas HUD con avatares vivos y TMP Player/AI + 0/0, sello central, ornamento bottom-right; sin mundo ni paneles de resultado.</figcaption></figure>
+    <figure class="phone"><a href="partida_900x1600.jpg?v=33" target="_blank"><img src="partida_900x1600.jpg?v=33" alt="Partida — partida 900x1600"></a><figcaption><b>Partida — partida 900x1600</b>Safe core 9:16: backdrop exacto 900x1600, placas a 325.45 px del top, ornamento a 118.51/275 px de los bordes, sin recorte.</figcaption></figure>
+    <figure class="phone"><a href="partida_900x1950.jpg?v=33" target="_blank"><img src="partida_900x1950.jpg?v=33" alt="Partida — partida 900x1950"></a><figcaption><b>Partida — partida 900x1950</b>9:19.5: backdrop full-bleed (1096.875x1950), mismo anclaje al top/bottom sin estirar.</figcaption></figure>
+  </div>
+</body>
+</html>
