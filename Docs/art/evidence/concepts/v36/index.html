@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v36: Matching concepto horizontal (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v36: Matching concepto horizontal (Screen Kit v1.4)</h1>
+  <p class="lead">Concepto horizontal <b>compuesto</b> (1920x1080) = backdrop Layer 1920x1080
+  (1 corrida <code>run_model</code>, 4 variantes, <b>6.8 CU</b> reales, cap 24; candidato
+  <b>C</b> aprobado) + las 6 piezas SVG del chrome (0 CU) compuestas en el layout del contrato
+  + logo compartido <code>GameTitle</code>. Estado: <b>aprobado</b> — maintainer
+  (auto-delegated), 2026-12-20. Regla PvP 2026-12-15: Matching se compone en HORIZONTAL
+  (canvas 1900x900 match 0; tamanos 1900x900 / 1600x900 / 1950x900; safe core 1950x900). El
+  concepto vertical aprobado <a href="../v13/matching.jpg?v=36">v13/matching.jpg</a> (562x1000)
+  se usa solo como lenguaje visual. La imagen compuesta no lleva texto nuevo: el unico texto de
+  la pantalla es el TMP vivo "LOOKING FOR RIVAL" de la escena (anotado fuera de imagen).
+  Previews @2x de cada pieza y backdrop aprobado: <a href="../v37/index.html?v=36">v37</a>.
+  Notas: <a href="reuse-notes.md?v=36">reuse-notes.md</a> · Galeria general:
+  <a href="../index.html?v=36">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/matching.jpg?v=36" target="_blank"><img src="../v13/matching.jpg?v=36" alt="Concept v13 Matching vertical"></a><figcaption><b>Concept aprobado vertical — v13</b>Referencia de lenguaje (562x1000); la pantalla se compone en horizontal.</figcaption></figure>
+    <figure class="wide"><a href="matching_horizontal_concept.png?v=36" target="_blank"><img src="matching_horizontal_concept.png?v=36" alt="Matching horizontal compuesto 1920x1080"></a><figcaption><b>Concepto horizontal compuesto — APROBADO</b>1920x1080: backdrop candidato C (bordes magenta/naranja/teal, centro 70% libre) + anillos plasma izq magenta / der teal, VS burst sin letras, halo de arcos punteados, loader orbital de 3 dots, pill cancelar glossy con barra bone y logo GameTitle. Estado: aprobado, maintainer (auto-delegated), 2026-12-20.</figcaption></figure>
+    <figure class="wide"><a href="bg_candidate_c_69cb6c84.png?v=36" target="_blank"><img src="bg_candidate_c_69cb6c84.png?v=36" alt="Backdrop candidato C"></a><figcaption><b>Backdrop candidato C — APROBADO</b>1920x1080 RGB opaco — <code>69cb6c84-0eef-4abe-8ac7-29f7cea999b0</code>. Centro 70% calmo (48.5,16.6,55.6), blobs 0.000, bordes 0.419; esquinas naranja/naranja/rosa/naranja. Copia byte a byte como <code>ui_matching_backdrop_01</code>.</figcaption></figure>
+    <figure class=""><a href="bg_candidate_a_5b35de6d.png?v=36" target="_blank"><img src="bg_candidate_a_5b35de6d.png?v=36" alt="Backdrop candidato A"></a><figcaption><b>Candidato A</b>1920x1080 — <code>5b35de6d-83f6-48dd-adb5-777e7ae05dbe</code>. Centro (61.2,15.9,61.9) blob 0.000, bordes 0.418; anillos plum tenues en el ground central.</figcaption></figure>
+    <figure class=""><a href="bg_candidate_b_0f915371.png?v=36" target="_blank"><img src="bg_candidate_b_0f915371.png?v=36" alt="Backdrop candidato B"></a><figcaption><b>Candidato B</b>1920x1080 — <code>0f915371-7440-4285-b236-6e017c838899</code>. Centro (65.7,24.3,69.1) blob 0.005, bordes 0.466; blob magenta grande abajo-izq invade la zona del pill.</figcaption></figure>
+    <figure class=""><a href="bg_candidate_d_2c9b3242.png?v=36" target="_blank"><img src="bg_candidate_d_2c9b3242.png?v=36" alt="Backdrop candidato D"></a><figcaption><b>Candidato D</b>1920x1080 — <code>2c9b3242-9efe-41bb-9914-f403a84f586d</code>. Centro (45.6,9.5,39.7) blob 0.005, bordes 0.334; ground casi negro, esquinas oscuras.</figcaption></figure>
+  </div>
+</body>
+</html>
