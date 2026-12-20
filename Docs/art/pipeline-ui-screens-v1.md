@@ -327,6 +327,51 @@ antes y no se tocan. Sin cambios en `check_screen.py`, `build_screen.py` ni `ui_
 - **Validacion**: `python tools/art/selftest_screen_kit.py` cubre `place` (`kit-state-place`,
   `kit-state-place-captures`, 37 -> 39 casos).
 
+#### Capacidades v1.3 (pantallas `.prefab`)
+
+v1.3 es aditiva y retrocompatible: los contratos con `scene` `.unity` (modo escena) conservan
+v1.1/v1.2 sin cambios; los selftests pasan 39 -> 41 (`kit-prefab-contract`, `kit-prefab-check`).
+Sin condicionales por pantalla: todo se gatilla por el sufijo del target.
+
+- **Target `.prefab`**: `scene` puede ser un `.prefab` existente. El prefab tiene el mismo modelo
+  de docs YAML (`--- !u!C &id`) que una escena, asi que `nodes` (go, file_id, rect, fitter, button,
+  label), `invariants.expected_fields`, `preserve_docs` e `inactive_gos` se validan contra sus
+  docs; WIRE-* / WIRE-LEGACY / INVARIANT-* corren igual (los mensajes conservan el path del
+  target). En modo prefab `nodes[].path` debe igualar el path de jerarquia derivado del YAML
+  (`hierarchy_paths(text)` en `screen_contract.py`: root-inclusive, `m_Father`/`m_Children`/
+  `m_Name`; path duplicado, ciclo u huerfano -> ContractError exit 2).
+- **`capture.stage`**: obligatorio en modo prefab, prohibido en modo escena
+  (`stage solo se declara con target .prefab`). Claves exactas: `backdrop_piece` (string, piece id
+  declarado) y `background` (3 numeros 0..1). El backdrop puede no tener nodo en el prefab y
+  cuenta como pieza referenciada; las referencias de piezas = nodos + `stage.backdrop_piece` +
+  valores de `sprite_fields`.
+- **Estados por path**: en modo prefab `show`/`hide` son listas de strings (paths root-inclusive
+  existentes en el prefab, sin duplicados) y cada item de `place` es exactamente
+  `{go: <path>, anchoredPosition: [x, y]}` (path existente, `go` unico en el estado, 2 numeros
+  finitos; sin `rect_file_id`). Un int en `show`/`hide` o `rect_file_id` en `place` -> ContractError
+  ("en target .prefab los estados usan paths (strings)"). Los estados siguen siendo acumulativos.
+  En modo escena las entradas siguen siendo fileIDs enteros (v1.2).
+- **`invariants.sprite_fields`** (ambos modos, opcional): `{"<fid>": {"<field>": "<piece id>"}}`
+  congela campos `Sprite` serializados de un componente (p. ej. `TutorialStepDots.doneSprite`);
+  `check_screen.py` lo expande a `{fileID: 21300000, guid: <hex>, type: 3}` y lo evalua como
+  `INVARIANT-EXPECTED` (tambien con `--no-wiring`). fid presente en los docs del target, field no
+  vacio, piece id declarado, sin colision con `expected_fields`.
+- **Invariantes prefab**: `invariants.canvases: []` es valido en modo prefab (el prefab no tiene
+  Canvas); no vacio se valida igual. `tap_sfx_markers: []`, `forbidden_guids_in_scene` escanea el
+  texto del prefab.
+- **Captura en escena temporal (`CapturePrefab`)**: si `scene` termina en `.prefab`,
+  `UiScreenCapture` arma una escena nueva vacia EN MEMORIA
+  (`EditorSceneManager.NewScene(EmptyScene, Single)`, nunca SaveScene/SaveAssets): camara
+  ortografica solid color (`background` del stage, default ink `(0.02, 0.01, 0.02)`) en
+  `(0, 0, -1.428)`, Canvas ScreenSpaceCamera (plane 100, sortingOrder 51, CanvasScaler 900x1900
+  match 0, GraphicRaycaster), `StageBackdrop` opcional full-stretch (Image del sprite de
+  `pieces[].output` + AspectRatioFitter EnvelopeParent `px[0]/px[1]`) e instancia NO destructiva
+  del prefab (`PrefabUtility.InstantiatePrefab`) bajo el Canvas. Los estados se aplican por path
+  sobre la instancia (toggles + `anchoredPosition` del RT) y cada tamano reutiliza `RenderState`.
+  `finally` restaura lo tocado y reabre la escena de origen (o escena vacia si no habia). El
+  flujo escena v1.2 y los rechazos (play mode/compilando/escena sucia -> exit 3, PNG uniforme =
+  fallo) quedan intactos. `ValidatePrefabContract` C# espeja el schema v1.3.
+
 ## Receta de reemplazo (swap de una pieza aprobada)
 
 Cambiar arte de una pieza existente (p. ej. reemplazar el wordmark placeholder por el legal):

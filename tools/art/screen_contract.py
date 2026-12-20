@@ -9,6 +9,7 @@ usan `ArtContractManifest.cs` y `check_capture_diff.py`). Este modulo usa SOLO s
 Reglas:
     load_contract(screen)      lee y valida el contrato; error -> ContractError (CLI exit 2)
     piece_guid(screen, id)     md5("darkvoid.screenkit/v1:{screen}:{piece_id}") en 8-4-4-4-12
+    hierarchy_paths(text)      paths root-inclusive del YAML (prefab o escena): {path: {go, transform}}
     ContractError              contrato ilegible o con un campo invalido (nombra archivo+campo)
     ProvenanceError            pieza no aprobada / sin procedencia / sha distinto (builder exit 3)
 
@@ -21,6 +22,21 @@ outlineColor/outlineWidth opcionales), invariants (director_bindings/signal_guid
 login_component opcionales; expected_fields e inactive_gos opcionales) y capture (v1.2: cada
 estado acepta `place` opcional —lista de {go, rect_file_id, anchoredPosition} con ids presentes
 en la escena, 2 numeros finitos y rect_file_id unico en el estado—; ausente en contratos v1.1).
+
+Capacidades v1.3 (target `.prefab`; aditivas, sin condicionales por pantalla):
+    * `scene` puede ser un `.prefab` existente (modo prefab). El prefab tiene el mismo modelo
+      de docs YAML que una escena: nodes/invariants se validan contra sus docs.
+    * `hierarchy_paths(text)` resuelve paths root-inclusive por `m_Father`/`m_Children`/`m_Name`
+      (rechaza duplicados, ciclos y huerfanos). En modo prefab `nodes[].path` debe igualar el
+      path YAML de su GO.
+    * `capture.stage {backdrop_piece?, background?}`: obligatorio en modo prefab, prohibido en
+      modo escena. El backdrop cuenta como pieza referenciada aunque no tenga nodo.
+    * Estados en modo prefab: `show`/`hide` son paths (strings) existentes en el prefab y
+      `place` es `{go: <path>, anchoredPosition: [x, y]}` (sin `rect_file_id`, `go` unico por
+      estado); los estados siguen siendo acumulativos. En modo escena siguen siendo fileIDs int.
+    * `invariants.sprite_fields {fid: {field: piece_id}}` (ambos modos): campos Sprite
+      serializados; cuentan como piezas referenciadas y sin colision con `expected_fields`.
+    * `invariants.canvases: []` permitido en modo prefab (el prefab no tiene Canvas).
 El builder
 NO confia en que la validacion de esquema baste: vuelve a exigir approval.state ==
 "approved", archivo aprobado existente y sha256. Nada de esto escribe.
@@ -94,6 +110,85 @@ def piece_guid(screen: str, piece_id: str) -> str:
 def guid_hex(guid: str) -> str:
     """GUID 8-4-4-4-12 a los 32 hex que usa Unity en YAML (sin guiones)."""
     return guid.replace("-", "").lower()
+
+
+def _yaml_value(doc: str, name: str) -> str | None:
+    match = re.search(r"(?m)^\s{0,4}%s:[ \t]*(.*)$" % re.escape(name), doc)
+    return match.group(1).strip() if match else None
+
+
+def _yaml_ref_id(value: str | None) -> int | None:
+    match = re.search(r"fileID:\s*(-?\d+)", value or "")
+    return int(match.group(1)) if match else None
+
+
+def _yaml_children(doc: str) -> list[int]:
+    """ids de `m_Children` (lista `- {fileID: N}` o `[]` en la misma linea)."""
+    match = re.search(r"(?m)^\s{0,4}m_Children:[ \t]*(.*)$", doc)
+    if not match:
+        return []
+    if match.group(1).strip():
+        return []
+    ids: list[int] = []
+    for line in doc[match.end():].splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        item = re.match(r"^-\s*\{fileID:\s*(-?\d+)\}\s*$", stripped)
+        if not item:
+            break
+        ids.append(int(item.group(1)))
+    return ids
+
+
+def hierarchy_paths(text: str, label: str = "<yaml>") -> dict[str, dict[str, int]]:
+    """Paths root-inclusive del YAML de un prefab/escena: {path: {"go": id, "transform": id}}.
+
+    Parsea los docs `--- !u!<cls> &<id>` (clase 1: `m_Name`; clase 4/224: `m_GameObject`,
+    `m_Children`, `m_Father`) y arma el path desde la raiz (transform con `m_Father` 0)
+    recorriendo `m_Father`/`m_Name`. Un path duplicado (hermanos homonimos), un ciclo o un
+    transform huerfano (padre inexistente) aborta con ContractError.
+    """
+    docs: dict[int, tuple[int, str]] = {}
+    marks = list(re.finditer(r"(?m)^--- !u!(\d+) &(-?\d+)\s*$", text))
+    for index, mark in enumerate(marks):
+        end = marks[index + 1].start() if index + 1 < len(marks) else len(text)
+        docs[int(mark.group(2))] = (int(mark.group(1)), text[mark.start():end])
+
+    names: dict[int, str] = {}
+    transforms: dict[int, dict] = {}
+    for file_id, (cls, doc) in docs.items():
+        if cls == 1:
+            names[file_id] = _yaml_value(doc, "m_Name") or ""
+        elif cls in (4, 224):
+            go = _yaml_ref_id(_yaml_value(doc, "m_GameObject"))
+            if go is None:
+                continue
+            father = _yaml_ref_id(_yaml_value(doc, "m_Father")) or 0
+            transforms[file_id] = {"go": go, "father": father,
+                                   "children": _yaml_children(doc)}
+
+    out: dict[str, dict[str, int]] = {}
+    for transform_id in transforms:
+        parts: list[str] = []
+        seen: set[int] = set()
+        cursor = transform_id
+        while cursor:
+            if cursor in seen:
+                _fail(label, "scene", "hierarchy cycle at transform &%d" % cursor)
+            seen.add(cursor)
+            if cursor not in transforms:
+                _fail(label, "scene", "hierarchy orphan: m_Father &%d not found" % cursor)
+            go = transforms[cursor]["go"]
+            if go not in names:
+                _fail(label, "scene", "transform &%d has no GameObject m_Name" % cursor)
+            parts.append(names[go])
+            cursor = transforms[cursor]["father"]
+        path = "/".join(reversed(parts))
+        if path in out:
+            _fail(label, "scene", "duplicate hierarchy path %r" % path)
+        out[path] = {"go": transforms[transform_id]["go"], "transform": transform_id}
+    return out
 
 
 def extract_json_block(text: str, label: str) -> object:
@@ -293,10 +388,16 @@ def _check_build(piece: dict, where: str, label: str) -> None:
                 _fail(label, lwhere, "needs one of rect, center or cover")
 
 
-def _check_nodes(nodes: list, piece_ids: set[str], scene_ids: set[int], label: str) -> None:
+def _check_nodes(nodes: list, piece_ids: set[str], scene_ids: set[int], label: str,
+                 prefab_paths: dict[str, dict[str, int]] | None = None,
+                 extra_referenced: set[str] | None = None) -> None:
     if not nodes:
         _fail(label, "nodes", "must not be empty")
-    referenced: set[str] = set()
+    referenced: set[str] = set(extra_referenced or ())
+    path_by_go: dict[int, str] = {}
+    if prefab_paths is not None:
+        for path, info in prefab_paths.items():
+            path_by_go[info["go"]] = path
     for index, node in enumerate(nodes):
         where = "nodes[%d]" % index
         if not isinstance(node, dict):
@@ -308,7 +409,15 @@ def _check_nodes(nodes: list, piece_ids: set[str], scene_ids: set[int], label: s
         go = _req_int(node, "go", where, label)
         if go not in scene_ids:
             _fail(label, "%s.go" % where, "GameObject fileID %d not found in scene" % go)
-        _req_str(node, "path", where, label)
+        path = _req_str(node, "path", where, label)
+        if prefab_paths is not None:
+            expected_path = path_by_go.get(go)
+            if expected_path is None:
+                _fail(label, "%s.path" % where,
+                      "GameObject fileID %d has no hierarchy path in the prefab" % go)
+            if path != expected_path:
+                _fail(label, "%s.path" % where,
+                      "must equal the prefab hierarchy path %r, got %r" % (expected_path, path))
         _req_str(node, "component", where, label)
         file_id = _req_int(node, "file_id", where, label)
         if file_id not in scene_ids:
@@ -368,7 +477,9 @@ def _check_nodes(nodes: list, piece_ids: set[str], scene_ids: set[int], label: s
         _fail(label, "nodes", "pieces not referenced by any node: %s" % ", ".join(missing))
 
 
-def _check_invariants(invariants: dict, label: str) -> None:
+def _check_invariants(invariants: dict, label: str, prefab_mode: bool = False,
+                      piece_ids: set[str] | None = None,
+                      scene_ids: set[int] | None = None) -> None:
     where = "invariants"
     forbidden = _req_list(invariants, "forbidden_guids_in_scene", where, label)
     for index, value in enumerate(forbidden):
@@ -396,6 +507,7 @@ def _check_invariants(invariants: dict, label: str) -> None:
     if "director_bindings" in invariants and "login_component" not in invariants:
         _fail(label, "invariants.login_component",
               "required when director_bindings is declared")
+    expected_fields: dict = {}
     if "expected_fields" in invariants:
         expected_fields = _req_dict(invariants, "expected_fields", where, label)
         ewhere_all = "%s.expected_fields" % where
@@ -410,6 +522,27 @@ def _check_invariants(invariants: dict, label: str) -> None:
                     _fail(label, fwhere, "field name must be a non-empty string")
                 if not isinstance(value, str):
                     _fail(label, "%s.%s" % (fwhere, key), "expected value must be a string")
+    # v1.3: campos Sprite serializados ({fid: {field: piece_id}}). Opcional en ambos modos.
+    if "sprite_fields" in invariants:
+        sprite_fields = _req_dict(invariants, "sprite_fields", where, label)
+        swhere_all = "%s.sprite_fields" % where
+        for fid, fields in sprite_fields.items():
+            fwhere = "%s.%s" % (swhere_all, fid)
+            if not isinstance(fid, str) or not FIELD_ID_RE.match(fid):
+                _fail(label, fwhere, "key must be an integer fileID string")
+            if scene_ids is not None and int(fid) not in scene_ids:
+                _fail(label, fwhere, "component fileID %s not found in target YAML" % fid)
+            if not isinstance(fields, dict) or not fields:
+                _fail(label, fwhere, "must be a non-empty object mapping field -> piece id")
+            for key, value in fields.items():
+                if not isinstance(key, str) or not key.strip():
+                    _fail(label, "%s.%s" % (fwhere, key),
+                          "field name must be a non-empty string")
+                if not isinstance(value, str) or value not in (piece_ids or set()):
+                    _fail(label, "%s.%s" % (fwhere, key), "unknown piece id %r" % (value,))
+                if fid in expected_fields and key in expected_fields[fid]:
+                    _fail(label, "%s.%s" % (fwhere, key),
+                          "collides with invariants.expected_fields[%s].%s" % (fid, key))
     if "inactive_gos" in invariants:
         inactive = _req_list(invariants, "inactive_gos", where, label)
         seen_inactive: set[int] = set()
@@ -421,7 +554,7 @@ def _check_invariants(invariants: dict, label: str) -> None:
                       "duplicate GameObject fileID %d" % value)
             seen_inactive.add(value)
     canvases = _req_list(invariants, "canvases", where, label)
-    if not canvases:
+    if not canvases and not prefab_mode:
         _fail(label, "%s.canvases" % where, "must not be empty")
     for index, canvas in enumerate(canvases):
         cwhere = "%s.canvases[%d]" % (where, index)
@@ -438,7 +571,21 @@ def _check_invariants(invariants: dict, label: str) -> None:
             _fail(label, "%s.tap_sfx_markers[%d]" % (where, index), "must be an integer fileID")
 
 
-def _check_capture(capture: dict, label: str, scene_ids: set[int]) -> None:
+def _check_prefab_path(value: object, field: str, label: str,
+                       prefab_paths: dict[str, dict[str, int]]) -> str:
+    if not isinstance(value, str):
+        _fail(label, field, "en target .prefab los estados usan paths (strings), got %r" % (value,))
+    if not value.strip():
+        _fail(label, field, "path must be a non-empty string")
+    if value not in prefab_paths:
+        _fail(label, field, "path %r not found in prefab hierarchy" % value)
+    return value
+
+
+def _check_capture(capture: dict, label: str, scene_ids: set[int],
+                   prefab_mode: bool = False,
+                   prefab_paths: dict[str, dict[str, int]] | None = None,
+                   piece_ids: set[str] | None = None) -> None:
     where = "capture"
     _req_str(capture, "fresh_dir", where, label)
     _req_str(capture, "baseline_dir", where, label)
@@ -448,6 +595,30 @@ def _check_capture(capture: dict, label: str, scene_ids: set[int]) -> None:
     for index, size in enumerate(sizes):
         if not isinstance(size, str) or not SIZE_RE.match(size):
             _fail(label, "%s.sizes[%d]" % (where, index), "must be WxH")
+    # v1.3: stage de captura. Obligatorio en modo prefab, prohibido en modo escena.
+    if prefab_mode:
+        stage = _req_dict(capture, "stage", where, label)
+        stwhere = "%s.stage" % where
+        allowed_stage = {"backdrop_piece", "background"}
+        keys = set(stage.keys())
+        if keys - allowed_stage:
+            _fail(label, stwhere, "unknown key(s) %s (allowed: %s)"
+                  % (", ".join(sorted(keys - allowed_stage)), ", ".join(sorted(allowed_stage))))
+        if "backdrop_piece" in stage and stage["backdrop_piece"] is not None:
+            backdrop = stage["backdrop_piece"]
+            if not isinstance(backdrop, str) or not backdrop.strip():
+                _fail(label, "%s.backdrop_piece" % stwhere, "must be a non-empty piece id string")
+            if backdrop not in (piece_ids or set()):
+                _fail(label, "%s.backdrop_piece" % stwhere, "unknown piece id %r" % backdrop)
+        if "background" in stage and stage["background"] is not None:
+            background = stage["background"]
+            if (not isinstance(background, list) or len(background) != 3
+                    or not all(_is_number(v) and math.isfinite(v) and 0 <= v <= 1
+                               for v in background)):
+                _fail(label, "%s.background" % stwhere,
+                      "must be a list of 3 numbers each within 0..1")
+    elif capture.get("stage") is not None:
+        _fail(label, "%s.stage" % where, "stage solo se declara con target .prefab")
     states = _req_list(capture, "states", where, label)
     if not states:
         _fail(label, "%s.states" % where, "must not be empty")
@@ -462,15 +633,56 @@ def _check_capture(capture: dict, label: str, scene_ids: set[int]) -> None:
         state_ids.add(state_id)
         for key in ("show", "hide"):
             ids = _req_list(state, key, swhere, label)
-            for pos, value in enumerate(ids):
-                if not _is_int(value):
-                    _fail(label, "%s.%s[%d]" % (swhere, key, pos), "must be an integer fileID")
+            if prefab_mode:
+                seen_paths: set[str] = set()
+                for pos, value in enumerate(ids):
+                    pfield = "%s.%s[%d]" % (swhere, key, pos)
+                    path = _check_prefab_path(value, pfield, label, prefab_paths or {})
+                    if path in seen_paths:
+                        _fail(label, pfield, "duplicate path %r in state %r" % (path, state_id))
+                    seen_paths.add(path)
+            else:
+                for pos, value in enumerate(ids):
+                    if not _is_int(value):
+                        _fail(label, "%s.%s[%d]" % (swhere, key, pos), "must be an integer fileID")
         # v1.2: `place` opcional (override de anchoredPosition en memoria). Ausente en v1.1.
         if "place" in state:
             place = state["place"]
             pwhere = "%s.place" % swhere
             if not isinstance(place, list):
                 _fail(label, pwhere, "must be a list")
+            if prefab_mode:
+                allowed = {"go", "anchoredPosition"}
+                seen_paths = set()
+                for pos, item in enumerate(place):
+                    iwhere = "%s[%d]" % (pwhere, pos)
+                    if not isinstance(item, dict):
+                        _fail(label, iwhere, "must be an object")
+                    keys = set(item.keys())
+                    if keys != allowed:
+                        details = []
+                        missing = sorted(allowed - keys)
+                        extra = sorted(keys - allowed)
+                        if missing:
+                            details.append("missing %s" % ", ".join(missing))
+                        if extra:
+                            details.append("unknown key(s) %s" % ", ".join(extra))
+                        _fail(label, iwhere, "keys must be exactly go, anchoredPosition (%s)"
+                              % "; ".join(details))
+                    go_path = _check_prefab_path(item["go"], "%s.go" % iwhere, label,
+                                                 prefab_paths or {})
+                    if go_path in seen_paths:
+                        _fail(label, "%s.go" % iwhere,
+                              "duplicate go path %r in state %r" % (go_path, state_id))
+                    seen_paths.add(go_path)
+                    coords = item["anchoredPosition"]
+                    if not isinstance(coords, list) or len(coords) != 2:
+                        _fail(label, "%s.anchoredPosition" % iwhere, "must be a list of 2 numbers")
+                    for pos_c, value in enumerate(coords):
+                        if not _is_number(value) or not math.isfinite(value):
+                            _fail(label, "%s.anchoredPosition[%d]" % (iwhere, pos_c),
+                                  "must be a finite number")
+                continue
             allowed = {"go", "rect_file_id", "anchoredPosition"}
             seen_rects: set[int] = set()
             for pos, item in enumerate(place):
@@ -629,11 +841,45 @@ def validate_contract(data: object, label: str, screen: str | None = None,
         _check_provenance(piece, where, label, root)
         _check_build(piece, where, label)
 
+    prefab_mode = scene.endswith(".prefab")
     scene_text = scene_path.read_text(encoding="utf-8", errors="replace")
     scene_ids = {int(match) for match in DOC_ID_RE.findall(scene_text)}
-    _check_nodes(_req_list(data, "nodes", "", label), piece_ids, scene_ids, label)
-    _check_invariants(_req_dict(data, "invariants", "", label), label)
-    _check_capture(_req_dict(data, "capture", "", label), label, scene_ids)
+    prefab_paths = hierarchy_paths(scene_text, label) if prefab_mode else None
+
+    # Piezas referenciadas = nodos + backdrop del stage + valores de sprite_fields. Los ids
+    # invalidos se rechazan despues en _check_invariants/_check_capture; aca solo se evita
+    # declarar "sin referencia" una pieza que si lo esta.
+    raw_invariants = data.get("invariants")
+    raw_capture = data.get("capture")
+    extra_referenced: set[str] = set()
+    if isinstance(raw_invariants, dict) and isinstance(raw_invariants.get("sprite_fields"), dict):
+        for fields in raw_invariants["sprite_fields"].values():
+            if isinstance(fields, dict):
+                for value in fields.values():
+                    if isinstance(value, str) and value in piece_ids:
+                        extra_referenced.add(value)
+    if prefab_mode and isinstance(raw_capture, dict) and isinstance(raw_capture.get("stage"), dict):
+        backdrop = raw_capture["stage"].get("backdrop_piece")
+        if isinstance(backdrop, str) and backdrop in piece_ids:
+            extra_referenced.add(backdrop)
+
+    nodes = _req_list(data, "nodes", "", label)
+    invariants = _req_dict(data, "invariants", "", label)
+    capture = _req_dict(data, "capture", "", label)
+    if prefab_mode:
+        # En modo prefab el schema de capture/invariants (stage, paths, sprite_fields) va antes
+        # que la regla de referencias: un error de stage se reporta como tal y no como "pieza
+        # sin referencia". En modo escena se conserva el orden v1.1/v1.2.
+        _check_invariants(invariants, label, prefab_mode=True, piece_ids=piece_ids,
+                          scene_ids=scene_ids)
+        _check_capture(capture, label, scene_ids, prefab_mode=True,
+                       prefab_paths=prefab_paths, piece_ids=piece_ids)
+        _check_nodes(nodes, piece_ids, scene_ids, label, prefab_paths=prefab_paths,
+                     extra_referenced=extra_referenced)
+    else:
+        _check_nodes(nodes, piece_ids, scene_ids, label, extra_referenced=extra_referenced)
+        _check_invariants(invariants, label, piece_ids=piece_ids, scene_ids=scene_ids)
+        _check_capture(capture, label, scene_ids, piece_ids=piece_ids)
     return data
 
 

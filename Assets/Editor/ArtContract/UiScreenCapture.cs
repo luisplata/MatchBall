@@ -1,4 +1,16 @@
-// UiScreenCapture: gate de captura de estados para pantallas del Screen Kit v1 (v1.2).
+// UiScreenCapture: gate de captura de estados para pantallas del Screen Kit v1 (v1.3).
+//
+// v1.3 (target .prefab; aditivo, el flujo escena v1.2 queda intacto): si el contrato declara
+// `scene` terminado en `.prefab`, `CapturePrefab` captura en una escena temporal EN MEMORIA
+// (`EditorSceneManager.NewScene(EmptyScene, Single)`, nunca SaveScene/SaveAssets): camara
+// ortografica solid color (`capture.stage.background`, default ink) en (0,0,-1.428), Canvas
+// ScreenSpaceCamera (plane 100, sortingOrder 51, CanvasScaler 900x1900 match 0, GraphicRaycaster),
+// backdrop opcional `StageBackdrop` full-stretch con Image de `pieces[].output` + AspectRatioFitter
+// EnvelopeParent `px[0]/px[1]`, instancia NO destructiva del prefab (`PrefabUtility.InstantiatePrefab`)
+// bajo el Canvas. Los estados usan paths root-inclusive (`show`/`hide` = strings; `place` =
+// `{go: <path>, anchoredPosition: [x, y]}`) acumulativos sobre la instancia. El render reutiliza
+// `RenderState`/`EnsureAspectFitters`; `finally` restaura lo tocado y reabre la escena de origen
+// (o una escena vacia si no habia ninguna).
 //
 // Por que existe: una pantalla con dos estados apilados (Splash: opening 438133300 arriba y
 // login 1874291165 abajo) no se prueba con hashes de captura (DRL-4): la GPU y el frame cambian
@@ -89,6 +101,68 @@ namespace DarkVoid.ArtContract
         public int[] show;
         public int[] hide;
         public UiScreenCapturePlace[] place;
+    }
+
+    /// <summary>v1.3: pieza declarada por el contrato (id/output/px) para el stage de captura.</summary>
+    [Serializable]
+    public sealed class UiScreenCapturePiece
+    {
+        public string id;
+        public string output;
+        public int[] px;
+    }
+
+    /// <summary>v1.3: stage canonico de captura en modo prefab (`backdrop_piece?`, `background?`).</summary>
+    [Serializable]
+    public sealed class UiScreenCaptureStage
+    {
+        public string backdrop_piece;
+        public float[] background;
+    }
+
+    /// <summary>v1.3: override de anchoredPosition por path de jerarquia (target .prefab).</summary>
+    [Serializable]
+    public sealed class UiScreenCapturePrefabPlace
+    {
+        public string go;
+        public float[] anchoredPosition;
+        public int rect_file_id;
+    }
+
+    /// <summary>v1.3: estado de captura en modo prefab (show/hide por path, place por path).</summary>
+    [Serializable]
+    public sealed class UiScreenCapturePrefabState
+    {
+        public string id;
+        public string[] show;
+        public string[] hide;
+        public UiScreenCapturePrefabPlace[] place;
+    }
+
+    [Serializable]
+    public sealed class UiScreenCapturePrefabSpec
+    {
+        public string fresh_dir;
+        public string baseline_dir;
+        public string[] sizes;
+        public UiScreenCaptureStage stage;
+        public UiScreenCapturePrefabState[] states;
+    }
+
+    /// <summary>v1.3: sonda minima para leer `scene` sin tocar el resto del bloque json.</summary>
+    [Serializable]
+    public sealed class UiScreenContractSceneProbe
+    {
+        public string scene;
+    }
+
+    /// <summary>v1.3: subconjunto del contrato cuando `scene` es un `.prefab`.</summary>
+    [Serializable]
+    public sealed class UiScreenContractPrefabSlice
+    {
+        public string scene;
+        public UiScreenCapturePiece[] pieces;
+        public UiScreenCapturePrefabSpec capture;
     }
 
     public static class UiScreenCapture
@@ -216,6 +290,39 @@ namespace DarkVoid.ArtContract
             string root = ProjectRoot();
             string label = ScreenRoot + "/" + (screen ?? string.Empty) + ".md";
             string contractPath = System.IO.Path.Combine(root, label);
+            if (!File.Exists(contractPath))
+            {
+                Log("FALLA contrato: falta " + label);
+                return 1;
+            }
+            // v1.3: bifurcacion por target. Un contrato con `scene` .prefab va a CapturePrefab;
+            // cualquier otro sigue el flujo escena v1.2 sin cambios.
+            string contractJson;
+            try
+            {
+                contractJson = ExtractJsonBlock(File.ReadAllText(contractPath, Encoding.UTF8), label);
+            }
+            catch (Exception error)
+            {
+                Log("FALLA contrato: " + error.Message);
+                return 1;
+            }
+            string probeScene;
+            try
+            {
+                probeScene = ReadSceneProbe(contractJson, label);
+            }
+            catch (Exception error)
+            {
+                Log("FALLA contrato: " + error.Message);
+                return 1;
+            }
+            if (!string.IsNullOrEmpty(probeScene)
+                && probeScene.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+            {
+                return CapturePrefab(contractJson, label, screen, root, baseline, sizesOverride);
+            }
+
             UiScreenContractSlice contract;
             try
             {
@@ -352,6 +459,601 @@ namespace DarkVoid.ArtContract
             Log("RESULTADO " + (failures == 0 ? "PASS" : "FAIL") + " (" + written.Count
                 + " capturas, " + failures + " fallos) · " + outRel);
             return failures == 0 ? 0 : 1;
+        }
+
+        // ------------------------------------------------------------ prefab v1.3
+
+        /// <summary>Lee solo `scene` del bloque json para decidir el target (escena o prefab).</summary>
+        static string ReadSceneProbe(string json, string label)
+        {
+            UiScreenContractSceneProbe probe;
+            try
+            {
+                probe = JsonUtility.FromJson<UiScreenContractSceneProbe>(json);
+            }
+            catch (Exception error)
+            {
+                throw new InvalidOperationException(label + ": bloque json ilegible (" + error.Message + ")");
+            }
+            return probe != null ? probe.scene : null;
+        }
+
+        /// <summary>
+        /// v1.3: captura de un contrato con target `.prefab` en una escena temporal en memoria.
+        /// Stage canonico: camara ortografica + Canvas ScreenSpaceCamera (900x1900 match 0, plane
+        /// 100, order 51, GraphicRaycaster) + backdrop opcional `StageBackdrop` (Image + fitter
+        /// EnvelopeParent) + instancia no destructiva del prefab. Nunca SaveScene/SaveAssets.
+        /// </summary>
+        static int CapturePrefab(string json, string label, string screen, string root,
+            bool baseline, string sizesOverride)
+        {
+            UiScreenContractPrefabSlice contract;
+            try
+            {
+                contract = JsonUtility.FromJson<UiScreenContractPrefabSlice>(json);
+            }
+            catch (Exception error)
+            {
+                Log("FALLA contrato: " + label + ": bloque json ilegible (" + error.Message + ")");
+                return 1;
+            }
+            if (contract == null || contract.capture == null)
+            {
+                Log("FALLA contrato " + label + ": falta capture");
+                return 1;
+            }
+            string problem;
+            if (!ValidatePrefabContract(contract, root, out problem))
+            {
+                Log("FALLA contrato " + label + ": " + problem);
+                return 1;
+            }
+            string[] sizeTexts = sizesOverride != null
+                ? sizesOverride.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                : contract.capture.sizes;
+            List<Size> sizes;
+            if (!ParseSizes(sizeTexts, out sizes, out problem))
+            {
+                Log("FALLA tamanos: " + problem);
+                return 1;
+            }
+            string outRel = baseline ? contract.capture.baseline_dir : contract.capture.fresh_dir;
+            string outDir;
+            if (!ResolveOutputDir(root, outRel, out outDir, out problem))
+            {
+                Log("FALLA salida: " + problem);
+                return 1;
+            }
+            string prefabPath = contract.scene;
+            if (!File.Exists(System.IO.Path.Combine(root, prefabPath)))
+            {
+                Log("FALLA prefab: no existe " + prefabPath);
+                return 1;
+            }
+            try
+            {
+                Directory.CreateDirectory(outDir);
+            }
+            catch (Exception error)
+            {
+                Log("FALLA salida: no se pudo crear " + outRel + " (" + error.Message + ")");
+                return 1;
+            }
+
+            string origin = SceneManager.GetActiveScene().path;
+            var touchedGos = new Dictionary<GameObject, bool>();
+            var touchedRects = new Dictionary<RectTransform, Vector2>();
+            var fittersSnapshot = new List<KeyValuePair<AspectRatioFitter, bool>>();
+            var written = new List<string>();
+            int failures = 0;
+
+            try
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                Camera stageCamera = BuildStageCamera(contract.capture.stage);
+                Canvas stageCanvas = BuildStageCanvas(stageCamera);
+                string backdropId = contract.capture.stage != null
+                    ? contract.capture.stage.backdrop_piece : null;
+                if (!string.IsNullOrEmpty(backdropId))
+                {
+                    UiScreenCapturePiece backdropPiece = FindPiece(contract, backdropId);
+                    string backdropProblem = null;
+                    if (backdropPiece == null
+                        || !BuildStageBackdrop(stageCanvas, backdropPiece, fittersSnapshot, out backdropProblem))
+                    {
+                        Log("FALLA stage: " + (backdropProblem
+                            ?? ("stage backdrop pieza desconocida: " + backdropId)));
+                        return 1;
+                    }
+                }
+                GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+                if (asset == null)
+                {
+                    Log("FALLA prefab: no se pudo cargar " + prefabPath);
+                    return 1;
+                }
+                GameObject instance = PrefabUtility.InstantiatePrefab(asset, stageCanvas.transform) as GameObject;
+                if (instance == null)
+                {
+                    Log("FALLA prefab: InstantiatePrefab devolvio null para " + prefabPath);
+                    return 1;
+                }
+                Dictionary<string, GameObject> gos;
+                Dictionary<string, RectTransform> rects;
+                string indexProblem;
+                if (!IndexPaths(instance, out gos, out rects, out indexProblem))
+                {
+                    Log("FALLA prefab: " + indexProblem);
+                    return 1;
+                }
+
+                Log("captura " + screen + ": prefab " + prefabPath + " · stage backdrop "
+                    + (string.IsNullOrEmpty(backdropId) ? "none" : backdropId) + " · "
+                    + contract.capture.states.Length + " estado(s) x " + sizes.Count
+                    + " tamano(s) · salida " + outRel + (baseline ? " (baseline)" : " (fresca)"));
+
+                foreach (UiScreenCapturePrefabState state in contract.capture.states)
+                {
+                    string stateProblem;
+                    if (!ApplyPrefabState(gos, rects, state, touchedGos, touchedRects, out stateProblem))
+                    {
+                        Log("FALLA estado " + state.id + ": " + stateProblem);
+                        failures++;
+                        continue;
+                    }
+                    foreach (Size size in sizes)
+                    {
+                        string file = state.id + "_" + size.Label + ".png";
+                        int colours;
+                        byte[] png;
+                        if (!RenderState(stageCamera, stageCanvas, state.id, size, out png, out colours,
+                            out stateProblem))
+                        {
+                            Log("FALLA " + file + ": " + stateProblem);
+                            failures++;
+                            continue;
+                        }
+                        if (colours < 2)
+                        {
+                            Log("FALLA " + file + ": PNG uniforme (" + colours + " color): no es captura");
+                            failures++;
+                            continue;
+                        }
+                        string absoluteOut = System.IO.Path.Combine(outDir, file);
+                        try
+                        {
+                            File.WriteAllBytes(absoluteOut, png);
+                        }
+                        catch (Exception error)
+                        {
+                            Log("FALLA " + file + ": no se pudo escribir (" + error.Message + ")");
+                            failures++;
+                            continue;
+                        }
+                        written.Add(file);
+                        Log("CAPTURA " + file + " · " + size.Label + " · " + colours + " colores · "
+                            + outRel + "/" + file);
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                Log("EXCEPCION: " + error.GetType().Name + ": " + error.Message);
+                return 5;
+            }
+            finally
+            {
+                Restore(touchedGos, touchedRects, fittersSnapshot);
+                RestoreOrigin(origin);
+            }
+
+            Log("RESULTADO " + (failures == 0 ? "PASS" : "FAIL") + " (" + written.Count
+                + " capturas, " + failures + " fallos) · " + outRel);
+            return failures == 0 ? 0 : 1;
+        }
+
+        static bool ValidatePrefabContract(UiScreenContractPrefabSlice contract, string root,
+            out string problem)
+        {
+            problem = null;
+            if (contract.scene == null
+                || !contract.scene.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+            {
+                problem = "scene debe ser un path .prefab";
+                return false;
+            }
+            UiScreenCapturePrefabSpec capture = contract.capture;
+            if (string.IsNullOrEmpty(capture.fresh_dir) || string.IsNullOrEmpty(capture.baseline_dir))
+            {
+                problem = "capture.fresh_dir y capture.baseline_dir son obligatorios";
+                return false;
+            }
+            if (capture.sizes == null || capture.sizes.Length == 0)
+            {
+                problem = "capture.sizes vacio";
+                return false;
+            }
+            if (capture.states == null || capture.states.Length == 0)
+            {
+                problem = "capture.states vacio";
+                return false;
+            }
+            if (capture.stage == null)
+            {
+                problem = "capture.stage es obligatorio con target .prefab";
+                return false;
+            }
+            if (capture.stage.background != null)
+            {
+                if (capture.stage.background.Length != 3)
+                {
+                    problem = "capture.stage.background debe tener 3 numeros";
+                    return false;
+                }
+                for (int c = 0; c < capture.stage.background.Length; c++)
+                {
+                    float value = capture.stage.background[c];
+                    if (float.IsNaN(value) || float.IsInfinity(value) || value < 0f || value > 1f)
+                    {
+                        problem = "capture.stage.background[" + c + "] debe estar en 0..1";
+                        return false;
+                    }
+                }
+            }
+            if (contract.pieces == null || contract.pieces.Length == 0)
+            {
+                problem = "pieces vacio";
+                return false;
+            }
+            var pieceIds = new HashSet<string>();
+            for (int i = 0; i < contract.pieces.Length; i++)
+            {
+                UiScreenCapturePiece piece = contract.pieces[i];
+                if (piece == null || string.IsNullOrEmpty(piece.id) || string.IsNullOrEmpty(piece.output))
+                {
+                    problem = "pieces[" + i + "] requiere id y output";
+                    return false;
+                }
+                if (piece.px == null || piece.px.Length != 2 || piece.px[0] <= 0 || piece.px[1] <= 0)
+                {
+                    problem = "pieces[" + i + "].px debe ser [width, height] positivo";
+                    return false;
+                }
+                if (!pieceIds.Add(piece.id))
+                {
+                    problem = "pieces[" + i + "].id duplicado: " + piece.id;
+                    return false;
+                }
+            }
+            if (!string.IsNullOrEmpty(capture.stage.backdrop_piece))
+            {
+                UiScreenCapturePiece backdrop = FindPiece(contract, capture.stage.backdrop_piece);
+                if (backdrop == null)
+                {
+                    problem = "capture.stage.backdrop_piece desconocido: " + capture.stage.backdrop_piece;
+                    return false;
+                }
+                if (!File.Exists(System.IO.Path.Combine(root, backdrop.output)))
+                {
+                    problem = "capture.stage.backdrop_piece output no existe: " + backdrop.output;
+                    return false;
+                }
+            }
+            for (int i = 0; i < capture.states.Length; i++)
+            {
+                UiScreenCapturePrefabState state = capture.states[i];
+                if (state == null || string.IsNullOrEmpty(state.id))
+                {
+                    problem = "capture.states[" + i + "].id vacio";
+                    return false;
+                }
+                for (int c = 0; c < state.id.Length; c++)
+                {
+                    char ch = state.id[c];
+                    bool ok = (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-';
+                    if (!ok)
+                    {
+                        problem = "capture.states[" + i + "].id tiene caracteres fuera de [a-z0-9_-]: "
+                            + state.id;
+                        return false;
+                    }
+                }
+                if ((state.show == null || state.show.Length == 0)
+                    && (state.hide == null || state.hide.Length == 0))
+                {
+                    problem = "capture.states[" + i + "] no declara show ni hide";
+                    return false;
+                }
+                string listProblem = ValidatePathList(state.show, "capture.states[" + i + "].show");
+                if (listProblem == null)
+                {
+                    listProblem = ValidatePathList(state.hide, "capture.states[" + i + "].hide");
+                }
+                if (listProblem != null)
+                {
+                    problem = listProblem;
+                    return false;
+                }
+                if (state.place != null)
+                {
+                    var seenPaths = new HashSet<string>();
+                    for (int p = 0; p < state.place.Length; p++)
+                    {
+                        UiScreenCapturePrefabPlace place = state.place[p];
+                        string where = "capture.states[" + i + "].place[" + p + "]";
+                        if (place == null)
+                        {
+                            problem = where + " es null";
+                            return false;
+                        }
+                        if (place.rect_file_id != 0)
+                        {
+                            problem = where + ".rect_file_id no se usa con target .prefab (place usa go: path)";
+                            return false;
+                        }
+                        if (string.IsNullOrEmpty(place.go))
+                        {
+                            problem = where + ".go debe ser un path no vacio";
+                            return false;
+                        }
+                        if (!seenPaths.Add(place.go))
+                        {
+                            problem = where + ".go path duplicado: " + place.go;
+                            return false;
+                        }
+                        if (place.anchoredPosition == null || place.anchoredPosition.Length != 2)
+                        {
+                            problem = where + ".anchoredPosition debe ser [x, y] (2 numeros)";
+                            return false;
+                        }
+                        for (int c = 0; c < place.anchoredPosition.Length; c++)
+                        {
+                            float value = place.anchoredPosition[c];
+                            if (float.IsNaN(value) || float.IsInfinity(value))
+                            {
+                                problem = where + ".anchoredPosition[" + c + "] no es finito";
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
+        static string ValidatePathList(string[] paths, string where)
+        {
+            if (paths == null)
+            {
+                return null;
+            }
+            var seen = new HashSet<string>();
+            for (int i = 0; i < paths.Length; i++)
+            {
+                if (string.IsNullOrEmpty(paths[i]))
+                {
+                    return where + "[" + i + "] debe ser un path no vacio";
+                }
+                if (!seen.Add(paths[i]))
+                {
+                    return where + "[" + i + "] path duplicado: " + paths[i];
+                }
+            }
+            return null;
+        }
+
+        static UiScreenCapturePiece FindPiece(UiScreenContractPrefabSlice contract, string id)
+        {
+            if (contract.pieces == null)
+            {
+                return null;
+            }
+            for (int i = 0; i < contract.pieces.Length; i++)
+            {
+                UiScreenCapturePiece piece = contract.pieces[i];
+                if (piece != null && string.Equals(piece.id, id, StringComparison.Ordinal))
+                {
+                    return piece;
+                }
+            }
+            return null;
+        }
+
+        static Camera BuildStageCamera(UiScreenCaptureStage stage)
+        {
+            Color background = new Color(0.02f, 0.01f, 0.02f, 1f);
+            if (stage != null && stage.background != null && stage.background.Length == 3)
+            {
+                background = new Color(stage.background[0], stage.background[1], stage.background[2], 1f);
+            }
+            GameObject go = new GameObject("StageCamera");
+            Camera camera = go.AddComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = background;
+            camera.orthographic = true;
+            camera.orthographicSize = 10f;
+            camera.nearClipPlane = 0.3f;
+            camera.farClipPlane = 1000f;
+            camera.cullingMask = -1;
+            go.transform.position = new Vector3(0f, 0f, -1.428f);
+            return camera;
+        }
+
+        static Canvas BuildStageCanvas(Camera camera)
+        {
+            GameObject go = new GameObject("StageCanvas", typeof(RectTransform));
+            go.layer = 5;
+            Canvas canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = 100f;
+            canvas.sortingOrder = 51;
+            CanvasScaler scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(900f, 1900f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0f;
+            GraphicRaycaster raycaster = go.AddComponent<GraphicRaycaster>();
+            raycaster.ignoreReversedGraphics = true;
+            raycaster.blockingObjects = GraphicRaycaster.BlockingObjects.None;
+            return canvas;
+        }
+
+        static bool BuildStageBackdrop(Canvas canvas, UiScreenCapturePiece piece,
+            List<KeyValuePair<AspectRatioFitter, bool>> fitters, out string problem)
+        {
+            problem = null;
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(piece.output);
+            if (sprite == null)
+            {
+                problem = "stage backdrop sprite no encontrado: " + piece.output;
+                return false;
+            }
+            GameObject go = new GameObject("StageBackdrop", typeof(RectTransform));
+            go.layer = 5;
+            go.transform.SetParent(canvas.transform, false);
+            RectTransform rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = Vector2.zero;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            Image image = go.AddComponent<Image>();
+            image.sprite = sprite;
+            image.color = Color.white;
+            image.type = Image.Type.Simple;
+            image.preserveAspect = false;
+            image.raycastTarget = false;
+            AspectRatioFitter fitter = go.AddComponent<AspectRatioFitter>();
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fitter.aspectRatio = piece.px[0] / (float)piece.px[1];
+            fitter.enabled = true;
+            fitters.Add(new KeyValuePair<AspectRatioFitter, bool>(fitter, fitter.enabled));
+            return true;
+        }
+
+        /// <summary>Indexa la instancia por path de jerarquia root-inclusive (nombres unicos).</summary>
+        static bool IndexPaths(GameObject root, out Dictionary<string, GameObject> gos,
+            out Dictionary<string, RectTransform> rects, out string problem)
+        {
+            gos = new Dictionary<string, GameObject>();
+            rects = new Dictionary<string, RectTransform>();
+            problem = null;
+            Transform[] all = root.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                Transform transform = all[i];
+                if (transform == null)
+                {
+                    continue;
+                }
+                var parts = new List<string>();
+                Transform cursor = transform;
+                while (cursor != null)
+                {
+                    parts.Add(cursor.name);
+                    if (cursor == root.transform)
+                    {
+                        break;
+                    }
+                    cursor = cursor.parent;
+                }
+                parts.Reverse();
+                string path = string.Join("/", parts);
+                if (gos.ContainsKey(path))
+                {
+                    problem = "path duplicado en la instancia del prefab: " + path;
+                    return false;
+                }
+                gos[path] = transform.gameObject;
+                RectTransform rect = transform as RectTransform;
+                if (rect != null)
+                {
+                    rects[path] = rect;
+                }
+            }
+            return true;
+        }
+
+        static bool ApplyPrefabState(Dictionary<string, GameObject> gos,
+            Dictionary<string, RectTransform> rects, UiScreenCapturePrefabState state,
+            Dictionary<GameObject, bool> touchedGos, Dictionary<RectTransform, Vector2> touchedRects,
+            out string problem)
+        {
+            problem = null;
+            if (state.show != null)
+            {
+                foreach (string path in state.show)
+                {
+                    GameObject go;
+                    if (string.IsNullOrEmpty(path) || !gos.TryGetValue(path, out go) || go == null)
+                    {
+                        problem = "show path '" + path + "' no existe en la instancia del prefab";
+                        return false;
+                    }
+                    Touch(go, touchedGos);
+                    go.SetActive(true);
+                }
+            }
+            if (state.hide != null)
+            {
+                foreach (string path in state.hide)
+                {
+                    GameObject go;
+                    if (string.IsNullOrEmpty(path) || !gos.TryGetValue(path, out go) || go == null)
+                    {
+                        problem = "hide path '" + path + "' no existe en la instancia del prefab";
+                        return false;
+                    }
+                    Touch(go, touchedGos);
+                    go.SetActive(false);
+                }
+            }
+            if (state.place != null)
+            {
+                foreach (UiScreenCapturePrefabPlace place in state.place)
+                {
+                    if (place == null || place.anchoredPosition == null || place.anchoredPosition.Length != 2)
+                    {
+                        problem = "place invalido: falta anchoredPosition de 2 numeros";
+                        return false;
+                    }
+                    RectTransform rect;
+                    if (string.IsNullOrEmpty(place.go) || !rects.TryGetValue(place.go, out rect)
+                        || rect == null)
+                    {
+                        problem = "place.go path '" + place.go
+                            + "' no es un RectTransform de la instancia del prefab";
+                        return false;
+                    }
+                    if (!touchedRects.ContainsKey(rect))
+                    {
+                        touchedRects[rect] = rect.anchoredPosition;
+                    }
+                    rect.anchoredPosition = new Vector2(place.anchoredPosition[0], place.anchoredPosition[1]);
+                }
+            }
+            return true;
+        }
+
+        /// <summary>finally del modo prefab: reabre la escena de origen o deja una escena vacia.</summary>
+        static void RestoreOrigin(string origin)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(origin))
+                {
+                    EditorSceneManager.OpenScene(origin, OpenSceneMode.Single);
+                }
+                else
+                {
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                }
+            }
+            catch (Exception error)
+            {
+                Log("no se pudo restaurar la escena de origen: " + error.Message);
+            }
         }
 
         // --------------------------------------------------------------- contrato

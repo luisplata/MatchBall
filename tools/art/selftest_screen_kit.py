@@ -57,6 +57,20 @@ Casos v1.2 (captura: estados sobre cualquier GameObject de la escena + `place`):
     kit-state-place-captures  contrato con place + capturas frescas/baselines iguales ->
                               check_screen --captures PASS (check_screen ignora place)
 
+Casos v1.3 (target .prefab, stage de captura, estados por path, sprite_fields):
+    kit-prefab-contract       contrato prefab valido (stage, paths, place path, sprite_fields,
+                              canvases []) -> load_contract OK; negativos -> ContractError:
+                              sin stage; stage en contrato escena; clave extra en stage;
+                              backdrop desconocido; background invalido; show/hide con int o
+                              path inexistente; place con rect_file_id / sin anchoredPosition /
+                              path inexistente / go duplicado; node.path distinto del YAML;
+                              sprite_fields con pieza desconocida / fid ausente / colision con
+                              expected_fields / fields vacio; hermanos homonimos (path duplicado)
+    kit-prefab-check          build + check_screen wiring y --no-wiring PASS; canvases [] no
+                              reporta INVARIANT-CANVAS; spriteField mutado -> INVARIANT-EXPECTED
+                              (con y sin --no-wiring); backdrop_piece quitado del stage -> pieza
+                              sin referencia -> CONTRACT (exit 2)
+
 Uso:
     python tools/art/selftest_screen_kit.py
 Exit: 0 = todos los casos pasan / 1 = alguno falla.
@@ -1150,7 +1164,7 @@ def test_kit_expected_fields() -> None:
         if expected_fields is not None:
             invariants["expected_fields"] = expected_fields
         found: list[str] = []
-        check_screen.check_invariants({"invariants": invariants}, docs, found)
+        check_screen.check_invariants({"invariants": invariants}, docs, found, {})
         return found
 
     legacy = run_invariants(None)
@@ -1424,6 +1438,347 @@ def test_kit_state_place_captures() -> None:
     assert "CAPTURES    checked (4/4" in out, out
 
 
+FAKE_PREFAB = """%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &301
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 302}
+  m_Name: FakeOverlay
+  m_IsActive: 0
+--- !u!224 &302
+RectTransform:
+  m_GameObject: {fileID: 301}
+  m_Children:
+  - {fileID: 304}
+  m_Father: {fileID: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &303
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 304}
+  - component: {fileID: 305}
+  - component: {fileID: 306}
+  m_Name: Btn
+  m_IsActive: 1
+--- !u!224 &304
+RectTransform:
+  m_GameObject: {fileID: 303}
+  m_Children:
+  - {fileID: 308}
+  m_Father: {fileID: 302}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 300, y: 110}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &305
+MonoBehaviour:
+  m_GameObject: {fileID: 303}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: __BTN_GUID__, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+--- !u!114 &306
+MonoBehaviour:
+  m_GameObject: {fileID: 303}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 11111111111111111111111111111111, type: 3}
+  spriteField: {fileID: 21300000, guid: __DOT_GUID__, type: 3}
+--- !u!1 &307
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 308}
+  m_Name: Inner
+  m_IsActive: 1
+--- !u!224 &308
+RectTransform:
+  m_GameObject: {fileID: 307}
+  m_Children: []
+  m_Father: {fileID: 304}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+"""
+
+PREFAB_PIECES = (
+    ("ui_demo_btn_01", (241, 123, 16)),
+    ("ui_demo_bg_01", (40, 25, 55)),
+    ("ui_demo_dot_01", (33, 153, 157)),
+)
+
+
+def write_fake_prefab(root: Path, text: str | None = None) -> Path:
+    """Prefab falso v1.3: root GO+RT (`FakeOverlay`), hijo `Btn` (GO+RT+Image+MonoBehaviour con
+    `spriteField`) y nieto `Inner` (GO+RT). Sin Canvas."""
+    path = root / "Assets/Prefabs/UI/FakeOverlay.prefab"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if text is None:
+        text = (FAKE_PREFAB
+                .replace("__BTN_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_btn_01")))
+                .replace("__DOT_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_dot_01"))))
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return path
+
+
+def prefab_contract(root: Path) -> dict:
+    """Contrato demo v1.3 con target `.prefab`: 3 piezas (btn nodo, bg backdrop de stage, dot
+    solo `sprite_fields`), canchas `[]`, estados por path."""
+    pieces = []
+    for piece_id, color in PREFAB_PIECES:
+        approved = approved_png(
+            root / ("Docs/art/ui/demo/approved/%s@2x.png" % piece_id), color=color)
+        svg_rel = "Docs/art/ui/demo/src/%s.svg" % piece_id
+        (root / svg_rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / svg_rel).write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330"></svg>\n',
+            encoding="utf-8")
+        pieces.append({
+            "id": piece_id,
+            "output": "Assets/Art/UI/Demo/%s.png" % piece_id,
+            "px": [300, 110],
+            "alpha": "cutout",
+            "sprite": {"mode": 1, "ppu": 100, "max_tex": 2048, "pivot": [0.5, 0.5],
+                       "border": [0, 0, 0, 0]},
+            "provenance": {
+                "source": "svg",
+                "svg": {"source": svg_rel, "viewBox": "0 0 900 330"},
+                "approved_piece": "Docs/art/ui/demo/approved/%s@2x.png" % piece_id,
+                "approved_sha256": sha_of(approved),
+                "approval": {"state": "approved", "approved_by": "selftest",
+                             "date": "2026-12-15",
+                             "review_url": "https://example.invalid/v16/demo.png"},
+            },
+            "build": {"op": "fit", "fit": "cover", "resample": "lanczos", "to": [300, 110]},
+        })
+    return {
+        "version": 1,
+        "screen": SCREEN,
+        "scene": "Assets/Prefabs/UI/FakeOverlay.prefab",
+        "reference": {"concept": "Docs/art/evidence/concepts/v12/splash.jpg", "wave": "v12"},
+        "frame": {"authoring": "900x1900", "units_per_px_at_900": 1,
+                  "sizes": ["900x1900"], "safe_core": "900x1900"},
+        "budget": {"estimated_cu": 0, "spent_cu": 0},
+        "pieces": pieces,
+        "nodes": [{
+            "piece": "ui_demo_btn_01", "go": 303, "path": "FakeOverlay/Btn", "component": "Image",
+            "file_id": 305, "field": "m_Sprite", "file_id_ref": 21300000,
+            "rect": {"anchorMin": [0.5, 0.5], "anchorMax": [0.5, 0.5], "pos": [0, 0],
+                     "sizeDelta": [300, 110], "pivot": [0.5, 0.5]},
+            "color": [1, 1, 1, 1], "preserveAspect": 1,
+        }],
+        "invariants": {
+            "forbidden_guids_in_scene": [LEGACY_GUID],
+            "preserve_docs": [301, 302, 303, 304, 305, 306, 307, 308],
+            "expected_fields": {"301": {"m_IsActive": "0"}},
+            "sprite_fields": {"306": {"spriteField": "ui_demo_dot_01"}},
+            "inactive_gos": [301],
+            "canvases": [],
+            "tap_sfx_markers": [],
+        },
+        "capture": {
+            "fresh_dir": "Temp/screen-captures/demo",
+            "baseline_dir": "Docs/art/verify/demo/capture",
+            "sizes": ["900x1900"],
+            "stage": {"backdrop_piece": "ui_demo_bg_01", "background": [0.02, 0.01, 0.05]},
+            "states": [{"id": "open", "show": ["FakeOverlay/Btn"],
+                        "hide": ["FakeOverlay/Btn/Inner"],
+                        "place": [{"go": "FakeOverlay", "anchoredPosition": [-10, 5]}]}],
+            "diff": {"pixel_tolerance": 16, "bad_ratio_max": 0.005, "mean_abs_max": 2.0},
+            "probes": [],
+        },
+    }
+
+
+def make_prefab_sandbox(name: str, mutate=None) -> tuple[Path, Path]:
+    root = fresh(name)
+    (root / "Docs/art/evidence/concepts/v12").mkdir(parents=True, exist_ok=True)
+    (root / "Docs/art/evidence/concepts/v12/splash.jpg").write_bytes(b"concept")
+    (root / "Assets/Scenes").mkdir(parents=True, exist_ok=True)
+    (root / "Assets/Scenes/Fake.unity").write_text(
+        "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!1 &101\nGameObject:\n"
+        "  m_Name: Btn\n", encoding="utf-8")
+    write_fake_prefab(root)
+    contract = prefab_contract(root)
+    if mutate:
+        mutate(contract)
+    path = write_contract(root, contract)
+    return root, path
+
+
+def test_kit_prefab_contract() -> None:
+    root, _ = make_prefab_sandbox("kit-prefab-contract")
+    data = sc.load_contract(SCREEN, root=root)
+    assert data["scene"].endswith(".prefab"), data["scene"]
+    assert data["capture"]["stage"]["backdrop_piece"] == "ui_demo_bg_01"
+    paths = sc.hierarchy_paths(
+        (root / "Assets/Prefabs/UI/FakeOverlay.prefab").read_text(encoding="utf-8"))
+    assert set(paths) == {"FakeOverlay", "FakeOverlay/Btn", "FakeOverlay/Btn/Inner"}, paths
+    assert paths["FakeOverlay/Btn/Inner"] == {"go": 307, "transform": 308}, paths
+    assert paths["FakeOverlay"] == {"go": 301, "transform": 302}, paths
+
+    def expect_error(name: str, mutate, needles: list[str]) -> None:
+        neg_root, _ = make_prefab_sandbox("kit-prefab-contract-" + name, mutate=mutate)
+        try:
+            sc.load_contract(SCREEN, root=neg_root)
+        except sc.ContractError as error:
+            message = str(error)
+            assert "demo.md" in message, (name, message)
+            for needle in needles:
+                assert needle in message, (name, needle, message)
+        else:
+            raise AssertionError("%s: expected ContractError" % name)
+
+    def set_stage(key, value):
+        def mutate(c: dict) -> None:
+            c["capture"]["stage"][key] = value
+        return mutate
+
+    def set_state(key, value):
+        def mutate(c: dict) -> None:
+            c["capture"]["states"][0][key] = value
+        return mutate
+
+    def set_place(value):
+        def mutate(c: dict) -> None:
+            c["capture"]["states"][0]["place"] = value
+        return mutate
+
+    def no_stage(c: dict) -> None:
+        c["capture"].pop("stage")
+
+    expect_error("no-stage", no_stage, ["capture.stage", "missing required field"])
+    expect_error("stage-extra-key", set_stage("extra", 1), ["capture.stage", "unknown key"])
+    expect_error("backdrop-unknown", set_stage("backdrop_piece", "ui_demo_nope_01"),
+                 ["capture.stage.backdrop_piece", "unknown piece id"])
+    expect_error("background-4", set_stage("background", [0, 0, 0, 1]),
+                 ["capture.stage.background"])
+    expect_error("background-range", set_stage("background", [0, 0, 1.5]),
+                 ["capture.stage.background"])
+    expect_error("show-int", set_state("show", [303]),
+                 ["capture.states[0].show[0]", "paths (strings)"])
+    expect_error("show-unknown-path", set_state("show", ["FakeOverlay/Nope"]),
+                 ["capture.states[0].show[0]", "not found in prefab hierarchy"])
+    expect_error("hide-int", set_state("hide", [307]),
+                 ["capture.states[0].hide[0]", "paths (strings)"])
+    expect_error("place-rect-file-id",
+                 set_place([{"go": "FakeOverlay", "rect_file_id": 302,
+                             "anchoredPosition": [0, 0]}]),
+                 ["capture.states[0].place[0]", "rect_file_id"])
+    expect_error("place-missing-anchored",
+                 set_place([{"go": "FakeOverlay"}]), ["place[0]", "anchoredPosition"])
+    expect_error("place-unknown-path",
+                 set_place([{"go": "FakeOverlay/Nope", "anchoredPosition": [0, 0]}]),
+                 ["place[0].go", "not found in prefab hierarchy"])
+    expect_error("place-dup-go",
+                 set_place([{"go": "FakeOverlay", "anchoredPosition": [0, 0]},
+                            {"go": "FakeOverlay", "anchoredPosition": [1, 1]}]),
+                 ["place[1].go", "duplicate"])
+
+    def node_path(c: dict) -> None:
+        c["nodes"][0]["path"] = "FakeOverlay/Wrong"
+
+    expect_error("node-path-mismatch", node_path,
+                 ["nodes[0].path", "FakeOverlay/Btn"])
+
+    def sf_unknown_piece(c: dict) -> None:
+        c["invariants"]["sprite_fields"]["306"]["spriteField"] = "ui_demo_nope_01"
+
+    expect_error("sprite-fields-unknown-piece", sf_unknown_piece,
+                 ["invariants.sprite_fields.306.spriteField", "unknown piece id"])
+
+    def sf_missing_fid(c: dict) -> None:
+        c["invariants"]["sprite_fields"]["999"] = {"spriteField": "ui_demo_dot_01"}
+
+    expect_error("sprite-fields-missing-fid", sf_missing_fid,
+                 ["invariants.sprite_fields.999", "not found"])
+
+    def sf_collision(c: dict) -> None:
+        c["invariants"]["expected_fields"]["306"] = {"spriteField": "{fileID: 0}"}
+
+    expect_error("sprite-fields-collision", sf_collision,
+                 ["invariants.sprite_fields.306.spriteField", "expected_fields"])
+
+    def sf_empty_fields(c: dict) -> None:
+        c["invariants"]["sprite_fields"]["306"] = {}
+
+    expect_error("sprite-fields-empty", sf_empty_fields, ["invariants.sprite_fields.306"])
+
+    # Stage prohibido en modo escena (contrato .unity valido + stage -> ContractError).
+    scene_root, _, _ = make_sandbox(
+        "kit-prefab-contract-scene-stage",
+        mutate=lambda c: c["capture"].__setitem__("stage", {"background": [0, 0, 0]}))
+    try:
+        sc.load_contract(SCREEN, root=scene_root)
+    except sc.ContractError as error:
+        message = str(error)
+        assert "capture.stage" in message and ".prefab" in message, message
+    else:
+        raise AssertionError("scene contract with stage should raise ContractError")
+
+    # Dos hermanos homonimos -> path duplicado -> ContractError de hierarchy_paths.
+    dup_root, _ = make_prefab_sandbox("kit-prefab-contract-dup-sibling")
+    button_guid = sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_btn_01"))
+    dot_guid = sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_dot_01"))
+    duplicate = (FAKE_PREFAB
+                 .replace("__BTN_GUID__", button_guid).replace("__DOT_GUID__", dot_guid)
+                 + "--- !u!1 &309\nGameObject:\n  m_Component:\n  - component: {fileID: 310}\n"
+                   "  m_Name: Btn\n  m_IsActive: 1\n--- !u!224 &310\nRectTransform:\n"
+                   "  m_GameObject: {fileID: 309}\n  m_Children: []\n  m_Father: {fileID: 302}\n")
+    write_fake_prefab(dup_root, duplicate)
+    try:
+        sc.load_contract(SCREEN, root=dup_root)
+    except sc.ContractError as error:
+        message = str(error)
+        assert "duplicate hierarchy path" in message and "FakeOverlay/Btn" in message, message
+    else:
+        raise AssertionError("duplicate sibling path should raise ContractError")
+
+
+def test_kit_prefab_check() -> None:
+    root, _ = make_prefab_sandbox("kit-prefab-check")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "prefab sandbox build failed %d: %s" % (code, out)
+    for extra in ((), ("--no-wiring",)):
+        code, out = run_check("--screen", SCREEN, "--root", str(root), *extra)
+        assert code == 0 and "PASS" in out, "prefab check %s failed %d: %s" % (extra, code, out)
+        assert "INVARIANT-CANVAS" not in out, out
+        assert "INVARIANT-EXPECTED" not in out, out
+
+    prefab_path = root / "Assets/Prefabs/UI/FakeOverlay.prefab"
+    original = prefab_path.read_text(encoding="utf-8")
+    dot_guid = sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_dot_01"))
+    other_guid = sc.guid_hex(sc.piece_guid(SCREEN, "ui_demo_bg_01"))
+    mutated = original.replace("spriteField: {fileID: 21300000, guid: %s, type: 3}" % dot_guid,
+                               "spriteField: {fileID: 21300000, guid: %s, type: 3}" % other_guid)
+    assert mutated != original, "spriteField line not found in fake prefab"
+    prefab_path.write_text(mutated, encoding="utf-8", newline="\n")
+    for extra in ((), ("--no-wiring",)):
+        code, out = run_check("--screen", SCREEN, "--root", str(root), *extra)
+        assert code == 1 and "INVARIANT-EXPECTED &306: spriteField" in out, (
+            "sprite_fields mutation %s: %d %s" % (extra, code, out))
+    prefab_path.write_text(original, encoding="utf-8", newline="\n")
+
+    def drop_backdrop(c: dict) -> None:
+        c["capture"]["stage"].pop("backdrop_piece")
+
+    rewrite_check_contract(root, drop_backdrop)
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 2 and "CONTRACT" in out and "ui_demo_bg_01" in out, (
+        "backdrop piece without reference: %d %s" % (code, out))
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -1464,6 +1819,8 @@ CASES = [
     ("kit-composite-reuse", test_kit_composite_reuse),
     ("kit-state-place", test_kit_state_place),
     ("kit-state-place-captures", test_kit_state_place_captures),
+    ("kit-prefab-contract", test_kit_prefab_contract),
+    ("kit-prefab-check", test_kit_prefab_check),
 ]
 
 

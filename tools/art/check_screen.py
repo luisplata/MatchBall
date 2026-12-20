@@ -53,6 +53,13 @@ o `--baseline DIR`), por estado x tamano:
 Sin hashes de captura (DRL-4): la evidencia es tolerancia + probes. `--fresh`/`--baseline`
 requieren `--captures`.
 
+Capacidades v1.3 (target `.prefab`): el contrato declara `scene` terminado en `.prefab`; todos los
+docs (`wiring.documents`) se leen de ese YAML, asi que WIRE-*, WIRE-LEGACY e INVARIANT-* corren
+igual sobre el prefab (los mensajes conservan `scene_rel`, p. ej. el path del prefab).
+`invariants.sprite_fields` se expande a `{fileID: 21300000, guid: <hex>, type: 3}` y se evalua
+como `INVARIANT-EXPECTED` (tambien con `--no-wiring`); `invariants.canvases: []` es valido en
+modo prefab (el prefab no tiene Canvas). Sin condicionales por pantalla.
+
 `--root` existe solo como hook de los selftests en `Temp/`; el default es la raiz del repo.
 No escribe nada. Solo stdlib + Pillow (sin PyYAML); reutiliza los helpers YAML de
 `check_placeholder_wiring.py` y los helpers Pillow de `check_capture_diff.py`.
@@ -802,14 +809,22 @@ def check_wiring(contract: dict, screen: str, docs: dict[int, tuple[int, str]],
 
 
 def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
-                     findings: list[str]) -> None:
+                     findings: list[str], piece_hex: dict[str, str]) -> None:
     invariants = contract["invariants"]
     # expected_fields del contrato: {fid: {field: expected}}. Se fusiona sobre el legado
     # PRESERVE_EXPECTATIONS; los campos que el contrato declara se evaluan como
     # INVARIANT-EXPECTED (no como INVARIANT-PRESERVE).
     contract_expected: dict[int, dict[str, str]] = {}
     for fid_key, fields in (invariants.get("expected_fields") or {}).items():
-        contract_expected[int(fid_key)] = fields
+        contract_expected[int(fid_key)] = dict(fields)
+    # v1.3: sprite_fields ({fid: {field: piece_id}}) se expande a la referencia Sprite
+    # serializada {fileID: 21300000, guid: <hex>, type: 3} y se evalua igual (INVARIANT-EXPECTED,
+    # tambien con --no-wiring).
+    for fid_key, fields in (invariants.get("sprite_fields") or {}).items():
+        fid = int(fid_key)
+        entry = contract_expected.setdefault(fid, {})
+        for field, piece_id in fields.items():
+            entry[field] = "{fileID: 21300000, guid: %s, type: 3}" % piece_hex[piece_id]
 
     def check_expected(fid: int, text: str, fields: dict[str, str]) -> None:
         for key, wanted in fields.items():
@@ -1236,11 +1251,11 @@ def run_check(screen: str, root: Path, no_wiring: bool = False, captures: bool =
     scene_path = root / scene_rel
     scene_text = scene_path.read_text(encoding="utf-8", errors="replace")
     docs = wiring.documents(scene_path)
+    piece_hex = {piece["id"]: sc.guid_hex(sc.piece_guid(screen, piece["id"]))
+                 for piece in contract["pieces"]}
     if not no_wiring:
-        piece_hex = {piece["id"]: sc.guid_hex(sc.piece_guid(screen, piece["id"]))
-                     for piece in contract["pieces"]}
         check_wiring(contract, screen, docs, scene_text, scene_rel, piece_hex, findings, root)
-    check_invariants(contract, docs, findings)
+    check_invariants(contract, docs, findings, piece_hex)
 
     info = {"pieces": len(contract["pieces"]), "nodes": len(contract["nodes"])}
     if captures:
