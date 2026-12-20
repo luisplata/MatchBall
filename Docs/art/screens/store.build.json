@@ -1,0 +1,49 @@
+{
+  "pieces": {
+    "ui_store_backdrop_01": {
+      "guid": "5c1f9963-b895-de67-2225-f8e72b7ffe96",
+      "output": "Assets/Art/UI/Store/ui_store_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "91f701ef6a4be0f7e428f5e5e84194a08f77531b16831fa229a54a969c81468a",
+      "source": "composite",
+      "source_sha256": "238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b"
+    },
+    "ui_store_btn_back_01": {
+      "guid": "0132142c-eb33-60a0-d629-a41beebfed68",
+      "output": "Assets/Art/UI/Store/ui_store_btn_back_01.png",
+      "px": [
+        215,
+        95
+      ],
+      "sha256": "a67ed423bde7a4ad149b7de4561d44f0a5937e5ad0203829263cd46e8c5b7cad",
+      "source": "svg",
+      "source_sha256": "55125b406e9a94abc1d96f173aca6748f07f754a81d2645f549c6dae81ff92a0"
+    },
+    "ui_store_tabs_01": {
+      "guid": "c78acbb4-d367-5aab-8296-e10f7c650b73",
+      "output": "Assets/Art/UI/Store/ui_store_tabs_01.png",
+      "px": [
+        652,
+        93
+      ],
+      "sha256": "93040d5d23ab638002d13b4252e6828eb13116bef5285148590a931159483325",
+      "source": "svg",
+      "source_sha256": "6a29cf660315e46f8024faf67399aabee88ed7416705fc6be9fc84dd9aec8291"
+    },
+    "ui_store_title_01": {
+      "guid": "d8fe6fdb-3244-fb97-96cc-085015e619c7",
+      "output": "Assets/Art/UI/Store/ui_store_title_01.png",
+      "px": [
+        705,
+        138
+      ],
+      "sha256": "0c0f73aef9610dd9852ab79e1148775ec2242435f4b1870cc15d70b57425f0f9",
+      "source": "svg",
+      "source_sha256": "f4b33df7847fd805646eb9399d59baafa2d77f1a2e36592e64534670d3c9c2cc"
+    }
+  },
+  "screen": "store"
+}

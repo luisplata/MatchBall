@@ -25,8 +25,10 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Tabs` 652x93 en `(0,465)` (canvas `(lx-326, 511.5-ly)`), una sola pieza con contenedor ink,
   tab activo teal glossy con barra bone y tab inactivo plum con pill oscura; back pill ->
   `ButtonBack` 215x95 en `(0,-647)` (canvas `(lx-107.5, -599.5-ly)`); backdrop -> Image
-  existente `526794098` del GO `Store` + `AspectRatioFitter` `EnvelopeParent 0.5625` nuevo
-  `2085000031` en el propio GO `Store`.
+  existente `526794098` (mas su CanvasRenderer `526794099`) reparentada a un GO hijo nuevo
+  `Backdrop` `2085000041` (RT `2085000042` stretch, CR `2085000043`) con
+  `AspectRatioFitter` `2085000031` `EnvelopeParent 0.5625` en ese hijo (ver "Backdrop en
+  escena": el fitter NO puede ir en el GO `Store`).
 - Tabla de piezas (GUID = md5 `darkvoid.screenkit/v1:store:<id>`):
 
 | Pieza | px entrega | @2x / approved | GUID | sha256 approved | review_url |
@@ -56,34 +58,52 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   80.1%/92.2%/84.0% del canvas (>= 20%).
 - Aprobacion: `maintainer (auto-delegated)`, fecha **2026-12-19**, `state = approved` en cada
   pieza; pagina de revision v30 (`https://luisplata.github.io/MatchBall/v30/index.html`).
-- Escena (parche P2a): 14 docs nuevos `2085000001-004` GO/RT/CanvasRenderer/Image `TitlePlate`
-  hijo de Store RT `526794097`; `2085000011-014` `Tabs`; `2085000021-025` `ButtonBack`
-  (GO/RT/CR/Image/Button); `2085000031` `AspectRatioFitter` en GO `Store` `526794096` (agregado
-  a su `m_Component`). Ediciones: Canvas RT `1765404671` mueve `{fileID: 526794097}` al final de
+- Escena (parche P2a): 17 docs nuevos: `2085000001-004` GO/RT/CanvasRenderer/Image
+  `TitlePlate` hijo de Store RT `526794097`; `2085000011-014` `Tabs`; `2085000021-025`
+  `ButtonBack` (GO/RT/CR/Image/Button); `2085000041-043` GO/RT/CR `Backdrop` (hijo de Store RT,
+  primer hijo) y `2085000031` `AspectRatioFitter` en GO `Backdrop` `2085000041` (agregado a su
+  `m_Component`). Ediciones: Canvas RT `1765404671` mueve `{fileID: 526794097}` al final de
   `m_Children` (Store pasa a dibujarse ultimo; con backdrop opaco tapa el menu y los botones);
-  RT `526794097` `m_Children: [493957809, 2085000002, 2085000012, 2085000022]` y
-  `m_AnchoredPosition {x: -2000, y: 0}` **intacta en disco**; Image `526794098` `m_Sprite` =
-  `ui_store_backdrop_01` (guid `5c1f9963...`), `m_PreserveAspect 1` (m_Color blanco, m_Type 0,
-  raycast 1); `PanelFloatingUiRules` `526794102` `closeButton` -> `[108417845, 1295401742,
-  2085000025]` (panel y showButton `[244726872]` intactos); ScrollView re-autorado (ver abajo);
-  Image `493957811` del velo oscuro legacy -> `m_Enabled 0`. No se tocan `526794099`,
-  `526794100`, `526794103`, ScrollRect `493957810`, ContentSizeFitter `1426636416`, Content RT
-  `1426636414`, Viewport Mask `317781696`/Image `317781697`, scrollbars ni ningun otro doc.
+  RT `526794097` `m_Children: [2085000042, 493957809, 2085000002, 2085000012, 2085000022]` y
+  `m_AnchoredPosition {x: -2000, y: 0}` **intacta en disco**; GO `Store` `526794096`
+  `m_Component` queda `[526794097, 526794100, 526794102, 526794103]` (Image `526794098` y
+  CanvasRenderer `526794099` pasan al GO `2085000041`); Image `526794098` `m_GameObject
+  {fileID: 2085000041}`, `m_Sprite` = `ui_store_backdrop_01` (guid `5c1f9963...`),
+  `m_PreserveAspect 1` (m_Color blanco, m_Type 0, raycast 1); CanvasRenderer `526794099`
+  `m_GameObject {fileID: 2085000041}`; `PanelFloatingUiRules` `526794102` `closeButton` ->
+  `[108417845, 1295401742, 2085000025]` (panel y showButton `[244726872]` intactos); ScrollView
+  re-autorado (ver abajo); Image `493957811` del velo oscuro legacy -> `m_Enabled 0`. No se
+  tocan `526794100`, `526794103`, ScrollRect `493957810`, ContentSizeFitter `1426636416`,
+  Content RT `1426636414`, Viewport Mask `317781696`/Image `317781697`, scrollbars ni ningun
+  otro doc. **Desviacion P2a respecto del design AD-4**: el `AspectRatioFitter` va en el hijo
+  `Backdrop`, no en el GO `Store`; en Unity `EnvelopeParent` fuerza `anchoredPosition = (0,0)`
+  del RT que lo lleva: al abrir la escena con el fitter en `Store` el RT `526794097` saltaba de
+  `-2000` a `(0,0)` en edit mode (rompia la captura `menu`, que pasaria a mostrar Store encima
+  del menu, y pelearía con `Hide()`); mismo precedente que `configuracion` AD-3.
 - Nodos (4):
 
 | # | Pieza | GO | Path | Image | Rect (pos / size) | Extra |
 |---|---|---|---|---|---|---|
-| N1 | `ui_store_backdrop_01` | `526794096` | `Canvas/Store` | `526794098` | `(-2000,0)` stretch `0..1` sizeDelta `0` | preserveAspect 1; fitter `2085000031` en GO `526794096` (EnvelopeParent 4, ratio 0.5625) |
+| N1 | `ui_store_backdrop_01` | `2085000041` | `Canvas/Store/Backdrop` | `526794098` | `(0,0)` stretch `0..1` sizeDelta `0` | preserveAspect 1; fitter `2085000031` en GO `2085000041` (EnvelopeParent 4, ratio 0.5625) |
 | N2 | `ui_store_title_01` | `2085000001` | `Canvas/Store/TitlePlate` | `2085000004` | `(0,643)` 705x138, .5/.5 | raycast 0, preserveAspect 1 |
 | N3 | `ui_store_tabs_01` | `2085000011` | `Canvas/Store/Tabs` | `2085000014` | `(0,465)` 652x93, .5/.5 | raycast 0, preserveAspect 1 |
 | N4 | `ui_store_btn_back_01` | `2085000021` | `Canvas/Store/ButtonBack` | `2085000024` | `(0,-647)` 215x95, .5/.5 | raycast 1; Button `2085000025` transition 1 targetGraphic `2085000024` onClick vacio |
 
-- Backdrop en escena (AD-4): el `AspectRatioFitter` va en el GO `Store` (`526794096`), no en un
-  hijo: a 900x1900/1600/1950 el RT `526794097` mide 1068.75x1900 / 900x1600 / 1096.875x1950 y
-  la Image (preserveAspect 1) dibuja el sprite full-bleed. En la captura `menu` de MainMenu el
-  GO sigue en `x=-2000`: a 900x1900 el borde derecho queda en `-450 - 534.375 + 534.375 =` centro
+- Backdrop en escena (AD-4, corregido en apply): el `AspectRatioFitter` `2085000031` va en el
+  GO hijo `Backdrop` `2085000041` (RT `2085000042` stretch `0..1` sobre Store RT, Image
+  `526794098` reparentada + CR `526794099`), **no** en el GO `Store` `526794096`: en Unity
+  `AspectRatioFitter` con `EnvelopeParent/FitInParent` ejecuta `UpdateRect` en edit mode
+  (`ExecuteAlways`) y fuerza `anchoredPosition = (0,0)` y anchors `0..1` del RT que lo lleva;
+  puesto en `Store` arrastraba `526794097` de `(-2000,0)` a `(0,0)` en memoria al abrir la
+  escena (verificado con MCP: `store.pos=(0,0)`; la captura `menu` habria mostrado Store sobre
+  el menu). Con el host hijo el RT `526794097` conserva `{x: -2000, y: 0}` en disco y en
+  memoria; el hijo `Backdrop` mide 900x1900 (stretch al RT de Store, relativo a su padre) y el
+  fitter lo dimensiona a 1068.75x1900 / 900x1600 / 1096.875x1950 a 900x1900/1600/1950; la Image
+  (preserveAspect 1) dibuja el sprite full-bleed cuando Store se coloca en `(0,0)` (estado
+  `store` o `Show()`). En la captura `menu` de MainMenu el GO `Store` sigue en `x=-2000`: centro
   en `-2000`, borde derecho `-2000 + 534.375 = -1465.6` (fuera de `[-450,450]`), no aparece; los
-  hijos con ancla .5/.5 se mueven con el RT. `mainmenu.md` queda **sin diff**.
+  hijos con ancla .5/.5 (Title/Tabs/ButtonBack) se mueven con el RT. `mainmenu.md` queda **sin
+  diff**.
 - Cierre sin C# (AD-6): `ButtonBack` (`2085000025`) se agrega al array `closeButton` de
   `PanelFloatingUiRules` `526794102` (junto a Home `108417845` inactivo y Ballpass `1295401742`);
   `Hide()` hace tween de `localPosition` a `(-2000,0,0)` y toca `SfxPanelClose` (el nuevo boton
@@ -106,13 +126,16 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   instancian 3 en fila 1 + 1 centrada en fila 2; con mas items el scroll vertical funciona.
 - Invariantes: `forbidden_guids_in_scene: []` (Card/StoreExample nunca estuvieron en la escena;
   `BG.jpeg` sigue usada por docs legacy fuera de este contrato y por el resto de la escena -> no
-  se prohibe); `preserve_docs` (58): los 44 docs existentes del subarbol Store/ScrollView con
-  sus owners + los 14 nuevos; `expected_fields`: `526794097` (anchor 0..1, pos -2000,0,
-  sizeDelta 0, pivot .5), `526794098` raycast 1/preserveAspect 1, `2085000004/014` raycast 0/
+  se prohibe); `preserve_docs` (61): los 44 docs existentes del subarbol Store/ScrollView con
+  sus owners + los 17 nuevos (incluidos Image `526794098`/CR `526794099`, ahora con owner GO
+  `2085000041` que los lista en `m_Component`); `expected_fields`: `526794097` (anchor 0..1,
+  pos -2000,0, sizeDelta 0, pivot .5), `526794098` raycast 1/preserveAspect 1/m_GameObject
+  2085000041, `526794099` m_GameObject 2085000041, `2085000041` m_Name Backdrop/activo,
+  `2085000042` stretch `0..1` en `(0,0)` sizeDelta 0 pivot .5, `2085000004/014` raycast 0/
   type 0, `2085000024` raycast 1/type 0, `526794102.panel 526794096`, refs de StoreMediator
   `526794100` (prefab 96288531671a... + `storeItemsParent 1426636414` + `imagesFactory
-  526794103`), 4 sprites BOLAS* de `526794103`, fitter `2085000031` (mode 4/ratio 0.5625),
-  Button `2085000025` (transition 1/targetGraphic 2085000024/interactable 1), rects de
+  526794103`), 4 sprites BOLAS* de `526794103`, fitter `2085000031` (mode 4/ratio 0.5625 en
+  GO `2085000041`), Button `2085000025` (transition 1/targetGraphic 2085000024/interactable 1), rects de
   `493957809`/`317781695`/`1426636414`/`1426636416`/`1426636415`, `493957811.m_Enabled 0` y
   Canvas/CanvasScaler/GraphicRaycaster. `closeButton` y `m_Padding` son multilinea -> se
   verifican por grep + probe edit-mode. `canvases`: Canvas raiz ScreenSpaceCamera 900x1900
@@ -436,8 +459,8 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   "nodes": [
     {
       "piece": "ui_store_backdrop_01",
-      "go": 526794096,
-      "path": "Canvas/Store",
+      "go": 2085000041,
+      "path": "Canvas/Store/Backdrop",
       "component": "Image",
       "file_id": 526794098,
       "field": "m_Sprite",
@@ -459,7 +482,7 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "pos": [
-          -2000,
+          0,
           0
         ],
         "sizeDelta": [
@@ -472,7 +495,7 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "fitter": {
-        "go": 526794096,
+        "go": 2085000041,
         "component": 2085000031,
         "aspectMode": 4,
         "aspectRatio": 0.5625
@@ -673,7 +696,10 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       2085000023,
       2085000024,
       2085000025,
-      2085000031
+      2085000031,
+      2085000041,
+      2085000042,
+      2085000043
     ],
     "expected_fields": {
       "526794097": {
@@ -685,7 +711,22 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "526794098": {
         "m_RaycastTarget": "1",
-        "m_PreserveAspect": "1"
+        "m_PreserveAspect": "1",
+        "m_GameObject": "{fileID: 2085000041}"
+      },
+      "526794099": {
+        "m_GameObject": "{fileID: 2085000041}"
+      },
+      "2085000041": {
+        "m_Name": "Backdrop",
+        "m_IsActive": "1"
+      },
+      "2085000042": {
+        "m_AnchorMin": "{x: 0, y: 0}",
+        "m_AnchorMax": "{x: 1, y: 1}",
+        "m_AnchoredPosition": "{x: 0, y: 0}",
+        "m_SizeDelta": "{x: 0, y: 0}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
       },
       "2085000004": {
         "m_RaycastTarget": "0",
