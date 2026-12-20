@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <title>MatchBallance BallPass reward card (locked / in progress): plum marble body, ink contour, dark icon well, level tab with plum accent bar, bone padlock medallion; no text</title>
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="860" height="310" rx="42"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <rect x="11" y="11" width="838" height="288" rx="32"/>
+    </clipPath>
+    <clipPath id="wellClip">
+      <rect x="58" y="24" width="744" height="264" rx="30"/>
+    </clipPath>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#543660"/>
+      <stop offset="0.5" stop-color="#472F49"/>
+      <stop offset="1" stop-color="#382240"/>
+    </linearGradient>
+    <linearGradient id="wellGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2C1731"/>
+      <stop offset="1" stop-color="#1D0D1A"/>
+    </linearGradient>
+    <linearGradient id="tabGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B0C15"/>
+      <stop offset="1" stop-color="#33203A"/>
+    </linearGradient>
+    <linearGradient id="medalGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2440"/>
+      <stop offset="1" stop-color="#241329"/>
+    </linearGradient>
+    <filter id="marmorBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <!-- ink outer contour -->
+    <rect x="0" y="0" width="860" height="310" rx="42" fill="#1E0E11"/>
+    <!-- plum marble body (inset 11) -->
+    <g clip-path="url(#bodyClip)">
+      <rect x="11" y="11" width="838" height="288" rx="32" fill="url(#bodyGrad)"/>
+      <g filter="url(#marmorBlur)">
+        <ellipse cx="180" cy="84" rx="130" ry="66" fill="#6B4A70" opacity="0.30"/>
+        <ellipse cx="620" cy="66" rx="148" ry="58" fill="#2E1A38" opacity="0.34"/>
+        <ellipse cx="310" cy="256" rx="118" ry="46" fill="#6B4A70" opacity="0.26"/>
+        <ellipse cx="560" cy="272" rx="138" ry="42" fill="#2E1A38" opacity="0.30"/>
+        <ellipse cx="796" cy="272" rx="70" ry="40" fill="#6B4A70" opacity="0.24"/>
+        <ellipse cx="64" cy="238" rx="48" ry="56" fill="#2E1A38" opacity="0.28"/>
+      </g>
+      <!-- top sheen -->
+      <ellipse cx="430" cy="16" rx="380" ry="34" fill="#FFFFFF" opacity="0.06"/>
+      <!-- inner highlight stroke -->
+      <rect x="14" y="14" width="832" height="282" rx="30" fill="none" stroke="#E2D0C2" stroke-width="3" opacity="0.10"/>
+    </g>
+    <!-- rail channel (x 16..44) -->
+    <rect x="16" y="16" width="28" height="278" rx="14" fill="#1E0E11" opacity="0.55"/>
+    <!-- dark icon well (x 58..802, y 24..288) -->
+    <g clip-path="url(#wellClip)">
+      <rect x="58" y="24" width="744" height="264" rx="30" fill="url(#wellGrad)"/>
+      <g filter="url(#marmorBlur)">
+        <ellipse cx="300" cy="86" rx="118" ry="52" fill="#5A3560" opacity="0.22"/>
+        <ellipse cx="562" cy="92" rx="128" ry="48" fill="#472F49" opacity="0.30"/>
+        <ellipse cx="688" cy="232" rx="96" ry="42" fill="#4A2A52" opacity="0.22"/>
+        <ellipse cx="300" cy="242" rx="88" ry="34" fill="#3E2146" opacity="0.24"/>
+        <ellipse cx="88" cy="78" rx="46" ry="38" fill="#5A3560" opacity="0.22"/>
+      </g>
+      <g fill="#DFCBC2">
+        <circle cx="238" cy="52" r="1.6" opacity="0.16"/>
+        <circle cx="764" cy="62" r="1.8" opacity="0.14"/>
+        <circle cx="684" cy="262" r="1.4" opacity="0.14"/>
+        <circle cx="330" cy="118" r="1.2" opacity="0.12"/>
+        <circle cx="232" cy="272" r="1.3" opacity="0.13"/>
+      </g>
+      <rect x="62" y="28" width="736" height="256" rx="26" fill="none" stroke="#E2D0C2" stroke-width="2" opacity="0.07"/>
+    </g>
+    <rect x="58" y="24" width="744" height="264" rx="30" fill="none" stroke="#1E0E11" stroke-width="5"/>
+    <!-- level tab (x 54..142, y 8..84) -->
+    <rect x="54" y="8" width="88" height="76" rx="18" fill="url(#tabGrad)" stroke="#1E0E11" stroke-width="4"/>
+    <ellipse cx="94" cy="21" rx="24" ry="5.5" fill="#E2D0C2" opacity="0.14"/>
+    <rect x="66" y="74" width="64" height="5" rx="2.5" fill="#8A6A95" opacity="0.8"/>
+    <!-- padlock medallion (795,55) -->
+    <circle cx="795" cy="55" r="37" fill="#1E0E11"/>
+    <circle cx="795" cy="55" r="31" fill="url(#medalGrad)"/>
+    <circle cx="795" cy="55" r="31" fill="none" stroke="#E2D0C2" stroke-width="2" opacity="0.25"/>
+    <!-- bone padlock -->
+    <path d="M 786.5 54 V 45 A 8.5 8.5 0 0 1 803.5 45 V 54" fill="none" stroke="#DFCBC2" stroke-width="7.5" stroke-linecap="round"/>
+    <rect x="778" y="52" width="34" height="26" rx="6" fill="#DFCBC2"/>
+    <circle cx="795" cy="61" r="3.5" fill="#3A1E2C"/>
+    <rect x="794" y="61" width="2" height="6" rx="1" fill="#3A1E2C"/>
+    <!-- margin specks -->
+    <g>
+      <circle cx="830" cy="18" r="1.6" fill="#DFCBC2" opacity="0.25"/>
+      <circle cx="55" cy="36" r="1.7" fill="#DFCBC2" opacity="0.22"/>
+      <circle cx="58" cy="288" r="1.5" fill="#DFCBC2" opacity="0.20"/>
+      <circle cx="826" cy="288" r="2.0" fill="#6B4A70" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

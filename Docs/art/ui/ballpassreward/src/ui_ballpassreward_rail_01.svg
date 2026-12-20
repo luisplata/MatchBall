@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 25" width="350" height="25">
+  <title>MatchBallance BallPass reward rail: ink capsule slot with dark ink-plum groove, inner shadow line and bottom highlight; no text</title>
+  <defs>
+    <clipPath id="railClip">
+      <rect x="0" y="0" width="350" height="25" rx="12.5"/>
+    </clipPath>
+    <linearGradient id="grooveGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A152E"/>
+      <stop offset="1" stop-color="#1A0A14"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="350" height="25" rx="12.5" fill="#1E0E11"/>
+  <g clip-path="url(#railClip)">
+    <!-- interior groove inset 3 -->
+    <rect x="3" y="3" width="344" height="19" rx="9.5" fill="url(#grooveGrad)"/>
+    <!-- inner top shadow line -->
+    <path d="M 12 5.6 H 338" fill="none" stroke="#1E0E11" stroke-width="1.5" opacity="0.6" stroke-linecap="round"/>
+    <!-- bottom highlight -->
+    <path d="M 12 19.4 H 338" fill="none" stroke="#E2D0C2" stroke-width="1.5" opacity="0.10" stroke-linecap="round"/>
+  </g>
+</svg>

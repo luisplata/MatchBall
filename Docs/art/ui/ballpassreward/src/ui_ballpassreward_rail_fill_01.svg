@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 14" width="320" height="14">
+  <title>MatchBallance BallPass reward rail fill: glossy orange capsule (sprite border 7/0/7/0), bone gloss line; no text</title>
+  <defs>
+    <clipPath id="fillClip">
+      <rect x="0" y="0" width="320" height="14" rx="7"/>
+    </clipPath>
+    <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB05C"/>
+      <stop offset="0.45" stop-color="#F17B10"/>
+      <stop offset="1" stop-color="#D95C08"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="320" height="14" rx="7" fill="url(#fillGrad)"/>
+  <g clip-path="url(#fillClip)">
+    <path d="M 8 2.5 H 312" fill="none" stroke="#DFCBC2" stroke-width="1.5" opacity="0.45" stroke-linecap="round"/>
+  </g>
+</svg>
