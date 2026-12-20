@@ -249,7 +249,7 @@ card perdedora.
 - Estados: `pvpresult_left_wins` `{show [1077409266, 2084700151], hide [2084700191]}`;
   `pvpresult_right_wins` `{show [1077409266, 2084700191], hide [2084700151]}`. `WinnerLeft` y
   `WinnerRight` son los padres inactivos en disco; cada estado prende exactamente uno.
-- Probes: **0 probes (0 entradas)**; rects en espacio de canvas
+- Probes: **28 probes (42 entradas)**; rects en espacio de canvas
   (centro 0,0 = centro del canvas 1900x900, `s = W/1900`), `left = round(W/2 + (x - w/2)*s)`,
   `top = round(H/2 - (y + h/2)*s)`. Rangos medidos en P3 contra las baselines reales (tabla
   abajo en `Docs/art/verify/pvpresult/README.md`).
@@ -2460,7 +2460,708 @@ card perdedora.
       "bad_ratio_max": 0.005,
       "mean_abs_max": 2.0
     },
-    "probes": []
+    "probes": [
+      {
+        "state": "both",
+        "rect": [
+          -150,
+          100,
+          30,
+          12
+        ],
+        "rgb": [
+          [
+            25,
+            39
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            29,
+            44
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum-ink entre card izq y VS (medido (31,6,36) sd 1 en ambos estados)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          150,
+          100,
+          30,
+          12
+        ],
+        "rgb": [
+          [
+            25,
+            39
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            29,
+            44
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum-ink entre VS y card der (medido (31,6,36))"
+      },
+      {
+        "state": "both",
+        "rect": [
+          0,
+          -110,
+          40,
+          20
+        ],
+        "rgb": [
+          [
+            25,
+            39
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            29,
+            44
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum-ink entre VS y Continue (medido (31,6,36))"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -920,
+          415,
+          20,
+          14
+        ],
+        "rgb": [
+          [
+            215,
+            255
+          ],
+          [
+            85,
+            145
+          ],
+          [
+            0,
+            40
+          ]
+        ],
+        "min_fraction": 0.85,
+        "why": "backdrop esquina sup-izq naranja (medido (244,115,13) sd 7)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          900,
+          420,
+          20,
+          12
+        ],
+        "rgb": [
+          [
+            85,
+            125
+          ],
+          [
+            45,
+            80
+          ],
+          [
+            100,
+            145
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "backdrop esquina sup-der plum-violeta (medido (103,61,124) sd 1)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -900,
+          -425,
+          20,
+          10
+        ],
+        "rgb": [
+          [
+            0,
+            45
+          ],
+          [
+            95,
+            160
+          ],
+          [
+            105,
+            175
+          ]
+        ],
+        "min_fraction": 0.85,
+        "why": "backdrop esquina inf-izq teal (medido (12,127,141) sd 6)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -60,
+          352,
+          30,
+          12
+        ],
+        "rgb": [
+          [
+            40,
+            62
+          ],
+          [
+            22,
+            42
+          ],
+          [
+            36,
+            58
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa titulo cuerpo plum central (medido (50,32,47) sd 1)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -390,
+          293,
+          24,
+          4
+        ],
+        "rgb": [
+          [
+            190,
+            245
+          ],
+          [
+            8,
+            40
+          ],
+          [
+            65,
+            110
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento magenta izq (medido (217,20,86) sd 1)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          380,
+          293,
+          24,
+          4
+        ],
+        "rgb": [
+          [
+            0,
+            35
+          ],
+          [
+            145,
+            195
+          ],
+          [
+            150,
+            200
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa acento teal der (medido (8,170,177) sd 2)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -560,
+          -180,
+          30,
+          14
+        ],
+        "rgb": [
+          [
+            26,
+            46
+          ],
+          [
+            12,
+            30
+          ],
+          [
+            22,
+            40
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "score pill izq cuerpo oscuro plano fuera del digito (medido (36,20,31) sd 1)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          530,
+          -180,
+          30,
+          14
+        ],
+        "rgb": [
+          [
+            26,
+            46
+          ],
+          [
+            12,
+            30
+          ],
+          [
+            22,
+            40
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "score pill der cuerpo oscuro plano fuera del digito (medido (35,21,30) sd 1)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          0,
+          142,
+          10,
+          8
+        ],
+        "rgb": [
+          [
+            185,
+            255
+          ],
+          [
+            75,
+            155
+          ],
+          [
+            0,
+            45
+          ]
+        ],
+        "min_fraction": 0.45,
+        "why": "VS burst punta superior borde naranja (medido (219,108,16))"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -180,
+          -356,
+          30,
+          16
+        ],
+        "rgb": [
+          [
+            210,
+            255
+          ],
+          [
+            92,
+            132
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "Continue pill cuerpo naranja (medido (234,112,12) sd 2)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          -170,
+          -320,
+          30,
+          8
+        ],
+        "rgb": [
+          [
+            225,
+            255
+          ],
+          [
+            135,
+            200
+          ],
+          [
+            55,
+            130
+          ]
+        ],
+        "min_fraction": 0.55,
+        "why": "Continue pill gloss bone superior (medido (248,172,94) sd 18/32)"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -712,
+          0,
+          4,
+          14
+        ],
+        "rgb": [
+          [
+            215,
+            255
+          ],
+          [
+            95,
+            140
+          ],
+          [
+            5,
+            40
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "card izq rim naranja encendido (medido (243,117,21) sd 2/1/0)"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -594,
+          116,
+          6,
+          8
+        ],
+        "rgb": [
+          [
+            215,
+            255
+          ],
+          [
+            95,
+            140
+          ],
+          [
+            8,
+            45
+          ]
+        ],
+        "min_fraction": 0.85,
+        "why": "avatar izq aro naranja encendido (medido (243,116,24) sd 6/2/3)"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -650,
+          300,
+          30,
+          16
+        ],
+        "rgb": [
+          [
+            170,
+            255
+          ],
+          [
+            120,
+            200
+          ],
+          [
+            15,
+            90
+          ]
+        ],
+        "min_fraction": 0.6,
+        "why": "glow ganador izq banda dorada superior (medido (212,162,52) sd 29/25/3; en right_wins ground (33,7,37))"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -514,
+          250,
+          28,
+          10
+        ],
+        "rgb": [
+          [
+            225,
+            255
+          ],
+          [
+            160,
+            210
+          ],
+          [
+            20,
+            70
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "corona dorada sobre card izq (medido (250,186,44) sd 1; en right_wins velada (112,54,20))"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          712,
+          0,
+          4,
+          14
+        ],
+        "rgb": [
+          [
+            15,
+            42
+          ],
+          [
+            55,
+            92
+          ],
+          [
+            62,
+            100
+          ]
+        ],
+        "min_fraction": 0.8,
+        "why": "velo dim sobre card der: rim teal oscurecido (medido (27,73,80) sd 8/5/5; sin velo (8,169,176))"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          640,
+          190,
+          30,
+          16
+        ],
+        "rgb": [
+          [
+            27,
+            34
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            20,
+            28
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "velo dim sobre card der: cuerpo oscurecido (medido (31,16,24) sd 0; sin velo (38,23,37))"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -501,
+          -180,
+          26,
+          36
+        ],
+        "rgb": [
+          [
+            185,
+            255
+          ],
+          [
+            165,
+            245
+          ],
+          [
+            145,
+            235
+          ]
+        ],
+        "min_fraction": 0.18,
+        "why": "digito bone '0' en score pill izq (TMP 44pt bone-light; bbox glifo 20x31u en (-500,-180), medido ~0.23)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          710,
+          0,
+          4,
+          14
+        ],
+        "rgb": [
+          [
+            0,
+            35
+          ],
+          [
+            145,
+            195
+          ],
+          [
+            150,
+            200
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "card der rim teal encendido (medido (8,169,176) sd 0/0/0)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          594,
+          116,
+          6,
+          8
+        ],
+        "rgb": [
+          [
+            0,
+            35
+          ],
+          [
+            145,
+            195
+          ],
+          [
+            150,
+            200
+          ]
+        ],
+        "min_fraction": 0.85,
+        "why": "avatar der aro teal encendido (medido (9,169,176) sd 1/2/2)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          650,
+          300,
+          30,
+          16
+        ],
+        "rgb": [
+          [
+            170,
+            255
+          ],
+          [
+            120,
+            200
+          ],
+          [
+            15,
+            90
+          ]
+        ],
+        "min_fraction": 0.6,
+        "why": "glow ganador der banda dorada superior (espejo; medido igual que el izq)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          514,
+          250,
+          28,
+          10
+        ],
+        "rgb": [
+          [
+            225,
+            255
+          ],
+          [
+            160,
+            210
+          ],
+          [
+            20,
+            70
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "corona dorada sobre card der (medido (250,186,44) sd 1)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          -712,
+          0,
+          4,
+          14
+        ],
+        "rgb": [
+          [
+            90,
+            135
+          ],
+          [
+            35,
+            80
+          ],
+          [
+            8,
+            45
+          ]
+        ],
+        "min_fraction": 0.8,
+        "why": "velo dim sobre card izq: rim naranja oscurecido (medido (110,55,26) sd 5/6/7; sin velo (243,117,21))"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          -670,
+          190,
+          30,
+          16
+        ],
+        "rgb": [
+          [
+            28,
+            35
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            20,
+            28
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "velo dim sobre card izq: cuerpo oscurecido (medido (32,16,24) sd 0; sin velo (40,23,36))"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          501,
+          -180,
+          26,
+          36
+        ],
+        "rgb": [
+          [
+            185,
+            255
+          ],
+          [
+            165,
+            245
+          ],
+          [
+            145,
+            235
+          ]
+        ],
+        "min_fraction": 0.18,
+        "why": "digito bone '0' en score pill der (TMP 44pt bone-light; bbox glifo 20x31u en (500,-180), medido ~0.23)"
+      }
+    ]
   }
 }
 ```
