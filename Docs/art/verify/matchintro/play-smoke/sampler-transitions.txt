@@ -1,0 +1,16 @@
+# Smoke Play matchintro - transiciones muestreadas (excerpt de Temp/play-smoke-matchintro.log)
+# Sampler: EditorApplication.update durante Play de Assets/Scenes/Game.unity (prelude dev DevGameBootstrap;
+# escena DevGame -> Game). Muestreo por frame; se listan solo los cambios de estado. Log completo 2911 lineas,
+# frames 2..1500 (t=0.02..25.92 s). Corrida: 2026-12-20, Editor 6000.3.10f1, Unity MCP execute_code.
+# columnas: frame | t (Time.time, s) | detalle
+2 | 0.02 | container=NO-SCENE scene=DevGame
+3 | 0.12 | scene=Game container=True activeInHierarchy=[Backdrop,Burst,Image,count,ModePlate,GameMode] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+58 | 1.04 | scene=Game container=True activeInHierarchy=[Backdrop,Burst,Image,count (1),ModePlate,GameMode] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+103 | 2.11 | scene=Game container=True activeInHierarchy=[Backdrop,Burst,Image,count (2),ModePlate,GameMode] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+156 | 3.03 | scene=Game container=True activeInHierarchy=[Backdrop,Burst,Image,count (3),ModePlate,GameMode] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+216 | 4.03 | scene=Game container=True activeInHierarchy=[Backdrop,Burst,Image,count (4),ModePlate,GameMode] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+275 | 5.01 | scene=Game container=False activeInHierarchy=[] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+# ultimo sample: frame 1500 | t=25.92 | scene=Game container=False activeInHierarchy=[] gm='Game Mode: Time Attack (60 seg): Player with the most points when time runs out wins.'
+# resumen: frame 3 (t=0.12) Game cargada, contenedor activo [Backdrop,Burst,Image,count,ModePlate,GameMode];
+# count(5) 0.12..1.02 -> count (1)(4) 1.04 -> count (2)(3) 2.11 -> count (3)(2) 3.03 -> count (4)(1) 4.03 ->
+# contenedor inactivo 5.01 (hasta 25.92). GameMode texto real: Time Attack (60 seg) 85 chars.
