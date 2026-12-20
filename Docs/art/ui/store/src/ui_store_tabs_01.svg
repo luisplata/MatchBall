@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 93" width="652" height="93">
+  <title>MatchBallance Store tabs - ink container with glossy teal active tab and plum inactive tab, no text</title>
+  <defs>
+    <linearGradient id="tabActiveGrad" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="80">
+      <stop offset="0" stop-color="#17B6BE"/>
+      <stop offset="0.2647" stop-color="#05A5A5"/>
+      <stop offset="0.8529" stop-color="#05A5A5"/>
+      <stop offset="1" stop-color="#03949C"/>
+    </linearGradient>
+  </defs>
+  <!-- 1. ink container x2..650 y2..91 rx44 -->
+  <rect x="2" y="2" width="648" height="89" rx="44" fill="#1B0F0F"/>
+  <rect x="26" y="4" width="600" height="4" rx="2" fill="#FFFFFF" opacity="0.06"/>
+  <!-- 2. active tab teal x14..314 y12..80 rx34 -->
+  <rect x="14" y="12" width="300" height="68" rx="34" fill="url(#tabActiveGrad)" stroke="#1B0F0F" stroke-width="6"/>
+  <rect x="32" y="14" width="264" height="10" rx="5" fill="#6FD3D3" opacity="0.9"/>
+  <!-- 3. bone label bar x86..244 y35..57 rx11 -->
+  <rect x="86" y="35" width="158" height="22" rx="11" fill="#C7BCBA"/>
+  <rect x="96" y="37" width="138" height="5" rx="2.5" fill="#DCD2D0"/>
+  <!-- 4. inactive tab plum x338..638 y12..80 rx34 with rim #4A2C4C -->
+  <rect x="338" y="12" width="300" height="68" rx="34" fill="#311B32" stroke="#4A2C4C" stroke-width="3"/>
+  <rect x="352" y="22" width="272" height="48" rx="24" fill="#251329"/>
+  <rect x="428" y="40" width="120" height="14" rx="7" fill="#1B0F11"/>
+</svg>

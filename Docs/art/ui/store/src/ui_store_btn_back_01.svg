@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 95" width="215" height="95">
+  <title>MatchBallance Store back pill - glossy teal pill with bone arrow and soft shadow, no text</title>
+  <defs>
+    <linearGradient id="tealPill" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="84">
+      <stop offset="0" stop-color="#18BCC4"/>
+      <stop offset="0.45" stop-color="#09A1A6"/>
+      <stop offset="0.8158" stop-color="#09A1A6"/>
+      <stop offset="1" stop-color="#05777C"/>
+    </linearGradient>
+    <clipPath id="pillClip">
+      <rect x="8" y="8" width="200" height="76" rx="38"/>
+    </clipPath>
+  </defs>
+  <!-- 1. ink outline x2..213 y2..92 rx45 -->
+  <rect x="2" y="2" width="211" height="90" rx="45" fill="#0B3B3F"/>
+  <!-- 2. teal body x8..208 y8..84 rx38 -->
+  <rect x="8" y="8" width="200" height="76" rx="38" fill="url(#tealPill)"/>
+  <g clip-path="url(#pillClip)">
+    <!-- 3. base shadow #046E74 y72..84 -->
+    <rect x="8" y="72" width="200" height="12" fill="#046E74"/>
+    <!-- 4. white sheen bar y8..12 inset 30 -->
+    <rect x="38" y="8" width="140" height="4" rx="2" fill="#FFFFFF" opacity="0.15"/>
+    <!-- 5. gloss highlight #7ADBDB y11..22 inset 22 + 2 bubbles -->
+    <rect x="30" y="11" width="156" height="11" rx="5.5" fill="#7ADBDB"/>
+    <ellipse cx="46" cy="16.5" rx="6" ry="3" fill="#B6ECEC"/>
+    <ellipse cx="172" cy="16.5" rx="7" ry="3.5" fill="#B6ECEC"/>
+  </g>
+  <!-- 6. bone arrow with #045F66 shadow 3u below -->
+  <rect x="72" y="45" width="56" height="11" rx="5.5" fill="#045F66"/>
+  <path d="M 118 30 L 142 50.5 L 118 71" fill="none" stroke="#045F66" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="42" width="56" height="11" rx="5.5" fill="#E2D4CE"/>
+  <path d="M 118 27 L 142 47.5 L 118 68" fill="none" stroke="#E2D4CE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
