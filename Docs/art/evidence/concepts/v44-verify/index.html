@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v44-verify: Lobby en Unity (capturas reales horizontales, kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:260px; margin:0 auto; }
+  figure.phone img { max-width:260px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v44-verify: Lobby en Unity (capturas reales horizontales, kit v1.4)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/Lobby.unity</code> renderizadas por
+  <code>UiScreenCapture</code> (misma ruta RenderTexture WxH; <b>0 cambios de C#</b>; kit <b>v1.4</b> =
+  probes en espacio de canvas derivados del escaler del contrato <code>[1900, 900, 0]</code>, 43/43
+  selftests). Layout <b>HORIZONTAL</b> (regla PvP 2026-12-15): CanvasScaler 1900x900 match 0,
+  LetterBoxer x19 y9, <b>2 estados</b> <code>lobby_profile</code> y <code>lobby_countdown</code> a
+  <b>1900x900</b> (19:9), <b>1600x900</b> (16:9) y <b>1950x900</b> (19.5:9, safe core) &mdash; 6 baselines
+  en <code>Docs/art/verify/lobby/capture</code>, diff 0.00%, 16/16 probes en los 3 tamanos. Sobre el
+  concepto horizontal compuesto <a href="../v42/lobby_horizontal_concept.png?v=44">v42/lobby_horizontal_concept.png</a>:
+  backdrop Layer candidato D, logo compartido GameTitle + placa de titulo, halo de arcos punteados, 2 cards
+  400x500 en x +-520 con avatares plasma 180x180 (aros naranja/teal), "Player"/"NPC" 40pt y "Vs" 80pt
+  bone-light sobre burst VS sin letras, countdown rail + fill sliced (0.65 authored) y ready pill naranja
+  decorativa. El interior del selector (TMP H1 "Elegi tus power-ups", 4 tiles runtime, pills) vive en el
+  prefab restilado (change powerups), no se dibuja en edit-mode (limitacion declarada) y se verifico en
+  <b>smoke Play</b> real via prelude dev: perfiles (alpha 1.00) -> selector con 4 tiles en una fila
+  (x3/x3/x3/x2) y H1 sobre la placa -> fill crece con el slider -> auto-avance a Game. Retiro v1:
+  NINGUNO (ningun sprite pierde consumidor; ORPHAN 23 sin cambios). 11/11 negativos (8 estaticos + 3 de captura), probe edit-mode MCP,
+  invariantes del prefab (0 diff). Baselines, probes, negativos, limitaciones y regresiones en
+  <code>Docs/art/verify/lobby/README.md</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/lobby.jpg?v=44" target="_blank"><img src="../v13/lobby.jpg?v=44" alt="Concept v13 Lobby vertical"></a><figcaption><b>Concept de lenguaje &mdash; v13</b>562x1000 vertical; solo referencia de lenguaje, la pantalla se compone en horizontal.</figcaption></figure>
+    <figure class="wide"><a href="lobby_profile_1900x900.jpg?v=44" target="_blank"><img src="lobby_profile_1900x900.jpg?v=44" alt="Lobby profile 1900x900"></a><figcaption><b>lobby_profile &mdash; 1900x900 (authoring, 19:9)</b>Backdrop full-bleed, placa + logo MATCHBALLANCE, halo, 2 cards 400x500 en x +-520 con avatares plasma y "Player"/"NPC", burst VS 190x190 con "Vs" encima, rail/fill (0.65) y ready pill.</figcaption></figure>
+    <figure class="wide"><a href="lobby_profile_1600x900.jpg?v=44" target="_blank"><img src="lobby_profile_1600x900.jpg?v=44" alt="Lobby profile 1600x900"></a><figcaption><b>lobby_profile &mdash; 1600x900 (16:9, s 0.842105)</b>Canvas visible 1900x1068.75; layout centrado.</figcaption></figure>
+    <figure class="wide"><a href="lobby_profile_1950x900.jpg?v=44" target="_blank"><img src="lobby_profile_1950x900.jpg?v=44" alt="Lobby profile 1950x900"></a><figcaption><b>lobby_profile &mdash; 1950x900 (19.5:9, safe core, s 1.026316)</b>Canvas visible 1900x876.92; contenido entra completo (margen &gt;= 12.46 vertical).</figcaption></figure>
+    <figure class="wide"><a href="lobby_countdown_1900x900.jpg?v=44" target="_blank"><img src="lobby_countdown_1900x900.jpg?v=44" alt="Lobby countdown 1900x900"></a><figcaption><b>lobby_countdown &mdash; 1900x900</b>Backdrop + placa + logo + halo completo + rail/fill (0.65) + ready pill (ShowProfile oculto). El interior del prefab no se dibuja en edit-mode (alpha 0 serializado, tiles runtime): se revisa en el smoke Play.</figcaption></figure>
+    <figure class="wide"><a href="lobby_countdown_1600x900.jpg?v=44" target="_blank"><img src="lobby_countdown_1600x900.jpg?v=44" alt="Lobby countdown 1600x900"></a><figcaption><b>lobby_countdown &mdash; 1600x900</b>16:9, s 0.842105; canvas visible 1900x1068.75.</figcaption></figure>
+    <figure class="wide"><a href="lobby_countdown_1950x900.jpg?v=44" target="_blank"><img src="lobby_countdown_1950x900.jpg?v=44" alt="Lobby countdown 1950x900"></a><figcaption><b>lobby_countdown &mdash; 1950x900</b>19.5:9 safe core, s 1.026316; canvas visible 1900x876.92.</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_profile.jpg?v=44" target="_blank"><img src="lobby_play_profile.jpg?v=44" alt="Smoke Play Lobby perfil"></a><figcaption><b>Smoke Play &mdash; fase de perfiles (Game view 900x1900)</b>ShowProfile alpha 1.00; banda 19:9 centrada con matte del LetterBoxer (limitacion 0 C#). Slider en 0.65 authored hasta que arranca el loop del countdown.</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_selector.jpg?v=44" target="_blank"><img src="lobby_play_selector.jpg?v=44" alt="Smoke Play Lobby selector"></a><figcaption><b>Smoke Play &mdash; fase selector (slider 0.115)</b>H1 "Elegí tus power-ups" 46pt sobre la placa junto al logo, 4 tiles 240x330 en una fila (x3/x3/x3/x2), halo, rail/fill creciendo y ready pill.</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_selector_fill.jpg?v=44" target="_blank"><img src="lobby_play_selector_fill.jpg?v=44" alt="Smoke Play Lobby fill avanzando"></a><figcaption><b>Smoke Play &mdash; fill avanzando (slider 0.809)</b>Fill sliced 453u; tras el loop completo la escena carga Game automaticamente (sin intervencion).</figcaption></figure>
+  </div>
+</body>
+</html>
