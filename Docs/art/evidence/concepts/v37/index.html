@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v37: Matching produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v37: Matching produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Piezas de produccion de Matching (horizontal, regla PvP 2026-12-15): backdrop
+  Layer <b>1920x1080</b> (candidato C aprobado en <a href="../v36/index.html?v=37">v36</a>,
+  6.8 CU) + 6 piezas SVG rasterizadas @2x con Chrome headless (0 CU). <b>Estado: aprobado</b>
+  por pieza &mdash; maintainer (auto-delegated), 2026-12-20. Contrato:
+  <code>Docs/art/screens/matching.md</code> (7 piezas, 7 nodos, captura <code>matching_search</code>
+  en 1900x900 / 1600x900 / 1950x900). Composicion horizontal de referencia:
+  <a href="../v36/matching_horizontal_concept.png?v=37">v36/matching_horizontal_concept.png</a>.
+  Notas de reuso: <a href="../v36/reuse-notes.md?v=37">v36/reuse-notes.md</a> &middot;
+  Galeria general: <a href="../index.html?v=37">index.html</a>.</p>
+  <div class="grid">
+    <figure class="wide"><a href="matching_backdrop_preview.png?v=37" target="_blank"><img src="matching_backdrop_preview.png?v=37" alt="Backdrop aprobado 1920x1080"></a><figcaption><b>Backdrop — <code>ui_matching_backdrop_01</code> (entrega 1920x1080 opaco)</b>Estado: aprobado. Layer candidato C <code>69cb6c84-0eef-4abe-8ac7-29f7cea999b0</code> (copia byte a byte); GUID <code>c9e1364d-12a1-e0cb-2b7f-479df867d182</code>, sha256 7b575e0d6afe7672.... Ground ink-plum, splats magenta/naranja/teal en bordes y 4 esquinas, centro 70% libre.</figcaption></figure>
+    <figure class=""><a href="matching_ring_left_preview_2x.png?v=37" target="_blank"><img src="matching_ring_left_preview_2x.png?v=37" alt="ring_left SVG @2x"></a><figcaption><b>ring_left — <code>ui_matching_ring_left_01</code> (entrega 340x340 cutout)</b>Estado: aprobado. SVG @2x 680x680, origen <code>Docs/art/ui/matching/src/ui_matching_ring_left_01.svg</code>; aro magenta grueso r 120..164 con contorno ink y gloss, disco plasma swirl abstracto.</figcaption></figure>
+    <figure class=""><a href="matching_ring_right_preview_2x.png?v=37" target="_blank"><img src="matching_ring_right_preview_2x.png?v=37" alt="ring_right SVG @2x"></a><figcaption><b>ring_right — <code>ui_matching_ring_right_01</code> (entrega 340x340 cutout)</b>Estado: aprobado. SVG @2x 680x680, origen <code>ui_matching_ring_right_01.svg</code>; aro teal + interior swirl naranja/magenta/teal.</figcaption></figure>
+    <figure class=""><a href="matching_vs_preview_2x.png?v=37" target="_blank"><img src="matching_vs_preview_2x.png?v=37" alt="vs SVG @2x"></a><figcaption><b>vs — <code>ui_matching_vs_01</code> (entrega 150x150 cutout)</b>Estado: aprobado. SVG @2x 300x300, origen <code>ui_matching_vs_01.svg</code>; burst 8 puntas ink con borde naranja + 2 slashes cruzados bone, sin letras.</figcaption></figure>
+    <figure class="wide"><a href="matching_halo_preview_2x.png?v=37" target="_blank"><img src="matching_halo_preview_2x.png?v=37" alt="halo SVG @2x"></a><figcaption><b>halo — <code>ui_matching_halo_01</code> (entrega 580x244 cutout)</b>Estado: aprobado. SVG @2x 1160x488, origen <code>ui_matching_halo_01.svg</code>; anillos punteados concentricos teal/magenta/bone + corchetes laterales, centro transparente.</figcaption></figure>
+    <figure class=""><a href="matching_loader_preview_2x.png?v=37" target="_blank"><img src="matching_loader_preview_2x.png?v=37" alt="loader SVG @2x"></a><figcaption><b>loader — <code>ui_matching_loader_01</code> (entrega 230x230 cutout)</b>Estado: aprobado. SVG @2x 460x460, origen <code>ui_matching_loader_01.svg</code>; aro fino teal r 100 + 3 dots glow r 14 teal/mint/cream sobre r 92 (simetria rotacional para el giro 200 grados/s).</figcaption></figure>
+    <figure class="wide"><a href="matching_cancel_pill_preview_2x.png?v=37" target="_blank"><img src="matching_cancel_pill_preview_2x.png?v=37" alt="cancel_pill SVG @2x"></a><figcaption><b>cancel_pill — <code>ui_matching_cancel_pill_01</code> (entrega 400x126 cutout)</b>Estado: aprobado. SVG @2x 800x252, origen <code>ui_matching_cancel_pill_01.svg</code>; pill glossy hot-magenta con contorno/sombra ink + barra placeholder bone 220x34 centrada; decorativa (sin texto ni handler).</figcaption></figure>
+  </div>
+</body>
+</html>
