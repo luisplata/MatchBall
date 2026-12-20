@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190" width="190" height="190">
+  <title>MatchBallance lobby versus burst - ink 8-point burst with orange edge, inner burst, core and two bone slashes, no letters</title>
+  <defs>
+    <radialGradient id="lobbyVsCore" cx="95" cy="95" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F17B10"/>
+      <stop offset="0.55" stop-color="#D91456"/>
+      <stop offset="1" stop-color="#1A0A0F"/>
+    </radialGradient>
+  </defs>
+  <polygon points="95.00,3.00 111.84,54.35 160.05,29.95 135.65,78.16 187.00,95.00 135.65,111.84 160.05,160.05 111.84,135.65 95.00,187.00 78.16,135.65 29.95,160.05 54.35,111.84 3.00,95.00 54.35,78.16 29.95,29.95 78.16,54.35" fill="#1A0A0F" stroke="#F17B10" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="95.00,35.00 105.72,69.13 137.43,52.57 120.87,84.28 155.00,95.00 120.87,105.72 137.43,137.43 105.72,120.87 95.00,155.00 84.28,120.87 52.57,137.43 69.13,105.72 35.00,95.00 69.13,84.28 52.57,52.57 84.28,69.13" fill="#2E1220"/>
+  <circle cx="95" cy="95" r="38" fill="url(#lobbyVsCore)" opacity="0.88"/>
+  <g stroke="#FBE6D3" stroke-width="9" stroke-linecap="round" opacity="0.94">
+    <path d="M 64 126 L 126 64"/>
+    <path d="M 64 64 L 126 126"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 520" width="1500" height="520">
+  <title>MatchBallance lobby row halo - concentric dashed ellipses teal magenta bone, lateral brackets and sparkles, transparent centre, no text</title>
+  <defs>
+    <radialGradient id="lobbyHaloGlow" cx="750" cy="260" r="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0.56" stop-color="#D91456" stop-opacity="0"/>
+      <stop offset="1" stop-color="#D91456" stop-opacity="0.07"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="750" cy="260" rx="700" ry="230" fill="url(#lobbyHaloGlow)"/>
+  <ellipse cx="750" cy="260" rx="692" ry="229" fill="none" stroke="#09A9B0" stroke-width="6" stroke-dasharray="34 14" stroke-linecap="round" opacity="0.85"/>
+  <ellipse cx="750" cy="260" rx="630" ry="196" fill="none" stroke="#D91456" stroke-width="5" stroke-dasharray="24 16" stroke-linecap="round" opacity="0.75"/>
+  <ellipse cx="750" cy="260" rx="558" ry="163" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="750" cy="260" rx="486" ry="130" fill="none" stroke="#09A9B0" stroke-width="4" stroke-dasharray="20 14" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="750" cy="260" rx="414" ry="100" fill="none" stroke="#D91456" stroke-width="3" stroke-dasharray="8 18" stroke-linecap="round" opacity="0.4"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 136 148 Q 78 148 78 200 L 78 320 Q 78 372 136 372" stroke="#D91456" stroke-width="9" opacity="0.9"/>
+    <path d="M 166 170 Q 106 170 106 214 L 106 306 Q 106 350 166 350" stroke="#FBE6D3" stroke-width="3" opacity="0.55"/>
+    <path d="M 1364 148 Q 1422 148 1422 200 L 1422 320 Q 1422 372 1364 372" stroke="#09A9B0" stroke-width="9" opacity="0.9"/>
+    <path d="M 1334 170 Q 1394 170 1394 214 L 1394 306 Q 1394 350 1334 350" stroke="#FBE6D3" stroke-width="3" opacity="0.55"/>
+  </g>
+  <g>
+    <circle cx="146" cy="158" r="7" fill="#D91456"/>
+    <circle cx="146" cy="362" r="7" fill="#D91456"/>
+    <circle cx="1354" cy="158" r="7" fill="#09A9B0"/>
+    <circle cx="1354" cy="362" r="7" fill="#09A9B0"/>
+    <circle cx="750" cy="60" r="4.5" fill="#FBE6D3" opacity="0.85"/>
+    <circle cx="750" cy="460" r="4.5" fill="#6FC8C7" opacity="0.85"/>
+    <circle cx="530" cy="92" r="3.4" fill="#09A9B0" opacity="0.85"/>
+    <circle cx="970" cy="428" r="3.4" fill="#D91456" opacity="0.85"/>
+  </g>
+  <g>
+    <path d="M 250 62 l 4 9 l 9 4 l -9 4 l -4 9 l -4 -9 l -9 -4 l 9 -4 Z" fill="#FBE6D3" opacity="0.85"/>
+    <path d="M 1250 438 l 4 9 l 9 4 l -9 4 l -4 9 l -4 -9 l -9 -4 l 9 -4 Z" fill="#6FC8C7" opacity="0.9"/>
+    <path d="M 1244 70 l 3.4 7.6 l 7.6 3.4 l -7.6 3.4 l -3.4 7.6 l -3.4 -7.6 l -7.6 -3.4 l 7.6 -3.4 Z" fill="#D91456" opacity="0.85"/>
+    <path d="M 256 432 l 3 6.8 l 6.8 3 l -6.8 3 l -3 6.8 l -3 -6.8 l -6.8 -3 l 6.8 -3 Z" fill="#FBE6D3" opacity="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 56" width="560" height="56">
+  <title>MatchBallance lobby countdown rail - dark ink plum pill track, teal rim, inner shadow, no text</title>
+  <defs>
+    <linearGradient id="lobbyRailBody" x1="0" y1="4" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A0A0F"/>
+      <stop offset="1" stop-color="#2D182D"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="554" height="50" rx="25" fill="url(#lobbyRailBody)" stroke="#09A9B0" stroke-width="4"/>
+  <rect x="9" y="9" width="542" height="38" rx="19" fill="none" stroke="#0E060B" stroke-width="4" opacity="0.55"/>
+  <rect x="24" y="8" width="512" height="5" rx="2.5" fill="#FBE6D3" opacity="0.06"/>
+</svg>

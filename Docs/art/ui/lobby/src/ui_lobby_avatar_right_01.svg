@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <title>MatchBallance lobby avatar right - circular plasma disc, thick teal ring with ink contour and gloss, abstract orange magenta plum cream swirl, no character, no text</title>
+  <defs>
+    <radialGradient id="lobbyAvatarCoreR" cx="82" cy="76" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F17B10"/>
+      <stop offset="0.42" stop-color="#D91456"/>
+      <stop offset="0.76" stop-color="#462D4B"/>
+      <stop offset="1" stop-color="#1A0A0F"/>
+    </radialGradient>
+    <clipPath id="lobbyAvatarClipR">
+      <circle cx="90" cy="90" r="70"/>
+    </clipPath>
+  </defs>
+  <circle cx="90" cy="90" r="88" fill="#1A0A0F"/>
+  <circle cx="90" cy="90" r="78" fill="none" stroke="#09A9B0" stroke-width="16"/>
+  <circle cx="90" cy="90" r="70" fill="url(#lobbyAvatarCoreR)"/>
+  <g clip-path="url(#lobbyAvatarClipR)">
+    <path d="M 26 112 C 46 58 112 46 146 86 C 112 100 80 96 56 134" fill="none" stroke="#FBE6D3" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 38 62 C 74 32 130 46 148 94" fill="none" stroke="#F17B10" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 32 120 C 64 150 124 152 150 110" fill="none" stroke="#D91456" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 74 96 C 90 80 106 84 112 98 C 102 114 84 116 72 104 Z" fill="#FBE6D3" opacity="0.88"/>
+    <circle cx="120" cy="66" r="6" fill="#FBE6D3" opacity="0.9"/>
+    <circle cx="60" cy="92" r="4" fill="#D6C6AB" opacity="0.9"/>
+  </g>
+  <path d="M 38 40 A 78 78 0 0 1 84 13" fill="none" stroke="#FBE6D3" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</svg>

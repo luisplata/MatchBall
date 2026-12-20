@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <title>MatchBallance lobby player card left - rounded plum card, ink outline, thick orange rim with gloss, inner dark flat area, no text</title>
+  <defs>
+    <linearGradient id="lobbyCardBodyL" x1="0" y1="6" x2="0" y2="494" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#382739"/>
+      <stop offset="0.5" stop-color="#32202F"/>
+      <stop offset="1" stop-color="#2D1A2B"/>
+    </linearGradient>
+    <clipPath id="lobbyCardClipL">
+      <rect x="4" y="4" width="392" height="492" rx="32"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="392" height="492" rx="32" fill="url(#lobbyCardBodyL)" stroke="#1A0A0F" stroke-width="7"/>
+  <g clip-path="url(#lobbyCardClipL)">
+    <circle cx="52" cy="474" r="46" fill="#F47615" opacity="0.10"/>
+    <circle cx="352" cy="30" r="40" fill="#D91456" opacity="0.08"/>
+  </g>
+  <rect x="8" y="8" width="384" height="484" rx="28" fill="none" stroke="#F47615" stroke-width="10"/>
+  <path d="M 56 10 Q 24 18 14 50" fill="none" stroke="#FBE6D3" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>
+  <rect x="22" y="22" width="356" height="456" rx="18" fill="#2A1829"/>
+  <rect x="16" y="16" width="368" height="468" rx="21" fill="none" stroke="#F17B10" stroke-width="2" opacity="0.4"/>
+  <g opacity="0.85">
+    <circle cx="42" cy="30" r="3" fill="#FBE6D3" opacity="0.7"/>
+    <circle cx="358" cy="30" r="2.4" fill="#F47615"/>
+    <circle cx="42" cy="470" r="2.4" fill="#F47615"/>
+    <circle cx="358" cy="470" r="3" fill="#FBE6D3" opacity="0.7"/>
+  </g>
+</svg>

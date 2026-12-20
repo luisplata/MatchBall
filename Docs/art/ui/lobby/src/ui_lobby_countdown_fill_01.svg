@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 56" width="560" height="56">
+  <title>MatchBallance lobby countdown fill - teal to mint pill gradient, bone gloss, sliced 28/0/28/0, no text</title>
+  <defs>
+    <linearGradient id="lobbyFillGrad" x1="0" y1="2" x2="0" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#09A9B0"/>
+      <stop offset="0.5" stop-color="#2BB8BD"/>
+      <stop offset="1" stop-color="#6FC8C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="556" height="52" rx="26" fill="url(#lobbyFillGrad)"/>
+  <rect x="10" y="6" width="540" height="14" rx="7" fill="#FBE6D3" opacity="0.35"/>
+  <rect x="2" y="2" width="556" height="52" rx="26" fill="none" stroke="#1A0A0F" stroke-width="2" opacity="0.35"/>
+</svg>
