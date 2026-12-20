@@ -1,0 +1,82 @@
+{
+  "pieces": {
+    "ui_gameoptions_backdrop_01": {
+      "guid": "de8e44ec-966e-2a97-dd25-ea31571e4ccc",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "91f701ef6a4be0f7e428f5e5e84194a08f77531b16831fa229a54a969c81468a",
+      "source": "composite",
+      "source_sha256": "238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b"
+    },
+    "ui_gameoptions_btn_back_01": {
+      "guid": "54bd2c22-de88-5c43-5c00-378c996778f9",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_btn_back_01.png",
+      "px": [
+        215,
+        95
+      ],
+      "sha256": "6bd8e7026cf681aa034c14b33fcd03b2a8bc638d57026ae9b42fac3f545e5126",
+      "source": "svg",
+      "source_sha256": "7949c70069f32292dc4ea84e2c7443de706f255ece928e94ddd8b4bfc7679501"
+    },
+    "ui_gameoptions_btn_play_multi_01": {
+      "guid": "80fdee4a-bcee-cd4d-ea6b-7530dc8f1e11",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_btn_play_multi_01.png",
+      "px": [
+        340,
+        143
+      ],
+      "sha256": "17ffdf075e54c8b313e1fb0672b9437ef4d7c97fb986cb2ee1b697329ec62109",
+      "source": "composite",
+      "source_sha256": "7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466"
+    },
+    "ui_gameoptions_btn_play_single_01": {
+      "guid": "ec2a80d1-61ef-41f8-38dd-c6f20ce48c6e",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_btn_play_single_01.png",
+      "px": [
+        340,
+        143
+      ],
+      "sha256": "d0c17da52a69ca50090739cd9d74bc0585940db0aa882717bb163a9e8fe2dfd3",
+      "source": "composite",
+      "source_sha256": "dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169"
+    },
+    "ui_gameoptions_card_multi_01": {
+      "guid": "190a3235-7c89-eda4-6924-b17b80c9dd6b",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_card_multi_01.png",
+      "px": [
+        820,
+        480
+      ],
+      "sha256": "aba4453975cd7e6e37ea25373c5c5f547efd993126c3cced4d4ca1a0d58d308e",
+      "source": "svg",
+      "source_sha256": "13d7bb758d664d4932e55f4bace6900183af6824b6c78825849519ce3cc5eda5"
+    },
+    "ui_gameoptions_card_single_01": {
+      "guid": "dce3614f-1f53-7a55-787f-78461d441392",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_card_single_01.png",
+      "px": [
+        820,
+        480
+      ],
+      "sha256": "4fbbaf6c2533ce554e1752c9a373c919339bae4ab6546f82b0be21e6ffd230a9",
+      "source": "svg",
+      "source_sha256": "fcf09d8aaf3c48e0736b424eed3a149e0410e07d639df73038125ddd6d3e62d3"
+    },
+    "ui_gameoptions_title_01": {
+      "guid": "eadfc693-8309-624f-e364-f5ab2a37574b",
+      "output": "Assets/Art/UI/GameOptions/ui_gameoptions_title_01.png",
+      "px": [
+        760,
+        148
+      ],
+      "sha256": "779f583feb0041ace490be1ad441c8772613eb62ec86ae1fcdfa536b91173ee7",
+      "source": "svg",
+      "source_sha256": "82159b3578f05c11bd346a9f8b12ebc4e8d883d9092367bf9ef034c3970e4a9c"
+    }
+  },
+  "screen": "gameoptions"
+}
