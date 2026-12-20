@@ -1,37 +1,37 @@
 {
   "pieces": {
-    "ui_matching_backdrop_01": {
-      "guid": "c9e1364d-12a1-e0cb-2b7f-479df867d182",
-      "output": "Assets/Art/UI/Matching/ui_matching_backdrop_01.png",
+    "ui_matching_backdrop_vertical_01": {
+      "guid": "74088d2a-cc7f-c350-1a5c-53e23f147ed5",
+      "output": "Assets/Art/UI/Matching/ui_matching_backdrop_vertical_01.png",
       "px": [
-        1920,
-        1080
+        1080,
+        1920
       ],
-      "sha256": "01e32ae90f5f2e9697ef1a98cb8ce99f2fac0e451b8c93bfd204d67cf1102b20",
+      "sha256": "76c54c10a780d4254e0f58451be6100a6f9d6bdcfecfe73f0e301a7acb50662c",
       "source": "layer",
-      "source_sha256": "7b575e0d6afe7672747d3ea737feaab1291ae7a4e3b2158f9e9b2691effd8e0a"
+      "source_sha256": "fb4643aba56812845ca11ee58f8b9904ee655cb96497f74dfb4c71f1ed5ee007"
     },
-    "ui_matching_cancel_pill_01": {
-      "guid": "1200a3cc-9793-0497-28b8-883e499a460e",
-      "output": "Assets/Art/UI/Matching/ui_matching_cancel_pill_01.png",
+    "ui_matching_cancel_pill_vertical_01": {
+      "guid": "f739f3b5-119c-5302-b0ba-3b37155654a9",
+      "output": "Assets/Art/UI/Matching/ui_matching_cancel_pill_vertical_01.png",
       "px": [
-        400,
-        126
+        424,
+        156
       ],
-      "sha256": "e426f682ba9b8f268432f9703b59dced0d36572c5a9557a479c6eade24942705",
+      "sha256": "75c9966d2e08ff291bb5f0400d4e6c6690f6fb41780be2e1638d66b3f95db38a",
       "source": "svg",
-      "source_sha256": "785e17ae01f9a0780aa18f54b529b465d34652e322c7b76c0143fde5532a8165"
+      "source_sha256": "538c19bc63e14d93102d2eee4ace0ee6219c1f8174f005ebf9bf74e594550085"
     },
-    "ui_matching_halo_01": {
-      "guid": "2d037e2d-6e18-fb9b-818a-622521d21aad",
-      "output": "Assets/Art/UI/Matching/ui_matching_halo_01.png",
+    "ui_matching_halo_vertical_01": {
+      "guid": "64ff0010-9c74-8971-26d7-16eba1a8c433",
+      "output": "Assets/Art/UI/Matching/ui_matching_halo_vertical_01.png",
       "px": [
-        580,
-        244
+        448,
+        320
       ],
-      "sha256": "013e1334519a93ee6ab145193003520f15b333c3eda97eaaba1663d58814e941",
+      "sha256": "6007385a940d5f08d44230123e3b4b5ac56cd9090ce7b10c3421a8d1e29fffca",
       "source": "svg",
-      "source_sha256": "b9ae74ec674298fdc858ff744cb915c1d17bc481947d7efcc778cd3648af7028"
+      "source_sha256": "e9ae4c3fd7ea059cd7f2d7fe94a3b1209ba18c1d31b2a787d7ff9a47eb7f4b14"
     },
     "ui_matching_loader_01": {
       "guid": "7dddf03e-783d-6481-6dc6-b88d726d35c8",
