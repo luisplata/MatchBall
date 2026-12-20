@@ -37,6 +37,9 @@ Capacidades v1.3 (target `.prefab`; aditivas, sin condicionales por pantalla):
     * `invariants.sprite_fields {fid: {field: piece_id}}` (ambos modos): campos Sprite
       serializados; cuentan como piezas referenciadas y sin colision con `expected_fields`.
     * `invariants.canvases: []` permitido en modo prefab (el prefab no tiene Canvas).
+Capacidades v1.4 (probes horizontales): `invariants.canvases[].scaler` se valida como
+[refW > 0, refH > 0, match 0..1] (check_screen.py deriva de ahi el mapeo de probes
+CAPTURE-PROBE; sin claves nuevas de frame/capture).
 El builder
 NO confia en que la validacion de esquema baste: vuelve a exigir approval.state ==
 "approved", archivo aprobado existente y sha256. Nada de esto escribe.
@@ -563,8 +566,10 @@ def _check_invariants(invariants: dict, label: str, prefab_mode: bool = False,
         for key in ("go", "order", "camera", "plane"):
             _req_int(canvas, key, cwhere, label)
         scaler = _req_list(canvas, "scaler", cwhere, label)
-        if len(scaler) != 3 or not all(_is_number(v) for v in scaler):
+        if len(scaler) != 3 or not all(_is_number(v) and math.isfinite(v) for v in scaler):
             _fail(label, "%s.scaler" % cwhere, "must be [width, height, match]")
+        if scaler[0] <= 0 or scaler[1] <= 0 or not (0 <= scaler[2] <= 1):
+            _fail(label, "%s.scaler" % cwhere, "must be [width > 0, height > 0, match 0..1]")
     tap = _req_list(invariants, "tap_sfx_markers", where, label)
     for index, value in enumerate(tap):
         if not _is_int(value):

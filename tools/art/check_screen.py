@@ -46,9 +46,12 @@ o `--baseline DIR`), por estado x tamano:
     CAPTURE-UNIFORM   el PNG fresco es de un solo color: no es una captura
     CAPTURE-DIFF      contra el baseline: bad ratio (|delta| > pixel_tolerance en cualquier
                       canal, alfa incluido) > bad_ratio_max, o mean abs diff > mean_abs_max
-    CAPTURE-PROBE     un probe del contrato (rect en unidades de canvas 900x1900 centrado ->
-                      pixel (450 + x - w/2, H/2 - y - h/2, w, h); `state: both` se evalua en
-                      cada estado) no alcanza `min_fraction` con sus rangos RGB
+    CAPTURE-PROBE     un probe del contrato (rect en unidades de canvas centradas -> pixel segun
+                      el escaler del contrato, `invariants.canvases[0].scaler = [refW, refH,
+                      match]`, default (900, 1900, 0) si `canvases` es []: s = W/refW (match 0),
+                      H/refH (match 1) o (W/refW)^(1-m)*(H/refH)^m; pixel = (W/2 + (x -/+ w/2)*s,
+                      H/2 - (y +/- h/2)*s); `state: both` se evalua en cada estado) no alcanza
+                      `min_fraction` con sus rangos RGB
 
 Sin hashes de captura (DRL-4): la evidencia es tolerancia + probes. `--fresh`/`--baseline`
 requieren `--captures`.
@@ -59,6 +62,11 @@ igual sobre el prefab (los mensajes conservan `scene_rel`, p. ej. el path del pr
 `invariants.sprite_fields` se expande a `{fileID: 21300000, guid: <hex>, type: 3}` y se evalua
 como `INVARIANT-EXPECTED` (tambien con `--no-wiring`); `invariants.canvases: []` es valido en
 modo prefab (el prefab no tiene Canvas). Sin condicionales por pantalla.
+
+Capacidades v1.4 (probes horizontales / aspect arbitrario): el mapeo de probes de CAPTURE-PROBE
+se deriva del escaler del contrato (`invariants.canvases[0].scaler = [refW, refH, match]`;
+default `(900, 1900, 0)` cuando `canvases` es []); con escaler `[900, 1900, 0]` los boxes son
+identicos a v1.2/v1.3 (retrocompatible). C# sin cambios.
 
 `--root` existe solo como hook de los selftests en `Temp/`; el default es la raiz del repo.
 No escribe nada. Solo stdlib + Pillow (sin PyYAML); reutiliza los helpers YAML de
@@ -1040,7 +1048,7 @@ def check_invariants(contract: dict, docs: dict[int, tuple[int, str]],
 
 
 CAPTURE_RE = re.compile(r"^(\d+)x(\d+)$")
-PROBE_REF_WIDTH = 900
+DEFAULT_SCALER = (900.0, 1900.0, 0.0)
 
 
 def parse_capture_size(text: str) -> tuple[int, int] | None:
@@ -1048,17 +1056,40 @@ def parse_capture_size(text: str) -> tuple[int, int] | None:
     return (int(match.group(1)), int(match.group(2))) if match else None
 
 
-def probe_box(probe: dict, width: int, height: int) -> tuple[int, int, int, int] | None:
-    """rect [x, y, w, h] en unidades del canvas 900x1900 centrado -> pixel (left, top, right, bottom).
+def probe_scaler(contract: dict) -> tuple[float, float, float]:
+    """Escaler del contrato que define el espacio de probes: invariants.canvases[0].scaler.
 
-    x/y son el centro del probe en unidades de canvas (origen en el centro, y hacia arriba);
-    w/h su tamano. Mapeo: (450 + x - w/2, H/2 - y - h/2, w, h) en pixeles del PNG.
+    Devuelve (refW, refH, match); default (900, 1900, 0) cuando `canvases` es [] (prefab v1.3,
+    stage canonico 900x1900).
     """
+    canvases = (contract.get("invariants") or {}).get("canvases") or []
+    if not canvases:
+        return DEFAULT_SCALER
+    scaler = canvases[0]["scaler"]
+    return (float(scaler[0]), float(scaler[1]), float(scaler[2]))
+
+
+def probe_box(probe: dict, width: int, height: int,
+              scaler: tuple[float, float, float] = DEFAULT_SCALER) -> tuple[int, int, int, int] | None:
+    """rect [x, y, w, h] en unidades de canvas centradas -> pixel (left, top, right, bottom).
+
+    x/y son el centro del probe en unidades del canvas del contrato (origen en el centro, y
+    hacia arriba); w/h su tamano. La escala sale del escaler (refW, refH, match):
+    s = W/refW (match 0), H/refH (match 1) o (W/refW)^(1-m)*(H/refH)^m. Mapeo:
+    left = round(W/2 + (x - w/2)*s), top = round(H/2 - (y + h/2)*s), right/bottom simetricos.
+    """
+    ref_width, ref_height, match_value = scaler
     x, y, w, h = [float(value) for value in probe["rect"]]
-    left = int(round(PROBE_REF_WIDTH / 2 + x - w / 2))
-    top = int(round(height / 2 - y - h / 2))
-    right = int(round(PROBE_REF_WIDTH / 2 + x + w / 2))
-    bottom = int(round(height / 2 - y + h / 2))
+    if match_value <= 0:
+        scale = width / ref_width
+    elif match_value >= 1:
+        scale = height / ref_height
+    else:
+        scale = (width / ref_width) ** (1.0 - match_value) * (height / ref_height) ** match_value
+    left = int(round(width / 2 + (x - w / 2) * scale))
+    top = int(round(height / 2 - (y + h / 2) * scale))
+    right = int(round(width / 2 + (x + w / 2) * scale))
+    bottom = int(round(height / 2 - (y - h / 2) * scale))
     if right <= left or bottom <= top:
         return None
     if left < 0 or top < 0 or right > width or bottom > height:
@@ -1066,8 +1097,9 @@ def probe_box(probe: dict, width: int, height: int) -> tuple[int, int, int, int]
     return left, top, right, bottom
 
 
-def probe_fraction(image: Image.Image, probe: dict, width: int, height: int) -> tuple[float, int, int, tuple[int, int, int, int]] | None:
-    box = probe_box(probe, width, height)
+def probe_fraction(image: Image.Image, probe: dict, width: int, height: int,
+                   scaler: tuple[float, float, float] = DEFAULT_SCALER) -> tuple[float, int, int, tuple[int, int, int, int]] | None:
+    box = probe_box(probe, width, height, scaler)
     if box is None:
         return None
     crop = image.crop(box)
@@ -1115,6 +1147,7 @@ def check_captures(contract: dict, root: Path, fresh_override: Path | None,
     bad_ratio_max = float(capture["diff"]["bad_ratio_max"])
     mean_abs_max = float(capture["diff"]["mean_abs_max"])
     probes = capture["probes"]
+    scaler = probe_scaler(contract)
     checked = 0
 
     for state in states:
@@ -1176,7 +1209,7 @@ def check_captures(contract: dict, root: Path, fresh_override: Path | None,
                 probe_state = probe["state"]
                 if probe_state != "both" and probe_state != state_id:
                     continue
-                sample = probe_fraction(fresh_img, probe, width, height)
+                sample = probe_fraction(fresh_img, probe, width, height, scaler)
                 label = "[%s] %s" % (probe_state, probe["why"])
                 if sample is None:
                     findings.append("CAPTURE-PROBE %s %s: rect %s falls outside the %dx%d capture"

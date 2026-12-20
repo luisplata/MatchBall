@@ -71,6 +71,17 @@ Casos v1.3 (target .prefab, stage de captura, estados por path, sprite_fields):
                               (con y sin --no-wiring); backdrop_piece quitado del stage -> pieza
                               sin referencia -> CONTRACT (exit 2)
 
+Casos v1.4 (probes en espacio de canvas del contrato: horizontal / aspect arbitrario):
+    kit-probe-horizontal      probe_scaler desde invariants.canvases[0].scaler (default
+                              900,1900,0 con canvases []); probe_box [1900,900,0] rect
+                              [-560,45,100,60] -> (340,375,440,435) / (286,387,371,437) /
+                              (349,373,452,435), match 1 y 0.5; sandbox horizontal --captures
+                              PASS (6/6); color mutado -> CAPTURE-PROBE; rect fuera -> CAPTURE-PROBE;
+                              scaler [0,900,0] y [900,1900,1.5] -> ContractError
+    kit-probe-vertical-regression  probe_box [900,1900,0] rect (0,0,100,60) -> (400,920,500,980) /
+                              (400,770,500,830) / (400,945,500,1005); sandbox vertical 3 tamanos
+                              --captures PASS (6/6)
+
 Uso:
     python tools/art/selftest_screen_kit.py
 Exit: 0 = todos los casos pasan / 1 = alguno falla.
@@ -1779,6 +1790,159 @@ def test_kit_prefab_check() -> None:
         "backdrop piece without reference: %d %s" % (code, out))
 
 
+HORIZONTAL_SCALER = (1900.0, 900.0, 0.0)
+HORIZONTAL_PROBE_RECT = [-560, 45, 100, 60]
+HORIZONTAL_SIZES = ((1900, 900), (1600, 900), (1950, 900))
+VERTICAL_SIZES = ((900, 1900), (900, 1600), (900, 1950))
+
+
+def horizontal_capture_png(path: Path, width: int, height: int, state: str) -> Path:
+    """PNG sintetico horizontal: fondo plum; en login el rect naranja en el box del probe."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (width, height), (40, 25, 55, 255))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((10, 10, 29, 29), fill=(32, 20, 48, 255))  # detalle: no uniforme
+    if state == "login":
+        box = check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, width, height,
+                                     HORIZONTAL_SCALER)
+        assert box is not None, (width, height)
+        left, top, right, bottom = box
+        draw.rectangle((left, top, right - 1, bottom - 1), fill=(241, 123, 16, 255))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    return path
+
+
+def make_horizontal_capture_sandbox(name: str) -> Path:
+    """Sandbox con contrato scaler [1900,900,0], sizes horizontales y capturas sinteticas."""
+    root, _, _ = make_sandbox(name)
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    contract = capture_check_contract(sha)
+    contract["invariants"]["canvases"][0]["scaler"] = [1900, 900, 0]
+    contract["capture"]["sizes"] = ["1900x900", "1600x900", "1950x900"]
+    contract["capture"]["probes"] = [
+        {"state": "login", "rect": list(HORIZONTAL_PROBE_RECT),
+         "rgb": [[200, 255], [80, 190], [0, 90]], "min_fraction": 0.8,
+         "why": "orange only in login"},
+        {"state": "opening", "rect": list(HORIZONTAL_PROBE_RECT),
+         "rgb": [[20, 80], [10, 60], [20, 90]], "min_fraction": 0.8,
+         "why": "dark ground where the pill would be"},
+        {"state": "both", "rect": [300, 100, 20, 20],
+         "rgb": [[20, 80], [10, 60], [20, 90]], "min_fraction": 0.8,
+         "why": "dark middle in both states"},
+    ]
+    write_contract(root, contract)
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    anchor = "m_ReferenceResolution: {x: 900, y: 1900}"
+    assert anchor in scene, "CHECK_SCENE scaler anchor moved"
+    scene = scene.replace(anchor, "m_ReferenceResolution: {x: 1900, y: 900}")
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "horizontal sandbox build failed %d: %s" % (code, out)
+    for state in CAPTURE_STATES:
+        for width, height in HORIZONTAL_SIZES:
+            name_png = "%s_%dx%d.png" % (state, width, height)
+            horizontal_capture_png(root / "Docs/art/verify/demo/capture" / name_png,
+                                   width, height, state)
+            horizontal_capture_png(root / "Temp/screen-captures/demo" / name_png,
+                                   width, height, state)
+    return root
+
+
+def test_kit_probe_horizontal() -> None:
+    """v1.4: probe_box/probe_fraction escalan por invariants.canvases[0].scaler (horizontal)."""
+    # probe_scaler: sale del contrato; default (900,1900,0) cuando canvases es [].
+    assert check_screen.probe_scaler(
+        {"invariants": {"canvases": [{"scaler": [1900, 900, 0]}]}}) == HORIZONTAL_SCALER
+    assert check_screen.probe_scaler({"invariants": {"canvases": []}}) == (900.0, 1900.0, 0.0)
+    # probe_box horizontal [1900,900,0] rect [-560,45,100,60] en los 3 tamanos.
+    expected = {1900: (340, 375, 440, 435), 1600: (286, 387, 371, 437), 1950: (349, 373, 452, 435)}
+    for width, box in expected.items():
+        actual = check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, width, 900,
+                                        HORIZONTAL_SCALER)
+        assert actual == box, (width, actual, box)
+    # match 1 usa H/refH y match 0.5 la media geometrica.
+    assert check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, 1600, 900,
+                                  (1900.0, 900.0, 1.0)) == (190, 375, 290, 435)
+    assert check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, 1900, 950,
+                                  (1900.0, 900.0, 1.0)) == (306, 396, 412, 459)
+    assert check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, 1900, 950,
+                                  (1900.0, 900.0, 0.5)) == (323, 398, 426, 460)
+    assert check_screen.probe_box({"rect": HORIZONTAL_PROBE_RECT}, 1600, 900,
+                                  (1900.0, 900.0, 0.5)) == (240, 381, 332, 436)
+
+    root = make_horizontal_capture_sandbox("kit-probe-horizontal")
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "horizontal captures failed %d: %s" % (code, out)
+    assert "CAPTURES    checked (6/6" in out, out
+
+    # color mutado (fresh == baseline, sin diff): el probe naranja falla en 1600x900.
+    for folder in ("Temp/screen-captures/demo", "Docs/art/verify/demo/capture"):
+        horizontal_capture_png(root / folder / "login_1600x900.png", 1600, 900, "opening")
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "mutated colour expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-PROBE login 1600x900 [login] orange only in login" in out, out
+    assert "CAPTURE-DIFF" not in out, out
+
+    # rect fuera del PNG en 1950x900 (y=445, h=10 -> top -12; en 1900x900 y 1600x900 entra).
+    def push_probe_out(data: dict) -> None:
+        data["capture"]["probes"][2]["rect"] = [0, 445, 10, 10]
+
+    rewrite_check_contract(root, push_probe_out)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "outside rect expected exit 1, got %d: %s" % (code, out)
+    assert "falls outside the 1950x900 capture" in out, out
+    assert "falls outside the 1900x900 capture" not in out, out
+    assert "falls outside the 1600x900 capture" not in out, out
+
+    # negativos de schema: scaler [0,900,0] y [900,1900,1.5] -> ContractError.
+    def expect_scaler_error(name: str, scaler: list) -> None:
+        def mutate(contract: dict) -> None:
+            contract["invariants"]["canvases"][0]["scaler"] = scaler
+
+        neg_root, _, _ = make_sandbox("kit-probe-horizontal-" + name, mutate=mutate)
+        try:
+            sc.load_contract(SCREEN, root=neg_root)
+        except sc.ContractError as error:
+            message = str(error)
+            assert "demo.md" in message, (name, message)
+            assert "invariants.canvases[0].scaler" in message, (name, message)
+            assert "width > 0, height > 0, match 0..1" in message, (name, message)
+        else:
+            raise AssertionError("%s: expected ContractError for scaler %r" % (name, scaler))
+
+    expect_scaler_error("zero-width", [0, 900, 0])
+    expect_scaler_error("match-over-one", [900, 1900, 1.5])
+
+
+def test_kit_probe_vertical_regression() -> None:
+    """v1.4 no mueve el mapeo vertical v1.2/v1.3 (scaler [900,1900,0])."""
+    expected = {1900: (400, 920, 500, 980), 1600: (400, 770, 500, 830),
+                1950: (400, 945, 500, 1005)}
+    for height, box in expected.items():
+        legacy = check_screen.probe_box({"rect": [0, 0, 100, 60]}, 900, height)
+        explicit = check_screen.probe_box({"rect": [0, 0, 100, 60]}, 900, height,
+                                          (900.0, 1900.0, 0.0))
+        assert legacy == box and explicit == box, (height, legacy, explicit, box)
+
+    root, _, _ = make_sandbox("kit-probe-vertical-regression")
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    contract = capture_check_contract(sha)
+    contract["capture"]["sizes"] = ["900x1900", "900x1600", "900x1950"]
+    write_contract(root, contract)
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "vertical sandbox build failed %d: %s" % (code, out)
+    for state in CAPTURE_STATES:
+        for width, height in VERTICAL_SIZES:
+            name_png = "%s_%dx%d.png" % (state, width, height)
+            capture_png(root / "Docs/art/verify/demo/capture" / name_png, width, height, state)
+            capture_png(root / "Temp/screen-captures/demo" / name_png, width, height, state)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "vertical captures failed %d: %s" % (code, out)
+    assert "CAPTURES    checked (6/6" in out, out
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -1821,6 +1985,8 @@ CASES = [
     ("kit-state-place-captures", test_kit_state_place_captures),
     ("kit-prefab-contract", test_kit_prefab_contract),
     ("kit-prefab-check", test_kit_prefab_check),
+    ("kit-probe-horizontal", test_kit_probe_horizontal),
+    ("kit-probe-vertical-regression", test_kit_probe_vertical_regression),
 ]
 
 

@@ -270,8 +270,9 @@ canvases, tap sfx, `inactive_gos`), `CAPTURE-*` con `--captures`. `--no-wiring` 
 
 ### 8. Gate de captura (P3)
 
-`UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a 900xW desde disco: uno o
-mas estados del contrato y tres tamanos (`900x1900`, `900x1600`, `900x1950`). Splash declara un
+`UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a WxH desde disco (verticales
+clasicos 900x1900/900x1600/900x1950; v1.4 admite cualquier WxH declarado, p. ej. landscape
+1900x900/1600x900/1950x900): uno o mas estados del contrato y tres tamanos. Splash declara un
 estado unico (`opening`); Login declara un estado unico (`login`); MainMenu declara un estado
 unico (`menu`) con su root en `show` (un estado con `show` es valido). Menu generico:
 `Tools > Art Contract > Screen capture > Capture screens (fresh)` recorre todos los contratos
@@ -294,7 +295,8 @@ python tools/art/check_screen.py --screen splash --captures   # regresion Splash
 Baselines en `Docs/art/verify/<screen>/capture/<state>_<W>x<H>.png` (Splash:
 `opening_{900x1900,900x1600,900x1950}.png`; Login: `login_{...}`; MainMenu: `menu_{...}`).
 Diff: ratio de pixeles malos (|Δ| > 16/255, alfa incluido) <= 0.5% y media abs <= 2.0/255. Probes
-semanticos por estado (`rect` en unidades 900x1900 centradas -> pixel `(450+x-w/2, H/2-y-h/2, w, h)`,
+semanticos por estado (`rect` en unidades de canvas centradas -> pixel segun el escaler del
+contrato, ver v1.4; en contratos `[900,1900,0]` es `(450+x-w/2, H/2-y-h/2, w, h)`,
 fraccion dentro de rangos RGB >= `min_fraction`; `state: both` se chequea en ambos). No se guardan
 hashes de capturas (precedente DRL-4): el gate es diff con tolerancia + probes.
 
@@ -371,6 +373,40 @@ Sin condicionales por pantalla: todo se gatilla por el sufijo del target.
   `finally` restaura lo tocado y reabre la escena de origen (o escena vacia si no habia). El
   flujo escena v1.2 y los rechazos (play mode/compilando/escena sucia -> exit 3, PNG uniforme =
   fallo) quedan intactos. `ValidatePrefabContract` C# espeja el schema v1.3.
+
+#### Capacidades v1.4 (capturas horizontales / aspect arbitrario)
+
+v1.4 es aditiva y retrocompatible: los contratos con escaler `[900, 1900, 0]` (todas las
+pantallas v1.1-v1.3) mapean sus probes exactamente como antes y sus capturas no cambian. Los
+selftests pasan 41 -> 43 (`kit-probe-horizontal`, `kit-probe-vertical-regression`). Sin cambios
+funcionales de C#: `UiScreenCapture` ya renderiza cualquier `WxH` declarado y el escaler de la
+escena gobierna el layout; en v1.4 el unico codigo que cambia es Python (`check_screen.py`,
+`screen_contract.py`).
+
+- **Espacio de probes derivado del contrato**: `invariants.canvases[0].scaler = [refW, refH,
+  match]` (el mismo que `INVARIANT-SCALER` valida contra el `CanvasScaler` real de la escena) es
+  la fuente de verdad del mapeo de `CAPTURE-PROBE`. Default `(900, 1900, 0)` cuando
+  `invariants.canvases` es `[]` (contratos `.prefab` v1.3, stage canonico 900x1900). Se elimina
+  la constante `PROBE_REF_WIDTH = 900`.
+- **Formula**: `s = W/refW` si `match = 0`; `s = H/refH` si `match = 1`;
+  `s = (W/refW)^(1-match) * (H/refH)^match` en otro caso (media geometrica).
+  `left = round(W/2 + (x - w/2)*s)`, `top = round(H/2 - (y + h/2)*s)`,
+  `right = round(W/2 + (x + w/2)*s)`, `bottom = round(H/2 - (y - h/2)*s)`. El probe sigue en
+  unidades de canvas centradas (origen centro, y hacia arriba) y un rect fuera del PNG falla
+  `CAPTURE-PROBE ... falls outside the WxH capture`.
+- **Schema del scaler**: `invariants.canvases[].scaler` debe ser `[width > 0, height > 0,
+  match 0..1]` y finito; otro valor falla `load_contract` (`ContractError`, exit 2) nombrando
+  `invariants.canvases[i].scaler`. Sin claves nuevas de `frame` ni `capture`.
+- **Receta landscape (pantalla PvP)**: `CanvasScaler` ref `1900x900` match `0` (ancho maestro);
+  `LetterBoxer` x `19` y `9` (`referenceMode` 0, targetRatio 19:9; width/height sin uso);
+  `capture.sizes` `1900x900`, `1600x900`, `1950x900` (espejo del portrait 19:9/16:9/19.5:9); con
+  match 0 las unidades visibles son `1900 x 1068.75 / 900 / 876.92` -> `safe_core` `1950x900`;
+  backdrop full-stretch (anchors 0..1, pos/size 0, pivot .5) + `AspectRatioFitter`
+  `EnvelopeParent` (mode 4) con `ratio = px del backdrop` (p. ej. 1920/1080 = 1.7777778).
+  `frame.units_per_px_at_900` es un numero legado (unidades de canvas por px a la resolucion de
+  authoring con match 0 = 1).
+- **Orientacion del dispositivo**: fuera del kit; el lock landscape por escena es una limitacion
+  manual documentada en el README de verify (no se toca C# en v1.4).
 
 ## Receta de reemplazo (swap de una pieza aprobada)
 
