@@ -26,6 +26,13 @@
   <p class="lead">UI en SVG, sin personaje. Tocá una imagen para verla completa.<br>
   <span style="color:#6f6478">Preview temporal</span></p>
 
+  <h2>v59-typography — MatchBallance Display: tipografia propia (SVG en svg-mcp + Unity TMP)</h2>
+  <p class="lead">Tipografia display propia derivada del <b>Wordmark C</b> elegido por el cliente (<a href="v50-logo/wordmark_candidate_c_d52d04f3.jpg?v=59">v50-logo/wordmark_candidate_c_d52d04f3.jpg</a>): letras burbuja redondeadas, trazo monolineal radio 82 sobre UPM 1000, sin contorno horneado. <b>0 CU</b> (vectorial, sin Layer). Hoja de glifos dibujada en <b>svg-mcp</b> (canvas 2400x2300, 9 filas <code>draw_path</code> + <code>export</code>) y compilada a TTF con <b>fontTools 4.69.1</b> (<code>tools/art/typography/build_typography.py</code>); <b>importada a Unity</b> como <code>Assets/Fonts/MatchBallance/MatchBallanceDisplay-Regular.ttf</code> (GUID <code>411d5dc79df86154c977fbaa5dcebd93</code>) + TMP Font Asset SDF estatico <code>MatchBallance Display SDF.asset</code> (GUID <code>e8d387e46e6028b44be7d3f70cf99724</code>, atlas 2048x2048, 90pt, SDFAA, <b>142 glifos</b> con acentos es/fr/it y &#161;&#191;) y probada con un render TMP real en el Editor. <b>Estado: lista para usar</b> en cualquier escena/prefab; las pantallas siguen con LiberationSans SDF hasta el rollout por pantalla. Notas: <a href="v59-typography/reuse-notes.md?v=59">v59-typography/reuse-notes.md</a> &middot; <code>Docs/art/typography/README.md</code> &middot; pagina de la wave: <a href="v59-typography/index.html?v=59">v59-typography/index.html</a>.</p>
+  <div class="grid">
+    <figure><a href="v59-typography/display-sheet.svg?v=59" target="_blank"><img src="v59-typography/display-sheet.png?v=59" alt="Hoja de especimen MatchBallance Display"></a><figcaption><b>Hoja de glifos (2400x2300, SVG exportado de svg-mcp)</b>Mayus A-Z, minus a-z, digitos, puntuacion, acentos Latin-1 y frases de ejemplo.</figcaption></figure>
+    <figure><a href="v59-typography/unity_tmp_specimen.png?v=59" target="_blank"><img src="v59-typography/unity_tmp_specimen.png?v=59" alt="Especimen Unity TMP MatchBallance Display"></a><figcaption><b>Render real en Unity TMP (1600x900)</b>TextMeshProUGUI con el Font Asset SDF nuevo (142/142 glifos, sin faltantes): MATCH BALLANCE, Elegi tus power-ups, EQUILIBRA LAS BOLAS, acentos, ingles y digitos.</figcaption></figure>
+  </div>
+
   <h2>v58-verify — MatchIntro en Unity (capturas reales de Game.unity, kit v1.4)</h2>
   <p class="lead">Capturas edit-mode reales de <code>Assets/Scenes/Game.unity</code> (overlay
   <code>TimeLineToStart/Canva/Canvas/Image</code>, order 20, change <code>matchintro</code>)

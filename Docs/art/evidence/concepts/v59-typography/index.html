@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v59-typography: MatchBallance Display (tipografia propia)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:30px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  code { color:#e7dce9; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v59-typography: MatchBallance Display (tipografia propia)</h1>
+  <p class="lead">Tipografia display propia derivada del <b>Wordmark C</b> que eligio el cliente
+  (<a href="../v50-logo/wordmark_candidate_c_d52d04f3.jpg?v=59">v50-logo/wordmark_candidate_c_d52d04f3.jpg</a>):
+  letras burbuja redondeadas, trazo grueso monolineal (radio 82 sobre UPM 1000), sin contorno
+  horneado. <b>0 CU</b> (vectorial; no se uso Layer). Construida como SVG en <b>svg-mcp</b>
+  (canvas 2400x2300, 9 filas <code>draw_path</code>, export a <code>display-sheet.svg</code>) y
+  compilada a TTF con <b>fontTools 4.69.1</b> desde el generador
+  <code>tools/art/typography/build_typography.py</code>. <b>Importada en Unity</b>:
+  <code>Assets/Fonts/MatchBallance/MatchBallanceDisplay-Regular.ttf</code> (GUID
+  <code>411d5dc79df86154c977fbaa5dcebd93</code>) + TMP Font Asset SDF estatico
+  <code>Assets/Fonts/MatchBallance/MatchBallance Display SDF.asset</code> (GUID
+  <code>e8d387e46e6028b44be7d3f70cf99724</code>, atlas 2048x2048, 90pt, padding 9, SDFAA,
+  <b>142 glifos</b> incluyendo acentos es/fr/it y signos &#161;&#191;). <b>Estado: listo para usar</b>
+  en cualquier escena/prefab (falta el rollout pantalla por pantalla, que cambia contratos y
+  capturas). Detalle: <a href="reuse-notes.md?v=59">reuse-notes.md</a> &middot;
+  <code>Docs/art/typography/README.md</code> &middot; galeria general:
+  <a href="../index.html?v=59">index.html</a>.</p>
+
+  <h2>1) Hoja de glifos (SVG creado en svg-mcp)</h2>
+  <div class="grid">
+    <figure><a href="display-sheet.svg?v=59" target="_blank"><img src="display-sheet.png?v=59" alt="Hoja de especimen MatchBallance Display"></a><figcaption><b>MatchBallance Display &mdash; hoja de especimen (2400x2300)</b>Mayus A-Z, minus a-z, digitos 0-9, puntuacion, acentos Latin-1 (es/fr/it) y frases de ejemplo. Exportada desde el canvas de svg-mcp (<code>display-sheet.svg</code>, PNG rasterizado con Chrome headless).</figcaption></figure>
+  </div>
+
+  <h2>2) Render real en Unity TMP (Font Asset SDF)</h2>
+  <div class="grid">
+    <figure><a href="unity_tmp_specimen.png?v=59" target="_blank"><img src="unity_tmp_specimen.png?v=59" alt="Especimen Unity TMP MatchBallance Display"></a><figcaption><b>Especimen TMP 1600x900</b>TextMeshProUGUI en el Editor con <code>MatchBallance Display SDF</code> (sin outline; colores naranja/teal/magenta/bone). Prueba de importacion: 142/142 glifos, atlas 2048x2048, sin faltantes.</figcaption></figure>
+  </div>
+
+  <h2>Descarga</h2>
+  <p class="lead"><a href="MatchBallanceDisplay-Regular.ttf?v=59">MatchBallanceDisplay-Regular.ttf</a> (142 glifos, 28 KB).</p>
+</body>
+</html>
