@@ -58,16 +58,19 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   80.1%/92.2%/84.0% del canvas (>= 20%).
 - Aprobacion: `maintainer (auto-delegated)`, fecha **2026-12-19**, `state = approved` en cada
   pieza; pagina de revision v30 (`https://luisplata.github.io/MatchBall/v30/index.html`).
-- Escena (parche P2a): 17 docs nuevos: `2085000001-004` GO/RT/CanvasRenderer/Image
+- Escena (parche P2a): 16 docs nuevos: `2085000001-004` GO/RT/CanvasRenderer/Image
   `TitlePlate` hijo de Store RT `526794097`; `2085000011-014` `Tabs`; `2085000021-025`
-  `ButtonBack` (GO/RT/CR/Image/Button); `2085000041-043` GO/RT/CR `Backdrop` (hijo de Store RT,
+  `ButtonBack` (GO/RT/CR/Image/Button); `2085000041-042` GO/RT `Backdrop` (hijo de Store RT,
   primer hijo) y `2085000031` `AspectRatioFitter` en GO `Backdrop` `2085000041` (agregado a su
-  `m_Component`). Ediciones: Canvas RT `1765404671` mueve `{fileID: 526794097}` al final de
+  `m_Component`). El hijo `Backdrop` reusa el CanvasRenderer `526794099` e Image `526794098`
+  existentes (reparentados; un unico CanvasRenderer por Graphic, corregido en P3 tras aviso de
+  Unity "Backdrop does not reference component CanvasRenderer"). Ediciones: Canvas RT `1765404671` mueve `{fileID: 526794097}` al final de
   `m_Children` (Store pasa a dibujarse ultimo; con backdrop opaco tapa el menu y los botones);
   RT `526794097` `m_Children: [2085000042, 493957809, 2085000002, 2085000012, 2085000022]` y
   `m_AnchoredPosition {x: -2000, y: 0}` **intacta en disco**; GO `Store` `526794096`
   `m_Component` queda `[526794097, 526794100, 526794102, 526794103]` (Image `526794098` y
-  CanvasRenderer `526794099` pasan al GO `2085000041`); Image `526794098` `m_GameObject
+  CanvasRenderer `526794099` pasan al GO `2085000041`, cuyo `m_Component` es `[2085000042,
+  526794099, 526794098, 2085000031]`); Image `526794098` `m_GameObject
   {fileID: 2085000041}`, `m_Sprite` = `ui_store_backdrop_01` (guid `5c1f9963...`),
   `m_PreserveAspect 1` (m_Color blanco, m_Type 0, raycast 1); CanvasRenderer `526794099`
   `m_GameObject {fileID: 2085000041}`; `PanelFloatingUiRules` `526794102` `closeButton` ->
@@ -116,18 +119,25 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `317781695` -> stretch `0..1` pos `(0,0)` size `(0,0)` pivot .5/.5; `Content` RT `1426636414`
   sin cambio de forma (top-stretch, pivot (0,1)) + ContentSizeFitter `1426636416` vertical fit
   1; `GridLayoutGroup` `1426636415` -> padding 0/0/0/0, childAlignment 1 (UpperCenter),
-  startCorner 0, startAxis 1, cellSize `219.4x368`, spacing `25.6x28.8`, constraint 1,
+  startCorner 0, startAxis 0 (horizontal, orden fila por fila: ICE, JOKER, LEAD en fila 1;
+  RAY en fila 2), cellSize `219.4x368`, spacing `25.6x28.8`, constraint 1,
   count 3 (3*219.4 + 2*25.6 = 709.4 = ancho de la rejilla del concepto). Refs de ScrollRect
   (`m_Content 1426636414`, `m_Viewport 317781695`, scrollbars) y de StoreMediator
   (`storeItemsParent 1426636414`, `storeItem` prefab, `imagesFactory 526794103`) intactas.
   Image `493957811` (velo oscuro) `m_Enabled 0`; el drag del ScrollRect sigue via la Image
   `317781697` del Viewport (raycast 1). Scrollbars legacy 0x0 se conservan (invisibles;
   limitacion). Los 4 items reales de `EconomyLocal` (ICE, JOKER, LEAD, RAY; 100 GOLD c/u) se
-  instancian 3 en fila 1 + 1 centrada en fila 2; con mas items el scroll vertical funciona.
+  instancian 3 en fila 1 (x=125/370/615, y=-184) + 1 en fila 2 (x=125, y=-581); **limitacion
+  de Unity**: `GridLayoutGroup` con `childAlignment UpperCenter` centra la grilla completa, no
+  cada fila, asi que la card unica de la fila 2 queda en la columna 1 (izquierda), no centrada;
+  centrarla exige C# fuera de alcance. `m_StartAxis 0` (fix P3 respecto del design AD-7 que
+  puso 1): con `startAxis 1` (vertical) Unity llena por columnas (en la prueba Play: ICE y
+  JOKER en columna 1; LEAD/RAY en fila 1), rompiendo el orden de lectura; con 0 el orden es
+  fila por fila (ICE, JOKER, LEAD / RAY). Con mas items el scroll vertical funciona.
 - Invariantes: `forbidden_guids_in_scene: []` (Card/StoreExample nunca estuvieron en la escena;
   `BG.jpeg` sigue usada por docs legacy fuera de este contrato y por el resto de la escena -> no
-  se prohibe); `preserve_docs` (61): los 44 docs existentes del subarbol Store/ScrollView con
-  sus owners + los 17 nuevos (incluidos Image `526794098`/CR `526794099`, ahora con owner GO
+  se prohibe); `preserve_docs` (60): los 44 docs existentes del subarbol Store/ScrollView con
+  sus owners + los 16 nuevos (incluidos Image `526794098`/CR `526794099`, ahora con owner GO
   `2085000041` que los lista en `m_Component`); `expected_fields`: `526794097` (anchor 0..1,
   pos -2000,0, sizeDelta 0, pivot .5), `526794098` raycast 1/preserveAspect 1/m_GameObject
   2085000041, `526794099` m_GameObject 2085000041, `2085000041` m_Name Backdrop/activo,
@@ -698,8 +708,7 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       2085000025,
       2085000031,
       2085000041,
-      2085000042,
-      2085000043
+      2085000042
     ],
     "expected_fields": {
       "526794097": {
@@ -782,7 +791,8 @@ y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_Spacing": "{x: 25.6, y: 28.8}",
         "m_Constraint": "1",
         "m_ConstraintCount": "3",
-        "m_ChildAlignment": "1"
+        "m_ChildAlignment": "1",
+        "m_StartAxis": "0"
       },
       "1426636416": {
         "m_HorizontalFit": "0",

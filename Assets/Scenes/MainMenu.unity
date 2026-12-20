@@ -13613,7 +13613,7 @@ MonoBehaviour:
     m_Bottom: 0
   m_ChildAlignment: 1
   m_StartCorner: 0
-  m_StartAxis: 1
+  m_StartAxis: 0
   m_CellSize: {x: 219.4, y: 368}
   m_Spacing: {x: 25.6, y: 28.8}
   m_Constraint: 1
@@ -23485,7 +23485,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2085000042}
-  - component: {fileID: 2085000043}
+  - component: {fileID: 526794099}
   - component: {fileID: 526794098}
   - component: {fileID: 2085000031}
   m_Layer: 5
@@ -23514,14 +23514,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &2085000043
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2085000041}
-  m_CullTransparentMesh: 1
 --- !u!114 &2085000031
 MonoBehaviour:
   m_ObjectHideFlags: 0
