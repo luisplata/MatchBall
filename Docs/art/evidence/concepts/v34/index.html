@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v34: Instrucciones produccion (Screen Kit v1.3)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v34: Instrucciones produccion (Screen Kit v1.3)</h1>
+  <p class="lead">Piezas SVG: <b>aprobadas</b> (0 CU) — maintainer (auto-delegated), 2026-12-19.
+  Concepto de referencia: <a href="../v15/tutorial.jpg?v=34">v15/tutorial.jpg</a> (562x1000, panel
+  full-page ilustrativo: marco ink, pantalla plum con bokeh, barras de texto, mano teal, dots
+  naranja/magenta/teal, skip capsule bone+knob, pill naranja glossy). Target:
+  <code>Assets/Prefabs/UI/TutorialOverlay.prefab</code> (instancia en <code>Game.unity</code>):
+  11 SVG rasterizados @2x con Chrome headless + backdrop composite reuse byte-identico de
+  <code>Docs/art/ui/ballpass/approved/ui_ballpass_backdrop_01.png</code> (<b>0 CU</b>, sin
+  candidatos Layer; se usa solo como fondo del capture.stage, reinterpretacion declarada). Alcance
+  <b>A+</b>: lenguaje visual v15 sobre la geometria real de la burbuja 400x520 (no modal) con kit
+  de captura <b>v1.3</b> (target .prefab, stage, estados por path, sprite_fields). Sin texto
+  horneado; sin cambios de C# runtime ni de Game.unity. Notas de reuso y GUIDs:
+  <a href="reuse-notes.md?v=34">reuse-notes.md</a> · Galeria general:
+  <a href="../index.html?v=34">index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v15/tutorial.jpg?v=34" target="_blank"><img src="../v15/tutorial.jpg?v=34" alt="Concept v15 Instrucciones"></a><figcaption><b>Concept aprobado — v15</b>Referencia visual (562x1000): panel full-page ilustrativo, sin texto.</figcaption></figure>
+    <figure class="wide"><a href="instrucciones_backdrop_preview.png?v=34" target="_blank"><img src="instrucciones_backdrop_preview.png?v=34" alt="backdrop preview"></a><figcaption><b>Backdrop (reuso BallPass)</b>Estado: aprobado. 1080 x 1920 px (approved 1080x1920) — <code>ui_instrucciones_backdrop_01</code>, GUID <code>ac8fd19a-cd6f-4059-8aa4-dff15ba42429</code>, sha256 82db7c517ad6eb20.... Preview de <code>instrucciones_backdrop_preview.png</code>.</figcaption></figure>
+    <figure class="wide"><a href="instrucciones_panel_preview_2x.png?v=34" target="_blank"><img src="instrucciones_panel_preview_2x.png?v=34" alt="panel SVG @2x"></a><figcaption><b>panel — burbuja 400x520</b>Estado: aprobado. 400 x 520 px (approved 800x1040) — <code>ui_instrucciones_panel_01</code>, GUID <code>b34cb45b-7862-c690-368e-c2bc9dfc15b2</code>, sha256 7fbd42aefc782b76.... Preview de <code>instrucciones_panel_preview_2x.png</code>.</figcaption></figure>
+    <figure class="wide"><a href="instrucciones_panel_retry_preview_2x.png?v=34" target="_blank"><img src="instrucciones_panel_retry_preview_2x.png?v=34" alt="panel_retry SVG @2x"></a><figcaption><b>panel_retry — modal de reintento 780x420</b>Estado: aprobado. 780 x 420 px (approved 1560x840) — <code>ui_instrucciones_panel_retry_01</code>, GUID <code>3b1ba221-4c72-fcf3-bcc3-48b78e40128a</code>, sha256 cf48fd6bcc036347.... Preview de <code>instrucciones_panel_retry_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_dim_preview_2x.png?v=34" target="_blank"><img src="instrucciones_dim_preview_2x.png?v=34" alt="dim SVG @2x"></a><figcaption><b>dim — velo ink 64x64</b>Estado: aprobado. 64 x 64 px (approved 128x128) — <code>ui_instrucciones_dim_01</code>, GUID <code>769fd68d-c7e8-6409-3f47-52d5f5d727f6</code>, sha256 00cd6d5e87e4d580.... Preview de <code>instrucciones_dim_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_hand_left_preview_2x.png?v=34" target="_blank"><img src="instrucciones_hand_left_preview_2x.png?v=34" alt="hand_left SVG @2x"></a><figcaption><b>hand_left — mano teal izquierda 160x200</b>Estado: aprobado. 160 x 200 px (approved 320x400) — <code>ui_instrucciones_hand_left_01</code>, GUID <code>2073a715-ae6f-3a2e-92ae-d59691714c88</code>, sha256 d621ed7b9758f485.... Preview de <code>instrucciones_hand_left_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_hand_right_preview_2x.png?v=34" target="_blank"><img src="instrucciones_hand_right_preview_2x.png?v=34" alt="hand_right SVG @2x"></a><figcaption><b>hand_right — mano teal derecha (espejo real) 160x200</b>Estado: aprobado. 160 x 200 px (approved 320x400) — <code>ui_instrucciones_hand_right_01</code>, GUID <code>7499121f-f853-53b9-e59f-38008d7efaf8</code>, sha256 20434f4a324e59b9.... Preview de <code>instrucciones_hand_right_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_dot_done_preview_2x.png?v=34" target="_blank"><img src="instrucciones_dot_done_preview_2x.png?v=34" alt="dot_done SVG @2x"></a><figcaption><b>dot_done — dot naranja 28x28</b>Estado: aprobado. 28 x 28 px (approved 56x56) — <code>ui_instrucciones_dot_done_01</code>, GUID <code>e9463540-3e55-8b48-e30d-5b102bc6a4fe</code>, sha256 c471fa970b93fe1f.... Preview de <code>instrucciones_dot_done_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_dot_active_preview_2x.png?v=34" target="_blank"><img src="instrucciones_dot_active_preview_2x.png?v=34" alt="dot_active SVG @2x"></a><figcaption><b>dot_active — dot magenta 28x28</b>Estado: aprobado. 28 x 28 px (approved 56x56) — <code>ui_instrucciones_dot_active_01</code>, GUID <code>ad83e233-2a8c-1de9-d7a3-eff8185f74b2</code>, sha256 10aef0628817130e.... Preview de <code>instrucciones_dot_active_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_dot_normal_preview_2x.png?v=34" target="_blank"><img src="instrucciones_dot_normal_preview_2x.png?v=34" alt="dot_normal SVG @2x"></a><figcaption><b>dot_normal — dot teal 28x28</b>Estado: aprobado. 28 x 28 px (approved 56x56) — <code>ui_instrucciones_dot_normal_01</code>, GUID <code>ba9c759f-57f9-396c-2b60-1e40d7ed8d12</code>, sha256 9c401eb5d53f1913.... Preview de <code>instrucciones_dot_normal_preview_2x.png</code>.</figcaption></figure>
+    <figure class="wide"><a href="instrucciones_btn_primary_preview_2x.png?v=34" target="_blank"><img src="instrucciones_btn_primary_preview_2x.png?v=34" alt="btn_primary SVG @2x"></a><figcaption><b>btn_primary — pill naranja glossy 280x84</b>Estado: aprobado. 280 x 84 px (approved 560x168) — <code>ui_instrucciones_btn_primary_01</code>, GUID <code>63d7f0e0-f9df-fbbb-51df-c8edb1fa61d0</code>, sha256 90eb10c5e80fad13.... Preview de <code>instrucciones_btn_primary_preview_2x.png</code>.</figcaption></figure>
+    <figure class=""><a href="instrucciones_btn_skip_preview_2x.png?v=34" target="_blank"><img src="instrucciones_btn_skip_preview_2x.png?v=34" alt="btn_skip SVG @2x"></a><figcaption><b>btn_skip — capsula bone + knob 120x56</b>Estado: aprobado. 120 x 56 px (approved 240x112) — <code>ui_instrucciones_btn_skip_01</code>, GUID <code>458d8fb9-ca5d-8f94-ec59-d0eae35f1f50</code>, sha256 28ff7ea549b5b674.... Preview de <code>instrucciones_btn_skip_preview_2x.png</code>.</figcaption></figure>
+    <figure class="wide"><a href="instrucciones_danger_strip_preview_2x.png?v=34" target="_blank"><img src="instrucciones_danger_strip_preview_2x.png?v=34" alt="danger_strip SVG @2x"></a><figcaption><b>danger_strip — capsula ambar 352x44</b>Estado: aprobado. 352 x 44 px (approved 704x88) — <code>ui_instrucciones_danger_strip_01</code>, GUID <code>d164da24-22db-2665-feee-f4c90d3b2c6a</code>, sha256 4d4c2bdbcfd083b5.... Preview de <code>instrucciones_danger_strip_preview_2x.png</code>.</figcaption></figure>
+  </div>
+</body>
+</html>
