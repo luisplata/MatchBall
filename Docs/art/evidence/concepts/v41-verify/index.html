@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v41-verify: Power-ups en Unity (capturas reales horizontales, kit v1.4)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:260px; margin:0 auto; }
+  figure.phone img { max-width:260px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v41-verify: Power-ups en Unity (capturas reales horizontales, kit v1.4)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/PvPPowerUps.unity</code> renderizadas por
+  <code>UiScreenCapture</code> (misma ruta RenderTexture WxH; <b>0 cambios de C#</b>; kit <b>v1.4</b> =
+  probes en espacio de canvas derivados del escaler del contrato <code>[1900, 900, 0]</code>, 43/43
+  selftests). Layout <b>HORIZONTAL</b> (regla PvP 2026-12-15): CanvasScaler 1900x900 match 0,
+  LetterBoxer x19 y9, <b>2 estados</b> <code>powerups_profile</code> y <code>powerups_selector</code> a
+  <b>1900x900</b> (19:9), <b>1600x900</b> (16:9) y <b>1950x900</b> (19.5:9, safe core) &mdash; 6 baselines
+  en <code>Docs/art/verify/powerups/capture</code>, diff 0.00%, 11/11 probes en los 3 tamanos. Sobre el
+  concepto horizontal compuesto <a href="../v39/powerups_horizontal_concept.png?v=41">v39/powerups_horizontal_concept.png</a>
+  (profile) y <a href="../v39/powerups_horizontal_concept_selector.png?v=41">..._selector.png</a>: backdrop
+  Layer candidato A, logo compartido GameTitle + placa de titulo, halo de arcos punteados, perfil VS
+  horizontal (paneles 700x400 en x +-375, avatares, "Player"/"Player 2"/"Vs" bone-light sobre burst VS sin
+  letras). El interior del selector (TMP H1 "Elegi tus power-ups", 4 tiles runtime, pills Listo naranja /
+  Volver magenta) vive en el prefab restilado, no se dibuja en edit-mode (limitacion declarada) y se
+  verifico en <b>smoke Play</b> real via prelude dev: perfil -> selector con 4 tiles en una fila ->
+  seleccion/deseleccion -> Listo -> Game; segunda pasada Volver -> MainMenu; Lobby interino (canvas
+  portrait 900x1900: Page 900x426, tiles recortados en bordes). Retiro v1: <code>ui_menu_btn_friends_01</code>
+  sin_pantalla (ORPHAN 22 &rarr; 23). 10/10 negativos, probe edit-mode MCP, invariantes de prefab.
+  Baselines, probes, negativos, limitaciones y regresiones en
+  <code>Docs/art/verify/powerups/README.md</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/powerups.jpg?v=41" target="_blank"><img src="../v13/powerups.jpg?v=41" alt="Concept v13 Power-ups vertical"></a><figcaption><b>Concept de lenguaje &mdash; v13</b>562x1000 vertical; solo referencia de lenguaje, la pantalla se compone en horizontal.</figcaption></figure>
+    <figure class="wide"><a href="powerups_profile_1900x900.jpg?v=41" target="_blank"><img src="powerups_profile_1900x900.jpg?v=41" alt="Power-ups profile 1900x900"></a><figcaption><b>powerups_profile &mdash; 1900x900 (authoring, 19:9)</b>Backdrop full-bleed, placa + logo MATCHBALLANCE, halo, perfil VS horizontal (paneles 700x400 en x +-375 con avatares y "Player"/"Player 2", burst VS 190x190 con "Vs" encima).</figcaption></figure>
+    <figure class="wide"><a href="powerups_profile_1600x900.jpg?v=41" target="_blank"><img src="powerups_profile_1600x900.jpg?v=41" alt="Power-ups profile 1600x900"></a><figcaption><b>powerups_profile &mdash; 1600x900 (16:9, s 0.842105)</b>Canvas visible 1900x1068.75; layout centrado.</figcaption></figure>
+    <figure class="wide"><a href="powerups_profile_1950x900.jpg?v=41" target="_blank"><img src="powerups_profile_1950x900.jpg?v=41" alt="Power-ups profile 1950x900"></a><figcaption><b>powerups_profile &mdash; 1950x900 (19.5:9, safe core, s 1.026316)</b>Canvas visible 1900x876.92; contenido entra completo (margen &gt;= 21 vertical).</figcaption></figure>
+    <figure class="wide"><a href="powerups_selector_1900x900.jpg?v=41" target="_blank"><img src="powerups_selector_1900x900.jpg?v=41" alt="Power-ups selector 1900x900"></a><figcaption><b>powerups_selector &mdash; 1900x900</b>Backdrop + placa + logo + halo completo (ShowProfile oculto). El interior del prefab no se dibuja en edit-mode (alpha 0 serializado, tiles runtime, botones inactivos): se revisa en el smoke Play.</figcaption></figure>
+    <figure class="wide"><a href="powerups_selector_1600x900.jpg?v=41" target="_blank"><img src="powerups_selector_1600x900.jpg?v=41" alt="Power-ups selector 1600x900"></a><figcaption><b>powerups_selector &mdash; 1600x900</b>16:9, s 0.842105; canvas visible 1900x1068.75.</figcaption></figure>
+    <figure class="wide"><a href="powerups_selector_1950x900.jpg?v=41" target="_blank"><img src="powerups_selector_1950x900.jpg?v=41" alt="Power-ups selector 1950x900"></a><figcaption><b>powerups_selector &mdash; 1950x900</b>19.5:9 safe core, s 1.026316; canvas visible 1900x876.92.</figcaption></figure>
+    <figure class="phone"><a href="powerups_play_profile.jpg?v=41" target="_blank"><img src="powerups_play_profile.jpg?v=41" alt="Smoke Play Power-ups perfil"></a><figcaption><b>Smoke Play &mdash; perfil VS (Game view 900x1900)</b>Perfil en runtime real (banda 19:9 centrada con matte del LetterBoxer: limitacion AD-15, 0 C#).</figcaption></figure>
+    <figure class="phone"><a href="powerups_play_selector.jpg?v=41" target="_blank"><img src="powerups_play_selector.jpg?v=41" alt="Smoke Play Power-ups selector"></a><figcaption><b>Smoke Play &mdash; selector con 4 tiles</b>H1 "Elegi tus power-ups" sobre la placa, 4 tiles 240x330 en una fila (Joker/Ice/Lead/Ray, badges x3/x3/x3/x2, disco teal de seleccion, label strip), halo y pills Listo (naranja) / Volver (magenta).</figcaption></figure>
+    <figure class="phone"><a href="powerups_play_tile_deselected.jpg?v=41" target="_blank"><img src="powerups_play_tile_deselected.jpg?v=41" alt="Smoke Play Power-ups tile deseleccionado"></a><figcaption><b>Smoke Play &mdash; seleccion</b>Click en tile 0: el disco teal de seleccion se desactiva solo en ese tile (el resto no cambia); segundo click lo reactiva.</figcaption></figure>
+    <figure class="phone"><a href="powerups_play_lobby_interim.jpg?v=41" target="_blank"><img src="powerups_play_lobby_interim.jpg?v=41" alt="Smoke Lobby interino"></a><figcaption><b>Smoke Lobby &mdash; estado interino</b>Lobby.unity sin tocar (canvas 900x1900): el prefab hereda el selector horizontal, Page 900x426, fila de 1050u recortada en los bordes; lo consume el change lobby.</figcaption></figure>
+  </div>
+</body>
+</html>
