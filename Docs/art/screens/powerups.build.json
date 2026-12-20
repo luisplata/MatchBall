@@ -1,0 +1,60 @@
+{
+  "pieces": {
+    "ui_powerups_backdrop_01": {
+      "guid": "15553868-fe29-3c67-5eb0-215fa56ea5b3",
+      "output": "Assets/Art/UI/PowerUps/ui_powerups_backdrop_01.png",
+      "px": [
+        1920,
+        1080
+      ],
+      "sha256": "cd663bb08381d645cb5fd9a5649421c8315958ede49b1e53731e5e89ec101da2",
+      "source": "layer",
+      "source_sha256": "5db657bb13a56e1263c2a68cce2a81240fe46ec92a75c94d447694880dce0ef5"
+    },
+    "ui_powerups_player_panel_01": {
+      "guid": "1351379b-a69c-47e1-265e-76dc24abea23",
+      "output": "Assets/Art/UI/PowerUps/ui_powerups_player_panel_01.png",
+      "px": [
+        700,
+        400
+      ],
+      "sha256": "1b370a98e26a3c727e6c8911ff846fb204ce9fb0f2ed9d8b01e2aa3c2b5f6ffe",
+      "source": "svg",
+      "source_sha256": "f8e4668d0211689f54d0e4dfb1a4532a0695fad754519fba71bd2f7e8a710d11"
+    },
+    "ui_powerups_row_halo_01": {
+      "guid": "fd5432a0-c3de-3ac0-5459-d1a189853884",
+      "output": "Assets/Art/UI/PowerUps/ui_powerups_row_halo_01.png",
+      "px": [
+        1400,
+        420
+      ],
+      "sha256": "6a60b6086315868769b8cf5c68c73b67027f4f2378e531caeeb3e6c4f277f6d6",
+      "source": "svg",
+      "source_sha256": "11aefba10bd623b5a65499581a92d4061e2930a52f71cf3dcbc23c07d62ba847"
+    },
+    "ui_powerups_title_plate_01": {
+      "guid": "252d0f6c-aa86-c966-7abd-cf46a9a2fb1a",
+      "output": "Assets/Art/UI/PowerUps/ui_powerups_title_plate_01.png",
+      "px": [
+        840,
+        150
+      ],
+      "sha256": "027c0c548b020dd0aa3d135dccea8aeef3a0ed941b46ed38b49033da8148d4ad",
+      "source": "svg",
+      "source_sha256": "b8dd3abc77379a19f8717ee7f65990fc15635e7660f71f4b3a66e5cb99a207c1"
+    },
+    "ui_powerups_vs_01": {
+      "guid": "551e3834-cb23-51b4-e3c2-25eeb8fa9352",
+      "output": "Assets/Art/UI/PowerUps/ui_powerups_vs_01.png",
+      "px": [
+        190,
+        190
+      ],
+      "sha256": "0926871493efc95e30c6e33d3a01a9dc3cb0762a1da2d1d1386b0fa5508da48e",
+      "source": "svg",
+      "source_sha256": "ba066a2885bd84df2a4147031811ab82a75e487b71d48c056371de5278c7ac56"
+    }
+  },
+  "screen": "powerups"
+}

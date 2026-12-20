@@ -21,8 +21,11 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   y burst VS). **13 docs nuevos** (3 GOs x GO+RT+CanvasRenderer+Image = `1975300001-004`
   TitlePlate, `1975300011-014` RowHalo, `1975300021-024` VsBurst, mas el `AspectRatioFitter`
   `1975300031` en `BG`) y **~20 docs editados**; la escena pasa de **130 a 143 docs**.
-  `preserve_docs` enumera los **143** (130 existentes + 13 nuevos). Nota: el design anotaba
-  "9 docs nuevos / 139" por error aritmetico; el conteo real es 13 nuevos / 143.
+  `preserve_docs` enumera los **141** docs con owner propio (130 existentes + 13 nuevos - 2
+  stripped `7700000301`/`7700000302`, que no tienen GameObject propio y el gate no puede
+  validar como `INVARIANT-PRESERVE`; siguen protegidos por `expected_fields`/wiring y la
+  instancia `7700000300`). Nota: el design anotaba "9 docs nuevos / 139" por error
+  aritmetico; el conteo real es 13 nuevos / 143 docs (141 en `preserve_docs`).
 - **5 piezas** en `Assets/Art/UI/PowerUps/`: 1 backdrop Layer 1920x1080 (**6.8 CU** reales, 1
   corrida de 4 variantes, cap 24) + 4 SVG rasterizados @2x con Chrome headless (**0 CU**):
   title_plate 840x150, row_halo 1400x420, player_panel 700x400, vs 190x190.
@@ -161,7 +164,9 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   Filter-local == canvas; `m_Children` back->front: `[1975300012 (RowHalo), 333017794
   (ShowProfile), 7700000301 (prefab RT)]`. Image `2128185475` -> `m_Enabled 0` (velo dim off;
   backdrop opaco).
-- `Title` (`1080928503`): hijo de `Filter`; RT `1080928504` anchors `.5/.5`, pos `(-300,342)`,
+- `Title` (`1080928503`): en `PvPPowerUps.unity` es hijo de `Canvas` (RT `1077409272`, se
+  dibuja encima de `Filter`: el logo queda sobre la placa); se conserva su padre real de la
+  escena (el design lo asumia bajo `Filter`). RT `1080928504` anchors `.5/.5`, pos `(-300,342)`,
   sizeDelta `(190,38)`, pivot `.5`; Image `1080928505` conserva `GameTitle` (`da6c5630...`) con
   `m_RaycastTarget 0`, `m_PreserveAspect 1`. Queda dentro de la placa (placa local x -420..420:
   logo -395..-205) y es visible en ambas fases ("placa de marca").
@@ -225,8 +230,8 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   (se conservan).
 - `canvases`: `[{go 1077409266, order 1, camera 1031605171, plane 100, scaler [1900, 900, 0]}]`.
 - `tap_sfx_markers: []`, `inactive_gos: []`.
-- `preserve_docs`: **143** = 130 existentes + 13 nuevos (`1975300001-004, 011-014, 021-024,
-  031`).
+- `preserve_docs`: **141** = 130 existentes + 13 nuevos (`1975300001-004, 011-014, 021-024,
+  031`) - 2 stripped (`7700000301`, `7700000302`).
 - `expected_fields`: valores exactos del YAML tras P2 (ver bloque json): scaler 1900x900 match
   0, LetterBoxer x19 y9, BG RT full-stretch + Image backdrop raycast 0 + fitter 4/1.7777778,
   Filter RT full-stretch + Image enabled 0, Title RT (-300,342) 190x38 + Image GameTitle raycast
@@ -282,8 +287,16 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   cumplir "viewport full canvas" (AD-9); `Mask`/`ScrollRect`/`Content` intactos. `Content`
   mantiene su pivot `(0,1)` y anchors stretch; `GridLayoutGroup` centra las 2 celdas en el
   canvas (MiddleCenter).
-- **Conteo de docs**: 13 nuevos (3 GOs x 4 + fitter) -> 130 -> 143; `preserve_docs` 143 (el
-  design decia 9/139 por error aritmetico).
+- **Conteo de docs**: 13 nuevos (3 GOs x 4 + fitter) -> 130 -> 143; `preserve_docs` 141 (el
+  design decia 9/139 por error aritmetico; los 2 stripped de la instancia no tienen owner
+  GameObject y el gate los rechazaria como `INVARIANT-PRESERVE`).
+- **`Title` bajo `Canvas`**: `1080928504.m_Father` es `1077409272` (Canvas RT) en la escena
+  real, no `Filter` como anotaba el design; se conserva (logo por encima de la placa).
+- **`Filter` RT del prefab** (`2128185474`): pasa a full-stretch (pos 0,0 size 0,0) para que
+  el TMP titulo en (80,342) caiga exacto sobre la placa (`page-center == canvas-center`); en
+  ambas escenas su Image esta deshabilitada por override (m_Enabled 0).
+- **Grilla Flexible**: `m_Constraint 0` (Flexible) con `m_ConstraintCount 1` irrelevante;
+  hasta 5 celdas por fila en el ancho 1560 (hoy 0..4 tiles).
 - **rgba bone-light/ink**: `4226208767` real (design anotaba 4294698707 ARGB).
 - **Interior del selector no capturable** (AD-2): el prefab instanciado tiene CanvasGroup alpha
   0 serializado, Confirm/Cancel inactivos y 0 tiles en edit-mode; las baselines cubren backdrop,
@@ -1005,8 +1018,6 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
       2128185475,
       2128185476,
       7700000300,
-      7700000301,
-      7700000302,
       9223372036854775807
     ],
     "expected_fields": {
@@ -1068,7 +1079,7 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
         "m_Enabled": "0"
       },
       "1080928504": {
-        "m_Father": "{fileID: 2128185474}",
+        "m_Father": "{fileID: 1077409272}",
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
         "m_AnchorMax": "{x: 0.5, y: 0.5}",
         "m_AnchoredPosition": "{x: -300, y: 342}",
