@@ -1,0 +1,312 @@
+# Victory — gate de captura de un estado (victory, kit v1.2)
+
+Change: **implementa la pantalla de victoria** (`victoria`, tarea 4.x / PR P3), panel `WinPanel`
+de `Assets/Scenes/Game.unity`.
+Contrato: `Docs/art/screens/victory.md` (bloque `capture`).
+Herramienta: `Assets/Editor/ArtContract/UiScreenCapture.cs` (kit de captura **v1.2**).
+Gate: `python tools/art/check_screen.py --screen victory --captures`.
+
+Baselines congelados: `Docs/art/verify/victory/capture/victory_<W>x<H>.png` (3 PNG).
+Capturas frescas: `Temp/screen-captures/victory/` (ignorado por git).
+
+## Metodo
+
+`UiScreenCapture` (namespace `DarkVoid.ArtContract`, v1.2) renderiza la escena real del contrato a
+una `RenderTexture` WxH ARGB32 depth 24 por la camara del canvas (`Canvas.worldCamera` `519420031`,
+Main Camera ortografica): nada de `ScreenCapture` ni del Game view, la resolucion la manda el
+contrato.
+
+1. Lee `Docs/art/screens/victory.md` (unico bloque cercano ```` ```json ````) con `JsonUtility`
+   sobre un subconjunto minimo: `scene`, `capture.sizes` (`"900x1900"`...), `capture.states`
+   (`[{id, show[], hide[], place[]?}]`), `capture.fresh_dir`, `capture.baseline_dir`. Los
+   `probes` los evalua el gate Python.
+2. Abre `Assets/Scenes/Game.unity` en `Single` e indexa **todos** los GameObjects y
+   RectTransforms de la escena por fileID del YAML (`GlobalObjectId.targetObjectId`, solo objetos
+   de escena con `targetPrefabId == 0`; las instancias de prefab como TutorialOverlay quedan
+   excluidas). Es la capacidad nueva v1.2: `show`/`hide` aceptan cualquier GO, root o hijo.
+3. Estado unico `victory` (kit v1.2):
+   - `show: [1564453749, 664787916]` = root `Canvas_UI` (Canvas orden 51, scaler 900x1900 match 0)
+     + hijo inactivo `WinPanel` (`m_IsActive: 0` en el YAML);
+   - `hide`: las 11 raices visuales de `Game.unity` (`873050376` Canvas_BG, `932947921`
+     EventSystem, `1109489078` Virtual Camera, `1002574008` Canvas_UI_In_Game con el HUD,
+     `1594678063` Player (1), `413823414` Player (2), `1489016466` GameManager, `1860302738`
+     InputPlayer, `1806038872` TimeLineToStart, `1424823045` CheckerOfBallsBalance, `1219948768`
+     Matchballance_0). Quedan activos `Main Camera` (`519420028`, necesaria para que
+     `camera.Render()` dibuje) y los prefab roots no visuales (TutorialOverlay no dibuja en edit
+     mode);
+   - `place: [{"go": 664787916, "rect_file_id": 664787917, "anchoredPosition": [0, 0]}]`: no-op
+     sobre el RT de `WinPanel` que ejercita la ruta `place` de v1.2 (fija y restaura
+     `anchoredPosition` en memoria).
+   Por tamano: `RenderTexture.GetTemporary(W, H, 24, ARGB32)` en `camera.targetTexture`,
+   `Canvas.ForceUpdateCanvases()` + `LayoutRebuilder.ForceRebuildLayoutImmediate(canvasRect)`,
+   verifica cada `AspectRatioFitter` activo (`1877100020` en `WinPanel`, EnvelopeParent `0.5625`;
+   a 900x1600 el rect queda 900x1600, a 900x1900 1068.75x1900 y a 900x1900/1950 el backdrop
+   cubre full-bleed), `camera.Render()`, `ReadPixels` a `Texture2D` RGBA32, `EncodeToPNG`.
+4. Escribe `victory_<W>x<H>.png` en `capture.fresh_dir` (corrida fresca) o en
+   `capture.baseline_dir` (`Capture("victory", true, null)`).
+5. `finally`: restaura el `activeSelf` de cada GO tocado (orden inverso), el `anchoredPosition` de
+   cada RT tocado y el `enabled` de cada `AspectRatioFitter`, y reabre la escena de origen desde
+   disco. Nunca `SaveScene` ni `AssetDatabase.SaveAssets`: `Assets/` queda intacto.
+
+Negativas duras: no corre en play mode, compilando ni con escena sucia (exit 3); un PNG uniforme
+(< 2 colores) es fallo (exit 1).
+
+### Commands
+
+```bash
+# Frescas / baseline en el Editor abierto (Unity 6000.3.10f1, pid 2312):
+#   Tools > Art Contract > Screen capture > Capture screens (fresh)
+#   o llamar UiScreenCapture.Capture("victory", false, null) / Capture("victory", true, null)
+#   via Unity MCP execute_code (como en esta corrida).
+# Frescas / baseline por batch (Editor cerrado):
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen victory
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen victory -uiScreenBaseline
+
+# Gate (estatico + capturas):
+python tools/art/check_screen.py --screen victory --captures
+```
+
+Exit codes de `UiScreenCapture`: `0` PASS / `1` error de captura (contrato, GO/RT, camara,
+fitter, uniforme, E/S) / `3` estado del editor (play mode, compilando, escena sucia) / `5`
+excepcion. `-uiScreenSizes "900x1900,900x1600,900x1950"` pisa `capture.sizes` para una corrida
+puntual.
+
+## Estados y tamanos
+
+| Tamano | Que renderiza | Baseline |
+|---|---|---|
+| 900x1900 | Authoring 9:19. Backdrop full-bleed (rect del fitter 1068.75x1900 centrado: recorte lateral ~84 px por lado de la imagen 1080x1920), chrome centrado a escala 1.0 | `victory_900x1900.png` |
+| 900x1600 | Safe core 9:16. Backdrop exacto 900x1600 (sin recorte), chrome centrado sin recortes | `victory_900x1600.png` |
+| 900x1950 | 9:19.5. Backdrop full-bleed (rect 1096.875x1950, recorte lateral ~98 px por lado), chrome centrado sin estirar | `victory_900x1950.png` |
+
+Los 3 PNG son RGBA8 900xW, alpha 255 en el 100% de los pixeles. En esta corrida las 3 frescas
+(`Capture("victory", false, null)`) salieron **byte-identicas** a los 3 baselines
+(`Capture("victory", true, null)`), ambos del 2026-12-19 sobre el Editor abierto (pid 2312).
+
+## Que muestran los baselines (inspeccion visual vs v14/victory.jpg)
+
+El estado `victory` muestra **solo** el panel de victoria sobre el backdrop opaco, sin HUD, sin
+tablero ni canvas de juego (las 11 raices visuales estan en `hide`):
+
+- Backdrop Layer `ui_victory_backdrop_01` (1080x1920, candidato A): ground ink-plum oscuro con
+  splats magenta/teal/naranja y estrellas en las 4 esquinas; full-bleed en los 3 tamanos (el
+  AspectRatioFitter EnvelopeParent 0.5625 cubre 9:19 y 9:19.5 recortando los lados, y encaja
+  exacto en 9:16). Fondo distinto al de BallPass (composicion de victoria: magenta a la
+  izquierda/derecha/abajo, naranja arriba-derecha/abajo-izquierda, teal de acentos).
+- Placa de titulo `ui_victory_title_01` (750x286 en `(0, 559)`): slab naranja ondulado con rim
+  hot-pink, contorno ink, gloss, 4 drips (teal/naranja/magenta/naranja) y confeti magenta/teal/
+  plum/blanco a los lados; **1 barra bone-light placeholder** (398x66) en la ranura de titulo.
+  Sin texto horneado.
+- Medallon `ui_victory_medallion_01` (657x657 en `(0, 86.5)`): anillo trenzado de 3 hebras
+  (teal arriba, magenta y bone asomando entre las vueltas) en canal ink, con rim ink exterior;
+  disco plum `#46324F` con swirl sutil. Sin personaje ni contenido.
+- 3 monedas `ui_victory_coins_01` (562x180 en `(0, -365)`): tokens r70 con anillos hot-pink/
+  naranja-dorado/teal y nucleo dorado con gloss + chispas; 3 barras bone-light decorativas debajo.
+- Pill primaria `ui_victory_btn_primary_01` (552x157 en `(0, -568.5)`): pill naranja glossy con
+  halo y borde ink; encima el TMP **"Continue"** 50 pt color ink `#1A0E10` (legible, centrado).
+- Pill secundaria `ui_victory_btn_secondary_01` (292x88 en `(0, -709.4)`): pill bicolor plum
+  (izq) / teal (der) con borde ink y gloss sutil; encima el TMP **"Duplicate coins"** 32 pt color
+  bone-light `#FBE6D3` (entra en una linea, margen ~37 u por lado; legible sobre plum y sobre
+  teal; el contraste sobre teal es el menor del par y se acepta, ver Open Questions del design).
+
+Diferencias aceptadas vs concepto v14/victory.jpg: sin personaje; sin texto horneado (titulo y
+montos de monedas son barras bone-light placeholder; unico texto = los 2 TMP existentes); las 3
+monedas son decorativas (el oro se acredita al Continuar y se ve en BallPass); backdrop Layer es
+reinterpretacion de composicion/paleta; el anillo trenzado es vectorial estilizado (3 hebras
+onduladas con la teal al frente).
+
+## Tolerancias de diff
+
+Contra el baseline, mismo estado y tamano (`capture.diff` del contrato): `pixel_tolerance 16`
+(canal a canal, alfa incluido), `bad_ratio_max 0.005` (<= 0.5% de pixeles malos) y
+`mean_abs_max 2.0` (media absoluta <= 2.0/255). Sin hashes de captura (DRL-4).
+
+## Probes (`capture.probes` del contrato)
+
+14 probes, `min_fraction 0.9`, rects en unidades canvas 900x1900 centradas. Los rangos RGB se
+midieron en P1a sobre el backdrop aprobado (probes 1-3, mapeando el rect con el fitter
+EnvelopeParent 0.5625 en los 3 tamanos, inset 2 px) y sobre los rasters @2x aprobados (probes
+4-14, inset 1 px). Ajustes de rect documentados en P1a respecto de los nominales del design:
+
+- **Probe 3** `[-390,-700,30,20]` -> `[-370,-556,30,20]`: en el backdrop aprobado (candidato A)
+  el rect nominal tocaba un blob magenta/naranja abajo-izquierda (R hasta 235, fraccion de ground
+  ~0.6); el rect nuevo cae en ground oscuro junto a la pill primaria en los 3 tamanos
+  (RGB real (34,14,36)..(43,20,45), rango +-8).
+- **Probe 4** `[0,549,180,34]` -> `[0,569,180,34]`: la barra bone de la placa ocupa y local
+  100..166 (= canvas 536..602); el rect nominal sobresalia 4 px por debajo de la barra (fraccion
+  0.882 < 0.9). El rect nuevo cae 100% dentro de la barra (RGB real (251,230,211) exacto).
+
+No hizo falta cambiar ningun rango en P3. Medicion P3 sobre los 3 baselines (fraccion por
+tamano 900x1900 / 900x1600 / 900x1950):
+
+| # | Probe | Rect (canvas) | Que mide | Fraccion 1900 / 1600 / 1950 |
+|---|---|---|---|---|
+| 1 | backdrop ground AR | `[-390, 60, 36, 24]` | ground ink-plum (fuera del chrome) | 1.0000 / 1.0000 / 1.0000 |
+| 2 | backdrop ground DR | `[390, 60, 36, 24]` | ground ink-plum | 1.0000 / 1.0000 / 1.0000 |
+| 3 | backdrop ground abajo-izq | `[-370, -556, 30, 20]` | ground ink-plum junto a la pill primaria | 1.0000 / 1.0000 / 1.0000 |
+| 4 | barra titulo | `[0, 569, 180, 34]` | barra bone-light `#FBE6D3` | 1.0000 / 1.0000 / 1.0000 |
+| 5 | slab naranja | `[-300, 600, 40, 20]` | cuerpo naranja `#F17B10` de la placa | 1.0000 / 1.0000 / 1.0000 |
+| 6 | disco medallon | `[0, 86.5, 90, 90]` | disco plum `#46324F` + swirl sutil | 1.0000 / 1.0000 / 1.0000 |
+| 7 | anillo teal | `[0, 375, 14, 12]` | hebra teal `#09A9B0` en la cima | 0.9940 / 0.9940 / 0.9940 |
+| 8 | token izq | `[-210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 9 | token centro | `[0, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 10 | token der | `[210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 11 | barras monedas | `[0, -446.8, 44, 8]` | barra bone-light central | 1.0000 / 1.0000 / 1.0000 |
+| 12 | pill primaria | `[-226, -568.5, 36, 22]` | cuerpo naranja de Continue | 1.0000 / 1.0000 / 1.0000 |
+| 13 | pill secundaria izq | `[-128, -709.4, 22, 22]` | mitad plum `#46324F` | 1.0000 / 1.0000 / 1.0000 |
+| 14 | pill secundaria der | `[128, -709.4, 22, 22]` | mitad teal `#09A9B0` | 0.9979 / 0.9979 / 0.9979 |
+
+12/14 probes dan 1.0000 en los 3 tamanos; el probe 7 (0.9940) pierde ~5 px de borde
+antialias/AA de la hebra sobre 572 y el 14 (0.9979) ~1 px de AA contra el borde redondeado de la
+pill; ambos muy por encima de `min_fraction 0.9`.
+
+## Que verifica el gate (`check_screen.py --captures`)
+
+- `CONTRACT` esquema + procedencia + aprobacion; `ASSET-*`/`META-*`/`GUID-REUSED`;
+  `WIRE-*` (6 nodos: sprite exacto, RectTransform, fitter, color/preserveAspect/type, labels TMP
+  con texto/color/fontSize 50 y 32); `WIRE-LEGACY` (`YouWin.png` guid ausente de `Game.unity`);
+  `INVARIANT-*` (56 `preserve_docs`, 25 docs en `expected_fields`, 3 `inactive_gos`, canvas
+  `Canvas_UI` orden 51, `tap_sfx_markers: []`); `CAPTURE-*` (existencia, tamano, uniformidad,
+  diff contra baseline y los 14 probes).
+
+## Negativos (solo `Temp/`; ningun PNG versionado se toco)
+
+Corridos sobre copias sandbox de victory en `Temp/victory-negatives/` con
+`check_screen.main(["--screen","victory","--root",<sandbox>, ...])` / `build_screen.main(...)`:
+
+| Caso | Mutacion | Resultado |
+|---|---|---|
+| clean | ninguna (con `--captures`) | exit 0 PASS |
+| unapproved | `approval.state = pending` en `ui_victory_title_01` | exit 1 `CONTRACT ui_victory_title_01` |
+| sha aprobado | `approved_sha256` en ceros en `ui_victory_medallion_01` | check exit 1 (nombra la pieza); build exit 3 `APPROVED-SHA ui_victory_medallion_01` |
+| manifest stale | `sha256` de `ui_victory_coins_01` en `victory.build.json` en ceros | exit 1 (nombra `ui_victory_coins_01`) |
+| legacy guid | guid `22486f09...` (YouWin) agregado a `Game.unity` | exit 1 `WIRE-LEGACY` |
+| invariante | `m_IsActive: 1` en `MessagesUI` (`1267294489`) | exit 1 `INVARIANT-INACTIVE &1267294489` + `INVARIANT-EXPECTED &1267294489: m_IsActive expected 0, actual 1` |
+| wiring sprite | `m_Sprite` de TitlePlate con guid en ceros | exit 1 `WIRE-SPRITE ui_victory_title_01@1877100001` |
+| captura faltante | borrar fresca `victory_900x1900.png` | exit 1 `CAPTURE-MISSING victory 900x1900` |
+| captura tamano | copiar la fresca 900x1950 sobre la de 900x1900 | exit 1 `CAPTURE-SIZE victory 900x1900` |
+| probe | pintar 50x40 px oscuros sobre la pill primaria en la fresca 1900 | exit 1 `CAPTURE-PROBE` (el area es < 0.5% del lienzo: el diff por si solo la tolera; el probe semantico la detecta) |
+
+## Gates de P2/P3 (resultados)
+
+- `python tools/art/check_screen.py --screen victory` -> PASS (0 hallazgos).
+- `python tools/art/check_screen.py --screen victory --no-wiring` -> PASS (0 hallazgos).
+- `python tools/art/check_screen.py --screen victory --captures` -> PASS (0 hallazgos; 3/3
+  archivos, 1 estado x 3 tamanos, 14 probes).
+- Regresiones `--screen splash|login|mainmenu|ballpass` (estatico y `--captures` con frescas
+  nuevas) -> los 4 PASS (0 hallazgos); baselines de las 4 pantallas sin cambios.
+- `python tools/art/selftest_screen_kit.py` -> PASS 39/39 (incluye `kit-state-place`,
+  `kit-state-place-captures`).
+- `python tools/art/selftest_art_gates.py` -> FAIL (25 casos, 4 hallazgos) = baseline declarado.
+- `python tools/art/audit_art_manifest.py` -> VIOLACIONES 4 en 2 reglas = baseline; ORPHAN 14
+  (13 -> 14: +`ui_result_win_01.png`); PX-ENTREGA-PENDING 6/6; sin ORPHAN-STALE.
+- `python tools/art/check_placeholder_wiring.py --plan` -> FAIL (6 hallazgos) = baseline.
+- `python tools/art/check_capture_diff.py --verify-manifest` -> PASS (CAPTURAS 18/18).
+- `python tools/art/build_screen.py --screen victory` -> 14 writes (6 PNG + 6 meta + manifiesto +
+  ledger); segunda corrida -> 0 writes.
+- Greps: `&1877100001` == 1 en `Game.unity`; guid `22486f09...` == 0; `Button_UI.png` guid
+  `8febf562...` == 2 en `Game.unity` (GameOverPanel) y == 14 en `MainMenu.unity`.
+
+## Probe edit-mode (Unity MCP, sin Play)
+
+Con `Game.unity` abierto en el Editor (sin guardar; `scene.isDirty False`, 0 errores de consola):
+
+- `WinPanel` inactivo (`activeSelf False`), padre `Canvas_UI`; `GameManager.youWinPanel ==
+  WinPanel` (via reflexion del campo privado); RT `(0,0)/(1,1)` pos `(0,0)` size `(0,0)`;
+  `AspectRatioFitter` EnvelopeParent ratio `0.5625`; hijos en orden `WinImage, TitlePlate, Coins,
+  Continue, Duplicate`; 0 scripts faltantes en la escena.
+- Imagenes: las 6 resuelven a su sprite `Assets/Art/UI/Victory/ui_victory_*.png` (`Simple`,
+  `preserveAspect True`); raycast True en backdrop/Continue/Duplicate, False en TitlePlate/
+  Medallion/Coins.
+- `Continue`: 1 llamada persistente `RestartApplication@GameManager`; `Duplicate`: 2 llamadas
+  persistentes `DuplcateCoins@GameManager` + `SetActive@GameObject`; ambos interactuables con
+  `targetGraphic` en su Image.
+- TMP: `"Continue"` 50 pt RGBA (0.102, 0.055, 0.063, 1) raycast False; `"Duplicate coins"` 32 pt
+  RGBA (0.984, 0.902, 0.827, 1) raycast False.
+
+## Smoke de Play mode (intento honesto via Unity MCP)
+
+- Entorno: Editor 6000.3.10f1 abierto; `Game.unity` abierto en Play directo. El Editor tiene
+  `DevBootstrap` (`[DevBootstrap] ready config=ok ... session=prelude transition=prelude`), asi
+  que los servicios mockeados existen y `GameManager.Awake/Start` corren (`Selected win condition:
+  Time Attack (60 seg)`). Al entrar en Play se registraron 2 `System.IndexOutOfRangeException`
+  sin stack en la consola (no mencionan UI ni WinPanel; el juego siguio corriendo) — observacion
+  honesta de este entorno de Play directo, no atribuida al restyle (0 cambios de C#; el panel se
+  comporta segun el contrato).
+- `WinPanel.SetActive(true)` forzado en runtime (lo que hace `ResolveGameOver` al ganar):
+  panel activo, `TitlePlate`/`Coins`/`WinImage`/`Continue`/`Duplicate` activos, 6 imagenes con
+  sprite resuelto, `WinPanel` rect 1068.75x1900 en pantalla 900x1900 (aspecto 0.5625), labels
+  `GetPreferredValues`: "Continue" 200.6x55.9 dentro de 552x157; "Duplicate coins" 217.3x35.8
+  dentro de 292x88 (margen ~37 u por lado).
+- `Duplicate.onClick.Invoke()`: sin excepcion; el primer evento persistente llego al rewarded
+  mock (`[FakeAds] Mostrando Rewarded (simulado).` en consola) y el segundo (`SetActive(false)`)
+  oculto `Duplicate` (`dupActive False`). `GameManager._multiplier` quedo en 1 de inmediato
+  porque el ad simulado no completo su callback en el mismo frame: la acreditacion del
+  multiplicador no es verificable en este entorno (limitacion del ad simulado, no del panel).
+- `Continue.onClick.Invoke()`: sin excepcion; `ITransitionService.ShowSplashScreen` corrio y
+  `AddCoinsAndLoadScene` termino cargando `Assets/Scenes/BallPass.unity` (escena activa en Play
+  5 s despues). BallPass logueo errores esperados de entrar directo sin pasar por Lobby
+  (`Service Commander.ICommandQueue not found`, `Service IRewardFactoryService not found`); el
+  oro acreditado fue el de la partida recien iniciada (no se jugo una partida real, asi que no
+  se verifico un monto > 0).
+- Cierre: Play detenido via MCP; `Game.unity` sin cambios en disco (`git status` limpio salvo
+  este README); Editor reabrio `Login.unity` desde disco en estado limpio (`dirty False`), sin
+  errores de compilacion. La prueba de flujo completo Login real (Google) -> MainMenu -> Matching
+  -> Lobby -> Game -> ganar jugando queda **manual** (requiere sesion/red reales; fuera del
+  entorno dev).
+
+## Re-baseline
+
+```bash
+# Editor abierto via MCP/execute_code:
+#   DarkVoid.ArtContract.UiScreenCapture.Capture("victory", true, null)
+# o batch con el Editor cerrado:
+Unity.exe -batchmode -quit -executeMethod DarkVoid.ArtContract.UiScreenCapture.BatchCaptureScreen \
+    -uiScreen victory -uiScreenBaseline
+python tools/art/check_screen.py --screen victory --captures   # exit 0
+git add Docs/art/verify/victory/capture && git commit -m "docs(ui): refresh victory capture baselines"
+```
+
+Re-baseline solo cuando un cambio **legitimo** de contrato/escena/arte cambia la imagen esperada
+(y en el mismo PR se actualizan probes/README si hace falta). Si el diff falla sin cambio de
+codigo, primero mirar la captura fresca: un layout roto no se "arregla" re-baselinando.
+
+## Maquina / version
+
+- Unity **6000.3.10f1** (Unity 6.3 LTS), Windows Editor, proyecto MatchBall, Editor pid 2312.
+- Baselines generados 2026-12-19 desde el Editor abierto con `Capture("victory", true, null)`
+  sobre `Assets/Scenes/Game.unity` en el commit `53604c4` (P2); frescas de la misma sesion con
+  `Capture("victory", false, null)`: byte-identicas a los baselines. PNG RGBA8 900xW (alpha 255
+  en el 100% de los pixeles).
+- Los pixeles de UI renderizada pueden variar levemente entre GPU/driver/version de Unity: por
+  eso el gate usa tolerancia (0.5% pixeles malos, mean abs <= 2.0) + probes, no hashes. Si otra
+  maquina da drift sistematico, re-baselinear ahi y anotar la maquina en este README.
+
+## Limites declarados (A1-A8 y notas de captura)
+
+- **A1**: el titulo y las monedas son barras bone-light placeholder (sin TMP de titulo ni de
+  montos; no se inventa texto ni localizacion).
+- **A2**: las 3 monedas son decorativas; el oro se acredita al Continuar (`AddCoinsAndLoadScene`)
+  y se ve en BallPass, no en el panel.
+- **A3**: backdrop Layer = reinterpretacion de composicion/paleta del concepto (splats no
+  identicos; candidato A de la wave v24).
+- **A4**: el PvP local usa los mismos paneles `WinPanel`/`GameOverPanel` (P1-framed a proposito,
+  portrait lock); la regla "resultado PvP en horizontal" queda fuera de alcance.
+- **A5**: aprobacion `maintainer (auto-delegated)` 2026-12-19; wave v24 produccion, wave
+  v25-verify capturas reales; referencia `v14/victory.jpg`.
+- **A6**: `"Duplicate coins"` a 32 pt (en vez de 50) para entrar en la pill 292x88; `"Continue"`
+  50 pt en 552x157.
+- **A7**: sin C# runtime nuevo ni cambios a `GameManager`/`GameOverPanel`/`TutorialOverlay`/HUD;
+  sin reordenar paneles como Canvas roots.
+- **A8**: retiro v1 documentado solo de `ui_result_win_01` (`Assets/Sprites/YouWin.png`): PNG y
+  `.meta` quedan; `GameOver.png` queda para derrota; `Button_UI.png` y la fuente TMP siguen
+  compartidas.
+- **Captura edit-mode**: el panel se renderiza con el layout estatico del YAML (sin `Awake` de
+  `GameManager`, sin animaciones/transiciones); el estado `victory` oculta el juego con el `hide`
+  de 11 raices porque la captura renderiza toda la escena vista por `main camera`.
+- **DRL-4**: este README no contiene ningun hash 64-hex; el bloque `capture` del contrato no
+  guarda hashes de capturas (solo `provenance.approved_sha256` de piezas aprobadas, que es
+  provenance de arte, no de capturas); ningun baseline ni la wave v25-verify se referencian por
+  hash.
