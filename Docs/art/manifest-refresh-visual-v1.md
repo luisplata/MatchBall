@@ -132,7 +132,7 @@ Columnas: **archivo** (`<nombre>.png`) · **px** actuales leídos del archivo ·
 | `game_board_arrow_shadow_01.png` | 59×172 | REPLACE | — | PPU 100 · origen: `Assets/Sprites/V3_images/sombra flechita 1.png` |
 | `game_board_arrow_shadow_02.png` | 59×172 | REPLACE | — | PPU 100 · origen: `Assets/Sprites/V3_images/sombra flechita 2.png` |
 | `game_board_backdrop_01.png` | 1220×2712 | REPLACE | — | hoy JPG: entregar PNG al MISMO px. El import (maxTextureSize 2048) lo downsamplea · origen: `Assets/Sprites/Matchballance.jpg` |
-| `game_board_zone_veil_01.png` | TBD | NEW | — | px propuesto 4×4; reemplaza el sprite built-in del velo verde α 0.176 |
+| `game_board_zone_veil_01.png` | TBD | NEW | — | px propuesto 4×4; reemplaza el sprite built-in del velo verde α 0.176 · retirada: matchintro la reemplazo por ui_matchintro_count_plate_01.png (screen-kit v1.4) y su GUID no tiene consumidor -> sin_slot en placeholders-v1.md |
 
 ### D — Bolas (15)
 

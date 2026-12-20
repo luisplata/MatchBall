@@ -34,6 +34,5 @@ El marco completo no se versiona: `CaptureSwapDrill` emite `before.png` y `after
 
 ```csv
 pieza,px,marco,bbox,colores
-game_board_zone_veil_01.png,288x146,900x1900,"306,877,288,146",278
 ```
 

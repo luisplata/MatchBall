@@ -1,7 +1,7 @@
 # Placeholders v1 — mapa pieza → slot
 
 Una fila por pieza del cohorte NEW (§9 de `manifest-refresh-visual-v1.md`), 36 en total:
-**2 `cableado` + 32 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
+**0 `cableado` + 33 `sin_slot` + 3 `bloqueado`**, más **1 fila `REPLACE` con slot vivo**
 (`ball_state_frozen_01.png`, cableada), 37 filas en el bloque. Es la **única** fuente del
 cableado: una pieza que no está acá no se cablea, y todo `nodo` tiene que resolver en su `asset`.
 
@@ -42,10 +42,12 @@ este archivo existe para personas y no se parsea.
   `RetryButton` 0.95, `DangerStrip` 0.12). Se cablea el sprite y **no** se toca el alfa; el RGB
   sí se normaliza a `(1,1,1)` cuando la luminancia WCAG del `m_Color` original baja de 0.25
   (APW-3), y el valor previo queda en `tint_original`.
-- `image+tinte_design`: las dos piezas `flat4` son relleno blanco de 4×4 que se estira a pantalla
-  completa; su `m_Color` oscuro **es** el efecto (`Dim` = velo negro, `zone_veil` = velo del
-  countdown). Se cablea el sprite y **no** se normaliza el tinte: normalizarlo convertiría un
-  velo negro en un flash blanco. Es la única desviación declarada de APW-3, con la fila escrita.
+- `image+tinte_design`: queda **sin filas vivas** — las dos piezas `flat4` (`ui_tutorial_dim_01`
+  retirada tras instrucciones y `game_board_zone_veil_01` retirada tras matchintro) pasan a
+  `sin_slot`. Cuando estaban cableadas, su `m_Color` oscuro **era** el efecto (`Dim` = velo
+  negro, `zone_veil` = velo del countdown) y no se normalizaba el tinte (normalizarlo
+  convertiría un velo negro en un flash blanco): era la desviación declarada de APW-3. Ya no
+  hay ninguna fila viva con este `slot_tipo`.
 
 ## Las dos variantes del sprite maestro: retiradas (declarado)
 
@@ -68,7 +70,8 @@ las 15 piezas v1 que estaban `cableado` en `TutorialOverlay/Dim`, `Panel/Bubble`
 `m_SpriteState.m_PressedSprite` fueron reemplazados por los GUIDs `ui_instrucciones_*_01`; los 3
 botones pasaron a ColorTint `m_Transition: 1` con `m_PressedSprite` vacio). Los PNG v1, sus `.meta`
 y las 15 capturas historicas en `Docs/art/captures/placeholders-v1/` quedan; las 15 filas salen de
-`Docs/art/evidence/captures-v1.md` (16 -> 1 captura: `game_board_zone_veil_01.png`). Las filas
+`Docs/art/evidence/captures-v1.md` (16 -> 1 captura: `game_board_zone_veil_01.png`, retirada
+despues con matchintro, ver abajo). Las filas
 `bloqueado` (tail, caption pill, spotlight fill) y las `sin_slot` previas quedan igual.
 
 Tras instrucciones quedan **2** `Selectable` con `m_Transition: 2` en el proyecto:
@@ -81,14 +84,27 @@ Tras instrucciones quedan **2** `Selectable` con `m_Transition: 2` en el proyect
 y `.../CalloutRight/Hand` ya son `hand_point_left/right`) y `ui_tutorial_icon_star_01` no tiene
 nodo badge: las cuatro van `sin_slot`. Crear el nodo es diseño de UI, no cableado (APW-1).
 
-`game_board_zone_veil_01` se cablea en `TimeLineToStart/Canva/Canvas/Image/Image` de `Game.unity`,
-el Image del **countdown**: medido, `m_SizeDelta` **286.2×144.69**, anclas `0.5/0.5` y `m_Color`
-negro a `0.29803923`. **No** es de pantalla completa — el Image de pantalla completa es su padre
-(`TimeLineToStart/Canva/Canvas/Image`, anclas `0/1`, `m_Color` blanco, sprite real). Así que el
-cable oscurece una franja centrada de 286×145 dentro del countdown, no el tablero: el recorte mide
-exactamente eso. Es un cable real a un nodo declarado, capturado y reversible con una celda, pero
-la intención ("velo de zona del tablero") no está confirmada por el dueño de la UI: si pretendía
-otro velo, se corrige esa celda y el checker vuelve a pasar sin tocar código.
+`game_board_zone_veil_01` se cableaba en `TimeLineToStart/Canva/Canvas/Image/Image` de
+`Game.unity`, el Image del **countdown**: medido, `m_SizeDelta` **286.2×144.69**, anclas
+`0.5/0.5` y `m_Color` negro a `0.29803923`. **No** era de pantalla completa — el Image de
+pantalla completa es su padre (`TimeLineToStart/Canva/Canvas/Image`, anclas `0/1`, `m_Color`
+blanco, sprite real) — asi que oscurecia una franja centrada de 286×145 dentro del countdown,
+no el tablero. Era un cable real a un nodo declarado, capturado y reversible con una celda, pero
+la intencion ("velo de zona del tablero") nunca estuvo confirmada por el dueño de la UI. Queda
+**retirado tras matchintro** (ver seccion siguiente): el nodo paso a la placa de conteo
+`ui_matchintro_count_plate_01.png`.
+
+## Velo legacy del countdown retirado tras matchintro (declarado)
+
+El Screen Kit v1.4 (`matchintro`) restilo el overlay `TimeLineToStart/Canva/Canvas/Image` de
+`Game.unity`: el Image `1444004738` de la caja `1444004736` (que llevaba el placeholder
+`game_board_zone_veil_01.png` con tinte negro `0/0/0/0.29803923`) ahora usa el sprite aprobado
+`ui_matchintro_count_plate_01.png` (`guid 194f3de0...`, `m_Color` blanco, RT 440x300). El
+placeholder queda `sin_slot`: su GUID `90a5caf1...` no tiene consumidor en ningun YAML. El
+PNG, su `.meta` y la captura historica en `Docs/art/captures/placeholders-v1/` quedan; la fila
+sale de `Docs/art/evidence/captures-v1.md` (1 -> 0 capturas). El otro Image del overlay
+(`1742248665`, el fondo legacy `BG.jpeg`) se neutralizo (`m_Sprite {fileID: 0}`) y el backdrop
+vive en el GO nuevo `Backdrop` (`ui_matchintro_backdrop_01.png`).
 
 ```csv
 pieza,slot_tipo,asset,nodo,componente,campo,estado,tint_original,transition_original,captura
@@ -121,7 +137,7 @@ ui_hud_avatar_frame_ai_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_score_pill_player_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_score_pill_ai_01.png,image,-,-,-,-,sin_slot,-,-,
 ui_hud_panel_player_01.png,image,-,-,-,-,sin_slot,-,-,
-game_board_zone_veil_01.png,image+tinte_design,Assets/Scenes/Game.unity,TimeLineToStart/Canva/Canvas/Image/Image,Image,m_Sprite,cableado,0/0/0/0.29803923,-,game_board_zone_veil_01.png
+game_board_zone_veil_01.png,image+tinte_design,-,-,-,-,sin_slot,-,-,
 ball_state_selected_ring_01.png,image,-,-,-,-,sin_slot,-,-,
 ball_state_frozen_01.png,serialized_sprite_field,Assets/Prefabs/Ballzone/FreezerMono.prefab,FreezerMono,MonoBehaviour,freezeSprite,cableado,-,-,
 ball_state_matched_01.png,image,-,-,-,-,sin_slot,-,-,
@@ -133,9 +149,9 @@ ui_menu_btn_play_pressed_01.png,selectable_state,-,-,-,-,sin_slot,-,-,
 
 ## Capturas (`Docs/art/captures/placeholders-v1/`)
 
-**18 PNG**: 1 corresponde a una fila `cableado` que declara `captura`
-(`game_board_zone_veil_01.png`) y 17 son capturas historicas: las 15 piezas del tutorial retiradas
-tras instrucciones (`ui_tutorial_*`) y las 2 variantes retiradas
+**18 PNG**: 0 corresponden a filas `cableado` y las 18 son capturas historicas: las 15 piezas
+del tutorial retiradas tras instrucciones (`ui_tutorial_*`), el velo del countdown retirado tras
+matchintro (`game_board_zone_veil_01.png`) y las 2 variantes retiradas
 `ui_common_btn_primary_pressed_01`/`disabled_01`, con el nombre de su pieza y el tamaño del
 recorte del nodo. Las 4 panorámicas de host que había acá se retiraron con el rig:
 nada las regeneraba, y una captura que sólo se puede mirar no es evidencia (DRL-3).
