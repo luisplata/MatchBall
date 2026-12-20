@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300">
+  <title>MatchBallance MatchIntro count plate - plum panel with ink frame, bone hairline, teal top tick and magenta side dots, no text</title>
+  <rect x="3" y="3" width="434" height="294" rx="64" fill="#3E2C44" stroke="#22141C" stroke-width="6"/>
+  <rect x="14" y="14" width="412" height="272" rx="54" fill="none" stroke="#E0D5D1" stroke-width="2.5" stroke-opacity="0.85"/>
+  <rect x="190" y="24" width="60" height="10" rx="5" fill="#0EA2A6"/>
+  <circle cx="55" cy="150" r="6" fill="#DE1C50"/>
+  <circle cx="385" cy="150" r="6" fill="#DE1C50"/>
+</svg>

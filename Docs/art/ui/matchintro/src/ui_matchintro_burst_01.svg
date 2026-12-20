@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <title>MatchBallance MatchIntro burst halo - radial peach/pink halo with teal, magenta and bone ticks and lower fan dots, no text</title>
+  <defs>
+    <radialGradient id="halo" cx="320" cy="320" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A8A" stop-opacity="0.85"/>
+      <stop offset="0.66" stop-color="#F25C86" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#F25C86" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="320" cy="320" r="300" fill="url(#halo)"/>
+  <rect x="68" y="303" width="14" height="34" rx="7" fill="#0EA2A6"/>
+  <rect x="558" y="303" width="14" height="34" rx="7" fill="#DE1C50"/>
+  <rect x="313" y="553" width="14" height="34" rx="7" fill="#E0D5D1"/>
+  <circle cx="195" cy="536.5" r="4.5" fill="#0EA2A6"/>
+  <circle cx="445" cy="536.5" r="4.5" fill="#0EA2A6"/>
+  <circle cx="255.3" cy="561.5" r="4.5" fill="#DE1C50"/>
+  <circle cx="384.7" cy="561.5" r="4.5" fill="#DE1C50"/>
+</svg>
