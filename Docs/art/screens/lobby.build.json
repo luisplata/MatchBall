@@ -1,0 +1,126 @@
+{
+  "pieces": {
+    "ui_lobby_avatar_left_01": {
+      "guid": "630bd97d-7fe6-a1ab-f6cc-fb7108d2793c",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_avatar_left_01.png",
+      "px": [
+        180,
+        180
+      ],
+      "sha256": "8ff9e4b77019604ce5d7bd3f6357b0c3acf045c4e96b97609d3146924b8b09ea",
+      "source": "svg",
+      "source_sha256": "aedf9c66ea0943e9aca8fa7a617cb234669347ba547ee73b13b97b2303d639c3"
+    },
+    "ui_lobby_avatar_right_01": {
+      "guid": "4f0d6e55-cd59-1b1d-4460-3b781c6a8cda",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_avatar_right_01.png",
+      "px": [
+        180,
+        180
+      ],
+      "sha256": "0a4c90152e90ab6771c4aae8b5eaf358351b58833703827e12efaee76c3dfe9a",
+      "source": "svg",
+      "source_sha256": "77cc4fde8c52655d049898248c75a9b5e8fa5dc2d8f058d423731ca8e6a012de"
+    },
+    "ui_lobby_backdrop_01": {
+      "guid": "3b0c25f8-0b65-3cee-8a08-e6881df6749d",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_backdrop_01.png",
+      "px": [
+        1920,
+        1080
+      ],
+      "sha256": "697ab4985b2f1f7bd8ead76087b9ca1dcafdb02b21835a9e97904724d0ddebbc",
+      "source": "layer",
+      "source_sha256": "c2cb0eab8add563dc5612769738c95fd2918ebafe0393c20ecce9929e41e33c5"
+    },
+    "ui_lobby_countdown_fill_01": {
+      "guid": "ae708809-7d26-7b64-4f9c-82eab272c745",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_countdown_fill_01.png",
+      "px": [
+        560,
+        56
+      ],
+      "sha256": "9c262f2e4253f026dd16a9081873eb03fd75d0c755fb27195021cf2bacd6a51e",
+      "source": "svg",
+      "source_sha256": "b5d018db80ba5eb8a96417123d16e7bd41c2c0e3f072d325fd196ea05225964e"
+    },
+    "ui_lobby_countdown_rail_01": {
+      "guid": "603034d6-ab94-58f2-d123-c2ef701adef7",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_countdown_rail_01.png",
+      "px": [
+        560,
+        56
+      ],
+      "sha256": "ff45aef18f3f4b1ad8978726d8bcf93f95b26a48b6c83be31e2cb59651a12201",
+      "source": "svg",
+      "source_sha256": "efd0dfdbcc46f28b56f22eda47ff675ec83909e2f471de32a18c8dbf0620b021"
+    },
+    "ui_lobby_player_card_left_01": {
+      "guid": "50369489-4991-134b-87e9-b7c9df26f852",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_player_card_left_01.png",
+      "px": [
+        400,
+        500
+      ],
+      "sha256": "e5363b92846b6c87752f00c2ba5703a46ccc0028232fc6a50b3d80bb29b7d57e",
+      "source": "svg",
+      "source_sha256": "dfcfc656f0ef6d6107b5324dc4cb918ec2f1ae1ff4ac82308dd8f3ab27aa566f"
+    },
+    "ui_lobby_player_card_right_01": {
+      "guid": "f9e68dce-4c92-a1fb-fafc-fd88fba4ca72",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_player_card_right_01.png",
+      "px": [
+        400,
+        500
+      ],
+      "sha256": "8e692ac49ceca5665f4d68eafa7b1c13cc7faa3abc87d8b6ca75582e1ba43a88",
+      "source": "svg",
+      "source_sha256": "b7c4b211284bfa2aa79d658dcd512e41e7412fb1d71e4877c649574ebab7e15f"
+    },
+    "ui_lobby_ready_pill_01": {
+      "guid": "9481a686-cb9a-1583-9706-45b6e29e3908",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_ready_pill_01.png",
+      "px": [
+        340,
+        80
+      ],
+      "sha256": "96e9d17957b14ce47bd59555dee7625ef17f9b93ad12d61e905125dc29361245",
+      "source": "svg",
+      "source_sha256": "7c946200d5f0cb1ccd1543b43483cc1fb403aa74cf8b2d65f71dfd01ff46ed58"
+    },
+    "ui_lobby_row_halo_01": {
+      "guid": "6cf8cc1b-5935-f794-26dc-d53df7bf967b",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_row_halo_01.png",
+      "px": [
+        1500,
+        520
+      ],
+      "sha256": "8b1c12f01446b24b8d10952a78d5a5e0f323ba3ef05dcbd3603a5d0c888dd281",
+      "source": "svg",
+      "source_sha256": "e844443dbb2deb004eff746a1e87a45a5f8930887af8b74041f0faadbc4f3def"
+    },
+    "ui_lobby_title_plate_01": {
+      "guid": "b4dde94e-0a55-7f45-736e-88cd1f63d5b6",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_title_plate_01.png",
+      "px": [
+        840,
+        150
+      ],
+      "sha256": "d4078b27135090c8cc4ee75a567496350f0803b7a0ec0ed8535d73d979f440f0",
+      "source": "svg",
+      "source_sha256": "6cf7ba8831f37cdf15b360e2179444b75180cfc69348ac80367fa51baaf63796"
+    },
+    "ui_lobby_vs_01": {
+      "guid": "e8b01dba-7833-66f9-1dd6-2d8614e2028f",
+      "output": "Assets/Art/UI/Lobby/ui_lobby_vs_01.png",
+      "px": [
+        190,
+        190
+      ],
+      "sha256": "39471480cbe7ec0d257286792904dc61bcec080505b8b520d5f27b64f94197c4",
+      "source": "svg",
+      "source_sha256": "35697db814d535a134d342b7b57557a4ba43c00adfe3df4cc900d635b64cc62b"
+    }
+  },
+  "screen": "lobby"
+}
