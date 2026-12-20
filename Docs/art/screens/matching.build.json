@@ -1,0 +1,82 @@
+{
+  "pieces": {
+    "ui_matching_backdrop_01": {
+      "guid": "c9e1364d-12a1-e0cb-2b7f-479df867d182",
+      "output": "Assets/Art/UI/Matching/ui_matching_backdrop_01.png",
+      "px": [
+        1920,
+        1080
+      ],
+      "sha256": "01e32ae90f5f2e9697ef1a98cb8ce99f2fac0e451b8c93bfd204d67cf1102b20",
+      "source": "layer",
+      "source_sha256": "7b575e0d6afe7672747d3ea737feaab1291ae7a4e3b2158f9e9b2691effd8e0a"
+    },
+    "ui_matching_cancel_pill_01": {
+      "guid": "1200a3cc-9793-0497-28b8-883e499a460e",
+      "output": "Assets/Art/UI/Matching/ui_matching_cancel_pill_01.png",
+      "px": [
+        400,
+        126
+      ],
+      "sha256": "e426f682ba9b8f268432f9703b59dced0d36572c5a9557a479c6eade24942705",
+      "source": "svg",
+      "source_sha256": "785e17ae01f9a0780aa18f54b529b465d34652e322c7b76c0143fde5532a8165"
+    },
+    "ui_matching_halo_01": {
+      "guid": "2d037e2d-6e18-fb9b-818a-622521d21aad",
+      "output": "Assets/Art/UI/Matching/ui_matching_halo_01.png",
+      "px": [
+        580,
+        244
+      ],
+      "sha256": "013e1334519a93ee6ab145193003520f15b333c3eda97eaaba1663d58814e941",
+      "source": "svg",
+      "source_sha256": "b9ae74ec674298fdc858ff744cb915c1d17bc481947d7efcc778cd3648af7028"
+    },
+    "ui_matching_loader_01": {
+      "guid": "7dddf03e-783d-6481-6dc6-b88d726d35c8",
+      "output": "Assets/Art/UI/Matching/ui_matching_loader_01.png",
+      "px": [
+        230,
+        230
+      ],
+      "sha256": "c28426699286578554d372fec678bb35fd2befb4f3ac397e1956ee57c9b59022",
+      "source": "svg",
+      "source_sha256": "86caf27bc121c1507b8fbbf1576933c6764743293446171bad3b6e0043f492e1"
+    },
+    "ui_matching_ring_left_01": {
+      "guid": "c9f2c6ea-b9e2-4c2e-1085-d417f73ad24b",
+      "output": "Assets/Art/UI/Matching/ui_matching_ring_left_01.png",
+      "px": [
+        340,
+        340
+      ],
+      "sha256": "c89f48131d704ffb1cd119807cbc05ef54e0467680d10ca0f20d843482d7bb73",
+      "source": "svg",
+      "source_sha256": "3d5cc82c4eaa62bb15c6b0d15ed4ddae1453be657f02bcdba64675fdda1b0bb2"
+    },
+    "ui_matching_ring_right_01": {
+      "guid": "416a15b8-da85-1742-485a-d848d06ec659",
+      "output": "Assets/Art/UI/Matching/ui_matching_ring_right_01.png",
+      "px": [
+        340,
+        340
+      ],
+      "sha256": "f1a0e919239fd0c80bf00c8e5a5cffed1709ef4af7b732abd5c982b223239e96",
+      "source": "svg",
+      "source_sha256": "5bf773f8767ad762d4bbceebbfc70b1d96d9bbcf32b8131de1388d874a5de46b"
+    },
+    "ui_matching_vs_01": {
+      "guid": "0faa4489-e5ae-d239-4f08-29a452e30ec3",
+      "output": "Assets/Art/UI/Matching/ui_matching_vs_01.png",
+      "px": [
+        150,
+        150
+      ],
+      "sha256": "e63c43391c8c99a5d9a2cd6a2f12c9da3e5d30e32ca5cef81f8405c2a1d8e178",
+      "source": "svg",
+      "source_sha256": "58ed3c98240703312f1cf8cb3baa383807c7fd38e4ba40ad0e0b05c8b9f634a8"
+    }
+  },
+  "screen": "matching"
+}
