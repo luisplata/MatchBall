@@ -26,6 +26,31 @@
   <p class="lead">UI en SVG, sin personaje. Tocá una imagen para verla completa.<br>
   <span style="color:#6f6478">Preview temporal</span></p>
 
+  <h2>v58-verify — MatchIntro en Unity (capturas reales de Game.unity, kit v1.4)</h2>
+  <p class="lead">Capturas edit-mode reales de <code>Assets/Scenes/Game.unity</code> (overlay
+  <code>TimeLineToStart/Canva/Canvas/Image</code>, order 20, change <code>matchintro</code>)
+  via <code>UiScreenCapture</code> con el contrato <code>Docs/art/screens/matchintro.md</code>
+  (kit <b>v1.4</b> sin cambios): <b>1 estado</b> <code>matchintro</code> (show contenedor
+  1742248663 + conteo "Start in 3" 191536821; hide roots del mundo + otros 4 conteos) x <b>3
+  tamanos</b> 900x1900 / 900x1600 / 900x1950 = <b>3 baselines</b> en
+  <code>Docs/art/verify/matchintro/capture</code> (frescas byte-identicas; 18 probes x 3
+  tamanos PASS, minimo 0.969). Se ve: backdrop copia byte a byte del aprobado de Partida,
+  burst halo peach/pink con ticks teal/magenta/bone, placa de conteo plum 440x300 con "Start
+  in 3" (TMP 64pt bone-light), mode plate plum 860x170 con "Game Mode: First to 100 points
+  win" (TMP 36pt, preview en disco) y encima el HUD real de Partida; sin BG.jpeg ni velo.
+  <b>Smoke Play</b> real: conteos 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 (t=1.04/2.11/3.03/4.03 s),
+  GameMode con texto real "Game Mode: Time Attack (60 seg): ...", overlay oculto a t=5.01 s y
+  gameplay continuo (AI 0 -&gt; 9). Detalle, probes, negativos, limitaciones y regresiones:
+  <code>Docs/art/verify/matchintro/README.md</code>. Notas:
+  <a href="v58-verify/reuse-notes.md?v=58">v58-verify/reuse-notes.md</a> &middot; pagina de la
+  wave: <a href="v58-verify/index.html?v=58">v58-verify/index.html</a> &middot; produccion:
+  <a href="v57/index.html?v=58">v57/index.html</a>.</p>
+  <div class="grid">
+    <figure><a href="v58-verify/matchintro_900x1900.jpg?v=58" target="_blank"><img src="v58-verify/matchintro_900x1900.jpg?v=58" alt="matchintro 900x1900"></a><figcaption><b>matchintro — 900x1900 (authoring)</b>Backdrop full-bleed, HUD Partida arriba, mode plate "Game Mode: First to 100 points win", burst + placa de conteo "Start in 3"; sin legacy.</figcaption></figure>
+    <figure><a href="v58-verify/matchintro_900x1600.jpg?v=58" target="_blank"><img src="v58-verify/matchintro_900x1600.jpg?v=58" alt="matchintro 900x1600"></a><figcaption><b>matchintro — 900x1600 (safe core)</b>Backdrop encaje exacto; chrome center-anchored a s=1; HUD a 325 px del top.</figcaption></figure>
+    <figure><a href="v58-verify/matchintro_900x1950.jpg?v=58" target="_blank"><img src="v58-verify/matchintro_900x1950.jpg?v=58" alt="matchintro 900x1950"></a><figcaption><b>matchintro — 900x1950</b>Backdrop 1096.875x1950; mismo chrome centrado, sin bandas.</figcaption></figure>
+  </div>
+
   <h2>v57 — MatchIntro produccion (Screen Kit v1.4)</h2>
   <p class="lead">Produccion aprobada de la pantalla <b>MatchIntro</b> (overlay de indicador de
   modo e inicio de partida de <code>Assets/Scenes/Game.unity</code>, subarbol

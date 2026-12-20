@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v58-verify: MatchIntro en Unity (capturas reales)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v58-verify: MatchIntro en Unity (capturas reales)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/Game.unity</code> (overlay
+  <code>TimeLineToStart/Canva/Canvas/Image</code>, order 20; change <code>matchintro</code>)
+  renderizadas por <code>UiScreenCapture</code> con el contrato
+  <code>Docs/art/screens/matchintro.md</code> (kit <b>v1.4</b> sin cambios): <b>1 estado</b>
+  <code>matchintro</code> (show contenedor 1742248663 + conteo "Start in 3" 191536821; hide
+  roots del mundo 1594678063/413823414 + otros 4 conteos) x <b>3 tamanos</b> 900x1900,
+  900x1600, 900x1950 = <b>3 baselines</b> en <code>Docs/art/verify/matchintro/capture</code>
+  (frescas byte-identicas; 18 probes x 3 tamanos PASS, minimo 0.969). Se ve: backdrop copia
+  byte a byte del aprobado de Partida, burst halo peach/pink con ticks teal/magenta/bone, placa
+  de conteo plum 440x300 con <b>"Start in 3"</b> (TMP 64pt bone-light), mode plate plum 860x170
+  con <b>"Game Mode: First to 100 points win"</b> (TMP 36pt, preview en disco), y encima el HUD
+  real de Partida (placas Player/AI, avatares, scores, sello, ornamento); sin BG.jpeg ni velo.
+  <b>Smoke Play</b> real via Unity MCP (Play directo con prelude dev): contenedor activo con
+  conteos 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1 (t=1.04/2.11/3.03/4.03 s), GameMode con texto real
+  "Game Mode: Time Attack (60 seg): ..." y overlay oculto a t=5.01 s con gameplay continuo
+  (AI 0 -&gt; 9); ver <code>Docs/art/verify/matchintro/README.md</code> (probes, negativos,
+  limitaciones y regresiones). Notas:
+  <a href="reuse-notes.md?v=58">reuse-notes.md</a> &middot; produccion:
+  <a href="../v57/index.html?v=58">v57/index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="matchintro_900x1900.jpg?v=58" target="_blank"><img src="matchintro_900x1900.jpg?v=58" alt="matchintro 900x1900 (authoring)"></a><figcaption><b>matchintro — 900x1900 (authoring)</b>Backdrop full-bleed, HUD Partida arriba, mode plate con "Game Mode: First to 100 points win", burst halo + placa de conteo con "Start in 3"; sin BG.jpeg ni velo.</figcaption></figure>
+    <figure class="phone"><a href="matchintro_900x1600.jpg?v=58" target="_blank"><img src="matchintro_900x1600.jpg?v=58" alt="matchintro 900x1600 (safe core)"></a><figcaption><b>matchintro — 900x1600 (safe core)</b>Backdrop exacto 900x1600; chrome center-anchored a s=1; HUD top-anchored a 325 px del top.</figcaption></figure>
+    <figure class="phone"><a href="matchintro_900x1950.jpg?v=58" target="_blank"><img src="matchintro_900x1950.jpg?v=58" alt="matchintro 900x1950"></a><figcaption><b>matchintro — 900x1950</b>Backdrop 1096.875x1950; mismo chrome centrado y HUD arriba, sin bandas.</figcaption></figure>
+  </div>
+</body>
+</html>
