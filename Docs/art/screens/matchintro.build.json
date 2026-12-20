@@ -1,0 +1,49 @@
+{
+  "pieces": {
+    "ui_matchintro_backdrop_01": {
+      "guid": "e204b71d-95f6-0463-ccea-682e662ba753",
+      "output": "Assets/Art/UI/MatchIntro/ui_matchintro_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "c41a085f782e3a552881a05ac455e713c8a4e7050d6576e154dfab474e935d6b",
+      "source": "composite",
+      "source_sha256": "f300c337f0e35069cd096c7cc43abbff5025ed5905a5882d139ba06d2d44e879"
+    },
+    "ui_matchintro_burst_01": {
+      "guid": "34a81757-7d5f-e058-41ef-f95fe55da157",
+      "output": "Assets/Art/UI/MatchIntro/ui_matchintro_burst_01.png",
+      "px": [
+        640,
+        640
+      ],
+      "sha256": "19d852d6e6153b97c919315628cc4d99fa21b6ab73293887b7cddc8846280614",
+      "source": "svg",
+      "source_sha256": "c0a458240fbdd7c516f89b9c1072364570f3906aa776b195d47aee2ae6f23e6c"
+    },
+    "ui_matchintro_count_plate_01": {
+      "guid": "194f3de0-7568-83c4-96b4-256c7dc18bda",
+      "output": "Assets/Art/UI/MatchIntro/ui_matchintro_count_plate_01.png",
+      "px": [
+        440,
+        300
+      ],
+      "sha256": "f031786e19ea3bf6abcb11d6e7514a5f32f6c1b199f4e0d72267a60f22081353",
+      "source": "svg",
+      "source_sha256": "54d260eaeea43df8cdbfc4dde3616ef8aac5958d9fb1267735a0b4875b9d4dad"
+    },
+    "ui_matchintro_mode_plate_01": {
+      "guid": "7172d998-0b2e-c657-56f9-e6092a2126de",
+      "output": "Assets/Art/UI/MatchIntro/ui_matchintro_mode_plate_01.png",
+      "px": [
+        860,
+        170
+      ],
+      "sha256": "78e985e6138a3c9240fa8a1967208cbe20d4f36d7037232791c387b7fd3edfa4",
+      "source": "svg",
+      "source_sha256": "e1179203b0ce90366f57b579ded54ab75a944ad6902e765dcb504af5f2177ad8"
+    }
+  },
+  "screen": "matchintro"
+}
