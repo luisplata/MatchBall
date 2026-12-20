@@ -229,25 +229,23 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
   450 + x + w/2, H/2 - y + h/2)`. Todos los rects caen dentro de `+-450, +-800` (zona segura
   900x1600). Coeficiente backdrop (px fuente por unidad de canvas): 900x1600 = 1.200000 (encaje
   exacto), 900x1900 = 1.010526 (rect BG 1068.75x1900, recorte lateral 84.4 px), 900x1950 =
-  0.984615 (rect BG 1096.875x1950, recorte lateral 98.4 px). El centro de los 12 probes es el
-  mismo en canvas; los probes 4 y 5 (splats del backdrop) dependen del candidato y de la escala
-  por tamano y se miden/afinan contra las 3 baselines en P3, igual que 8 y 9. Rect/rangos
-  nominales:
+  0.984615 (rect BG 1096.875x1950, recorte lateral 98.4 px). Probes medidos y afinados en P3
+  sobre las 3 baselines reales (fraccion = 900x1900 / 900x1600 / 900x1950):
 
-| # | Que | rect | rgb | min | nota |
+| # | Que | rect | rgb | min | medido baseline |
 |---|---|---|---|---|---|
-| 1 | backdrop ground arriba-izq | `[-260,640,24,16]` | r 32..80, g 10..50, b 30..85 | 0.85 | medir P3 |
-| 2 | backdrop ground arriba-der | `[260,640,24,16]` | r 32..80, g 10..50, b 30..85 | 0.85 | medir P3 |
-| 3 | backdrop ground abajo-centro | `[0,-600,24,16]` | r 32..80, g 10..50, b 30..85 | 0.85 | medir P3 |
-| 4 | backdrop splat superior | `[-380,720,30,20]` | nominal naranja r 175..255, g 65..150, b 0..62 | 0.35 | candidato A; medir P1a/P3 (escala 1.2/1.0105/0.9846) |
-| 5 | backdrop splat inferior | `[380,-720,30,20]` | nominal magenta r 190..255, g 0..90, b 50..150 | 0.35 | candidato A; medir P1a/P3 |
-| 6 | anillo izq banda magenta (r155) | `[-251,559,16,10]` | r 215..255, g 18..85, b 78..135 | 0.90 | centro (-251,404) |
-| 7 | anillo der banda teal (r155) | `[251,559,16,10]` | r 12..72, g 175..235, b 185..245 | 0.90 | centro (251,404) |
-| 8 | VS borde naranja punta sup | `[0,471,12,8]` | r 185..255, g 85..165, b 0..50 | 0.55 | afinar P3 |
-| 9 | halo crescente gris/bone izq | `[-158,20,12,8]` | r 120..230, g 110..210, b 120..220 | 0.45 | rect final sobre arco real en P3 |
-| 10 | loader dot teal superior | `[0,92,10,10]` | r 0..65, g 135..205, b 140..205 | 0.70 | dot (0,92) r 14 |
-| 11 | pill magenta cuerpo | `[-150,-342,30,16]` | r 195..255, g 0..65, b 45..115 | 0.90 | centro (0,-342) |
-| 12 | pill barra bone | `[0,-362,50,12]` | r 225..255, g 205..250, b 185..240 | 0.90 | barra 240x58 centro (0,-362) |
+| 1 | backdrop ground arriba-izq | `[-260,640,24,16]` | r 28..48, g 2..12, b 24..46 | 0.90 | 1.000/1.000/1.000 (34..39, 5..8, 30..37) |
+| 2 | backdrop ground arriba-der | `[260,640,24,16]` | r 28..48, g 2..12, b 24..46 | 0.90 | 1.000/1.000/1.000 (37..38, 5..6, 36..37) |
+| 3 | backdrop ground abajo-centro | `[0,-600,24,16]` | r 28..48, g 2..12, b 24..46 | 0.90 | 1.000/1.000/1.000 (36..39, 5..6, 32..36) |
+| 4 | backdrop splat superior (blob plum-rosa sup-izq) | **`[-375,745,20,14]`** | **r 65..240, g 10..95, b 60..170** | **0.80** | 1.000/0.979/1.000 (102/113/102, 41/30/43, 97/84/99) |
+| 5 | backdrop splat inferior (blob magenta abajo-centro) | **`[160,-728,30,20]`** | r 190..255, g 0..90, b 50..150 | **0.90** | 1.000/1.000/1.000 (238,5,90) |
+| 6 | anillo izq banda magenta (r155) | `[-251,559,16,10]` | r 215..255, g 18..85, b 78..135 | 0.90 | 1.000/1.000/1.000 (247,51,108) |
+| 7 | anillo der banda teal (r155) | `[251,559,16,10]` | r 12..72, g 175..235, b 185..245 | 0.90 | 1.000/1.000/1.000 (40,206,214) |
+| 8 | VS borde naranja punta sup | `[0,471,12,8]` | r 185..255, g 85..165, b 0..50 | 0.55 | 0.635/0.635/0.635 (177,85,20) |
+| 9 | halo crescente bone grueso izq | **`[-158,55,12,8]`** | r 120..230, g 110..210, b 120..220 | **0.80** | 0.979/0.979/0.979 (189,165,160) |
+| 10 | loader dot teal superior | `[0,92,10,10]` | r 0..65, g 135..205, b 140..205 | 0.70 | 0.850/0.850/0.850 |
+| 11 | pill magenta cuerpo | `[-150,-342,30,16]` | r 195..255, g 0..65, b 45..115 | 0.90 | 1.000/1.000/1.000 (228,13,74) |
+| 12 | pill barra bone | `[0,-362,50,12]` | r 225..255, g 205..250, b 185..240 | 0.90 | 1.000/1.000/1.000 (251,230,211) |
 
 ## Desviaciones declaradas
 
@@ -271,9 +269,19 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
 - **Supersede por ids nuevos** (AD-1): las 3 piezas horizontales retiradas conservan sus bytes
   aprobados, `src/` y `approved/` como historia; las 4 cuadradas se reusan con mismo
   id/px/GUID/sha/aprobacion.
-- **Probes 1-5, 8 y 9 (afinado en P3)**: los rects/rangos nominales de arriba se miden sobre el
-  candidato A y las 3 baselines reales; los ajustes (rect, rango, min) se documentan en
-  `Docs/art/verify/matching/README.md` y se actualizan en este bloque json.
+- **Probes nominales afinados en P3**: medidos sobre el candidato A y las 3 baselines reales. El
+  ground del candidato A mide (30..39, 5..8, 30..38) (no el (32..80, 10..50, 30..85) nominal): se
+  ajusto el rango de los probes 1-3 y su min a 0.90 (rects sin cambio, 1.000 en los 3). Probe 4:
+  el nominal naranja `[-380,720]` no existe en 1900/1950 (el naranja superior-der queda fuera del
+  safe core por el recorte lateral) y el splat superior presente en los 3 tamanos es el blob
+  plum-rosa arriba-izq -> rect `[-375,745,20,14]`, rango r 65..240 / g 10..95 / b 60..170, min 0.80
+  (1.000/0.979/1.000). Probe 5: el nominal `[380,-720]` cae en ground en 1900/1950 -> rect
+  `[160,-728,30,20]` sobre el blob magenta abajo-centro, rango sin cambio, min 0.90 (1.000 en
+  los 3). Probe 8: rect nominal, medido 0.635 en los 3 (min 0.55). Probe 9: el nominal y=20 caia
+  entre las dos bandas del crescente -> rect `[-158,55,12,8]` sobre la banda bone gruesa izq,
+  rango sin cambio, min 0.80 (0.979 en los 3). Probes 6, 7, 10, 11 y 12: sin cambio (1.000 /
+  0.850). La tabla de arriba y el bloque json ya tienen los valores finales; el detalle esta en
+  `Docs/art/verify/matching/README.md`.
 
 ```json
 {
@@ -1346,20 +1354,20 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
         ],
         "rgb": [
           [
-            32,
-            80
+            28,
+            48
           ],
           [
-            10,
-            50
+            2,
+            12
           ],
           [
-            30,
-            85
+            24,
+            46
           ]
         ],
-        "min_fraction": 0.85,
-        "why": "backdrop ground plum arriba-izq (columna central, 900x1600)"
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum arriba-izq, columna central (P3: 1.000 en los 3; px 34..39, 5..8, 30..37)"
       },
       {
         "state": "matching_search",
@@ -1371,20 +1379,20 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
         ],
         "rgb": [
           [
-            32,
-            80
+            28,
+            48
           ],
           [
-            10,
-            50
+            2,
+            12
           ],
           [
-            30,
-            85
+            24,
+            46
           ]
         ],
-        "min_fraction": 0.85,
-        "why": "backdrop ground plum arriba-der (columna central, 900x1600)"
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum arriba-der, columna central (P3: 1.000 en los 3; px 37..38, 5..6, 36..37)"
       },
       {
         "state": "matching_search",
@@ -1396,51 +1404,51 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
         ],
         "rgb": [
           [
-            32,
-            80
+            28,
+            48
           ],
           [
-            10,
-            50
+            2,
+            12
           ],
           [
-            30,
-            85
+            24,
+            46
           ]
         ],
-        "min_fraction": 0.85,
-        "why": "backdrop ground plum abajo-centro (900x1600)"
+        "min_fraction": 0.9,
+        "why": "backdrop ground plum abajo-centro (P3: 1.000 en los 3; px 36..39, 5..6, 32..36)"
       },
       {
         "state": "matching_search",
         "rect": [
-          -380,
-          720,
-          30,
-          20
+          -375,
+          745,
+          20,
+          14
         ],
         "rgb": [
           [
-            175,
-            255
-          ],
-          [
             65,
-            150
+            240
           ],
           [
-            0,
-            62
+            10,
+            95
+          ],
+          [
+            60,
+            170
           ]
         ],
-        "min_fraction": 0.35,
-        "why": "backdrop splat superior (nominal naranja; medir candidato A y escalas 1.2/1.0105/0.9846 en P1a/P3)"
+        "min_fraction": 0.8,
+        "why": "backdrop splat superior: blob plum-rosa arriba-izq (P3: 1.000/0.979/1.000 en 1900/1600/1950; nominal naranja [-380,720] y el naranja sup-der quedan fuera del safe core en 1900/1950 por el recorte lateral)"
       },
       {
         "state": "matching_search",
         "rect": [
-          380,
-          -720,
+          160,
+          -728,
           30,
           20
         ],
@@ -1458,8 +1466,8 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
             150
           ]
         ],
-        "min_fraction": 0.35,
-        "why": "backdrop splat inferior (nominal magenta; medir candidato A y escalas en P1a/P3)"
+        "min_fraction": 0.9,
+        "why": "backdrop splat inferior: blob magenta abajo-centro (P3: 1.000 en los 3, px 238,5,90; nominal [380,-720] cae en ground en 1900/1950)"
       },
       {
         "state": "matching_search",
@@ -1484,7 +1492,7 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.9,
-        "why": "anillo izq banda magenta (r 155 del centro -251,404)"
+        "why": "anillo izq banda magenta (r 155 del centro -251,404; P3: 1.000 en los 3, px 247,51,108)"
       },
       {
         "state": "matching_search",
@@ -1509,7 +1517,7 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.9,
-        "why": "anillo der banda teal (r 155 del centro 251,404)"
+        "why": "anillo der banda teal (r 155 del centro 251,404; P3: 1.000 en los 3, px 40,206,214)"
       },
       {
         "state": "matching_search",
@@ -1534,13 +1542,13 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.55,
-        "why": "VS borde naranja punta superior (afinar en P3)"
+        "why": "VS borde naranja punta superior (P3: 0.635 en los 3, px 177,85,20)"
       },
       {
         "state": "matching_search",
         "rect": [
           -158,
-          20,
+          55,
           12,
           8
         ],
@@ -1558,8 +1566,8 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
             220
           ]
         ],
-        "min_fraction": 0.45,
-        "why": "halo crescente gris/bone izq (rect final sobre arco real en P3)"
+        "min_fraction": 0.8,
+        "why": "halo crescente bone grueso izq (P3: 0.979 en los 3, px 189,165,160; rect nominal y=20 caia entre bandas, movido a y=55)"
       },
       {
         "state": "matching_search",
@@ -1584,7 +1592,7 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.7,
-        "why": "loader dot teal superior (dot (0,92) r 14)"
+        "why": "loader dot teal superior (dot (0,92) r 14; P3: 0.850 en los 3)"
       },
       {
         "state": "matching_search",
@@ -1609,7 +1617,7 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.9,
-        "why": "pill magenta cuerpo"
+        "why": "pill magenta cuerpo (P3: 1.000 en los 3, px 228,13,74)"
       },
       {
         "state": "matching_search",
@@ -1634,7 +1642,7 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
           ]
         ],
         "min_fraction": 0.9,
-        "why": "pill barra bone (barra 240x58 centro (0,-362))"
+        "why": "pill barra bone (barra 240x58 centro (0,-362); P3: 1.000 en los 3, px 251,230,211)"
       }
     ]
   }
