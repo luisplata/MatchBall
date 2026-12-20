@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v49-verify: Lobby en Unity (capturas reales verticales, kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:260px; margin:0 auto; }
+  figure.phone img { max-width:260px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v49-verify: Lobby en Unity (capturas reales verticales, kit v1.4)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/Lobby.unity</code> renderizadas por
+  <code>UiScreenCapture</code> (misma ruta RenderTexture WxH; <b>0 cambios de C#</b>; kit
+  <b>v1.4</b> sin cambios = probes en espacio de canvas derivados del escaler del contrato
+  <code>[900, 1900, 0]</code>, <code>s = W/900 = 1.000</code>, 43/43 selftests). Layout
+  <b>VERTICAL</b> (Lobby es PvE-only; change <code>lobby-pve</code>, corrige el layout
+  horizontal de v42/v43/v44-verify): CanvasScaler 900x1900 match 0, LetterBoxer x9 y19, backdrop
+  Layer 1080x1920 con AspectRatioFitter EnvelopeParent 0.5625, <b>2 estados</b>
+  <code>lobby_profile</code> y <code>lobby_countdown</code> a <b>900x1900</b> (9:19),
+  <b>900x1600</b> (9:16, safe core) y <b>900x1950</b> (9:19.5) &mdash; 6 baselines en
+  <code>Docs/art/verify/lobby/capture</code>, diff 0.00%, 16/16 probes (27/27 entradas) en los 3
+  tamanos. Sobre el concepto aprobado <a href="../v13/lobby.jpg?v=49">v13/lobby.jpg</a>
+  (562x1000): backdrop candidato B, placa plum con logo GameTitle y acentos magenta/teal, halo
+  de elipses punteadas teal/magenta/bone, cards verticales 336x520 con rim naranja/teal, panel
+  bone para los TMP vivos "Player"/"NPC" 44pt plum oscuro, avatares plasma 224x224, burst VS
+  con TMP "Vs" 80pt en (0,320), rail + fill sliced al 0.65 authored en (0,-580) y ready pill
+  480x104 en (0,-690). El <b>smoke Play</b> real (prelude dev) muestra el flujo vertical:
+  perfiles &rarr; selector <b>Portrait</b> (H1 "Elegí tus power-ups" sobre la placa, 4 tiles
+  2x2 240x330 x3/x3/x3/x2, Confirm/Cancel inactivos) con fill creciendo con el slider &rarr;
+  auto-avance a Game. 6 baselines + 3 smoke jpg; negativos 10/10 estaticos + 4/4 de captura;
+  probes edit-mode MCP; 12 pantallas regresion PASS. Baselines, probes, negativos,
+  limitaciones y regresiones en <code>Docs/art/verify/lobby/README.md</code>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="../v13/lobby.jpg?v=49" target="_blank"><img src="../v13/lobby.jpg?v=49" alt="Concept v13 Lobby vertical"></a><figcaption><b>Concept aprobado &mdash; v13</b>562x1000 vertical; referencia contractual (reference.wave v13).</figcaption></figure>
+    <figure class="phone"><a href="lobby_profile_900x1900.jpg?v=49" target="_blank"><img src="lobby_profile_900x1900.jpg?v=49" alt="Lobby profile 900x1900"></a><figcaption><b>lobby_profile &mdash; 900x1900 (authoring, 9:19)</b>Backdrop B (BG rect 1068.75x1900, recorte lateral 84.4/side), placa + logo, halo, cards 336x520 con avatares y nombres plum oscuro, VS "Vs", rail/fill 0.65, ready pill.</figcaption></figure>
+    <figure class="phone"><a href="lobby_profile_900x1600.jpg?v=49" target="_blank"><img src="lobby_profile_900x1600.jpg?v=49" alt="Lobby profile 900x1600"></a><figcaption><b>lobby_profile &mdash; 900x1600 (9:16, safe core)</b>Backdrop 1080x1920 encaje exacto; contenido en x -420..420, y -742..785 (margen 30/58).</figcaption></figure>
+    <figure class="phone"><a href="lobby_profile_900x1950.jpg?v=49" target="_blank"><img src="lobby_profile_900x1950.jpg?v=49" alt="Lobby profile 900x1950"></a><figcaption><b>lobby_profile &mdash; 900x1950 (9:19.5)</b>BG rect 1096.875x1950 (recorte lateral 98.4/side); layout centrado.</figcaption></figure>
+    <figure class="phone"><a href="lobby_countdown_900x1900.jpg?v=49" target="_blank"><img src="lobby_countdown_900x1900.jpg?v=49" alt="Lobby countdown 900x1900"></a><figcaption><b>lobby_countdown &mdash; 900x1900</b>Backdrop + placa + logo + halo completo + rail/fill (0.65) + ready pill; interior del prefab Portrait no dibujado en edit-mode (declarado).</figcaption></figure>
+    <figure class="phone"><a href="lobby_countdown_900x1600.jpg?v=49" target="_blank"><img src="lobby_countdown_900x1600.jpg?v=49" alt="Lobby countdown 900x1600"></a><figcaption><b>lobby_countdown &mdash; 900x1600</b>9:16 safe core; backdrop exacto.</figcaption></figure>
+    <figure class="phone"><a href="lobby_countdown_900x1950.jpg?v=49" target="_blank"><img src="lobby_countdown_900x1950.jpg?v=49" alt="Lobby countdown 900x1950"></a><figcaption><b>lobby_countdown &mdash; 900x1950</b>9:19.5; mismo layout en canvas (s 1.000).</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_profile.jpg?v=49" target="_blank"><img src="lobby_play_profile.jpg?v=49" alt="Smoke Play Lobby perfiles"></a><figcaption><b>Smoke Play &mdash; perfiles (Game view 900x1900)</b>Vertical full-bleed sin banda; ShowProfile alpha 1.00; slider 0.650 authored (preview W1).</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_selector.jpg?v=49" target="_blank"><img src="lobby_play_selector.jpg?v=49" alt="Smoke Play Lobby selector Portrait"></a><figcaption><b>Smoke Play &mdash; selector Portrait (slider 0.588)</b>H1 "Elegí tus power-ups" 46pt sobre la placa, 4 tiles 2x2 240x330 x3/x3/x3/x2, halo, rail/fill y ready pill; Confirm/Cancel inactivos.</figcaption></figure>
+    <figure class="phone"><a href="lobby_play_selector_fill.jpg?v=49" target="_blank"><img src="lobby_play_selector_fill.jpg?v=49" alt="Smoke Play Lobby fill"></a><figcaption><b>Smoke Play &mdash; fill (slider 0.750)</b>Fill sliced 419.9u; el loop completa y la escena carga Game automaticamente (~t 123.28 real).</figcaption></figure>
+  </div>
+</body>
+</html>
