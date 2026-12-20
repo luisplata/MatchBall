@@ -1,0 +1,71 @@
+{
+  "pieces": {
+    "ui_ballpassreward_backdrop_01": {
+      "guid": "e84987e0-cab7-6331-4f4e-421225399674",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_backdrop_01.png",
+      "px": [
+        1080,
+        1920
+      ],
+      "sha256": "107ead202b6082034e4aa808dcd756855e95977c0d436e5fc2447577092f4676",
+      "source": "composite",
+      "source_sha256": "82db7c517ad6eb20a06e8f58f3d3a3b2383d8011cad0531abf3541ae9bc168c3"
+    },
+    "ui_ballpassreward_card_01": {
+      "guid": "66837851-a052-37a8-15d3-53738809af3e",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_card_01.png",
+      "px": [
+        860,
+        310
+      ],
+      "sha256": "096f58cb2c5c273e2d5cee09e2c76e60e92531af05711e630fbee96aab125891",
+      "source": "svg",
+      "source_sha256": "49bd9e915a9d3c56ec7aed0fd4eb26eab3ce88b8c54db232ec645c0a8d7747ca"
+    },
+    "ui_ballpassreward_card_cleared_01": {
+      "guid": "c414f98f-671d-6002-489d-e491dadcabfa",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_card_cleared_01.png",
+      "px": [
+        860,
+        310
+      ],
+      "sha256": "b01bf516d02a04e9629c38b1ead518534fcada72a2c3427017867168cb4e0d1f",
+      "source": "svg",
+      "source_sha256": "44deb02849c345f0c088ed5ebd9c746fa5ce070dcb2edf1b9b78705ea7ddce8d"
+    },
+    "ui_ballpassreward_claimed_01": {
+      "guid": "2a6eec62-8321-3ab1-ed26-83d604538114",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_claimed_01.png",
+      "px": [
+        860,
+        310
+      ],
+      "sha256": "e03f17cae757882fbfb635f0e5f765a8c6bae1753c63cc13af8379e1759021e0",
+      "source": "svg",
+      "source_sha256": "24b9429bf5fd311db00a41400cb09c6e7ee637b4ff0fdc7489ec0106ca0d968c"
+    },
+    "ui_ballpassreward_rail_01": {
+      "guid": "3112ef7c-63a7-a6a5-40ab-33e7bc5d474a",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_rail_01.png",
+      "px": [
+        350,
+        25
+      ],
+      "sha256": "3f9700fd8628ba8f40a07445740647297aa6a0742d139b500d6da6111ff19dde",
+      "source": "svg",
+      "source_sha256": "199342a388a6005f2903b9bfbf712a49a02974ebf104e22a66502db02cb17da9"
+    },
+    "ui_ballpassreward_rail_fill_01": {
+      "guid": "650bb944-b74f-cdfa-4771-5383ae6478c6",
+      "output": "Assets/Art/UI/BallPassReward/ui_ballpassreward_rail_fill_01.png",
+      "px": [
+        320,
+        14
+      ],
+      "sha256": "dea2f12ff4dd0cf5083362fea49fd5d7d9e936c3f4f46cecd764abe6ac7a746f",
+      "source": "svg",
+      "source_sha256": "e3ce278a75bca8c286a7e09ab26270ccc356a9d8814a11d6fe81685b96295322"
+    }
+  },
+  "screen": "ballpassreward"
+}
