@@ -37,7 +37,7 @@ Costo Layer estimado: **6 CU por pieza** (una corrida = 4 variantes).
 | `ui_menu_btn_back_01.png` | 28x29 | SVG |
 | `ui_menu_btn_ballpass_01.png` | 60x44 | SVG |
 | `ui_menu_btn_close_01.png` | 24x24 | SVG |
-| `ui_menu_btn_friends_01.png` | 48x48 | SVG |
+| `ui_menu_btn_friends_01.png` | 48x48 | SVG (retirada: PowerUpsSelectorPanel.prefab usa el built-in UISprite 10907 en las pills Listo/Volver) |
 | `ui_menu_btn_help_01.png` | 28x28 | SVG |
 | `ui_menu_btn_home_01.png` | 60x44 | SVG |
 | `ui_menu_btn_play_normal_01.png` | 140x48 | SVG |

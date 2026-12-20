@@ -58,7 +58,7 @@
 | `ui_menu_btn_back_01.png` | REPLACE | 28x29 | con_pantalla | `Assets/Sprites/Btn_Back.png` |
 | `ui_menu_btn_ballpass_01.png` | REPLACE | 60x44 | sin_pantalla | `Assets/Sprites/Ballpass.png` (retirada: MainMenu usa `ui_mainmenu_btn_ballpass_01.png`) |
 | `ui_menu_btn_close_01.png` | REPLACE | 24x24 | sin_pantalla | `Assets/Sprites/Close_Button.png` (retirada: Configuracion usa `ui_config_*`) |
-| `ui_menu_btn_friends_01.png` | REPLACE | 48x48 | con_pantalla | `Assets/Sprites/Btn_Friends.png` |
+| `ui_menu_btn_friends_01.png` | REPLACE | 48x48 | sin_pantalla | `Assets/Sprites/Btn_Friends.png` (retirada: PowerUpsSelectorPanel.prefab usa built-in UISprite 10907 en las pills Listo/Volver) |
 | `ui_menu_btn_help_01.png` | REPLACE | 28x28 | con_pantalla | `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_home_01.png` | REPLACE | 60x44 | con_pantalla | `Assets/Sprites/Home.png` |
 | `ui_menu_btn_play_normal_01.png` | REPLACE | 140x48 | sin_pantalla | `Assets/Sprites/Btn_Play.png` (retirada: MainMenu usa `ui_mainmenu_btn_play_01.png`) |

@@ -209,7 +209,7 @@ origen, **el px cambia con él** (Lead 206×204 → 191×191, Joker 191×191 →
 | `ui_menu_btn_home_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Home.png` |
 | `ui_menu_btn_store_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Store.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_shop_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_menu_btn_ballpass_01.png` | 60×44 | REPLACE | — | origen: `Assets/Sprites/Ballpass.png` · retirada: MainMenu la reemplazo por ui_mainmenu_btn_ballpass_01.png (screen-kit v1.1) y su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
-| `ui_menu_btn_friends_01.png` | 48×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Friends.png` |
+| `ui_menu_btn_friends_01.png` | 48×48 | REPLACE | — | origen: `Assets/Sprites/Btn_Friends.png` · retirada: Power-ups restilo PowerUpsSelectorPanel.prefab en horizontal (screen-kit v1.4) y la reemplazo por el built-in UISprite 10907 de las pills Listo/Volver; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |
 | `ui_menu_btn_help_01.png` | 28×28 | REPLACE | — | origen: `Assets/Sprites/Btn_Help.png` |
 | `ui_menu_btn_back_01.png` | 28×29 | REPLACE | — | origen: `Assets/Sprites/Btn_Back.png` |
 | `ui_menu_btn_close_01.png` | 24×24 | REPLACE | — | origen: `Assets/Sprites/Close_Button.png` · retirada: Configuracion reestilo Configuration/subpaneles (screen-kit v1.2) y la reemplazo por ui_config_*; su GUID no tiene consumidor -> rol=sin_pantalla en provenance-v1.csv |

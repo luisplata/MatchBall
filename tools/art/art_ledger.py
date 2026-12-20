@@ -242,6 +242,16 @@ ORPHAN_MOTIVO = {
         "horizontal y reemplazo el loader legacy Loader anim.png por ui_matching_loader_01.png "
         "(su unico consumidor). No es cobertura ni deuda de pantalla; si una pantalla vuelve a "
         "usar su GUID, ORPHAN-STALE lo acusa y esta declaracion se retira.",
+# La siguiente entra RETIRADA por el restyle de Power-ups (screen-kit v1.4): el prefab
+# compartido PowerUpsSelectorPanel.prefab se restila en horizontal y reemplaza Btn_Friends.png
+# por el built-in UISprite 10907 en las pills Listo/Volver (su unico consumidor, Confirm/Cancel
+# Image); su GUID ya no tiene consumidor. Si una pantalla vuelve a usar su GUID, ORPHAN-STALE
+# lo acusa y esta declaracion se retira.
+    "ui_menu_btn_friends_01.png":
+        "0 referencias por GUID: retirada. El screen-kit (powerups) restilo "
+        "PowerUpsSelectorPanel.prefab en horizontal y reemplazo Btn_Friends.png por el built-in "
+        "UISprite del prefab (su unico consumidor). Si una pantalla vuelve a usar su GUID, "
+        "ORPHAN-STALE lo acusa.",
 }
 
 
