@@ -226,10 +226,13 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
   `Temp/screen-captures/instrucciones/`.
 - Diff: `pixel_tolerance 16`, `bad_ratio_max 0.005`, `mean_abs_max 2.0`; sin hashes de captura
   (DRL-4). 17 probes con `min_fraction 0.9`.
-- Metodo de los probes (P1a, preliminares): medidos por simulacion de la composicion desde los
-  rasters @2x aprobados (piezas 1:1 en unidades de canvas, backdrop simulado con el mapeo
-  EnvelopeParent en los 3 tamanos, dots normales con alpha 0.45, caption pill tint plum 0.9); P3
-  los mide sobre las 12 baselines reales y ajusta rangos/rects si hace falta.
+- Metodo de los probes: medidos en P1a por simulacion de la composicion desde los rasters
+  @2x aprobados (piezas 1:1 en unidades de canvas, backdrop simulado con el mapeo
+  EnvelopeParent en los 3 tamanos, dots normales con alpha 0.45, caption pill tint plum 0.9)
+  y confirmados en P3 sobre las 12 baselines reales: 16/17 pasan sin cambios (medianas
+  identicas a +-2) y el probe 15 (bokeh del modal retry) se movio de [-330,60] a [-300,-50]
+  porque el texto "CASI" (TMP alineado arriba-izq) entraba en el rect (0.79 -> 1.00).
+  Ver `Docs/art/verify/instrucciones/README.md`.
   `rect` = `[x, y, w, h]` en unidades de canvas 900x1900 centrado (x derecha, y arriba) ->
   pixel `(450 + x - w/2, H/2 - y - h/2, w, h)`.
 
@@ -249,7 +252,7 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
 | 12 | `step_close` | `[310, -350, 32, 44]` | `[[200, 255], [80, 160], [0, 70]]` | 0.9 | orange glossy Continue pill right side (outside the ink label glyphs) |
 | 13 | `retry` | `[-365, 680, 70, 70]` | `[[40, 95], [2, 35], [12, 55]]` | 0.9 | dim ink veil over the backdrop magenta blob in the retry state |
 | 14 | `retry` | `[0, 195, 200, 10]` | `[[15, 40], [8, 25], [10, 30]]` | 0.9 | retry modal ink frame top band (#1A0F13) |
-| 15 | `retry` | `[-330, 60, 60, 40]` | `[[45, 80], [30, 58], [46, 80]]` | 0.9 | retry modal inner plum screen with soft bokeh, top-left area |
+| 15 | `retry` | `[-300, -50, 60, 40]` | `[[45, 82], [30, 58], [46, 80]]` | 0.9 | retry modal inner plum screen with soft bokeh, bottom-left free of copy and button |
 | 16 | `retry` | `[96, -152, 36, 44]` | `[[200, 255], [80, 160], [0, 70]]` | 0.9 | orange glossy Reintentar pill right side |
 | 17 | `retry` | `[-112, -152, 40, 48]` | `[[200, 255], [80, 160], [0, 70]]` | 0.9 | orange glossy Reintentar pill left side (outside the ink glyphs) |
 
@@ -2260,15 +2263,15 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
       {
         "state": "retry",
         "rect": [
-          -330,
-          60,
+          -300,
+          -50,
           60,
           40
         ],
         "rgb": [
           [
             45,
-            80
+            82
           ],
           [
             30,
@@ -2280,7 +2283,7 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
           ]
         ],
         "min_fraction": 0.9,
-        "why": "retry modal inner plum screen with soft bokeh, top-left area"
+        "why": "retry modal inner plum screen with soft bokeh, bottom-left free of copy and button"
       },
       {
         "state": "retry",
