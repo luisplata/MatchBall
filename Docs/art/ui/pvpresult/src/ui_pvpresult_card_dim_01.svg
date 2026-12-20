@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" width="440" height="520">
+  <title>MatchBallance PvP result loser card veil - dark ink plum translucent dim with subtle border, no text</title>
+  <defs>
+    <linearGradient id="pvpDimBody" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A0A0F" stop-opacity="0.60"/>
+      <stop offset="1" stop-color="#251720" stop-opacity="0.68"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="436" height="516" rx="32" fill="url(#pvpDimBody)"/>
+  <rect x="2" y="2" width="436" height="516" rx="32" fill="none" stroke="#382739" stroke-width="3" stroke-opacity="0.9"/>
+  <rect x="10" y="10" width="420" height="500" rx="26" fill="none" stroke="#FBE6D3" stroke-width="1.5" stroke-opacity="0.10"/>
+</svg>

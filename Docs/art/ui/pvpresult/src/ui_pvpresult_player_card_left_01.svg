@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" width="440" height="520">
+  <title>MatchBallance PvP result player card left - plum card, ink outline, thick orange rim with gloss, dark flat interior, accent toward the centre, no text</title>
+  <defs>
+    <linearGradient id="pvpCardLBody" x1="0" y1="4" x2="0" y2="516" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#382739"/>
+      <stop offset="0.5" stop-color="#32202F"/>
+      <stop offset="1" stop-color="#2D1A2B"/>
+    </linearGradient>
+    <clipPath id="pvpCardLClip"><rect x="4" y="4" width="432" height="512" rx="32"/></clipPath>
+  </defs>
+  <rect x="3.5" y="3.5" width="433" height="513" rx="32" fill="url(#pvpCardLBody)" stroke="#1A0A0F" stroke-width="7"/>
+  <g clip-path="url(#pvpCardLClip)">
+    <circle cx="64" cy="38" r="52" fill="#F47615" opacity="0.10"/>
+    <circle cx="382" cy="488" r="54" fill="#D91456" opacity="0.08"/>
+  </g>
+  <rect x="31" y="31" width="378" height="458" rx="18" fill="#261524" opacity="0.93"/>
+  <rect x="9.5" y="9.5" width="421" height="501" rx="26" fill="none" stroke="#F47615" stroke-width="10"/>
+  <path d="M 74 17 Q 34 26 20 66" fill="none" stroke="#FBE6D3" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 366 503 Q 406 494 420 454" fill="none" stroke="#FBE6D3" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/>
+  <g>
+    <path d="M 398 232 L 420 260 L 398 288 L 392 282 L 408 260 L 392 238 Z" fill="#F47615" opacity="0.95"/>
+    <path d="M 386 242 L 400 260 L 386 278" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <circle cx="410" cy="200" r="3.4" fill="#F47615"/>
+    <circle cx="410" cy="320" r="3.4" fill="#F47615"/>
+  </g>
+  <g opacity="0.85">
+    <circle cx="44" cy="32" r="3" fill="#FBE6D3" opacity="0.7"/>
+    <circle cx="396" cy="32" r="2.4" fill="#F47615"/>
+    <circle cx="44" cy="488" r="2.4" fill="#D91456"/>
+    <circle cx="396" cy="488" r="3" fill="#FBE6D3" opacity="0.7"/>
+  </g>
+</svg>

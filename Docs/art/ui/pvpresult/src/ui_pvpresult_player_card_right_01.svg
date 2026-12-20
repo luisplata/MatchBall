@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" width="440" height="520">
+  <title>MatchBallance PvP result player card right - plum card, ink outline, thick teal rim with gloss, dark flat interior, accent toward the centre, no text</title>
+  <defs>
+    <linearGradient id="pvpCardRBody" x1="0" y1="4" x2="0" y2="516" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#382739"/>
+      <stop offset="0.5" stop-color="#32202F"/>
+      <stop offset="1" stop-color="#2D1A2B"/>
+    </linearGradient>
+    <clipPath id="pvpCardRClip"><rect x="4" y="4" width="432" height="512" rx="32"/></clipPath>
+  </defs>
+  <rect x="3.5" y="3.5" width="433" height="513" rx="32" fill="url(#pvpCardRBody)" stroke="#1A0A0F" stroke-width="7"/>
+  <g clip-path="url(#pvpCardRClip)">
+    <circle cx="376" cy="38" r="52" fill="#09A9B0" opacity="0.10"/>
+    <circle cx="58" cy="488" r="54" fill="#6FC8C7" opacity="0.08"/>
+  </g>
+  <rect x="31" y="31" width="378" height="458" rx="18" fill="#261524" opacity="0.93"/>
+  <rect x="9.5" y="9.5" width="421" height="501" rx="26" fill="none" stroke="#09A9B0" stroke-width="10"/>
+  <path d="M 366 17 Q 406 26 420 66" fill="none" stroke="#FBE6D3" stroke-width="3.4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 74 503 Q 34 494 20 454" fill="none" stroke="#FBE6D3" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/>
+  <g>
+    <path d="M 42 232 L 20 260 L 42 288 L 48 282 L 32 260 L 48 238 Z" fill="#09A9B0" opacity="0.95"/>
+    <path d="M 54 242 L 40 260 L 54 278" fill="none" stroke="#FBE6D3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <circle cx="30" cy="200" r="3.4" fill="#09A9B0"/>
+    <circle cx="30" cy="320" r="3.4" fill="#09A9B0"/>
+  </g>
+  <g opacity="0.85">
+    <circle cx="44" cy="32" r="3" fill="#FBE6D3" opacity="0.7"/>
+    <circle cx="396" cy="32" r="2.4" fill="#09A9B0"/>
+    <circle cx="44" cy="488" r="2.4" fill="#6FC8C7"/>
+    <circle cx="396" cy="488" r="3" fill="#FBE6D3" opacity="0.7"/>
+  </g>
+</svg>

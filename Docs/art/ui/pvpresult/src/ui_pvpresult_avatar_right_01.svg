@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>MatchBallance PvP result avatar right - circular plasma disc, thick teal ring with ink contour and gloss, abstract orange magenta plum cream swirl, no character, no text</title>
+  <defs>
+    <radialGradient id="pvpAvR" cx="110" cy="82" r="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F47615"/>
+      <stop offset="0.42" stop-color="#D91456"/>
+      <stop offset="0.76" stop-color="#462D4B"/>
+      <stop offset="1" stop-color="#1A0A0F"/>
+    </radialGradient>
+    <clipPath id="pvpAvRClip"><circle cx="100" cy="100" r="86"/></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="#1A0A0F"/>
+  <circle cx="100" cy="100" r="89" fill="none" stroke="#09A9B0" stroke-width="18"/>
+  <circle cx="100" cy="100" r="86" fill="url(#pvpAvR)"/>
+  <g clip-path="url(#pvpAvRClip)">
+    <path d="M 172 124 C 149 64 76 51 37 96 C 76 111 111 106 138 149" fill="none" stroke="#FBE6D3" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 158 69 C 118 36 55 51 36 104" fill="none" stroke="#F47615" stroke-width="13.3" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 164 133 C 129 167 63 168 33 122" fill="none" stroke="#462D4B" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 118 106 C 100 89 82 94 76 109 C 87 127 106 129 120 116 Z" fill="#FBE6D3" opacity="0.88"/>
+    <circle cx="67" cy="73" r="6.7" fill="#FBE6D3" opacity="0.9"/>
+    <circle cx="133" cy="103" r="4.5" fill="#6FC8C7" opacity="0.9"/>
+  </g>
+  <path d="M 42 45 A 87 87 0 0 1 94 14" fill="none" stroke="#FBE6D3" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+</svg>

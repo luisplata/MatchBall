@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" width="600" height="680">
+  <title>MatchBallance PvP result winner glow - golden orange aura ring with rays around a transparent centre, no text</title>
+  <defs>
+    <linearGradient id="pvpGlowGold" x1="0" y1="0" x2="0" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC93C"/>
+      <stop offset="0.5" stop-color="#F2A81A"/>
+      <stop offset="1" stop-color="#F47615"/>
+    </linearGradient>
+    <filter id="pvpGlowBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <mask id="pvpGlowHole" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="680">
+      <rect x="0" y="0" width="600" height="680" fill="#fff"/>
+      <rect x="74" y="74" width="452" height="532" rx="40" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#pvpGlowHole)">
+    <g fill="#FFC93C">
+      <polygon points="300,2 286,78 314,78" opacity="0.9"/>
+      <polygon points="300,678 286,602 314,602" opacity="0.9"/>
+      <polygon points="2,340 78,324 78,356" opacity="0.9"/>
+      <polygon points="598,340 522,324 522,356" opacity="0.9"/>
+      <polygon points="10,10 98,56 56,98" opacity="0.85"/>
+      <polygon points="590,10 502,56 544,98" opacity="0.85"/>
+      <polygon points="10,670 98,624 56,582" opacity="0.85"/>
+      <polygon points="590,670 502,624 544,582" opacity="0.85"/>
+    </g>
+    <g filter="url(#pvpGlowBlur)">
+      <rect x="24" y="24" width="552" height="632" rx="60" fill="none" stroke="url(#pvpGlowGold)" stroke-width="50"/>
+    </g>
+    <rect x="66" y="66" width="468" height="548" rx="44" fill="none" stroke="#FFE27A" stroke-width="6" opacity="0.8"/>
+  </g>
+</svg>

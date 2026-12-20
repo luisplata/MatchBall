@@ -1,0 +1,137 @@
+{
+  "pieces": {
+    "ui_pvpresult_avatar_left_01": {
+      "guid": "e2975fb1-8306-54c1-42f9-6a7c213bbe51",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_avatar_left_01.png",
+      "px": [
+        200,
+        200
+      ],
+      "sha256": "684099213d89c82a59278a0b5a81e936ff5fe6c03fbdfa931ffdd35a296c0c5e",
+      "source": "svg",
+      "source_sha256": "65f67b6972e825f56141bd28e20e21bc0234f4e816241f3a3260926146ad073d"
+    },
+    "ui_pvpresult_avatar_right_01": {
+      "guid": "4c760573-0c2c-b9b8-efd7-a41208f11476",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_avatar_right_01.png",
+      "px": [
+        200,
+        200
+      ],
+      "sha256": "4d980dac8a69bb8b3a008cece05b37ae7f1ea413d7abd5cf94e2546b7a07c87d",
+      "source": "svg",
+      "source_sha256": "44ddd24c0d60a1f88ac7556ce6727f9eef0b27a76e40c632e266ec45d9ef456a"
+    },
+    "ui_pvpresult_backdrop_01": {
+      "guid": "14032a72-1bda-19b8-e609-db946b315ebf",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_backdrop_01.png",
+      "px": [
+        1920,
+        1080
+      ],
+      "sha256": "68ad2f32bee5fc09d0d0b91b05e5fbfaf6e6a129093cba3d0fd3f1d3b8f2d39b",
+      "source": "layer",
+      "source_sha256": "d2753e5bae63a1006996bab82dbb516c39065818c7e33b05be28e2d8ca3f8e71"
+    },
+    "ui_pvpresult_btn_primary_01": {
+      "guid": "71bf928b-2639-a458-daf7-f1a79bfaf95a",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_btn_primary_01.png",
+      "px": [
+        520,
+        140
+      ],
+      "sha256": "ef5fd39e10b2bfe84dd93ce2e143b84ff2f967b77613f5f5d400d982cd279473",
+      "source": "svg",
+      "source_sha256": "9df8c9aec7dcd4f91bb18447c5c21811c1e0320d5b0cd8ab757d5090f87088c7"
+    },
+    "ui_pvpresult_card_dim_01": {
+      "guid": "8bfc1b94-5ce7-0a1a-6b9e-62fa1022d6f5",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_card_dim_01.png",
+      "px": [
+        440,
+        520
+      ],
+      "sha256": "46a274ef51fad25038f86cb1d82a0f10d3af8197469fca069d6acac0910f9919",
+      "source": "svg",
+      "source_sha256": "8a0a6a3c1c2f417ce9c465c1020c57c7d504f754b7c6495f1078b48cfaa6b224"
+    },
+    "ui_pvpresult_crown_01": {
+      "guid": "3f05c53a-702d-7d1b-132e-eb386679f3a5",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_crown_01.png",
+      "px": [
+        150,
+        104
+      ],
+      "sha256": "6f8c1375f8503b2aae06c9bfe162cd5bfffc4700420f27e99c486b51a6e02f0f",
+      "source": "svg",
+      "source_sha256": "6af68cc4ae02039c580fcd5e8934cdad6c49aacdd79b1706e372c0ef6cf2107a"
+    },
+    "ui_pvpresult_player_card_left_01": {
+      "guid": "3e432ec2-c644-e70b-1f54-04f08303643f",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_player_card_left_01.png",
+      "px": [
+        440,
+        520
+      ],
+      "sha256": "9f9dd7bd40e915f71226506df37e3e1e2e4fbaf8caeeee09638e1c057d6a863d",
+      "source": "svg",
+      "source_sha256": "89f07c8b77c64b4bf147d0e9d78788f10dfcf894d5182a67140d9f57fb42d2fc"
+    },
+    "ui_pvpresult_player_card_right_01": {
+      "guid": "df0415a0-6f1a-680e-74dc-0891d6fc115f",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_player_card_right_01.png",
+      "px": [
+        440,
+        520
+      ],
+      "sha256": "ea7b152612ec13629cfcb85f56a3bde24a4e7f8eb4cbb75cb415d2f159271336",
+      "source": "svg",
+      "source_sha256": "4c9a9167551f8719650b16ffd5d719cae95f39e357a6a18fac156e6a6ba01591"
+    },
+    "ui_pvpresult_score_pill_01": {
+      "guid": "81006c3b-5cfc-81ca-4543-2505a78faa1b",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_score_pill_01.png",
+      "px": [
+        240,
+        90
+      ],
+      "sha256": "07da439aebc158b8ea3492ffa810dec2c909a350fb1732958c2c6f92acbcbedc",
+      "source": "svg",
+      "source_sha256": "8b7437c3f608795d4018aa5c313de8312d3d17195a757c419ea8ab0f2a2265de"
+    },
+    "ui_pvpresult_title_plate_01": {
+      "guid": "233004b5-6fe0-3e6c-d7fa-53a27e75c91c",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_title_plate_01.png",
+      "px": [
+        840,
+        150
+      ],
+      "sha256": "6c115aa5cc27252b4a55969f60a1e824a01524160eee7ee41cd911dba2143327",
+      "source": "svg",
+      "source_sha256": "eec756dd76cdec987c09b169d059d472792b1b16c9bf22678e9abe951c890771"
+    },
+    "ui_pvpresult_vs_01": {
+      "guid": "961bcf8e-69b6-371b-a71f-fcf06e8212f4",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_vs_01.png",
+      "px": [
+        190,
+        190
+      ],
+      "sha256": "0926871493efc95e30c6e33d3a01a9dc3cb0762a1da2d1d1386b0fa5508da48e",
+      "source": "svg",
+      "source_sha256": "ba066a2885bd84df2a4147031811ab82a75e487b71d48c056371de5278c7ac56"
+    },
+    "ui_pvpresult_winner_glow_01": {
+      "guid": "b94b52c5-a0fc-185d-d90e-9565517aeb63",
+      "output": "Assets/Art/UI/PvpResult/ui_pvpresult_winner_glow_01.png",
+      "px": [
+        600,
+        680
+      ],
+      "sha256": "1be162a0f1ba433609c5d8b44f1449fbad2bf39a38cde222adeae297afcb8035",
+      "source": "svg",
+      "source_sha256": "a0dfb85c68640efb56e38da232a145e9ead1331acec74f206cc0a6d139e59993"
+    }
+  },
+  "screen": "pvpresult"
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90" width="240" height="90">
+  <title>MatchBallance PvP result score pill - dark ink plum pill, bone rim and gloss, flat centre for digits, no text</title>
+  <defs>
+    <linearGradient id="pvpScoreBody" x1="0" y1="4" x2="0" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2D1A2B"/>
+      <stop offset="0.5" stop-color="#241420"/>
+      <stop offset="1" stop-color="#1A0A0F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="235" height="85" rx="24" fill="url(#pvpScoreBody)" stroke="#FBE6D3" stroke-width="3" stroke-opacity="0.85"/>
+  <path d="M 26 8 L 214 8 Q 232 8 234 24 Q 190 16 120 16 Q 50 16 6 24 Q 8 8 26 8 Z" fill="#FBE6D3" opacity="0.10"/>
+</svg>
