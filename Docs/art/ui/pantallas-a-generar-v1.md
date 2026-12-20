@@ -36,6 +36,15 @@ El orden es el flujo real del jugador. Cada pantalla existe en el proyecto: la c
   puntos de progreso (3 pasos), botón saltar.
 - **Elementos reales del prefab**: `Dim` (velo), `Panel/Bubble`, `CalloutLeft/Hand`, `CalloutRight/Hand`,
   `Panel/Dots`, `SkipButton`, `Panel/CloseGroup/ContinueButton`, `RetryPanel`, `Panel/DangerStrip`.
+- **Estado (2026-12-19)**: implementado con el Screen Kit **v1.3** (target `.prefab` +
+  `capture.stage` + estados por path): contrato `Docs/art/screens/instrucciones.md` (12 piezas:
+  11 SVG + backdrop composite reuse de BallPass 0 CU; 13 nodos + `sprite_fields` de
+  `TutorialStepDots`), waves **v34** producción / **v35-verify** capturas; prefab restilizado sin
+  cambios de C# runtime ni de `Game.unity`; 12 baselines y README en
+  `Docs/art/verify/instrucciones/`. Alcance **A+**: se transporta el lenguaje visual de
+  `v15/tutorial.jpg` (panel rectangular con borde) a la burbuja real 400x520 (no modal en
+  Drop/Match/Balance), 4 dots done/active/normal, manos world-anchored, Skip hermano root y
+  Retry/Danger restilados; el panel full-page del concepto es ilustrativo.
 
 ## 5. Matching (buscando rival)
 
@@ -122,7 +131,11 @@ Victoria, Derrota.
 
 **Reordenado**: la selección de **Power-ups va antes del Lobby** — así el lobby muestra los powerups ya elegidos.
 
-**Rehecha**: Instrucciones pasa de burbuja de diálogo a **panel rectangular** (v15). Queda pendiente la aprobación.
+**Rehecha**: Instrucciones pasa de burbuja de diálogo a **panel rectangular** (v15). **Aprobada e
+implementada (2026-12-19)**: concepto aprobado por indicación del maintainer (auto-delegado) y
+aplicado con alcance A+ sobre `TutorialOverlay.prefab` (Screen Kit v1.3; contrato
+`Docs/art/screens/instrucciones.md`, waves v34/v35-verify, evidencia en
+`Docs/art/verify/instrucciones/README.md`).
 
 **Generadas y pendientes de aprobación**: Store, Configuración, BallPass (v15).
 
