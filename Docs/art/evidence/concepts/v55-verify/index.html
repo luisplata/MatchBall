@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v55-verify: GameOptions en Unity (capturas reales)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v55-verify: GameOptions en Unity (capturas reales)</h1>
+  <p class="lead">Capturas edit-mode de <code>Assets/Scenes/MainMenu.unity</code> (panel
+  <code>Canvas/GameOptions</code>, change <code>gameoptions</code>) renderizadas por
+  <code>UiScreenCapture</code> con el contrato <code>Docs/art/screens/gameoptions.md</code>
+  (kit <b>v1.4</b> sin cambios; CanvasScaler 900x1900 match 0; backdrop bg1 con
+  AspectRatioFitter EnvelopeParent 0.5625 en el hijo Backdrop): <b>1 estado</b>
+  <code>gameoptions</code> (show Canvas+GameOptions, hide 14 GOs del menu, place RT
+  1145341976 -2000 -&gt; 0 en memoria) x <b>3 tamanos</b> 900x1900, 900x1600, 900x1950 =
+  <b>3 baselines</b> en <code>Docs/art/verify/gameoptions/capture</code> (frescas
+  byte-identicas; 16 probes x 3 tamanos PASS, minimo 0.938). TMP vivos: "SELECT MODE"
+  (nuevo, 46 bold blanco), "Single Player" (40 bold blanco), "Multiplayer local" (40 bold
+  blanco), "Play" x2 (44 bold ink). <b>Smoke Play</b> real via Unity MCP:
+  <code>Login.StartGame()</code> -&gt; MainMenu -&gt; PLAY -&gt; GameOptions en (0,0,0);
+  Back -&gt; (-2000,0,0); SHOP -&gt; Store y vuelve; Single Player -&gt; log
+  <code>Play Single Player</code> -&gt; LoadScene(3) (observado Lobby a los ~5 s con
+  <code>TutorialCompleted=true</code>); Multiplayer local -&gt; log <code>Play Local PvP</code>
+  -&gt; <code>PvPPowerUps</code> (buildIndex 6). Honesto: en el Editor
+  <code>Screen.orientation</code> es no-op y la banda horizontal de PvPPowerUps va
+  letterboxeada; login Google real y ruta tutorial no ejercitados. Baselines, probes,
+  negativos, limitaciones y regresiones: <code>Docs/art/verify/gameoptions/README.md</code>;
+  notas: <a href="reuse-notes.md?v=55">reuse-notes.md</a> &middot; produccion:
+  <a href="../v54/index.html?v=55">v54/index.html</a> &middot; concepto:
+  <a href="../v53/index.html?v=55">v53/index.html</a>.</p>
+  <div class="grid">
+    <figure class="phone"><a href="gameoptions_900x1900.jpg?v=55" target="_blank"><img src="gameoptions_900x1900.jpg?v=55" alt="gameoptions — 900x1900 (authoring)"></a><figcaption><b>gameoptions — 900x1900 (authoring)</b>Backdrop bg1, placa ink "SELECT MODE", CardSingle magenta (3 bolas) + "Single Player" + Play naranja, CardMulti plum (2 bolas + badge VS) + "Multiplayer local" + Play teal, ButtonBack teal; sin menu ni legacy.</figcaption></figure>
+    <figure class="phone"><a href="gameoptions_900x1600.jpg?v=55" target="_blank"><img src="gameoptions_900x1600.jpg?v=55" alt="gameoptions — 900x1600 (safe core)"></a><figcaption><b>gameoptions — 900x1600 (safe core)</b>Backdrop encaje exacto 900x1600; mismo layout centrado; todo el contenido dentro del safe core.</figcaption></figure>
+    <figure class="phone"><a href="gameoptions_900x1950.jpg?v=55" target="_blank"><img src="gameoptions_900x1950.jpg?v=55" alt="gameoptions — 900x1950"></a><figcaption><b>gameoptions — 900x1950</b>Backdrop 1096.875x1950; mismo contenido centrado, sin bandas.</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_play_open.jpg?v=55" target="_blank"><img src="gameoptions_play_open.jpg?v=55" alt="Smoke Play — GameOptions abierto por PLAY"></a><figcaption><b>Smoke Play — GameOptions abierto por PLAY</b>Game view 900x1900: PLAY (686077423) -&gt; GameOptions en (0,0,0), ultimo hijo del Canvas; TMP vivos.</figcaption></figure>
+    <figure class="wide"><a href="gameoptions_play_multi_pvppowerups.jpg?v=55" target="_blank"><img src="gameoptions_play_multi_pvppowerups.jpg?v=55" alt="Smoke Play — Multiplayer local -&gt; PvPPowerUps"></a><figcaption><b>Smoke Play — Multiplayer local -&gt; PvPPowerUps</b>Multiplayer local (554628201) -&gt; log <code>Play Local PvP</code> -&gt; PvPPowerUps (buildIndex 6). En el Editor la orientacion es no-op (portrait): la banda horizontal va letterboxeada.</figcaption></figure>
+  </div>
+</body>
+</html>
