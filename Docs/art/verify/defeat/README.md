@@ -314,6 +314,21 @@ compilacion/import; 1 warning interno de MCP sin relacion):
   Login real -> ... -> Game -> perder jugando -> ver el panel sin forzarlo -> Continuar/Duplicar
   queda **manual** (requiere sesion/red reales; fuera del entorno dev).
 
+## Smoke Play — reveal + guarda (2026-12-21, change `resultados`)
+
+Evidencia y metodo en `Docs/art/verify/resultados/play-smoke/smoke-log.md`; capturas
+`03_pve_lose_fade_0.13s.png` y `04_pve_lose_full_1.00s.png`. Mismo metodo que victory
+(`Time.captureFramerate = 60`; `ResolveGameOver(WinResult(p2, p1))` con `Player._coins = 23`;
+clicks por `ExecuteEvents`). Medido: t=0 `GameOverPanel` activo (`WinPanel` inactivo),
+`CanvasGroup.alpha 0.000`, botones False; t=0.126 alpha 0.604; t=0.350 alpha 1.000, botones
+False, clicks Continue y Duplicate ignorados (`Duplicate.activeSelf` sigue True); t=0.752 guarda
+vencida y en ese frame los clicks del callback (previsto a 0.70, frame jitter) actuaron:
+Duplicate -> `activeSelf False` (rewarded mock fijo `_multiplier=2`), Continue -> splash ->
+`BallPass` a t=3.60 con `GOLD +46` (23 x 2). Honesto: en derrota el click con evidencia limpia
+"durante la guarda" es el de t=0.350; en victory hay clicks bloqueados a 0.323 y 0.726 y armado a
+0.822. Consola sin errores de `GameManager` (solo ruido conocido del prelude). No cubierto:
+timing en dispositivo real, toque fisico, audio audible (ver smoke-log).
+
 ## Re-baseline
 
 ```bash

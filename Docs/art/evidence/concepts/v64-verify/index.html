@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v64-verify: Resultados verificacion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:16px; margin:28px 0 8px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .phone { max-width:360px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v64-verify: Resultados verificacion (Screen Kit v1.4)</h1>
+  <p class="lead">Verificacion del change <b>resultados</b>: <b>12 baselines reales</b> (victory 3,
+  defeat 3, pvpresult 6) capturadas con <code>UiScreenCapture</code> v1.4 (<code>Capture(screen,
+  true, null)</code>, 2026-12-21; frescas byte-identicas; gates
+  <code>check_screen --captures</code> PASS, 15/15/34 probes) + <b>9 capturas de Play smoke</b>
+  (fade/guarda PvE, reveal/guarda PvP y ambos lados ganadores). JPG 520 px q86; PNG originales en
+  <code>Docs/art/verify/{victory,defeat,pvpresult}/capture/</code> y
+  <code>Docs/art/verify/resultados/play-smoke/</code>. Produccion: <a href="../v63/index.html?v=64">v63</a>.
+  Notas: <a href="reuse-notes.md?v=64">reuse-notes.md</a> &middot; smoke:
+  <a href="play-smoke-log.md?v=64">play-smoke-log.md</a> &middot;
+  Galeria general: <a href="../index.html?v=64">index.html</a>.</p>
+
+  <h2>Baselines (edit-mode, UiScreenCapture v1.4)</h2>
+  <div class="grid">
+    <figure class="phone"><a href="victory_900x1900.jpg?v=64" target="_blank"><img src="victory_900x1900.jpg?v=64" alt="victory — 900x1900 (authoring 9:19)"></a><figcaption><b>victory — 900x1900 (authoring 9:19)</b>Baseline real: TMP "VICTORY" 60 pt ink brand SDF sobre la placa sin barra; backdrop full-bleed.</figcaption></figure>
+    <figure class="phone"><a href="victory_900x1600.jpg?v=64" target="_blank"><img src="victory_900x1600.jpg?v=64" alt="victory — 900x1600 (safe core 9:16)"></a><figcaption><b>victory — 900x1600 (safe core 9:16)</b>Backdrop exacto; chrome centrado.</figcaption></figure>
+    <figure class="phone"><a href="victory_900x1950.jpg?v=64" target="_blank"><img src="victory_900x1950.jpg?v=64" alt="victory — 900x1950 (9:19.5)"></a><figcaption><b>victory — 900x1950 (9:19.5)</b>Backdrop full-bleed; chrome centrado.</figcaption></figure>
+    <figure class="phone"><a href="defeat_900x1900.jpg?v=64" target="_blank"><img src="defeat_900x1900.jpg?v=64" alt="defeat — 900x1900 (authoring 9:19)"></a><figcaption><b>defeat — 900x1900 (authoring 9:19)</b>Baseline real: TMP "DEFEAT" 56 pt blanco brand SDF sobre la placa magenta sin barra.</figcaption></figure>
+    <figure class="phone"><a href="defeat_900x1600.jpg?v=64" target="_blank"><img src="defeat_900x1600.jpg?v=64" alt="defeat — 900x1600 (safe core 9:16)"></a><figcaption><b>defeat — 900x1600 (safe core 9:16)</b>Backdrop exacto; chrome centrado.</figcaption></figure>
+    <figure class="phone"><a href="defeat_900x1950.jpg?v=64" target="_blank"><img src="defeat_900x1950.jpg?v=64" alt="defeat — 900x1950 (9:19.5)"></a><figcaption><b>defeat — 900x1950 (9:19.5)</b>Backdrop full-bleed; chrome centrado.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_left_wins_1900x900.jpg?v=64" target="_blank"><img src="pvpresult_left_wins_1900x900.jpg?v=64" alt="pvpresult left_wins — 1900x900"></a><figcaption><b>pvpresult left_wins — 1900x900</b>"WINNER" 64 pt bone-light en la placa + badge "WINNER" 40 pt ink dentro de WinnerLeft; derecha velada sin badge; scores 0/0 de baseline.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_left_wins_1600x900.jpg?v=64" target="_blank"><img src="pvpresult_left_wins_1600x900.jpg?v=64" alt="pvpresult left_wins — 1600x900"></a><figcaption><b>pvpresult left_wins — 1600x900</b>Backdrop encaje exacto; s 0.842.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_left_wins_1950x900.jpg?v=64" target="_blank"><img src="pvpresult_left_wins_1950x900.jpg?v=64" alt="pvpresult left_wins — 1950x900"></a><figcaption><b>pvpresult left_wins — 1950x900</b>s 1.026; recorte vertical del backdrop.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_right_wins_1900x900.jpg?v=64" target="_blank"><img src="pvpresult_right_wins_1900x900.jpg?v=64" alt="pvpresult right_wins — 1900x900"></a><figcaption><b>pvpresult right_wins — 1900x900</b>Espejo: badge "WINNER" dentro de WinnerRight; izquierda velada sin badge.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_right_wins_1600x900.jpg?v=64" target="_blank"><img src="pvpresult_right_wins_1600x900.jpg?v=64" alt="pvpresult right_wins — 1600x900"></a><figcaption><b>pvpresult right_wins — 1600x900</b>Backdrop encaje exacto; s 0.842.</figcaption></figure>
+    <figure class="wide"><a href="pvpresult_right_wins_1950x900.jpg?v=64" target="_blank"><img src="pvpresult_right_wins_1950x900.jpg?v=64" alt="pvpresult right_wins — 1950x900"></a><figcaption><b>pvpresult right_wins — 1950x900</b>s 1.026; recorte vertical del backdrop.</figcaption></figure>
+  </div>
+
+  <h2>Play smoke (reveal + guarda; Time.captureFramerate=60)</h2>
+  <div class="grid">
+    <figure class="phone"><a href="01_pve_win_fade_0.10s.jpg?v=64" target="_blank"><img src="01_pve_win_fade_0.10s.jpg?v=64" alt="PvE victoria — fade ~0.10 s"></a><figcaption><b>PvE victoria — fade ~0.10 s</b>Panel "VICTORY" semitransparente (alpha 0.606) sobre el tablero congelado; botones bloqueados.</figcaption></figure>
+    <figure class="phone"><a href="02_pve_win_full_1.00s.jpg?v=64" target="_blank"><img src="02_pve_win_full_1.00s.jpg?v=64" alt="PvE victoria — ~1.00 s (armado)"></a><figcaption><b>PvE victoria — ~1.00 s (armado)</b>Panel opaco; Continue/Duplicate habilitados tras la guarda de 0.75 s.</figcaption></figure>
+    <figure class="phone"><a href="03_pve_lose_fade_0.13s.jpg?v=64" target="_blank"><img src="03_pve_lose_fade_0.13s.jpg?v=64" alt="PvE derrota — fade ~0.13 s"></a><figcaption><b>PvE derrota — fade ~0.13 s</b>Panel "DEFEAT" semitransparente (alpha 0.604) sobre el tablero congelado.</figcaption></figure>
+    <figure class="phone"><a href="04_pve_lose_full_1.00s.jpg?v=64" target="_blank"><img src="04_pve_lose_full_1.00s.jpg?v=64" alt="PvE derrota — ~1.00 s"></a><figcaption><b>PvE derrota — ~1.00 s</b>Panel opaco, armado tras la guarda.</figcaption></figure>
+    <figure class="phone"><a href="05_pvp_left_splash_1.0s.jpg?v=64" target="_blank"><img src="05_pvp_left_splash_1.0s.jpg?v=64" alt="PvP left_wins — splash ~1.0 s"></a><figcaption><b>PvP left_wins — splash ~1.0 s</b>Splash de transicion sobre Game; PvPResult aun no visible.</figcaption></figure>
+    <figure class="phone"><a href="06_pvp_left_reveal_3.73s.jpg?v=64" target="_blank"><img src="06_pvp_left_reveal_3.73s.jpg?v=64" alt="PvP left_wins — reveal ~3.73 s"></a><figcaption><b>PvP left_wins — reveal ~3.73 s</b>Fade del ganador ~0.5: "WINNER" en placa, corona/aura/badge apareciendo, Continue aun bloqueado.</figcaption></figure>
+    <figure class="phone"><a href="07_pvp_left_complete_4.77s.jpg?v=64" target="_blank"><img src="07_pvp_left_complete_4.77s.jpg?v=64" alt="PvP left_wins — completo ~4.77 s"></a><figcaption><b>PvP left_wins — completo ~4.77 s</b>Reveal 1.0 y Continue armado; scores 100/40 del smoke; badge en la izquierda.</figcaption></figure>
+    <figure class="phone"><a href="08_pvp_right_reveal_3.74s.jpg?v=64" target="_blank"><img src="08_pvp_right_reveal_3.74s.jpg?v=64" alt="PvP right_wins — reveal ~3.74 s"></a><figcaption><b>PvP right_wins — reveal ~3.74 s</b>Ganador derecho apareciendo con badge "WINNER" en la derecha.</figcaption></figure>
+    <figure class="phone"><a href="09_pvp_right_complete_4.80s.jpg?v=64" target="_blank"><img src="09_pvp_right_complete_4.80s.jpg?v=64" alt="PvP right_wins — completo ~4.80 s"></a><figcaption><b>PvP right_wins — completo ~4.80 s</b>Reveal 1.0 y Continue armado; scores 7/9 del smoke; badge en la derecha.</figcaption></figure>
+  </div>
+</body>
+</html>

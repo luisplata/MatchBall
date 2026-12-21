@@ -306,6 +306,22 @@ Con `Game.unity` abierto en el Editor (sin guardar; `scene.isDirty False`, 0 err
   -> Lobby -> Game -> ganar jugando queda **manual** (requiere sesion/red reales; fuera del
   entorno dev).
 
+## Smoke Play — reveal + guarda (2026-12-21, change `resultados`)
+
+Evidencia y metodo en `Docs/art/verify/resultados/play-smoke/smoke-log.md`; capturas
+`01_pve_win_fade_0.10s.png` y `02_pve_win_full_1.00s.png`. Editor 6000.3.10f1 + Unity MCP
+`execute_code`, Play via prelude dev, `Time.captureFramerate = 60` (frames ~1/60 para medir un
+timing de 0.25/0.75 s), trigger `ResolveGameOver(WinResult(p1, p2))` por reflexion con
+`Player._coins = 37`; clicks con `PointerEventData` por `ExecuteEvents` (respetan
+`IsInteractable`). Medido: t=0 `WinPanel` activo con `CanvasGroup.alpha 0.000`, `interactable
+False`, Continue/Duplicate `IsInteractable False`; t=0.102 alpha 0.606; t=0.220 alpha 0.973;
+t=0.323 alpha 1.000 y click Continue ignorado; t=0.523/0.726 botones aun False y click a 0.726
+ignorado; t=0.822 armado (`interactable True`, botones True; guarda 0.75 s vencida entre 0.73 y
+0.82); t=1.109 click Duplicate -> `Duplicate.activeSelf False`; t=1.347 click Continue -> splash
+-> `BallPass` a t=3.60 con `GOLD +37` (37 x multiplicador 1). Consola sin errores de
+`GameManager` (solo ruido conocido del prelude al cargar BallPass directo). No cubierto: timing
+en dispositivo real, toque fisico, audio audible (ver smoke-log).
+
 ## Re-baseline
 
 ```bash

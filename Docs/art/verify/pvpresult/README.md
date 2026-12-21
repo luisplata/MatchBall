@@ -349,6 +349,29 @@ en PvP).
   `m_Children` (despues de Glow/Crown/Dim) y `TitleText` a `m_Children` de `TitlePlate`. El
   design ya pedia `(80,0)` y `(+-500,-286)`; sin desviacion de geometria en pvpresult.
 
+## Smoke Play — reveal + guarda `resultados` (2026-12-21)
+
+Evidencia y metodo en `Docs/art/verify/resultados/play-smoke/smoke-log.md`; capturas
+`05_pvp_left_splash_1.0s.png`, `06_pvp_left_reveal_3.73s.png`, `07_pvp_left_complete_4.77s.png`,
+`08_pvp_right_reveal_3.74s.png`, `09_pvp_right_complete_4.80s.png`. Play via prelude dev,
+`Time.captureFramerate = 60`, flujo real `LocalPvP=1` + `LoadScene("Game")` +
+`ResolveGameOver(WinResult)` (P1 gana con monedas 100/40; P2 gana con 7/9); clicks con
+`PointerEventData` por `ExecuteEvents`.
+
+- **Izquierda gana**: `PvPResult` cargado ~1.55-2.07 s tras el trigger con `WinnerLeft` y
+  `BadgeLeft` activos, `WinnerRight`/`BadgeRight` inactivos, `_winnerGroup.alpha 0.000`,
+  `continueButton.interactable False`; click Continue a r=2.335 (splash) ignorado; alpha 0.000
+  hasta r~3.55 (splash `HideSplashScreen` 1.5 s), fade 0.107 / 0.549 / 0.846 a r=3.643 / 3.753 /
+  3.845, alpha 1.000 a r=4.110 con `contInt False` (guarda) y click a r=4.111 ignorado; armado a
+  r=4.750-4.770 (<=2.7 s desde la carga; objetivo ~2.2 s = 1.5 + 0.35 + 0.35), click a r=4.773 ->
+  `BallPass` (~r 6.4-6.6); `GOLD 2029 -> 2029` (sin credito). v1: alpha 0.100/0.716/0.990/1.000
+  a r=3.653/3.805/3.958/4.123, click a r=3.705 bloqueado.
+- **Derecha gana**: `WinnerRight` y `BadgeRight` activos, `WinnerLeft`/`BadgeLeft` inactivos;
+  alpha 0.071 / 0.538 / 0.842 a r=3.654 / 3.753 / 3.853; alpha 1.000 y click a r=4.103/4.104
+  ignorado; armado a r=4.751, click a 4.752 -> `BallPass`; `GOLD 2029 -> 2029`.
+- Consola: sin errores de `PvPResultScreen` (solo ruido conocido del prelude al cargar BallPass
+  directo). No cubierto: timing en dispositivo real, toque fisico, audio audible.
+
 ## Limitaciones declaradas
 
 - **Orientacion en dispositivo**: el Editor no rota; `Screen.orientation` no-op verificado.
@@ -410,6 +433,13 @@ en PvP).
   `Game.unity`, `PvPPowerUps.unity`, `Lobby.unity`, `Matching.unity`, prefabs y kit: 0 diff.
 
 ## Wave de verificacion
+
+Change `resultados` (2026-12-21): **v63** produccion (previews de las placas victory/defeat sin
+barra + 3 mocks compuestos con la brand TTF; `Docs/art/evidence/concepts/v63/`) y
+**v64-verify** (`Docs/art/evidence/concepts/v64-verify/`: 12 JPG de las baselines nuevas
+victory/defeat/pvpresult + 9 JPG del smoke Play + `index.html` + `reuse-notes.md` +
+`play-smoke-log.md`; seccion nueva al tope de `concepts/index.html`, `?v=64`), preservando
+v50/v51/v52-verify.
 
 `Docs/art/evidence/concepts/v52-verify/` (`?v=52` en `concepts/index.html`): 6 JPG de baselines
 + 5 JPG de smoke (520 px de ancho, calidad 86) + `index.html` + `reuse-notes.md`. Produccion:
