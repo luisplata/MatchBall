@@ -17,10 +17,12 @@ using Object = UnityEngine.Object;
 
 public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 {
-    // PvE result beat: the panel fades in over the frozen board, then its buttons stay dead for a
-    // short guard so a reflex tap cannot skip the result before it registers.
-    private const float PanelRevealSeconds = 0.25f;
-    private const float PanelInputGuardSeconds = 0.75f;
+    // PvE result beat: the panel and its pieces play a short staged reveal over the frozen board,
+    // then Continue/Duplicate stay dead for a guard so a reflex tap cannot skip the result before
+    // it registers. Victory arms at 1.05 s (sequence 0.90 s); defeat is the heavier variant and
+    // arms at 1.10 s (sequence 0.94 s). Both are longer than the old 0.75 s guard.
+    private const float WinRevealSeconds = 1.05f;
+    private const float LoseRevealSeconds = 1.10f;
 
     [SerializeField, InterfaceType(typeof(IPlayerReference))]
     private Object player1;
@@ -41,6 +43,14 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     private int _multiplier = 1;
     private bool _isTutorialMode;
     private bool _isLocalPvP;
+
+    // Result reveal state (runtime only, never serialized): the running sequence, the exact
+    // transforms/alphas captured before it, the panel group being armed and a run counter so a
+    // stale arm wait from a previous run cannot cut a newer reveal short.
+    private Sequence _reveal;
+    private RevealTarget[] _revealTargets;
+    private CanvasGroup _revealPanel;
+    private int _revealGeneration;
 
     /// <summary>Opponent HUD state captured before the tutorial hid it, so it can be handed back.</summary>
     private bool _opponentHudWasActive;
@@ -313,38 +323,219 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     }
 
     /// <summary>
-    /// Shows a PvE result panel with a short fade and a dead input window. The panel used to pop
-    /// opaque in the same frame the match ended, with Continue live at once; now it fades in over
-    /// the frozen board and only opens for input when the guard elapses. The CanvasGroup is added
-    /// at runtime on purpose: the scene YAML and the serialized GameManager references stay
-    /// untouched, and the group blocks Continue and Duplicate alike (Selectable.IsInteractable
-    /// honors CanvasGroup.interactable without touching their persistent OnClick calls).
+    /// One animated node of a result reveal: the exact state captured before the sequence starts
+    /// plus the runtime CanvasGroup (when the node fades). Restore() puts back the captured
+    /// anchoredPosition, localScale and localRotation and forces alpha back to 1, so a finished or
+    /// aborted reveal leaves no residual offset, scale or fade.
+    /// </summary>
+    private sealed class RevealTarget
+    {
+        public readonly RectTransform rt;
+        public readonly Vector2 pos;
+        public readonly Vector3 scale;
+        public readonly Quaternion rot;
+        public readonly CanvasGroup group;
+
+        public RevealTarget(RectTransform rt, CanvasGroup group)
+        {
+            this.rt = rt;
+            this.group = group;
+            if (rt == null) return;
+            pos = rt.anchoredPosition;
+            scale = rt.localScale;
+            rot = rt.localRotation;
+        }
+
+        public void Restore()
+        {
+            if (rt != null)
+            {
+                rt.anchoredPosition = pos;
+                rt.localScale = scale;
+                rt.localRotation = rot;
+            }
+
+            if (group != null) group.alpha = 1f;
+        }
+    }
+
+    /// <summary>Gets or adds the runtime CanvasGroup used to fade a node without touching its art.</summary>
+    private static CanvasGroup GroupFor(RectTransform rt)
+    {
+        if (rt == null) return null;
+        var group = rt.GetComponent<CanvasGroup>();
+        if (group == null) group = rt.gameObject.AddComponent<CanvasGroup>();
+        return group;
+    }
+
+    /// <summary>
+    /// Captures a child of <paramref name="parent"/> by name as a reveal target. A missing or
+    /// renamed node returns null so its tweens are simply skipped and the reveal still arms.
+    /// </summary>
+    private static RevealTarget Track(Transform parent, string name, bool withGroup)
+    {
+        if (parent == null) return null;
+        var rt = parent.Find(name) as RectTransform;
+        if (rt == null) return null;
+        return new RevealTarget(rt, withGroup ? GroupFor(rt) : null);
+    }
+
+    /// <summary>
+    /// Shows a PvE result panel with a short staged reveal and a dead input window: the panel fades
+    /// in over the frozen board while its medallion, title plate, headline, token row and buttons
+    /// play their beats (see PlayReveal), then Continue/Duplicate open when the guard elapses. The
+    /// CanvasGroup is added at runtime on purpose: the scene YAML and the serialized GameManager
+    /// references stay untouched, and the group blocks Continue and Duplicate alike
+    /// (Selectable.IsInteractable honors CanvasGroup.interactable without touching their
+    /// persistent OnClick calls). A re-call kills and restores the previous run first.
     /// </summary>
     private void ShowResultPanel(GameObject panel)
     {
         if (panel == null) return;
         var group = panel.GetComponent<CanvasGroup>();
         if (group == null) group = panel.AddComponent<CanvasGroup>();
+        Finish();
+        _revealPanel = group;
+        _revealGeneration++;
         group.alpha = 0f;
         group.interactable = false;
         group.blocksRaycasts = true;
         panel.SetActive(true);
-        group.DOFade(1f, PanelRevealSeconds).SetUpdate(true).SetTarget(group);
-        ArmResultPanelAsync(group).Forget();
+        var won = panel == youWinPanel;
+        ArmResultPanelAsync(group, won ? WinRevealSeconds : LoseRevealSeconds, _revealGeneration).Forget();
+        PlayReveal(panel, won);
     }
 
     /// <summary>
-    /// Opens the panel for input once the guard elapses. The wait is a UniTask delay on unscaled
-    /// time (not the tween completion): a killed tween cannot leave the panel dead, and the
-    /// destroy token cancels the wait when the scene unloads. On expiry alpha is forced to 1 so the
-    /// panel is never left half-faded.
+    /// Builds the PvE reveal sequence on existing children of the panel. Victory (sequence 0.90 s)
+    /// pops the medallion with OutBack and bounces the headline; defeat (sequence 0.94 s) is the
+    /// heavier variant: the medallion settles with OutCubic and takes a horizontal punch, the
+    /// plate and headline drop without overshoot and the token row travels a shorter offset. Every
+    /// tween runs unscaled and the sequence is linked to this object so scene unload kills it.
+    /// OnComplete and the arm timer both call the idempotent Finish.
     /// </summary>
-    private async UniTaskVoid ArmResultPanelAsync(CanvasGroup group)
+    private void PlayReveal(GameObject panel, bool won)
+    {
+        try
+        {
+            var parent = panel.transform;
+            var medallion = Track(parent, won ? "WinImage" : "Image", false);
+            var plate = Track(parent, "TitlePlate", true);
+            var headline = Track(parent, "TitlePlate/TitleText", false);
+            var tokens = Track(parent, won ? "Coins" : "Tokens", true);
+            var primary = Track(parent, "Continue", true);
+            var secondary = Track(parent, "Duplicate", true);
+            var all = new[] { medallion, plate, headline, tokens, primary, secondary };
+            _revealTargets = System.Array.FindAll(all, target => target != null);
+            if (_revealTargets.Length == 0)
+            {
+                Finish();
+                return;
+            }
+
+            // Initial states are applied synchronously in the same frame the panel is shown, so the
+            // tweens below always start from these values (offset from the captured originals,
+            // never hardcoded final positions).
+            if (medallion != null) medallion.rt.localScale = medallion.scale * (won ? 0.55f : 0.62f);
+            if (headline != null) headline.rt.localScale = headline.scale * 1.35f;
+            if (plate != null)
+            {
+                plate.rt.anchoredPosition = plate.pos + new Vector2(0f, won ? 90f : 110f);
+                if (plate.group != null) plate.group.alpha = 0f;
+            }
+
+            if (tokens != null)
+            {
+                tokens.rt.anchoredPosition = tokens.pos + new Vector2(0f, won ? -40f : -22f);
+                if (tokens.group != null) tokens.group.alpha = 0f;
+            }
+
+            foreach (var button in new[] { primary, secondary })
+            {
+                if (button == null) continue;
+                button.rt.anchoredPosition = button.pos + new Vector2(0f, -28f);
+                if (button.group != null) button.group.alpha = 0f;
+            }
+
+            var sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            _reveal = sequence;
+            if (_revealPanel != null)
+            {
+                sequence.Insert(0f, _revealPanel.DOFade(1f, won ? 0.15f : 0.18f).SetEase(Ease.OutQuad));
+            }
+
+            if (medallion != null)
+            {
+                if (won)
+                {
+                    sequence.Insert(0.05f, medallion.rt.DOScale(medallion.scale, 0.55f).SetEase(Ease.OutBack));
+                }
+                else
+                {
+                    sequence.Insert(0.06f, medallion.rt.DOScale(medallion.scale, 0.64f).SetEase(Ease.OutCubic));
+                    sequence.Insert(0.70f, medallion.rt.DOPunchAnchorPos(new Vector2(8f, 0f), 0.22f, 4, 0.5f));
+                }
+            }
+
+            if (plate != null)
+            {
+                sequence.Insert(won ? 0.22f : 0.24f,
+                    plate.rt.DOAnchorPos(plate.pos, won ? 0.40f : 0.44f).SetEase(Ease.OutCubic));
+                if (plate.group != null)
+                    sequence.Insert(won ? 0.22f : 0.24f,
+                        plate.group.DOFade(1f, won ? 0.22f : 0.24f).SetEase(Ease.OutQuad));
+            }
+
+            if (tokens != null)
+            {
+                sequence.Insert(won ? 0.40f : 0.44f,
+                    tokens.rt.DOAnchorPos(tokens.pos, won ? 0.34f : 0.36f).SetEase(Ease.OutCubic));
+                if (tokens.group != null)
+                    sequence.Insert(won ? 0.40f : 0.44f,
+                        tokens.group.DOFade(1f, won ? 0.22f : 0.24f).SetEase(Ease.OutQuad));
+            }
+
+            if (headline != null)
+            {
+                sequence.Insert(won ? 0.50f : 0.56f,
+                    headline.rt.DOScale(headline.scale, won ? 0.18f : 0.22f)
+                        .SetEase(won ? Ease.OutBack : Ease.OutCubic));
+            }
+
+            foreach (var button in new[] { primary, secondary })
+            {
+                if (button == null) continue;
+                sequence.Insert(won ? 0.64f : 0.68f,
+                    button.rt.DOAnchorPos(button.pos, 0.26f).SetEase(Ease.OutCubic));
+                if (button.group != null)
+                    sequence.Insert(won ? 0.64f : 0.68f,
+                        button.group.DOFade(1f, 0.20f).SetEase(Ease.OutQuad));
+            }
+
+            sequence.OnComplete(Finish);
+        }
+        catch (System.Exception exception)
+        {
+            // A broken reveal must never swallow the result: warn, restore and let the arm timer
+            // open the panel on time.
+            Debug.LogWarning($"[GameManager] result reveal failed: {exception}", this);
+            Finish();
+        }
+    }
+
+    /// <summary>
+    /// Opens the panel for input once the reveal guard elapses. The wait is a UniTask delay on
+    /// unscaled time (not the tween completion): a killed tween or a failed sequence cannot leave
+    /// the panel dead, and the destroy token cancels the wait when the scene unloads. On expiry the
+    /// reveal is finished (exact restore) and alpha is forced to 1 so the panel is never left
+    /// half-faded.
+    /// </summary>
+    private async UniTaskVoid ArmResultPanelAsync(CanvasGroup group, float seconds, int generation)
     {
         var token = this.GetCancellationTokenOnDestroy();
         try
         {
-            await UniTask.Delay(System.TimeSpan.FromSeconds(PanelInputGuardSeconds),
+            await UniTask.Delay(System.TimeSpan.FromSeconds(seconds),
                 DelayType.UnscaledDeltaTime, cancellationToken: token);
         }
         catch (System.OperationCanceledException)
@@ -353,10 +544,32 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
             return;
         }
 
-        if (group == null) return;
-        DOTween.Kill(group);
+        if (group == null || generation != _revealGeneration) return;
+        Finish();
         group.alpha = 1f;
         group.interactable = true;
+    }
+
+    /// <summary>
+    /// Ends the running reveal (if any) and restores every tracked node to its captured transform
+    /// and alpha. Idempotent: called from the sequence OnComplete, from the arm timer expiry, from
+    /// the failure catch and before a re-run. Kill(false) does not fire OnComplete.
+    /// </summary>
+    private void Finish()
+    {
+        if (_reveal != null)
+        {
+            _reveal.Kill(false);
+            _reveal = null;
+        }
+
+        if (_revealTargets != null)
+        {
+            for (var i = 0; i < _revealTargets.Length; i++) _revealTargets[i].Restore();
+            _revealTargets = null;
+        }
+
+        if (_revealPanel != null) _revealPanel.alpha = 1f;
     }
 
     #region IGameWinConditionContext Implementation
