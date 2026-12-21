@@ -5,6 +5,7 @@ using App.UseCase.PowerUps;
 using Bootstrap;
 using Commander;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Infra.UnityAudio;
 using Presentation.Tutorial;
 using Spaguetti.Game;
@@ -16,6 +17,11 @@ using Object = UnityEngine.Object;
 
 public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 {
+    // PvE result beat: the panel fades in over the frozen board, then its buttons stay dead for a
+    // short guard so a reflex tap cannot skip the result before it registers.
+    private const float PanelRevealSeconds = 0.25f;
+    private const float PanelInputGuardSeconds = 0.75f;
+
     [SerializeField, InterfaceType(typeof(IPlayerReference))]
     private Object player1;
 
@@ -283,13 +289,13 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
         if (playerWon)
         {
-            youWinPanel.SetActive(true);
+            ShowResultPanel(youWinPanel);
             ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_win");
             if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(true).Forget();
         }
         else
         {
-            gameOverPanel.SetActive(true);
+            ShowResultPanel(gameOverPanel);
             ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_lose");
             if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(false).Forget();
         }
@@ -304,6 +310,53 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         // P2 dies on every resolved result, PvP or not: in PvE the machine used to keep tapping
         // behind the game-over panel. GameOver is what ends its cycle, and it cannot be resumed.
         player2.GetPlayer()?.GameOver();
+    }
+
+    /// <summary>
+    /// Shows a PvE result panel with a short fade and a dead input window. The panel used to pop
+    /// opaque in the same frame the match ended, with Continue live at once; now it fades in over
+    /// the frozen board and only opens for input when the guard elapses. The CanvasGroup is added
+    /// at runtime on purpose: the scene YAML and the serialized GameManager references stay
+    /// untouched, and the group blocks Continue and Duplicate alike (Selectable.IsInteractable
+    /// honors CanvasGroup.interactable without touching their persistent OnClick calls).
+    /// </summary>
+    private void ShowResultPanel(GameObject panel)
+    {
+        if (panel == null) return;
+        var group = panel.GetComponent<CanvasGroup>();
+        if (group == null) group = panel.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.interactable = false;
+        group.blocksRaycasts = true;
+        panel.SetActive(true);
+        group.DOFade(1f, PanelRevealSeconds).SetUpdate(true).SetTarget(group);
+        ArmResultPanelAsync(group).Forget();
+    }
+
+    /// <summary>
+    /// Opens the panel for input once the guard elapses. The wait is a UniTask delay on unscaled
+    /// time (not the tween completion): a killed tween cannot leave the panel dead, and the
+    /// destroy token cancels the wait when the scene unloads. On expiry alpha is forced to 1 so the
+    /// panel is never left half-faded.
+    /// </summary>
+    private async UniTaskVoid ArmResultPanelAsync(CanvasGroup group)
+    {
+        var token = this.GetCancellationTokenOnDestroy();
+        try
+        {
+            await UniTask.Delay(System.TimeSpan.FromSeconds(PanelInputGuardSeconds),
+                DelayType.UnscaledDeltaTime, cancellationToken: token);
+        }
+        catch (System.OperationCanceledException)
+        {
+            // The scene unloaded (Continue navigated away): there is no panel left to arm.
+            return;
+        }
+
+        if (group == null) return;
+        DOTween.Kill(group);
+        group.alpha = 1f;
+        group.interactable = true;
     }
 
     #region IGameWinConditionContext Implementation

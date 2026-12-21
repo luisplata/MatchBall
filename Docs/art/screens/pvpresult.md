@@ -326,8 +326,26 @@ card perdedora.
   `LoadScene("BallPass")` sin monedas ni XP ni StopMusic; `PvPPowerUpsScreen.Start` fija
   LandscapeLeft como primera linea y `GoTo` restaura Portrait tras el guard (Confirm -> Game,
   Cancel -> MainMenu).
-- Limitacion: el Editor no rota el dispositivo; el lock/restauracion se verifica por log de
-  `Screen.orientation` en Play smoke y el dispositivo real queda como prueba manual (README).
+- C# reveal/guard (P2b, `PvPResultScreen.cs`, +88/-6 lineas, 0 serializados nuevos: el doc
+  `2084700253` conserva sus 6 refs y el YAML de escena deja `continueButton` interactable 1):
+  constante `WinnerRevealSeconds 0.35`, `ContinueGuardSeconds 0.35`, campo privado no
+  serializado `_winnerGroup`. `Awake` pone `continueButton.interactable = false` y agrega (o
+  reusa) un `CanvasGroup` runtime solo al bloque ganador activo (`winnerLeft` o `winnerRight`)
+  con `alpha 0` (`ArmWinnerGroup`); el bloque perdedor no se toca y el badge TMP es hijo del
+  ganador, asi que aparece con el fade. `Start` llama `RevealAsync().Forget()`: (1)
+  `await transition.HideSplashScreen()` en try/catch (si el servicio falla o el GO es nulo,
+  warning y sigue); (2) si hay `_winnerGroup`, `DOFade(1, 0.35 s)` unscaled + `UniTask.Delay(0.35
+  s, UnscaledDeltaTime)` + `DOTween.Kill` + `alpha 1`; (3) `UniTask.Delay(0.35 s,
+  UnscaledDeltaTime)`; (4) `continueButton.interactable = true`. Timeline: t=0 carga, 0..1.5 s
+  splash + Continue no interactable, 1.5..1.85 s fade del ganador, 1.85..2.2 s guarda, ~2.2 s
+  Continue habilitado. Los delays usan `GetCancellationTokenOnDestroy()` (salir de escena
+  cancela sin excepciones) y un catch final re-arma Continue si algo falla: ningun tween muerto
+  ni excepcion deja deadlock. `OnContinue` conserva `_isNavigating` y agrega `if
+  (!continueButton.interactable) return;`.
+- Limitaciones: el Editor no rota el dispositivo (el lock/restauracion se verifica por log de
+  `Screen.orientation` en Play smoke y el dispositivo real queda como prueba manual); el timing
+  del reveal/guarda (2.2 s) solo se verifica por Play smoke (las capturas edit-mode son
+  estaticas y no corren `Awake`/`Start`); sin manejo de empate (ver A-limites en README).
 
 ```json
 {

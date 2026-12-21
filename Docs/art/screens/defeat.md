@@ -12,7 +12,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `1564453752` ScreenSpaceCamera, camara `519420031`, plane 100, sorting order 51, CanvasScaler
   `1564453751` `900x1900` match 0). 6 piezas nuevas en `Assets/Art/UI/Defeat/` (`art_dir: "Defeat"`),
   6 nodos y 1 extra sin pieza (TMP headline `DEFEAT` en `TitlePlate`). `GameManager` (`1489016467`)
-  conserva `gameOverPanel: 1796818361`.
+  conserva `gameOverPanel: 1796818361` y agrega reveal/guard en runtime sin serializados nuevos
+  (ver Wiring).
 - 6 nodos sobre el subarbol `GameOverPanel`:
 
   | Nodo | GO / Image | RT / componentes | path documentado | pieza |
@@ -208,6 +209,17 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   conservan.
 - El orden de `m_Children` no lo comprueba `doc_field` (multi-linea): se verifica en P3 por
   revision visual (z-order) y grep del bloque.
+- C# reveal/guard (P2b, `Assets/Scripts/Spaguetti/Game/GameManager.cs`, +57 lineas, 0
+  serializados nuevos): la rama PvE de `ResolveGameOver` llama `ShowResultPanel(youWinPanel)` /
+  `ShowResultPanel(gameOverPanel)` en lugar de `SetActive(true)`. `ShowResultPanel` agrega (o
+  reusa) un `CanvasGroup` en runtime al panel, lo deja `alpha 0`, `interactable false`,
+  `blocksRaycasts true`, activa el panel y lanza `DOFade(1, 0.25 s)` unscaled;
+  `ArmResultPanelAsync` espera `0.75 s` con `UniTask.Delay(..., DelayType.UnscaledDeltaTime,
+  GetCancellationTokenOnDestroy)` y al vencer fuerza `alpha 1` (`DOTween.Kill`) e `interactable
+  true`. Mientras dura la guarda Continue y Duplicate no responden (`Selectable.IsInteractable`
+  honra `CanvasGroup.interactable`) sin tocar sus OnClick persistentes ni la logica de oro/XP/
+  BallPass/musica; si la escena se descarga la espera se cancela (token de destroy). La rama PvP
+  y el tutorial no cambian. `GameManager` `1489016467` conserva sus 3 refs congeladas.
 
 ## Limitaciones temporales
 
@@ -226,8 +238,10 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `v14/defeat.jpg` referencia.
 - A6: label `"Duplicate coins"` a 32 pt (en vez de 50) para entrar en la pill 304x128; continue
   50 pt en pill 522x205.
-- A7: sin C# runtime nuevo, sin tocar `GameManager`, `WinPanel`, `TutorialOverlay` ni el HUD
-  (`Canvas_UI_In_Game`); sin reordenar paneles como Canvas roots.
+- A7: `GameManager` agrega reveal/guard en runtime (CanvasGroup runtime + DOTween/UniTask, 0
+  campos serializados nuevos, 0 cambios al YAML de escena ni al doc `1489016467`); sin tocar
+  `WinPanel`/`TutorialOverlay`/HUD (`Canvas_UI_In_Game`); sin reordenar paneles como Canvas
+  roots; OnClick persistentes, oro/XP/BallPass/musica intactos.
 - A8: retiro v1 documentado solo de `ui_result_lose_01` (`Assets/Sprites/GameOver.png`): PNG y
   `.meta` quedan; `YouWin.png` ya fue retirado por victory; `Button_UI.png` y la fuente TMP siguen
   compartidas.
