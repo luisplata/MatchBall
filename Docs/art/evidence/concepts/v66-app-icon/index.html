@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v66-app-icon: icono de app en el pipeline Android/Play y en el juego</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:30px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  code { color:#e7dce9; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; align-items:start; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .icon { max-width:230px; }
+  .mid { max-width:300px; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v66-app-icon: icono de app en el pipeline Android/Play y en el juego</h1>
+  <p class="lead">Se reemplazo el icono verde de compliance por el <b>icono de marca</b> (M naranja&rarr;magenta sobre
+  plum con glow; <a href="../v65-brand/index.html?v=66">v65-brand</a>) en todo el pipeline y en el proyecto Unity.
+  <b>0 CU</b>; todo derivado de los masters vectoriales (<code>Docs/art/brand/export/</code>). Cambios:
+  <code>tools/icons/generate_icons.py</code> reescrito (remuestrea 3 masters: background 1024, foreground 1024,
+  compuesto 1024 &rarr; 5 PNG; valida fondo sin arte, safe zone radial del foreground y ratios de alpha),
+  <code>tools/icons/verify_aab_icons.py</code> actualizado (capa 0 = plum de marca + coincidencia con el background del
+  repo + 0% pixeles calientes de la M; dhash contra store-icon), <code>Docs/release/play-store.md</code> (&sect;Icono y
+  borrador de apelacion), masters nuevos <code>icon_background_1024.png</code> / <code>icon_foreground_1024.png</code>
+  y gotas reubicadas dentro de la safe zone. En Unity: 5 PNG regenerados en <code>Assets/Art/AppIcon/</code> y
+  <code>Docs/release/assets/store-icon-512.png</code>, reimportados y re-aplicados los <b>18 slots Android</b> con
+  <code>AppIconBuildGuard.Apply()</code> (Adaptive 6 x 2 capas, Round 6, Legacy 6). Verificador probado con AAB
+  sintetico (PASS) y negativos (verde viejo y fondo con la M &rarr; FAIL). Notas: <a href="reuse-notes.md?v=66">reuse-notes.md</a>.</p>
+
+  <h2>Como se ve en el launcher (mock)</h2>
+  <div class="grid">
+    <figure class="mid"><a href="launcher_preview.png?v=66" target="_blank"><img src="launcher_preview.png?v=66" alt="Mock launcher con el icono nuevo"></a><figcaption><b>Launcher &mdash; mock</b>Icono compuesto (fondo + M + gotas) con mascara redondeada y label. El launcher real usa la capa adaptive (abajo).</figcaption></figure>
+    <figure class="mid"><a href="adaptive_masks_preview.png?v=66" target="_blank"><img src="adaptive_masks_preview.png?v=66" alt="Mascaras circle y squircle"></a><figcaption><b>Adaptive &mdash; mascaras circulo y squircle</b>Composicion real background + foreground (432) bajo las dos mascaras mas comunes; la M y las gotas entran en la safe zone (radio max 131.1 &le; 132 en 432).</figcaption></figure>
+  </div>
+
+  <h2>Antes y despues (ficha de Play 512)</h2>
+  <div class="grid">
+    <figure class="icon"><a href="before_v65_compliance_icon_512.png?v=66" target="_blank"><img src="before_v65_compliance_icon_512.png?v=66" alt="Icono viejo de compliance"></a><figcaption><b>Antes &mdash; compliance</b>Verde #22B14C + dos circulos (solo para pasar revisiones; fuera del lenguaje de marca).</figcaption></figure>
+    <figure class="icon"><a href="store-icon-512.png?v=66" target="_blank"><img src="store-icon-512.png?v=66" alt="Store icon nuevo 512"></a><figcaption><b>Ahora &mdash; store-icon-512.png (RGBA 512)</b>M de marca naranja&rarr;magenta, contorno tinta, sombra y gotas; fondo plum con glow. Mismo compuesto que el launcher.</figcaption></figure>
+    <figure class="icon"><a href="legacy_192.png?v=66" target="_blank"><img src="legacy_192.png?v=66" alt="Legacy 192"></a><figcaption><b>Legacy / Round &mdash; 192x192 RGB</b>Icono compuesto para Android pre-26 (mismo archivo legacy = round).</figcaption></figure>
+  </div>
+
+  <h2>Capas del icono adaptativo (432x432)</h2>
+  <div class="grid">
+    <figure class="icon"><a href="layer_background_432.png?v=66" target="_blank"><img src="layer_background_432.png?v=66" alt="Capa 0 background"></a><figcaption><b>Capa 0 &mdash; app_icon_background.png (RGB)</b>Solo fondo plum (gradiente + glow magenta), full-bleed opaco, <b>sin la M</b> (0% pixeles calientes).</figcaption></figure>
+    <figure class="icon"><a href="layer_foreground_432.png?v=66" target="_blank"><img src="layer_foreground_432.png?v=66" alt="Capa 1 foreground"></a><figcaption><b>Capa 1 &mdash; app_icon_foreground.png (RGBA)</b>Solo la M + gotas con alpha (82.7% transparente / 16.6% opaco), centrada y dentro de la safe zone.</figcaption></figure>
+    <figure class="icon"><a href="adaptive_composite_432.png?v=66" target="_blank"><img src="adaptive_composite_432.png?v=66" alt="Composicion real de capas"></a><figcaption><b>Composicion real</b>Capa 0 + capa 1 (lo que dibuja Android 12+ animando el foreground sobre el fondo).</figcaption></figure>
+  </div>
+
+  <h2>Archivos tocados</h2>
+  <p class="lead"><code>tools/art/brand/build_brand_assets.py</code> (M 410/1024 + gotas dentro de safe zone;
+  <code>icon_background_1024.svg</code>, <code>icon_foreground_1024.svg</code>) &middot;
+  <code>Docs/art/brand/export/{icon_background_1024,icon_foreground_1024,app_icon_1024}.png</code> &middot;
+  <code>tools/icons/generate_icons.py</code>, <code>tools/icons/verify_aab_icons.py</code> &middot;
+  <code>Assets/Art/AppIcon/*.png</code> (reimportados en Unity; slots Android re-aplicados: 18/18) &middot;
+  <code>Docs/release/assets/store-icon-512.png</code> &middot; <code>Docs/release/play-store.md</code> &sect;Icono.</p>
+</body>
+</html>

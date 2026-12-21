@@ -41,6 +41,8 @@ from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STORE_ICON = REPO_ROOT / "Docs" / "release" / "assets" / "store-icon-512.png"
+# Background adaptativo canonico del repo (432px): la capa 0 del AAB se compara contra el.
+DEFAULT_BACKGROUND = REPO_ROOT / "Assets" / "Art" / "AppIcon" / "app_icon_background.png"
 
 # El unico modulo que lleva los iconos de launcher.
 AAB_MODULE = "base"
@@ -78,18 +80,19 @@ EXPECTED_LAYER_REFS = (
 )
 ADAPTIVE_LAYERS = ("background", "foreground")
 
-BRAND_GREEN = (34, 177, 76)
-GREEN_TOLERANCE = 3
-BRAND_GREEN_HEX = "#22B14C"
+# Marca (icono final v65/v66): fondo plum con gradiente + glow magenta; la M solo en foreground.
+BRAND_PLUM = (70, 50, 79)
+BRAND_PLUM_TOLERANCE = 20
+BRAND_PLUM_HEX = "#46324F"
 STORE_ICON_SIZE = 512
 
-# Full-bleed de la capa 0: un background correcto es UN color, asi que todo pixel
-# que difiera del dominante es contenido pegado en la capa equivocada. Medido en
-# esta maquina: con los circulos pegados en la capa 0, 19676/186624 = 10.54% en
-# 432px (bbox no-verde == bbox del foreground); con la capa corregida, 0 px en las
-# 6 densidades. Se tolera 0.5% (933 px en 432, 33 px en 81) para el ringing que
-# pueda dejar un resampleo en densidades chicas: 21x por debajo del bug.
-BACKGROUND_OFF_COLOR_MAX_RATIO = 0.005
+# Full-bleed de la capa 0: es el fondo plum (gradiente + glow), nunca la M. Se valida que
+# no haya pixeles calidos del arte (r>170 o g>120: naranja/magenta de la M y gotas) por
+# encima de 0.5% del canvas y que el fondo coincida con el background versionado del repo
+# reescalado a cada densidad (error medio por canal <= 14/255). Un icono verde viejo o un
+# fondo con la M pegada fallan ambas comprobaciones.
+BACKGROUND_HOT_MAX_RATIO = 0.005
+BACKGROUND_REF_MAX_DIFF = 14.0
 
 # En el canvas 432 el foreground es ~10.2% opaco (medido por generate_icons.py):
 # el umbral de 10% tiene 0.2 pp de margen y solo se aplica ahi. A 81/108 px el
@@ -207,6 +210,37 @@ def off_color_ratio(image: Image.Image, color: tuple[int, int, int]) -> float:
     total = sum(count for count, _ in colors) or 1
     off = sum(count for count, pixel in colors if pixel != color)
     return off / float(total)
+
+
+def hot_ratio(image: Image.Image) -> float:
+    """Fraccion de pixeles calidos de la M/gotas: r>170 o g>120 (el fondo plum no los tiene)."""
+    rgb = image.convert("RGB")
+    px = rgb.load()
+    w, h = rgb.size
+    hot = 0
+    for y in range(h):
+        for x in range(w):
+            r, g, _b = px[x, y]
+            if r > 170 or g > 120:
+                hot += 1
+    return hot / float(w * h) if w and h else 0.0
+
+
+def mean_abs_diff(a: Image.Image, b: Image.Image) -> float:
+    """Error absoluto medio por canal RGB (0..255) entre dos imagenes del mismo tamano."""
+    a = a.convert("RGB")
+    b = b.convert("RGB")
+    if a.size != b.size:
+        return 255.0
+    pa, pb = a.load(), b.load()
+    w, h = a.size
+    total = 0
+    for y in range(h):
+        for x in range(w):
+            ra, ga, ba = pa[x, y]
+            rb, gb, bb = pb[x, y]
+            total += abs(ra - rb) + abs(ga - gb) + abs(ba - bb)
+    return total / (3.0 * w * h)
 
 
 def dhash_bits(image: Image.Image, hash_size: int = 8) -> int:
@@ -413,12 +447,14 @@ def check_anydpi(aab: Aab, report: Report) -> None:
 
 
 def check_background_color(by_density: dict, report: Report) -> None:
-    """Color, opacidad y full-bleed de la capa 0 en cada densidad publicada.
+    """Dominante plum, opacidad y full-bleed (sin la M) de la capa 0 en cada densidad.
 
-    El color dominante solo no alcanza: 89.5% de verde pasa la tolerancia aunque la
-    capa 0 lleve el artwork pegado (incidente de S1). Por eso ademas se cuenta
-    cuantos pixeles difieren del dominante y se falla si superan
-    ``BACKGROUND_OFF_COLOR_MAX_RATIO``.
+    La capa 0 es el fondo de marca (gradiente plum + glow magenta), SIN la M ni las gotas:
+    Android 12+ anima la capa 1 (foreground) sobre la 0 y el arte se veria duplicado.
+    Tres chequeos: (1) dominante plum de marca +-20 por canal, (2) cero pixeles calidos del
+    arte (r>170 o g>120) mas alla de 0.5%, (3) coincidencia con el background versionado del
+    repo reescalado a cada densidad (error medio por canal <= 14/255). El (3) detecta fondos
+    viejos/ajenos aunque sean oscuros (p. ej. el verde #22B14C de compliance).
     """
     present = [
         density
@@ -429,49 +465,34 @@ def check_background_color(by_density: dict, report: Report) -> None:
         report.error("no hay ninguna capa 0 (ic_launcher_background.png) que validar")
         return
 
+    reference = None
+    if not DEFAULT_BACKGROUND.is_file():
+        report.error(
+            "falta el background de marca %s: no se puede comparar la capa 0 del AAB"
+            % DEFAULT_BACKGROUND
+        )
+    else:
+        try:
+            with Image.open(DEFAULT_BACKGROUND) as ref:
+                ref.load()
+                reference = ref.convert("RGB")
+        except Exception as exc:
+            report.error("no se puede leer el background de marca %s (%s)" % (DEFAULT_BACKGROUND, exc))
+
     for density in present:
         image = by_density[density][ADAPTIVE_BACKGROUND]
-        red, green, blue = dominant_color(image)
-        delta = max(
-            abs(red - BRAND_GREEN[0]), abs(green - BRAND_GREEN[1]), abs(blue - BRAND_GREEN[2])
+        rgb = image.convert("RGB")
+        red, green, blue = dominant_color(rgb)
+        delta = max(abs(red - BRAND_PLUM[0]), abs(green - BRAND_PLUM[1]), abs(blue - BRAND_PLUM[2]))
+        description = "bg %-8s %3dpx dominante #%02X%02X%02X (plum de marca %s +-%d)" % (
+            density, image.width, red, green, blue, BRAND_PLUM_HEX, BRAND_PLUM_TOLERANCE
         )
-        description = "bg %-8s %3dpx color dominante #%02X%02X%02X (esperado %s +-%d)" % (
-            density,
-            image.width,
-            red,
-            green,
-            blue,
-            BRAND_GREEN_HEX,
-            GREEN_TOLERANCE,
-        )
-        if delta > GREEN_TOLERANCE:
+        if delta > BRAND_PLUM_TOLERANCE:
             report.error(
-                description + " - el fondo adaptativo no es el verde de marca (icono default o ajeno)"
+                description + " - el fondo adaptativo no es el plum de marca (icono viejo o ajeno?)"
             )
         else:
             report.info("  %s" % description)
-
-        off = off_color_ratio(image, (red, green, blue))
-        if off > BACKGROUND_OFF_COLOR_MAX_RATIO:
-            report.error(
-                "bg %s: %0.2f%% de los pixeles (%d de %d) no son el color dominante #%02X%02X%02X "
-                "- la capa 0 tiene que ser full-bleed: el artwork va SOLO en la capa 1 "
-                "(Android 12+ anima el foreground y se veria duplicado)"
-                % (
-                    density,
-                    off * 100.0,
-                    round(off * image.width * image.height),
-                    image.width * image.height,
-                    red,
-                    green,
-                    blue,
-                )
-            )
-        else:
-            report.info(
-                "  bg %-8s full-bleed: %0.2f%% de pixeles fuera del color dominante (maximo %0.2f%%)"
-                % (density, off * 100.0, BACKGROUND_OFF_COLOR_MAX_RATIO * 100.0)
-            )
 
         clear, _ = alpha_ratios(image)
         if clear > 0.0:
@@ -479,6 +500,35 @@ def check_background_color(by_density: dict, report: Report) -> None:
                 "bg %s tiene %0.1f%% de pixeles transparentes: la capa 0 debe ser opaca full-bleed"
                 % (density, clear * 100.0)
             )
+
+        hot = hot_ratio(rgb)
+        if hot > BACKGROUND_HOT_MAX_RATIO:
+            report.error(
+                "bg %s: %0.2f%% de pixeles calidos (naranja/magenta, maximo %0.2f%%) - la capa 0 "
+                "no debe llevar la M ni las gotas: el arte va SOLO en la capa 1 (Android 12+ anima "
+                "el foreground y se veria duplicado)"
+                % (density, hot * 100.0, BACKGROUND_HOT_MAX_RATIO * 100.0)
+            )
+        else:
+            report.info(
+                "  bg %-8s sin arte: %0.2f%% pixeles calidos (maximo %0.2f%%)"
+                % (density, hot * 100.0, BACKGROUND_HOT_MAX_RATIO * 100.0)
+            )
+
+        if reference is not None:
+            ref_small = reference.resize(rgb.size, Image.LANCZOS)
+            diff = mean_abs_diff(rgb, ref_small)
+            if diff > BACKGROUND_REF_MAX_DIFF:
+                report.error(
+                    "bg %s: no coincide con el background de marca %s (error medio %.1f/255, maximo "
+                    "%.1f) - icono viejo/ajeno en la capa 0?"
+                    % (density, DEFAULT_BACKGROUND.relative_to(REPO_ROOT), diff, BACKGROUND_REF_MAX_DIFF)
+                )
+            else:
+                report.info(
+                    "  bg %-8s coincide con %s (error medio %.1f/255)"
+                    % (density, DEFAULT_BACKGROUND.name, diff)
+                )
 
 
 def check_foreground_alpha(by_density: dict, report: Report) -> None:
@@ -641,7 +691,7 @@ def print_report(report: Report, exit_code: int) -> None:
             print("  - " + warning)
     if exit_code == 0:
         print("")
-        print("PASS: los iconos del AAB son los del artwork commiteado.")
+        print("PASS: los iconos del AAB son los del artwork de marca commiteado.")
         return
     print("")
     print("FALLA: %d problema(s) en el AAB:" % len(report.errors), file=sys.stderr)

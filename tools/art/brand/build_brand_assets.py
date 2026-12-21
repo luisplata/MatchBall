@@ -205,14 +205,14 @@ def build_logo(with_bg=False):
 
 
 # ------------------------------------------------------------------ ICONO / MONOGRAMA
-def build_icon(with_bg=True, rounded=False, size=1024):
+def build_icon(with_bg=True, rounded=False, size=1024, drops=None, target_h=410.0):
     R = 1024.0
     W = H = size
-    # glifo M centrado, altura ~ 470px (safe zone adaptativa: circulo 66% -> r 339px)
+    # glifo M centrado, altura 410px + contorno/sombra/gotas dentro del circulo 66% (r 313px en 1024)
     contours, adv, bb = FM.normalized("M")
     gw = bb[2] - bb[0]
     gh = bb[3] - bb[1]
-    target_h = 470.0
+    use_drops = with_bg if drops is None else drops
     s = target_h / gh
     x0 = (R - gw * s) / 2.0 - bb[0] * s
     y0 = (R + target_h) / 2.0 + bb[1] * s
@@ -241,15 +241,15 @@ def build_icon(with_bg=True, rounded=False, size=1024):
     # gotitas alrededor (dentro de la safe zone)
     drops = f'''
     <circle cx="330" cy="330" r="30" fill="{TEAL}"/>
-    <circle cx="712" cy="300" r="24" fill="{MAGENTA}"/>
-    <circle cx="742" cy="700" r="32" fill="{ORANGE}"/>
-    <circle cx="296" cy="706" r="22" fill="{BONE}" opacity="0.92"/>
-    <circle cx="520" cy="238" r="16" fill="{BONE}" opacity="0.85"/>
-    <ellipse cx="520" cy="820" rx="18" ry="26" fill="{BONE}" opacity="0.8"/>'''
+    <circle cx="695" cy="318" r="24" fill="{MAGENTA}"/>
+    <circle cx="712" cy="676" r="32" fill="{ORANGE}"/>
+    <circle cx="322" cy="684" r="22" fill="{BONE}" opacity="0.92"/>
+    <circle cx="520" cy="232" r="16" fill="{BONE}" opacity="0.85"/>
+    <ellipse cx="520" cy="776" rx="18" ry="26" fill="{BONE}" opacity="0.8"/>'''
     content = f'''
   <g clip-path="url(#roundClip)">
     {bg}
-    {drops if with_bg else ""}
+    {drops if use_drops else ""}
     <path d="{d}" transform="translate(0 {sh:.0f})" fill="{INK}" stroke="{INK}" stroke-width="{2*(ow+4):.0f}" stroke-linejoin="round"/>
     <path d="{d}" fill="none" stroke="{INK}" stroke-width="{2*ow:.0f}" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="{d}" fill="url(#gM)"/>
@@ -257,7 +257,7 @@ def build_icon(with_bg=True, rounded=False, size=1024):
     if not rounded:
         content = f'''<g>
     {bg}
-    {drops if with_bg else ""}
+    {drops if use_drops else ""}
     <path d="{d}" transform="translate(0 {sh:.0f})" fill="{INK}" stroke="{INK}" stroke-width="{2*(ow+4):.0f}" stroke-linejoin="round"/>
     <path d="{d}" fill="none" stroke="{INK}" stroke-width="{2*ow:.0f}" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="{d}" fill="url(#gM)"/>
@@ -265,6 +265,25 @@ def build_icon(with_bg=True, rounded=False, size=1024):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 1024 1024">
   {defs}
   {content}
+</svg>'''
+
+
+def build_icon_bg(size=1024):
+    """Capa 0 del icono adaptativo: solo fondo plum + glow (sin M ni gotas)."""
+    R = 1024.0
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgPlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#56395E"/><stop offset="0.55" stop-color="{PLUM}"/><stop offset="1" stop-color="#221222"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.55">
+      <stop offset="0" stop-color="{MAGENTA}" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="{MAGENTA}" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="{MAGENTA}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="{R}" height="{R}" fill="url(#bgPlum)"/>
+  <rect x="0" y="0" width="{R}" height="{R}" fill="url(#glow)"/>
 </svg>'''
 
 
@@ -277,7 +296,9 @@ def main():
         "app_icon_1024.svg": build_icon(True, False, 1024),
         "app_icon_512.svg": build_icon(True, False, 512),
         "app_icon_rounded_512.svg": build_icon(True, True, 512),
-        "monogram_1024.svg": build_icon(False, False, 1024),
+        "monogram_1024.svg": build_icon(False, False, 1024, drops=False),
+        "icon_foreground_1024.svg": build_icon(False, False, 1024, drops=True),
+        "app_icon_bg_1024.svg": build_icon_bg(1024),
     }
     for name, svg in files.items():
         p = os.path.join(out, name)

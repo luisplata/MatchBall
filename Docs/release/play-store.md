@@ -8,27 +8,37 @@ GitHub Release junto con el tag. La subida a Play Console es manual.
 
 ## Icono
 
-El ícono del launcher y el de la ficha salen del **mismo artwork commiteado**. Si divergen, Play
-rechaza la app por identidad de marca. Reglas duras:
+El ícono del launcher y el de la ficha salen de la **misma marca vectorial** (`Docs/art/brand/src/*.svg`,
+generador `tools/art/brand/build_brand_assets.py`): el Wordmark C y el monograma M (la 1.ª M elegida
+por el cliente) armados con la tipografía propia `MatchBallance Display v1.1`. Los SVG se rasterizan
+con Chrome headless a masters 1024 en `Docs/art/brand/export/` y `tools/icons/generate_icons.py`
+solo los remuestrea con LANCZOS (no redibuja). Si launcher y ficha divergen, Play rechaza la app por
+identidad de marca. Reglas duras:
 
 | Asset | Tamaño / modo | Dónde termina |
 |---|---|---|
-| `Assets/Art/AppIcon/app_icon_background.png` | 432×432 RGB, verde `#22B14C` **plano en todo el lienzo** (capa 0 **sin arte**: 1 solo color, 186624/186624 px) | Adaptive, capa **0** (6 slots) |
-| `Assets/Art/AppIcon/app_icon_foreground.png` | 432×432 RGBA (solo los círculos) | Adaptive, capa **1** (6 slots) |
-| `Assets/Art/AppIcon/app_icon_legacy.png` | 192×192 RGB | Legacy (6 slots) |
-| `Assets/Art/AppIcon/app_icon_round.png` | 192×192 RGB | Round (6 slots) |
-| `Docs/release/assets/store-icon-512.png` | 512×512 RGBA | Ficha de Play (default **y todas las locales**) |
+| `Assets/Art/AppIcon/app_icon_background.png` | 432×432 RGB, fondo plum de marca **full-bleed y opaco** (gradiente `#56395E→#46324F→#221222` + glow magenta; **sin la M ni gotas**: 0 px calidos) | Adaptive, capa **0** (6 slots) |
+| `Assets/Art/AppIcon/app_icon_foreground.png` | 432×432 RGBA (solo la **M** del monograma + gotas; alpha) | Adaptive, capa **1** (6 slots) |
+| `Assets/Art/AppIcon/app_icon_legacy.png` | 192×192 RGB (icono compuesto: fondo + M + gotas) | Legacy (6 slots) |
+| `Assets/Art/AppIcon/app_icon_round.png` | 192×192 RGB (mismo compuesto) | Round (6 slots) |
+| `Docs/release/assets/store-icon-512.png` | 512×512 RGBA (alpha 255; mismo compuesto) | Ficha de Play (default **y todas las locales**) |
 
-La capa 0 **no lleva el arte**: si los círculos están también ahí, Android 12+ los duplica, porque
-anima la capa 1 (parallax y escala) sobre la capa 0. Se verifica con un comando:
+La capa 0 **no lleva la M**: si el monograma está también ahí, Android 12+ lo duplica, porque anima
+la capa 1 (parallax y escala) sobre la capa 0. Se verifica con un comando:
 
 ```bash
-python -c "from PIL import Image; im=Image.open('Assets/Art/AppIcon/app_icon_background.png'); print(im.size, im.mode, im.getcolors(maxcolors=1<<24))"
-# tiene que imprimir (432, 432) RGB [(186624, (34, 177, 76))]  -> un solo color
+python -c "from PIL import Image; im=Image.open('Assets/Art/AppIcon/app_icon_background.png'); px=im.convert('RGB').load(); print(im.size, im.mode, 'hot', sum(1 for y in range(im.height) for x in range(im.width) if px[x,y][0]>170 or px[x,y][1]>120))"
+# tiene que imprimir (432, 432) RGB hot 0
 ```
 
-**Generador** (fuente: `Assets/Sprites/matchballance_icon.png`; nunca se redibuja, se recorta y se
-reescala en un paso):
+El foreground vive dentro de la **safe zone adaptativa** (círculo 66/108 del canvas: radio máximo
+≤ 132 px en 432) y el generador lo valida junto con el centrado y los ratios de alpha (≥10% opaco).
+
+**Masters** (`Docs/art/brand/export/`): `icon_background_1024.png` (fondo plum, capa 0),
+`icon_foreground_1024.png` (M + gotas RGBA, capa 1), `app_icon_1024.png` (compuesto para
+legacy/round/ficha). Los produce `tools/art/brand/build_brand_assets.py` + Chrome headless.
+
+**Generador**:
 
 ```bash
 python tools/icons/generate_icons.py --check      # exit 1 si un PNG no coincide en píxeles
@@ -56,12 +66,13 @@ y persistir sin compilar (imprime `[AppIcon] 18 slots Android asignados` si todo
 python tools/icons/verify_aab_icons.py --aab release/MatchBall-X.Y.Z.aab
 ```
 
-Exit `0` = PASS con inventario · `1` = falta un archivo/densidad, el fondo no es `#22B14C`, el fondo
-no es full-bleed (más de 0.5% de píxeles fuera del color dominante: el arte se pegó en la capa 0),
+Exit `0` = PASS con inventario · `1` = falta un archivo/densidad, el fondo no es el **plum de marca**
+(`#46324F`, dominante ±20), el fondo no coincide con `Assets/Art/AppIcon/app_icon_background.png`
+reescalado (error medio > 14/255), la capa 0 tiene **píxeles calientes de la M/gotas** (> 0.5%),
 las capas están invertidas o el dhash contra `store-icon-512` supera 8/64 · `2` = no pudo leer el AAB.
 El mensaje de fallo nombra **densidad + archivo** (`falta base/res/mipmap-hdpi/ic_launcher_foreground.png`)
-o **densidad + porcentaje medido** (`bg xxxhdpi: 10.54% de los píxeles (19676 de 186624) no son el
-color dominante #22B14C`).
+o **densidad + porcentaje medido** (`bg xxxhdpi: 10.71% de pixeles calidos ... la capa 0 no debe
+llevar la M`).
 
 En CI es el step `Verify launcher icons in AAB` del job `build-aab`, entre `Normalize AAB` y
 `upload-artifact`: valida **el mismo archivo** que se adjunta al Release. Si falla, no hay artifact
@@ -183,8 +194,9 @@ de un ícono cacheado no prueba nada y el revisor lo nota.
 se adjuntan):
 
 > The launcher icon now comes from a single artwork committed to our repository and applied by the
-> build: green #22B14C with two filled circles (#ED1C24, #3F48CC), no text. The store listing icon
-> and the on-device icon are the same composition, as the attached screenshots show side by side.
+> build: a dark plum background (#46324F gradient with a soft magenta glow) with an orange-to-magenta
+> rounded monogram "M" and small droplets, no text. The store listing icon and the on-device icon are
+> the same composition, as the attached screenshots show side by side.
 >
 > Build vX.Y.Z (versionCode N) is live on the production track; the listing was updated in every
 > locale before the upload.

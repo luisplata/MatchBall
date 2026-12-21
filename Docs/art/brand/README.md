@@ -20,10 +20,12 @@ Rasterizar: Chrome headless (`--default-background-color=00000000` para PNG con 
 Ficha completa: `Docs/art/evidence/concepts/v65-brand/index.html`
 (publicada en https://luisplata.github.io/MatchBall/v65-brand/index.html).
 
-## Pendiente
+## Integracion en el juego
 
-- Iconos Android/Play (`tools/icons/generate_icons.py`, `verify_aab_icons.py`,
-  `AppIconBuildGuard.cs`, `Docs/release/play-store.md`, `store-icon-512.png`) siguen con el
-  icono verde de compliance #22B14C.
-- Tipografia: aplicada en `Game.unity`/`PvPResult.unity` (resultados); resto de pantallas y
-  MainMenu siguen con LiberationSans SDF.
+- **Iconos Android/Play**: integrados (wave `v66-app-icon`). `tools/icons/generate_icons.py`
+  remuestrea los masters `export/icon_background_1024.png`, `export/icon_foreground_1024.png`
+  y `export/app_icon_1024.png` a `Assets/Art/AppIcon/*.png` + `Docs/release/assets/store-icon-512.png`;
+  `verify_aab_icons.py` valida la marca nueva; los 18 slots Android de Unity se re-aplicaron con
+  `AppIconBuildGuard.Apply()` y el build los re-aplica solo. Runbook: `Docs/release/play-store.md` &sect;Icono.
+- **Tipografia**: aplicada en `Game.unity`/`PvPResult.unity` (titulares de resultado);
+  el resto de pantallas y MainMenu siguen todavía con LiberationSans SDF (pendiente).
