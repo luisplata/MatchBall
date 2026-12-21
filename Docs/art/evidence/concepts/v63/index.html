@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - wave v63: Resultados produccion (Screen Kit v1.4)</title>
+<style>
+  :root { --ink:#1A0A0F; --plum:#46324F; --magenta:#D91456; --teal:#09A9B0; --bone:#FBE6D3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#C6BBBE; font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .half { grid-column:span 1; }
+  .checker { background:repeating-conic-gradient(#3a2a40 0% 25%, #2a1f2f 0% 50%) 50% / 20px 20px; }
+  .phone { max-width:360px; margin:0 auto; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance - wave v63: Resultados produccion (Screen Kit v1.4)</h1>
+  <p class="lead">Produccion del change <b>resultados</b> (pantallas <code>victory</code> y
+  <code>defeat</code> en <code>Assets/Scenes/Game.unity</code>, y <code>pvpresult</code> en
+  <code>Assets/Scenes/PvPResult.unity</code>): <b>2 placas re-rasterizadas</b> (mismo piece
+  id/path/px/GUID) sin la barra placeholder bone y con zona limpia para el headline TMP, +
+  previews y <b>mocks compuestos</b> con la brand TTF para anticipar VICTORY / DEFEAT / WINNER y
+  el badge del lado ganador. <b>Estado: aprobado</b> por pieza &mdash; maintainer
+  (auto-delegated), 2026-12-21. <b>Presupuesto: 0 CU</b>. Contratos:
+  <code>Docs/art/screens/victory.md</code>, <code>defeat.md</code> (P1a),
+  <code>pvpresult.md</code> (P2a). Notas: <a href="reuse-notes.md?v=63">reuse-notes.md</a> &middot;
+  Galeria general: <a href="../index.html?v=63">index.html</a>.</p>
+  <p class="lead"><b>Mocks</b>: los 3 <code>*_panel_mock.png</code> son mock; la baseline real es
+  la captura Unity TMP (edit-mode, <code>UiScreenCapture</code> v1.4) que se publica en la wave
+  <code>v64-verify</code>.</p>
+  <div class="grid">
+    <figure class="wide checker"><a href="resultados_victory_title_preview_2x.png?v=63" target="_blank"><img src="resultados_victory_title_preview_2x.png?v=63" alt="victory title plate 750x286 @2x"></a><figcaption><b>victory title &mdash; <code>ui_victory_title_01</code> (750x286 cutout, @2x 1500x572)</b>Estado: aprobado 2026-12-21 (copia byte a byte). Placa naranja ondulada con rim hot-pink + gloss + confeti; sin barra bone. Zona liberada = slab naranja limpio, centro canvas (0, 569), para TMP &quot;VICTORY&quot; 60 pt ink #1A0E10 (brand font MatchBallance Display SDF). GUID <code>ebee493d-5172-7e85-2e2e-8431fd22c778</code>.</figcaption></figure>
+    <figure class="wide checker"><a href="resultados_defeat_title_preview_2x.png?v=63" target="_blank"><img src="resultados_defeat_title_preview_2x.png?v=63" alt="defeat title plate 810x327 @2x"></a><figcaption><b>defeat title &mdash; <code>ui_defeat_title_01</code> (810x327 cutout, @2x 1620x654)</b>Estado: aprobado 2026-12-21 (copia byte a byte). Placa magenta ondulada con rim hot-pink, gloss, espirales teal y blobs naranja; sin barra bone. Zona liberada = slab magenta limpio, centro canvas (0, 592.1), para TMP &quot;DEFEAT&quot; 56 pt blanco #FFFFFF (brand font). GUID <code>759b614a-73bf-e44a-d402-be2b441757b9</code>.</figcaption></figure>
+    <figure class="phone"><a href="resultados_victory_panel_mock.png?v=63" target="_blank"><img src="resultados_victory_panel_mock.png?v=63" alt="mock panel victory"></a><figcaption><b>MOCK victory &mdash; panel 900x1900 @2x</b>Mock; la baseline real es la captura Unity TMP: backdrop + piezas aprobadas + &quot;VICTORY&quot; 60 pt ink en (0,569) + labels &quot;Continue&quot; / &quot;Duplicate coins&quot; con la brand TTF.</figcaption></figure>
+    <figure class="phone"><a href="resultados_defeat_panel_mock.png?v=63" target="_blank"><img src="resultados_defeat_panel_mock.png?v=63" alt="mock panel defeat"></a><figcaption><b>MOCK defeat &mdash; panel 900x1900 @2x</b>Mock; la baseline real es la captura Unity TMP: backdrop + piezas aprobadas + &quot;DEFEAT&quot; 56 pt blanco en (0,592.1) + labels con la brand TTF.</figcaption></figure>
+    <figure class="wide"><a href="resultados_pvpresult_panel_mock.png?v=63" target="_blank"><img src="resultados_pvpresult_panel_mock.png?v=63" alt="mock panel pvpresult left_wins"></a><figcaption><b>MOCK pvpresult &mdash; estado left_wins 1900x900 @2x</b>Mock; la baseline real es la captura Unity TMP: backdrop + 12 piezas + logo GameTitle + &quot;WINNER&quot; 64 pt bone-light en la placa (80,352) + badge &quot;WINNER&quot; 40 pt ink dentro de WinnerLeft (-500,-286) sobre la tarjeta ganadora; n&uacute;meros, nombres, Vs y Continue con la brand TTF.</figcaption></figure>
+  </div>
+</body>
+</html>
