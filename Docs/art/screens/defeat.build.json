@@ -51,9 +51,9 @@
         810,
         327
       ],
-      "sha256": "c5a0ab5cd2d6ccdb6d16b6405519cd8fe2c906f476359733f1479b03cc12e3fd",
+      "sha256": "22392dde4a372ab51b152079414e3f1273bade436d5c4d7766ebc0fdec2d344d",
       "source": "svg",
-      "source_sha256": "36acb1553b9c1448ccfd2c32489e07e4fb1aca02f7fefa46c9a7e3e83df9340c"
+      "source_sha256": "e792d361a45e241fe2e67c2b30bc944d51bdc1192e2972373807858989b156ce"
     },
     "ui_defeat_tokens_01": {
       "guid": "a7143b57-8831-2d32-2b81-846d2fa31222",

@@ -10,8 +10,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
 - Escena: `Assets/Scenes/Game.unity` (build index 5). El panel de victoria es el subarbol
   `WinPanel` (`664787916`, `m_IsActive: 0`) hijo de `Canvas_UI` (`1564453749`; Canvas `1564453752`
   ScreenSpaceCamera, camara `519420031`, plane 100, sorting order 51, CanvasScaler `1564453751`
-  `900x1900` match 0). 6 piezas nuevas en `Assets/Art/UI/Victory/` (`art_dir: "Victory"`) y 6 nodos.
-  `GameManager` (`1489016467`) conserva `youWinPanel: 664787916`; 0 cambios de C# runtime.
+  `900x1900` match 0). 6 piezas nuevas en `Assets/Art/UI/Victory/` (`art_dir: "Victory"`), 6 nodos y
+  1 extra sin pieza (TMP headline `VICTORY` en `TitlePlate`). `GameManager` (`1489016467`) conserva
+  `youWinPanel: 664787916`.
 - 6 nodos sobre el subarbol `WinPanel`:
 
   | Nodo | GO / Image | RT / componentes | path documentado | pieza |
@@ -23,6 +24,20 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   | Primary (Continue) | `200802312` / `200802315` | RT `200802313`, Button `200802314`, CR `200802316`, TMP `2099411412` | `Canvas_UI/WinPanel/Continue` | `ui_victory_btn_primary_01` |
   | Secondary (Duplicate) | `1954591725` / `1954591728` | RT `1954591726`, Button `1954591727`, CR `1954591729`, TMP `1754454152` | `Canvas_UI/WinPanel/Duplicate` | `ui_victory_btn_secondary_01` |
 
+- Extra sin pieza (TMP headline, P2a): `TitleText` (`1877100031` / RT `1877100032` / CR `1877100033` /
+  TMP `1877100034`), hijo de `TitlePlate` RT `1877100002` (su `1877100032` se anexa a `m_Children`
+  de `1877100002`), local `(0, 10)` => canvas `(0, 569)` (centro de la zona liberada por la barra,
+  slab naranja limpio; el design tabulaba local `(0,-10)` => canvas `(0,549)` con el signo de y
+  invertido respecto del espacio local de Unity: el eje de la barra quitada es canvas 569), rect
+  `600x96`, texto `"VICTORY"` 60 pt, brand font `MatchBallance Display SDF` (`m_fontAsset
+  {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial
+  {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`), color ink
+  `#1A0E10` (`m_fontColor32.rgba 437129471`, `m_fontColor {r: 0.1019608, g: 0.054902, b: 0.0627451,
+  a: 1}`), H center `2` / V middle `512`, `m_RaycastTarget 0`, sin autosizing (`m_enableAutoSizing
+  0`), `m_TextWrappingMode 1`, `m_overflowMode 0`; sin outline (contraste ink sobre naranja =
+  6.79:1, mismo par que "Continue"). Fallback documentado si la SDF no renderizara en TMP:
+  LiberationSans SDF bold conservando rect/pt/color. `TitlePlate` conserva su Image `1877100004`
+  debajo del TMP.
 - z-order del RT `664787917` (`m_Children`): WinImage/Medallion (`1039755957`), TitlePlate
   (`1877100002`), Coins (`1877100012`), Continue/Primary (`200802313`), Duplicate/Secondary
   (`1954591726`). El backdrop es el Image del propio WinPanel (detras de sus hijos).
@@ -47,7 +62,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `f6b2d08cea72e10061df22c5d85b7182f2d211dedcf1a0e39c39df03e22b70af`). Escala uniforme
   `s = 900/562 = 1.601423` (`x = (px - 281) * s`, `y = (500 - py) * s`) que mapea el concepto al
   safe core 900x1600 centrado con anclas/pivot (0.5, 0.5) en todos los nodos. Medidas por pixel
-  (Pillow): placa naranja `#F17B10` con rim hot-pink `#EC0E4D` y barra bone `#FBE6D3`; medallon
+  (Pillow): placa naranja `#F17B10` con rim hot-pink `#EC0E4D` y barra bone `#FBE6D3` (la barra
+  del concepto se retiro del SVG el 2026-12-21; ver Titulo sin barra); medallon
   con anillo trenzado teal/magenta/bone y disco plum `#46324F`; 3 tokens con anillos hot-pink/
   naranja-dorado/teal y nucleo dorado; pill primaria naranja glossy; pill secundaria bicolor
   plum/teal. Sin personaje y sin texto horneado en imagenes.
@@ -84,27 +100,33 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `--force-device-scale-factor=1`, viewport/approved_px exactos 1500x572, 1314x1314, 1124x360,
   1104x314 y 584x176, wrapper HTML con `img` al tamano completo del viewport @2x) e ingeridos en
   `Docs/art/ui/victory/approved/`:
-  `ui_victory_title_01@2x.png` sha256 `c6efa4700b521db41e934bf05f62e2910a57edb3f0b3d39be6d057b6628524e7`,
+  `ui_victory_title_01@2x.png` sha256 `ba91ebe4a131c059954d489642aa7e872a23d2d1bd788fb78d8949c68513bfad`,
   `ui_victory_medallion_01@2x.png` sha256 `9101e97c15df33a30d637ac31979a94737ea443b48d0d8a5ca27f3a6935332bb`,
   `ui_victory_coins_01@2x.png` sha256 `f6985bb5e7ff0cd80c7aec65c19ab8d9536d5c6fa3182c1aec45189cf1ec2d5a`,
   `ui_victory_btn_primary_01@2x.png` sha256 `ac54b3ac56bfcecfeef3f00c440ac2578aad11a3a2a16fa807f1733903c26f79`,
   `ui_victory_btn_secondary_01@2x.png` sha256 `fe4c7a3c9ba25f674501cf4b6e520d54ce6d01bbc640d47f48bf50153bee4848`.
-  Verificacion P1a: RGBA8, tamano exacto, 4 esquinas alpha 0, bbox opaco >= 20% (cobertura 0.7887 /
-  0.6606 / 0.4999 / 0.9106 / 0.9114; bbox ancho x alto 0.997x0.990 / 0.916x0.916 / 0.996x0.994 /
-  0.993x0.975 / 0.993x0.977). El downscale 2x es exacto y sin recorte (`fit cover`, aspect
-  identico). Nota: los polylines densos con `stroke-linejoin=round` en Chrome producian un borde
-  alfa degradado por solapamiento de joins; el anillo trenzado y el swirl se emitieron como curvas
-  cubicas (Catmull-Rom) para evitar el artefacto.
-- Slots placeholder: `ui_victory_title_01` (`slot title`, recipe `placeholder-bars-v1`) lleva 1
-  barra bone-light `#FBE6D3` 398x66 (x176..574, y100..166, rx18) que representa el titulo; las
-  3 barras bone-light 72x16 de las monedas son decorativas. No se inventa texto: unico texto en
-  Unity = TMP `"Continue"` y `"Duplicate coins"` existentes.
-- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`), fecha
+  Verificacion P1a (2026-12-21, title re-rasterizado tras quitar la barra): RGBA8, tamano exacto,
+  4 esquinas alpha 0, bbox opaco >= 20% (cobertura 0.7846 / 0.6606 / 0.4999 / 0.9106 / 0.9114;
+  bbox ancho x alto 0.9967x0.9895 / 0.916x0.916 / 0.996x0.994 / 0.993x0.975 / 0.993x0.977). El
+  downscale 2x es exacto y sin recorte (`fit cover`, aspect identico). Nota: los polylines densos
+  con `stroke-linejoin=round` en Chrome producian un borde alfa degradado por solapamiento de
+  joins; el anillo trenzado y el swirl se emitieron como curvas cubicas (Catmull-Rom) para evitar
+  el artefacto.
+- Titulo sin barra (2026-12-21): `ui_victory_title_01` ya no declara `slot title` ni lleva barra
+  placeholder; el rect de la barra bone-light `#FBE6D3` 398x66 (x176..574, y100..166, rx18) se
+  retiro del SVG (reemplazo en el mismo piece id/path/px 750x286) y la zona queda como slab
+  naranja limpio `#F17B10` con centro canvas (0, 569) para el TMP `"VICTORY"`. El candidato con
+  barra (wave v24) queda superado. Las 3 barras bone-light 72x16 de las monedas siguen siendo
+  decorativas (unicos slots placeholder). Textos en Unity: TMP `"VICTORY"` (nuevo, sobre la placa),
+  `"Continue"` y `"Duplicate coins"` existentes; ningun texto horneado en arte.
+- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`). Piezas de
   2026-12-19; pagina de revision wave v24 `https://luisplata.github.io/MatchBall/v24/index.html`
   (backdrop: `https://luisplata.github.io/MatchBall/v24/bg_candidate_a_aef4b2f3.png`;
-  SVG: `.../v24/victory_title_preview_2x.png`, `.../v24/victory_medallion_preview_2x.png`,
-  `.../v24/victory_coins_preview_2x.png`, `.../v24/victory_btn_primary_preview_2x.png`,
-  `.../v24/victory_btn_secondary_preview_2x.png`).
+  SVG: `.../v24/victory_medallion_preview_2x.png`, `.../v24/victory_coins_preview_2x.png`,
+  `.../v24/victory_btn_primary_preview_2x.png`, `.../v24/victory_btn_secondary_preview_2x.png`).
+  `ui_victory_title_01` re-aprobado 2026-12-21 (sin barra): pagina de revision wave v63
+  `https://luisplata.github.io/MatchBall/v63/index.html`, preview
+  `https://luisplata.github.io/MatchBall/v63/resultados_victory_title_preview_2x.png`.
 
 ## Reglas de entrega
 
@@ -121,9 +143,10 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   primary `bf02044f-4f25-4654-37f7-9b18c6101675` (`bf02044f4f25465437f79b18c6101675`),
   secondary `51d883f1-8502-9525-de8f-93fb8fc1c99a` (`51d883f185029525de8f93fb8fc1c99a`).
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
-  (`layer`/`svg`), `fecha` = 2026-12-19. Manifiesto: `Docs/art/screens/victory.build.json`
-  (ambos se escriben en P2 con el build).
-- Unicos slots placeholder: barra bone-light del titulo y 3 barras decorativas de monedas.
+  (`layer`/`svg`), `fecha` = fecha de la aprobacion (2026-12-19; `ui_victory_title_01`
+  2026-12-21). Manifiesto: `Docs/art/screens/victory.build.json` (build P1a 2026-12-21 con
+  `--ack-sha ui_victory_title_01`: 3 writes, segunda corrida 0 writes).
+- Unicos slots placeholder: las 3 barras decorativas de monedas (el titulo ya no es placeholder).
 
 ## Wiring e invariantes
 
@@ -148,32 +171,40 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   50->32.
 - GOs nuevos: `TitlePlate` (`1877100001-004`) y `Coins` (`1877100011-014`) insertados en
   `m_Children` de `664787917` entre WinImage y Continue; `AspectRatioFitter` `1877100020` agregado a
-  `m_Component` de `664787916`.
+  `m_Component` de `664787916`. En P2a se agrega `TitleText` (`1877100031-034`, GO/RT/CR/TMP) como
+  hijo de `TitlePlate` RT `1877100002` (`m_Children [1877100032]`), con las 4 referencias TMP en
+  `expected_fields` (`m_text VICTORY`, `m_fontAsset`/`m_sharedMaterial` brand SDF, `m_fontSize`/
+  `m_fontSizeBase` 60, `rgba` 437129471, `m_fontColor` ink, alineacion 2/512, `m_RaycastTarget 0`,
+  `m_enableAutoSizing 0`, `m_TextWrappingMode 1`, `m_overflowMode 0`).
 - `forbidden_guids_in_scene`: `22486f0944983374f8fb33564b711d8f` (`YouWin.png` /
   `ui_result_win_01`, retirada). `Button_UI.png` (`8febf562...`) sigue compartida con MainMenu y el
   GameOverPanel (`Continue` `1096598809`, `Duplicate` `884172399`): NO es prohibida. La fuente TMP
-  (`8f586378...`) tampoco.
+  de LiberationSans (`8f586378...`) tampoco; la brand font `MatchBallance Display SDF`
+  (`e8d387e46e6028b44be7d3f70cf99724`, primer uso en escena: `TitleText`) tampoco es legacy.
 - `tap_sfx_markers`: vacio `[]` (en `Game.unity` no hay `SfxControllerClick` `ac9546b5...`,
   `SfxControllerClickDown` `ecc1bd80...` ni `UiTapSfxMarker`). Los botones de victoria no tienen
   bloque `button` en el contrato (AD-6): sus OnClick son persistentes (no `m_Calls: []`) y se
   congelan por `expected_fields` (`m_Transition`, `m_TargetGraphic`, `m_Interactable`) + probe
   edit-mode en P3.
-- `preserve_docs`: 56 docs (Canvas_UI `1564453749-753`, WinPanel `664787916-919` + fitter
-  `1877100020`, TitlePlate `1877100001-004`, Coins `1877100011-014`, WinImage `1039755956-959`,
-  Continue `200802312-316` + TMP `2099411410-413`, Duplicate `1954591725-729` + TMP `1754454150-153`,
-  GameManager `1489016466-468`, Main Camera `519420028/029/031/032/033`, GameOverPanel
-  `1796818361-864`, MessagesUI `1267294489-492`). No incluye `240425793/240425794`
-  (TutorialOverlay: instancia de prefab sin doc class-1 propia).
-- `expected_fields` congela 25 docs (Canvas/CanvasScaler/Raycaster, WinPanel RT/Image/fitter,
-  TitlePlate, Coins, WinImage, Continue Image/Button/TMP, Duplicate Image/Button/TMP, GameManager
+- `preserve_docs`: 60 docs (Canvas_UI `1564453749-753`, WinPanel `664787916-919` + fitter
+  `1877100020`, TitlePlate `1877100001-004`, TitleText `1877100031-034` (GO/RT/CR/TMP), Coins
+  `1877100011-014`, WinImage `1039755956-959`, Continue `200802312-316` + TMP `2099411410-413`,
+  Duplicate `1954591725-729` + TMP `1754454150-153`, GameManager `1489016466-468`, Main Camera
+  `519420028/029/031/032/033`, GameOverPanel `1796818361-864`, MessagesUI `1267294489-492`). No
+  incluye `240425793/240425794` (TutorialOverlay: instancia de prefab sin doc class-1 propia).
+- `expected_fields` congela 29 docs (Canvas/CanvasScaler/Raycaster, WinPanel RT/Image/fitter,
+  TitlePlate, TitleText GO/RT/CR/TMP (texto, brand font, tamano, color, alineacion, raycast,
+  autosizing), Coins, WinImage, Continue Image/Button/TMP, Duplicate Image/Button/TMP, GameManager
   refs, camara orthographic, inactivos).
 - El orden de `m_Children` no lo comprueba `doc_field` (multi-linea): se verifica en P3 por
   revision visual (z-order) y grep del bloque.
 
 ## Limitaciones temporales
 
-- A1: titulo y monedas usan barras bone-light placeholder (no hay TMP de titulo ni de montos; no
-  se inventa texto/localizacion).
+- A1: el titulo es un TMP `"VICTORY"` 60 pt ink con la brand font sobre la placa sin barra (P2a);
+  las 3 monedas usan barras bone-light placeholder decorativas (no hay TMP de montos; no se
+  inventa texto adicional ni localizacion). Fallback si la brand SDF no renderizara en TMP:
+  LiberationSans SDF bold conservando rect/pt/color.
 - A2: las 3 monedas y sus barras son decorativas; el oro ganado se acredita al Continuar
   (`AddCoinsAndLoadScene`) y se ve en BallPass, no en el panel.
 - A3: el backdrop es una reinterpretacion Layer del concepto (paleta y composicion se mantienen,
@@ -189,6 +220,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   (`Canvas_UI_In_Game`); sin reordenar paneles como Canvas roots.
 - A8: retiro v1 documentado solo de `ui_result_win_01` (`Assets/Sprites/YouWin.png`): PNG y `.meta`
   quedan; `GameOver.png` queda para derrota; `Button_UI.png` y la fuente TMP siguen compartidas.
+- A9: primer uso en escena de la brand font `MatchBallance Display SDF` (`e8d387...`, atlas
+  estatico con A-Z) en `TitleText`; sin outline (contraste ink `#1A0E10` sobre naranja `#F17B10`
+  = 6.79:1). El candidato de placa con barra (v24) queda superado por el reemplazo de 2026-12-21.
 
 ## Captura
 
@@ -206,17 +240,23 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `victory_900x1950.png`; frescas en `Temp/screen-captures/victory/`.
 - Tolerancias de diff iguales a Splash/Login/MainMenu/BallPass: `pixel_tolerance 16`,
   `bad_ratio_max 0.005`, `mean_abs_max 2.0`; sin hashes de captura (DRL-4).
-- 14 probes, `min_fraction 0.9`, rects nominales del design afinados en P1a contra los rasters
-  aprobados (probes 3 y 4) y rangos medidos en P1a; confirmados sobre los 3 baselines en P3 (ver
-  `Docs/art/verify/victory/README.md`). Los 3 probes de backdrop se midieron sobre
+- 15 probes, `min_fraction 0.9` (headline 0.12 provisional), rects nominales del design afinados
+  en P1a contra los rasters aprobados y rangos medidos en P1a; confirmados sobre los 3 baselines en
+  P3 (ver `Docs/art/verify/victory/README.md`). El probe de la barra bone (zona liberada) se
+  reemplazo por dos probes: cuerpo naranja en la zona liberada `[160,569,36,20]` y cobertura de
+  tinta del headline `[0,569,300,60]` (ink `#1A0E10`, `min_fraction 0.12` provisional, se fija =
+  medido - 0.08 en P3); su rect mide el glifo TMP de la escena, no un raster. Los 3 probes de
+  backdrop se midieron sobre
   `ui_victory_backdrop_01.png` (1080x1920) mapeando el rect de canvas a pixel con el nodo Backdrop
   full-stretch + AspectRatioFitter EnvelopeParent 0.5625 (`Wr = 0.5625*H`, `Hr = H`, centrado;
   `ix = (cx + Wr/2)/Wr*1080`, `iy = (H/2 - cy)/H*1920`; crop con inset 2 px) en los 3 tamanos y
   tomando min/max por canal +-8..12 (clamp 0..255). Los 11 probes de piezas se midieron sobre los
   rasters @2x aprobados mapeando el rect de canvas al pixel del raster (`(canvas - pos) * 2` con
-  inset 1 px). Rango del probe 7 (hebra teal): (9,169,176) exacto; probe 4/11 (bone-light):
-  (251,230,211) exacto; probe 5: (241,123,16) exacto; probes 13/14: (70,50,79)/(9,169,176)
-  exactos.
+  inset 1 px). Rango del probe 8 (hebra teal): (9,169,176) exacto; probe 12 (barra bone-light de
+  monedas): (251,230,211) exacto; probe 6 (slab naranja): (241,123,16) exacto; probe 4 (cuerpo
+  naranja en la zona liberada): (241,123,16) exacto; probes 14/15: (70,50,79)/(9,169,176)
+  exactos. El probe 5 (cobertura de tinta del headline) y el 4 se confirman sobre las baselines
+  TMP en P3.
 
 ## Bloque json (unico, maquina)
 
@@ -336,17 +376,12 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
           "wrapper": "img al tamano completo del viewport @2x (sin recorte; esquinas alpha 0)"
         },
         "approved_piece": "Docs/art/ui/victory/approved/ui_victory_title_01@2x.png",
-        "approved_sha256": "c6efa4700b521db41e934bf05f62e2910a57edb3f0b3d39be6d057b6628524e7",
+        "approved_sha256": "ba91ebe4a131c059954d489642aa7e872a23d2d1bd788fb78d8949c68513bfad",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-19",
-          "review_url": "https://luisplata.github.io/MatchBall/v24/victory_title_preview_2x.png"
-        },
-        "slot": {
-          "name": "title",
-          "recipe": "placeholder-bars-v1",
-          "note": "Una barra bone-light 398x66 (x176..574, y100..166, rx18) placeholder en la placa (ranura de titulo, sin texto inventado); un TMP futuro la reemplaza en el mismo piece id/path/px."
+          "date": "2026-12-21",
+          "review_url": "https://luisplata.github.io/MatchBall/v63/resultados_victory_title_preview_2x.png"
         }
       },
       "build": {
@@ -861,6 +896,10 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
       1877100002,
       1877100003,
       1877100004,
+      1877100031,
+      1877100032,
+      1877100033,
+      1877100034,
       1877100011,
       1877100012,
       1877100013,
@@ -1046,6 +1085,38 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
       },
       "1267294489": {
         "m_IsActive": "0"
+      },
+      "1877100031": {
+        "m_Name": "TitleText",
+        "m_IsActive": "1"
+      },
+      "1877100032": {
+        "m_Father": "{fileID: 1877100002}",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 0, y: 10}",
+        "m_SizeDelta": "{x: 600, y: 96}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "1877100033": {
+        "m_GameObject": "{fileID: 1877100031}",
+        "m_CullTransparentMesh": "1"
+      },
+      "1877100034": {
+        "m_text": "VICTORY",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_fontSize": "60",
+        "m_fontSizeBase": "60",
+        "m_fontStyle": "0",
+        "rgba": "437129471",
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_enableAutoSizing": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_RaycastTarget": "0",
+        "m_TextWrappingMode": "1",
+        "m_overflowMode": "0"
       }
     },
     "inactive_gos": [
@@ -1192,27 +1263,52 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
       {
         "state": "victory",
         "rect": [
-          0,
+          160,
           569,
-          180,
-          34
+          36,
+          20
         ],
         "rgb": [
           [
-            239,
-            255
+            229,
+            253
           ],
           [
-            218,
-            242
+            111,
+            135
           ],
           [
-            199,
-            223
+            4,
+            28
           ]
         ],
         "min_fraction": 0.9,
-        "why": "barra bone-light placeholder de la placa de titulo (#FBE6D3); rect movido desde el nominal [0,549] porque la barra ocupa y local 100..166 (canvas 536..602) y el nominal caia 4 px fuera (fraccion 0.882); medido del raster: (251,230,211) exacto, rango +-12"
+        "why": "cuerpo naranja de la placa en la zona liberada por la barra (a la derecha del headline TMP) (#F17B10); medido del raster @2x: (241,123,16) exacto, rango +-12; min_fraction provisional, se confirma en P3"
+      },
+      {
+        "state": "victory",
+        "rect": [
+          0,
+          569,
+          300,
+          60
+        ],
+        "rgb": [
+          [
+            14,
+            38
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            4,
+            28
+          ]
+        ],
+        "min_fraction": 0.12,
+        "why": "cobertura de tinta del headline TMP 'VICTORY' 60pt ink #1A0E10 sobre el slab naranja (glifo ~260x44u centrado en (0,569)); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
       },
       {
         "state": "victory",
@@ -1237,7 +1333,7 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
           ]
         ],
         "min_fraction": 0.9,
-        "why": "slab naranja de la placa de titulo a la izquierda de la barra (#F17B10); medido del raster: (241,123,16) exacto, rango +-12"
+        "why": "slab naranja de la placa de titulo a la izquierda del headline (#F17B10); medido del raster: (241,123,16) exacto, rango +-12"
       },
       {
         "state": "victory",

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 327" width="810" height="327">
-  <title>MatchBallance Defeat title plate - wavy magenta slab with hot-pink rim, teal/orange motifs, bone placeholder bar, no text</title>
+  <title>MatchBallance Defeat title plate - wavy magenta slab with hot-pink rim, teal/orange motifs, clean title zone for TMP headline, no text</title>
   <defs>
     <linearGradient id="titleGrad" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="298"><stop offset="0" stop-color="#E2386B"/><stop offset="0.3" stop-color="#D7174F"/><stop offset="0.62" stop-color="#C91A4C"/><stop offset="1" stop-color="#B81545"/></linearGradient>
     <clipPath id="titleBodyClip"><path d="M 71.59 52.77 C 84.97 48.6 106.4 41.1 131.23 39.97 C 156.06 38.84 192.34 46.66 220.56 45.99 C 248.79 45.33 272.28 36.66 300.56 35.99 C 328.85 35.33 361.99 42.33 390.28 42 C 418.57 41.67 443.73 34.33 470.3 34 C 496.87 33.66 521.58 39.67 549.72 40 C 577.86 40.33 611.58 35.07 639.15 35.99 C 666.73 36.9 694.77 41.65 715.16 45.51 C 735.55 49.37 752.35 53.28 761.52 59.14 C 770.68 64.99 770.38 71.4 770.15 80.65 C 769.92 89.9 758.84 102.98 760.15 114.65 C 761.46 126.32 777.67 139.28 778.01 150.65 C 778.35 162.02 763.78 171.18 762.21 182.87 C 760.63 194.56 769.53 211.57 768.57 220.79 C 767.61 230.02 765.53 233.11 756.43 238.21 C 747.33 243.31 727.01 246.74 713.96 251.39 C 700.91 256.03 693.92 264.97 678.12 266.07 C 662.33 267.18 639.02 257.36 619.2 258.01 C 599.38 258.67 579.13 269.35 559.2 270.01 C 539.27 270.68 519.4 261.67 499.6 262 C 479.8 262.34 460.21 272.34 440.4 272 C 420.59 271.67 402.47 260.68 380.74 260.01 C 359 259.34 331.86 268 310 268 C 288.14 268 269.47 259.67 249.6 260 C 229.73 260.34 209.85 270.58 190.8 270.01 C 171.75 269.44 151.49 260.26 135.3 256.59 C 119.11 252.93 105.19 252.76 93.65 248.02 C 82.1 243.29 73.59 237 66.03 228.16 C 58.46 219.32 52.92 206.45 48.25 195 C 43.57 183.54 38.04 172.03 37.99 159.43 C 37.95 146.83 48.36 131.74 47.99 119.38 C 47.62 107.03 35.28 94.37 35.77 85.3 C 36.27 76.23 45 70.39 50.97 64.97 C 56.94 59.55 58.21 56.94 71.59 52.77 Z"/></clipPath>
@@ -47,8 +47,4 @@
     <circle cx="668" cy="262" r="4" fill="#F66D25"/>
     <circle cx="648" cy="236" r="3" fill="#F66D25"/>
   </g>
-  <!-- bone placeholder bar (slot title) -->
-  <rect x="195" y="112" width="418" height="43" rx="14" fill="#E0D6CD"/>
-  <rect x="211" y="116" width="236" height="6" rx="3" fill="#F2ECE6" opacity="0.6"/>
-  <rect x="211" y="148" width="386" height="4" rx="2" fill="#C6B8AE" opacity="0.5"/>
 </svg>
