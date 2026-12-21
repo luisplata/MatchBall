@@ -14,7 +14,9 @@ probes en espacio de canvas derivados de `invariants.canvases[0].scaler = [1900,
 ## Que cubre
 
 - **Escena nueva** `Assets/Scenes/PvPResult.unity` (guid `ff5e3a2af3878a2f3ef5ca72755cb038`,
-  **123 docs**, 0 altas/bajas sobre escenas existentes): los docs de settings (`1..4`) y el
+  **123 docs** al crearse, 0 altas/bajas sobre escenas existentes; **+12 docs** del change
+  `resultados` en P2a = **135 docs**: `TitleText` `2084700301-304`, `BadgeLeft` `2084700311-314`,
+  `BadgeRight` `2084700321-324`): los docs de settings (`1..4`) y el
   esqueleto de camara/eventos/Canvas (`1031605170-177`, `1117450634-637`, `1077409266/269-272`)
   se copian de `PvPPowerUps.unity`; Canvas `1077409266` con `CanvasScaler` `1077409270`
   (`1900x900`, match 0), `GraphicRaycaster` `1077409269`, `Canvas` `1077409271`
@@ -30,12 +32,25 @@ probes en espacio de canvas derivados de `invariants.canvases[0].scaler = [1900,
   score_pill 240x90, winner_glow 600x680, crown 150x104, card_dim 440x520 y btn_primary 520x140.
   Sin personajes ni texto horneado; el VS no tiene letras.
 - **16 nodos** (`nodes`) + extras sin pieza (`Title` = logo compartido `GameTitle`, `NameLeft`,
-  `NameRight`, `ScoreLeft`, `ScoreRight`, `VsText`, `Label`, padres `WinnerLeft`/`WinnerRight`):
+  `NameRight`, `ScoreLeft`, `ScoreRight`, `VsText`, `Label`, padres `WinnerLeft`/`WinnerRight`,
+  y del change `resultados` en P2a: `TitleText` headline `WINNER` en `TitlePlate`, `BadgeLeft` /
+  `BadgeRight` `WINNER` dentro de `WinnerLeft`/`WinnerRight`):
   BG, TitlePlate, LeftCard, AvatarLeft, ScorePillLeft, RightCard, AvatarRight, ScorePillRight,
   VsBurst, GlowLeft, CrownLeft, DimRight, GlowRight, CrownRight, DimLeft y Continue. `Continue`
   declara `button` (transition 1, targetGraphic = Image de Continue, `m_OnClick.m_Calls []`,
   listener en `Awake`); CardLeft/CardRight/ScorePillLeft/ScorePillRight/Continue declaran `label`
   (TMP vivos).
+- **Headline y badge del ganador (change `resultados`, P2a)**: `TitleText` TMP `"WINNER"` 64 pt
+  bone-light `#FBE6D3` (`rgba 4226208767`) en la zona libre de `TitlePlate` (px 230..770; centro
+  canvas `(80, 352)`, rect 520x110) con la brand font `MatchBallance Display SDF` (`m_fontAsset
+  {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial
+  {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`); badges TMP
+  `"WINNER"` 40 pt ink `#1A0E10` (`rgba 437129471`, `360x72`, raycast 0) hijos de `WinnerLeft`
+  en `(-500, -286)` y de `WinnerRight` en `(500, -286)`, asi el estado activo
+  `WinnerLeft`/`WinnerRight` (toggleado por `PvPResultScreen.Awake` y por los estados de captura
+  existentes) muestra el badge solo sobre la tarjeta ganadora, sin C# adicional ni estados
+  nuevos. Sin outline; fallback documentado si la SDF no renderizara: LiberationSans SDF bold
+  conservando rect/pt/color. `ui_pvpresult_title_plate_01` no se toca (ya tenia la zona libre).
 - **2 estados** (`pvpresult_left_wins`, `pvpresult_right_wins`) x **3 tamanos** horizontales
   (`1900x900`, `1600x900`, `1950x900`) = **6 baselines** en `Docs/art/verify/pvpresult/capture/`.
   `WinnerLeft` (`2084700151`) y `WinnerRight` (`2084700191`) estan **inactivos en disco**
@@ -45,6 +60,8 @@ probes en espacio de canvas derivados de `invariants.canvases[0].scaler = [1900,
   `BGProfile`, `PlayerAvatar`, `NpcAvatar` quedan prohibidos en `forbidden_guids_in_scene`.
   ORPHAN, `provenance-v1.csv`, `placeholders-v1.csv` y `captures-v1.md` sin cambios.
 - **Aprobacion**: `maintainer (auto-delegated)`, **2026-12-20**, `state = approved` por pieza.
+  Las piezas no cambian en `resultados` (sin re-aprobacion); el headline/badge TMP y las
+  baselines nuevas se aprueban el **2026-12-21** en la wave v63/v64-verify.
 
 ## Waves (design v49/v50/v51 -> waves reales v50/v51/v52-verify)
 
@@ -62,6 +79,11 @@ El design y las tasks nombraron v49/v50/v51-verify; al arrancar el apply el top 
 - **v52-verify** (`Docs/art/evidence/concepts/v52-verify/`): JPG 520px de las 6 baselines +
   capturas de smoke Play + `index.html` + `reuse-notes.md`; seccion nueva al tope de
   `Docs/art/evidence/concepts/index.html` (`?v=52`), preservando v49-verify/v48/v47.
+- **Change `resultados` (2026-12-21)**: las piezas de pvpresult no cambian y conservan su
+  aprobacion 2026-12-20 (wave v51); el headline/badges TMP y las 12 baselines nuevas se
+  documentan en la wave **v63** (produccion: previews de las placas victory/defeat + mocks
+  compuestos con la brand TTF) y **v64-verify** (12 baselines reales + smoke Play), sin pisar
+  v50/v51/v52-verify.
 
 ## Piezas (12) y GUIDs
 
@@ -196,6 +218,23 @@ Extras sin pieza:
 - `WinnerLeft` (`2084700151`/RT `2084700152`) y `WinnerRight` (`2084700191`/RT `2084700192`):
   padres vacios en `(0, 0)` (size `0x0`), `m_IsActive 0` -> `inactive_gos`; hijos Glow/Crown/Dim
   con posiciones de canvas.
+- `TitleText` (`2084700301`/RT `2084700302`/CR `2084700303`/TMP `2084700304`, P2a): hijo de
+  `TitlePlate` RT `2084700022` (`m_Children [2084700302]`) en local `(80, 0)` => canvas
+  `(80, 352)`, rect `520x110`, TMP `"WINNER"` 64 pt bone-light `#FBE6D3` (`rgba 4226208767`,
+  `m_fontColor {r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}`), brand font `MatchBallance
+  Display SDF`, H center `2` / V middle `512`, `m_RaycastTarget 0`, `m_enableAutoSizing 0`,
+  `m_TextWrappingMode 1`, `m_overflowMode 0`; sin outline (contraste 12.8:1 sobre plum
+  `#32202F`). Glifo ~233x45u centrado en `(80, 352)` dentro de la zona libre (px 230..770) sin
+  tocar el logo (`GameTitle` termina en px 215).
+- `BadgeLeft` (`2084700311`/RT `2084700312`/CR `2084700313`/TMP `2084700314`) y `BadgeRight`
+  (`2084700321`/RT `2084700322`/CR `2084700323`/TMP `2084700324`, P2a): hijos de `WinnerLeft`
+  RT `2084700152` en `(-500, -286)` y de `WinnerRight` RT `2084700192` en `(500, -286)`
+  (anexados al final de sus `m_Children`), rect `360x72`, TMP `"WINNER"` 40 pt ink `#1A0E10`
+  (`rgba 437129471`, `m_fontColor {r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}`), brand font
+  `MatchBallance Display SDF`, H center / V middle, `m_RaycastTarget 0`, `m_enableAutoSizing 0`.
+  `m_IsActive 1` en disco: heredan el apagado de `WinnerLeft`/`WinnerRight`. Glifo caps ~29u
+  centrado en `-286` => `-300..-272`, debajo del borde de la tarjeta (`-260`), sobre el glow
+  (`y -340..340`, `x 200..800`), sin tocar `Continue` (`x +-260`, `y -426..-286`).
 - `Label` (`2084700241`/RT `2084700242`/TMP `2084700244`): TMP "Continue" 50pt ink
   `rgba 437129471` 440x120 en `(0, 0)` hijo de Continue, H center / V middle, `raycastTarget 0`.
 - Todos los TMP `raycastTarget 0`; todas las Images `raycastTarget 0` salvo la de Continue (`1`).
@@ -211,7 +250,12 @@ Extras sin pieza:
 
 `m_Children` de RT `1077409272`: `BG 2084700002`, `LeftCard 2084700032`, `RightCard 2084700082`,
 `VsBurst 2084700132`, `WinnerLeft 2084700152`, `WinnerRight 2084700192`, `TitlePlate 2084700022`,
-`Title 2084700012`, `Continue 2084700232`.
+`Title 2084700012`, `Continue 2084700232`. Internos (P2a): `m_Children` de TitlePlate RT
+`2084700022` = `[2084700302]` (TitleText, encima de su Image); `m_Children` de WinnerLeft RT
+`2084700152` = `[2084700162, 2084700172, 2084700182, 2084700312]` (BadgeLeft al final, encima de
+Glow/Crown/Dim); `m_Children` de WinnerRight RT `2084700192` = `[2084700202, 2084700212,
+2084700222, 2084700322]` (BadgeRight al final). El badge queda dentro del padre ganador: se
+dibuja despues del glow y se apaga con el padre en el lado perdedor.
 
 Desviacion declarada respecto de la lista del design ("BG, Title, TitlePlate, LeftCard,
 RightCard, VsBurst, WinnerLeft, WinnerRight, Continue"): con Title antes de TitlePlate el logo
@@ -230,14 +274,19 @@ card perdedora.
   `72ed9a9c8bdcf0b4f8fabcca045d8855` (`BGProfile`), `80793527c4e2c0843a5ef10a262777f6`
   (`PlayerAvatar`), `996c402736a5ed84ebf2d7f809bef329` (`NpcAvatar`). `GameTitle`
   `da6c56300fee4054280942410aef5e4b` **no** se prohibe (se conserva, compartido).
-- `preserve_docs`: los **123** docs de la escena (incluye settings `1..4`, la camara/letterboxer,
+- `preserve_docs`: los **135** docs de la escena (123 originales + `2084700301-304`,
+  `2084700311-314`, `2084700321-324` de P2a; incluye settings `1..4`, la camara/letterboxer,
   EventSystem, Canvas, Rules, los docs de nodos/extras y `SceneRoots` `9223372036854775807`).
-- `expected_fields`: 83 fileIDs: scaler/canvas/raycaster/LetterBoxer/camara, RT del Canvas, los
+- `expected_fields`: 95 fileIDs: scaler/canvas/raycaster/LetterBoxer/camara, RT del Canvas, los
   16 GOs + RTs + Images de nodos (rect, sprite, tipo, preserveAspect, raycastTarget, color), el
   fitter `2084700005` (mode 4, ratio 1.7777778), Title (logo), los 6 TMP (texto, fontSize,
   fontSizeMin/Max, autoajuste, alineacion, color/rgba, raycastTarget), WinnerLeft/Right (inactivos),
-  Continue/Button (transition, targetGraphic) y `Rules` con las 6 referencias de
-  `PvPResultScreen`. Congela el z-order indirectamente via `m_Father` de cada RT y las capturas.
+  Continue/Button (transition, targetGraphic), `Rules` con las 6 referencias de
+  `PvPResultScreen`, y los 3 nodos TMP de P2a (`TitleText` GO/RT/CR/TMP y `BadgeLeft`/`BadgeRight`
+  GO/RT/CR/TMP: nombre, activo, padre, rect, `m_text WINNER`, brand font `m_fontAsset`/
+  `m_sharedMaterial`, `m_fontSize`/Base 64/40, `rgba`, `m_fontColor`, alineacion 2/512, raycast 0,
+  autosizing 0, wrapping 1, overflow 0). Congela el z-order indirectamente via `m_Father` de cada
+  RT y las capturas.
 - `canvases`: `[{go: 1077409266, order: 1, camera: 1031605171, plane: 100, scaler: [1900, 900, 0]}]`.
 - `tap_sfx_markers: []`, `inactive_gos: [2084700151, 2084700191]`.
 
@@ -249,10 +298,16 @@ card perdedora.
 - Estados: `pvpresult_left_wins` `{show [1077409266, 2084700151], hide [2084700191]}`;
   `pvpresult_right_wins` `{show [1077409266, 2084700191], hide [2084700151]}`. `WinnerLeft` y
   `WinnerRight` son los padres inactivos en disco; cada estado prende exactamente uno.
-- Probes: **28 probes (42 entradas)**; rects en espacio de canvas
+- Probes: **34 probes (50 entradas)**; rects en espacio de canvas
   (centro 0,0 = centro del canvas 1900x900, `s = W/1900`), `left = round(W/2 + (x - w/2)*s)`,
-  `top = round(H/2 - (y + h/2)*s)`. Rangos medidos en P3 contra las baselines reales (tabla
-  abajo en `Docs/art/verify/pvpresult/README.md`).
+  `top = round(H/2 - (y + h/2)*s)`. Probes 1-28 originales de pvp-result + 6 nuevos de
+  `resultados` (P2a, provisionales; se fijan = medido - 0.08 en P3): 29 cuerpo plum de la placa
+  en la zona libre a la derecha del headline `[250,352,40,16]` (both), 30 cobertura de tinta
+  bone-light del headline `"WINNER"` `[80,352,300,60]` (both), 31/32 cobertura de tinta ink del
+  badge del ganador `[-+500,-286,300,36]` (`left_wins`/`right_wins`), 33/34 backdrop ground sin
+  ink en el lado perdedor `[+500,-286,60,16]` (`left_wins`) / `[-500,-286,60,16]` (`right_wins`,
+  el ink `(26,14,16)` queda fuera del rango por B). Rangos medidos en P3 contra las baselines
+  reales (tabla abajo en `Docs/art/verify/pvpresult/README.md`).
 
 ## Escena, compilacion y flujo (P2)
 
@@ -1830,6 +1885,18 @@ card perdedora.
       2084700251,
       2084700252,
       2084700253,
+      2084700301,
+      2084700302,
+      2084700303,
+      2084700304,
+      2084700311,
+      2084700312,
+      2084700313,
+      2084700314,
+      2084700321,
+      2084700322,
+      2084700323,
+      2084700324,
       9223372036854775807
     ],
     "expected_fields": {
@@ -2404,6 +2471,102 @@ card perdedora.
         "nameLeft": "{fileID: 2084700074}",
         "scoreLeft": "{fileID: 2084700064}",
         "scoreRight": "{fileID: 2084700114}"
+      },
+      "2084700301": {
+        "m_Name": "TitleText",
+        "m_IsActive": "1"
+      },
+      "2084700302": {
+        "m_Father": "{fileID: 2084700022}",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 80, y: 0}",
+        "m_SizeDelta": "{x: 520, y: 110}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084700303": {
+        "m_GameObject": "{fileID: 2084700301}",
+        "m_CullTransparentMesh": "1"
+      },
+      "2084700304": {
+        "m_text": "WINNER",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_fontSize": "64",
+        "m_fontSizeBase": "64",
+        "m_fontStyle": "0",
+        "rgba": "4226208767",
+        "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
+        "m_enableAutoSizing": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_RaycastTarget": "0",
+        "m_TextWrappingMode": "1",
+        "m_overflowMode": "0"
+      },
+      "2084700311": {
+        "m_Name": "BadgeLeft",
+        "m_IsActive": "1"
+      },
+      "2084700312": {
+        "m_Father": "{fileID: 2084700152}",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: -500, y: -286}",
+        "m_SizeDelta": "{x: 360, y: 72}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084700313": {
+        "m_GameObject": "{fileID: 2084700311}",
+        "m_CullTransparentMesh": "1"
+      },
+      "2084700314": {
+        "m_text": "WINNER",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_fontSize": "40",
+        "m_fontSizeBase": "40",
+        "m_fontStyle": "0",
+        "rgba": "437129471",
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_enableAutoSizing": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_RaycastTarget": "0",
+        "m_TextWrappingMode": "1",
+        "m_overflowMode": "0"
+      },
+      "2084700321": {
+        "m_Name": "BadgeRight",
+        "m_IsActive": "1"
+      },
+      "2084700322": {
+        "m_Father": "{fileID: 2084700192}",
+        "m_AnchorMin": "{x: 0.5, y: 0.5}",
+        "m_AnchorMax": "{x: 0.5, y: 0.5}",
+        "m_AnchoredPosition": "{x: 500, y: -286}",
+        "m_SizeDelta": "{x: 360, y: 72}",
+        "m_Pivot": "{x: 0.5, y: 0.5}"
+      },
+      "2084700323": {
+        "m_GameObject": "{fileID: 2084700321}",
+        "m_CullTransparentMesh": "1"
+      },
+      "2084700324": {
+        "m_text": "WINNER",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_fontSize": "40",
+        "m_fontSizeBase": "40",
+        "m_fontStyle": "0",
+        "rgba": "437129471",
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_enableAutoSizing": "0",
+        "m_HorizontalAlignment": "2",
+        "m_VerticalAlignment": "512",
+        "m_RaycastTarget": "0",
+        "m_TextWrappingMode": "1",
+        "m_overflowMode": "0"
       }
     },
     "canvases": [
@@ -3160,6 +3323,156 @@ card perdedora.
         ],
         "min_fraction": 0.18,
         "why": "digito bone '0' en score pill der (TMP 44pt bone-light; bbox glifo 20x31u en (500,-180), medido ~0.23)"
+      },
+      {
+        "state": "both",
+        "rect": [
+          250,
+          352,
+          40,
+          16
+        ],
+        "rgb": [
+          [
+            40,
+            62
+          ],
+          [
+            22,
+            43
+          ],
+          [
+            37,
+            58
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "placa titulo cuerpo plum en la zona libre px 230..770 a la derecha del headline TMP 'WINNER' (medido del raster (50,32,47) sd 1); sin glifos"
+      },
+      {
+        "state": "both",
+        "rect": [
+          80,
+          352,
+          300,
+          60
+        ],
+        "rgb": [
+          [
+            239,
+            255
+          ],
+          [
+            218,
+            242
+          ],
+          [
+            199,
+            223
+          ]
+        ],
+        "min_fraction": 0.12,
+        "why": "cobertura de tinta del headline TMP 'WINNER' 64pt bone-light #FBE6D3 sobre la placa plum (glifo ~233x45u centrado en (80,352)); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          -500,
+          -286,
+          300,
+          36
+        ],
+        "rgb": [
+          [
+            14,
+            38
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            4,
+            28
+          ]
+        ],
+        "min_fraction": 0.12,
+        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt dentro de WinnerLeft en (-500,-286) sobre el glow dorado del ganador (banda de glifo bajo la tarjeta); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          500,
+          -286,
+          300,
+          36
+        ],
+        "rgb": [
+          [
+            14,
+            38
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            4,
+            28
+          ]
+        ],
+        "min_fraction": 0.12,
+        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt dentro de WinnerRight en (500,-286) sobre el glow dorado del ganador (espejo); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+      },
+      {
+        "state": "pvpresult_left_wins",
+        "rect": [
+          500,
+          -286,
+          60,
+          16
+        ],
+        "rgb": [
+          [
+            21,
+            42
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            26,
+            46
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "lado perdedor (der) sin badge: backdrop ground plum-ink en (500,-286) (medido del backdrop (31,7,36); el ink del badge (26,14,16) queda fuera del rango por B=16 < 26)"
+      },
+      {
+        "state": "pvpresult_right_wins",
+        "rect": [
+          -500,
+          -286,
+          60,
+          16
+        ],
+        "rgb": [
+          [
+            21,
+            42
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            26,
+            46
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "lado perdedor (izq) sin badge: backdrop ground plum-ink en (-500,-286) (medido del backdrop (31,7,36); el ink del badge queda fuera del rango)"
       }
     ]
   }
