@@ -51,6 +51,10 @@ probes en espacio de canvas derivados de `invariants.canvases[0].scaler = [1900,
   existentes) muestra el badge solo sobre la tarjeta ganadora, sin C# adicional ni estados
   nuevos. Sin outline; fallback documentado si la SDF no renderizara: LiberationSans SDF bold
   conservando rect/pt/color. `ui_pvpresult_title_plate_01` no se toca (ya tenia la zona libre).
+  Contraste medido en las baselines P3 del badge ink sobre la banda del aura: medio ~3.0-3.2:1
+  (umbral AA de texto grande = 3:1; 40 pt bold), ~5.4:1 en el cuarto claro y ~9:1 en el 20% mas
+  claro; la franja superior del glifo toca la zona oscura de la banda (ver README). Se mantiene
+  ink segun design R4 y se documenta la medicion.
 - **2 estados** (`pvpresult_left_wins`, `pvpresult_right_wins`) x **3 tamanos** horizontales
   (`1900x900`, `1600x900`, `1950x900`) = **6 baselines** en `Docs/art/verify/pvpresult/capture/`.
   `WinnerLeft` (`2084700151`) y `WinnerRight` (`2084700191`) estan **inactivos en disco**
@@ -301,13 +305,15 @@ card perdedora.
 - Probes: **34 probes (50 entradas)**; rects en espacio de canvas
   (centro 0,0 = centro del canvas 1900x900, `s = W/1900`), `left = round(W/2 + (x - w/2)*s)`,
   `top = round(H/2 - (y + h/2)*s)`. Probes 1-28 originales de pvp-result + 6 nuevos de
-  `resultados` (P2a, provisionales; se fijan = medido - 0.08 en P3): 29 cuerpo plum de la placa
-  en la zona libre a la derecha del headline `[250,352,40,16]` (both), 30 cobertura de tinta
-  bone-light del headline `"WINNER"` `[80,352,300,60]` (both), 31/32 cobertura de tinta ink del
-  badge del ganador `[-+500,-286,300,36]` (`left_wins`/`right_wins`), 33/34 backdrop ground sin
-  ink en el lado perdedor `[+500,-286,60,16]` (`left_wins`) / `[-500,-286,60,16]` (`right_wins`,
-  el ink `(26,14,16)` queda fuera del rango por B). Rangos medidos en P3 contra las baselines
-  reales (tabla abajo en `Docs/art/verify/pvpresult/README.md`).
+  `resultados` (P2a, afinados en P3 = medido - 0.08): 29 cuerpo plum de la placa en la zona
+  libre a la derecha del headline `[250,352,40,16]` (both, fraccion 1.000), 30 cobertura de tinta
+  bone-light del headline `"WINNER"` `[80,352,300,60]` (both, medido 0.2882 / 0.2801 / 0.2850 ->
+  `min_fraction 0.20`), 31/32 cobertura de tinta ink del badge del ganador `[-+500,-286,300,36]`
+  (`left_wins`/`right_wins`, medido 0.1829/0.1802/0.1794 y 0.1820/0.1806/0.1789 -> `min_fraction
+  0.09`), 33/34 backdrop ground sin ink en el lado perdedor `[+500,-286,60,16]` (`left_wins`) /
+  `[-500,-286,60,16]` (`right_wins`, fraccion 1.000; el ink `(26,14,16)` queda fuera del rango
+  por B). Todos los rangos quedaron medidos en P3 contra las 6 baselines reales (tabla abajo en
+  `Docs/art/verify/pvpresult/README.md`).
 
 ## Escena, compilacion y flujo (P2)
 
@@ -3389,8 +3395,8 @@ card perdedora.
             223
           ]
         ],
-        "min_fraction": 0.12,
-        "why": "cobertura de tinta del headline TMP 'WINNER' 64pt bone-light #FBE6D3 sobre la placa plum (glifo ~233x45u centrado en (80,352)); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+        "min_fraction": 0.2,
+        "why": "cobertura de tinta del headline TMP 'WINNER' 64pt bone-light #FBE6D3 sobre la placa plum (glifo ~233x45u centrado en (80,352)); medido en P3 sobre las 6 baselines: 0.2882 / 0.2801 / 0.2850 (1900x900 / 1600x900 / 1950x900); min_fraction 0.20 = 0.2801 - 0.08"
       },
       {
         "state": "pvpresult_left_wins",
@@ -3414,8 +3420,8 @@ card perdedora.
             28
           ]
         ],
-        "min_fraction": 0.12,
-        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt dentro de WinnerLeft en (-500,-286) sobre el glow dorado del ganador (banda de glifo bajo la tarjeta); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+        "min_fraction": 0.09,
+        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt en el lado ganador izq (WinnerLeft) en (-+500,-286) sobre la banda del aura (glifo ~146x29u); medido en P3 sobre las 3 baselines del estado: 0.1829 / 0.1802 / 0.1794 (1900x900 / 1600x900 / 1950x900); min_fraction 0.09 = 0.1794 - 0.08"
       },
       {
         "state": "pvpresult_right_wins",
@@ -3439,8 +3445,8 @@ card perdedora.
             28
           ]
         ],
-        "min_fraction": 0.12,
-        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt dentro de WinnerRight en (500,-286) sobre el glow dorado del ganador (espejo); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+        "min_fraction": 0.09,
+        "why": "cobertura de tinta ink #1A0E10 del badge TMP 'WINNER' 40pt en el lado ganador der (WinnerRight) en (-+500,-286) sobre la banda del aura (glifo ~146x29u); medido en P3 sobre las 3 baselines del estado: 0.1820 / 0.1806 / 0.1789 (1900x900 / 1600x900 / 1950x900); min_fraction 0.09 = 0.1794 - 0.08"
       },
       {
         "state": "pvpresult_left_wins",

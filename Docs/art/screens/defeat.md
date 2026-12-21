@@ -266,12 +266,13 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `defeat_900x1950.png`; frescas en `Temp/screen-captures/defeat/`.
 - Tolerancias de diff iguales a Splash/Login/MainMenu/BallPass/Victory: `pixel_tolerance 16`,
   `bad_ratio_max 0.005`, `mean_abs_max 2.0`; sin hashes de captura (DRL-4).
-- 15 probes, `min_fraction 0.9` (headline 0.12 provisional), recetas en P1a contra los rasters
-  aprobados; confirmados sobre los 3 baselines en P3 (ver `Docs/art/verify/defeat/README.md`). El
-  probe de la barra bone (zona liberada) se reemplazo por dos probes: cuerpo magenta en la zona
-  liberada `[164,592,36,20]` y cobertura de tinta blanca del headline `[0,592,300,56]`
-  (`#FFFFFF`, `min_fraction 0.12` provisional, se fija = medido - 0.08 en P3); sus rects miden el
-  raster/TMP de la escena. Los 3 probes de backdrop se midieron sobre `ui_defeat_backdrop_01.png`
+- 15 probes, `min_fraction 0.9` (headline 0.13), recetas en P1a contra los rasters aprobados;
+  confirmados sobre los 3 baselines en P3 (ver `Docs/art/verify/defeat/README.md`). El probe de la
+  barra bone (zona liberada) se reemplazo por dos probes: cuerpo magenta en la zona liberada
+  `[164,592,36,20]` (fraccion 1.000 en los 3 tamanos) y cobertura de tinta blanca del headline
+  `[0,592,300,56]` (`#FFFFFF`; medido en P3 sobre las 3 baselines TMP 0.2158 / 0.2129 / 0.2162 ->
+  `min_fraction 0.13` = 0.2129 - 0.08); sus rects miden el raster/TMP de la escena. Los 3 probes
+  de backdrop se midieron sobre `ui_defeat_backdrop_01.png`
   (1080x1920) mapeando el rect de canvas a pixel con el nodo Backdrop full-stretch +
   AspectRatioFitter EnvelopeParent 0.5625 (`Wr = 0.5625*H`, `Hr = H`, centrado; `ix = (cx/Wr +
   0.5)*1080`, `iy = (0.5 - cy/H)*1920`; crop con inset 2 px) en los 3 tamanos y tomando min/max
@@ -1337,8 +1338,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
             255
           ]
         ],
-        "min_fraction": 0.12,
-        "why": "cobertura de tinta blanca del headline TMP 'DEFEAT' 56pt blanco #FFFFFF sobre el slab magenta (glifo ~230x39u centrado en (0,592.1)); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+        "min_fraction": 0.13,
+        "why": "cobertura de tinta blanca del headline TMP 'DEFEAT' 56pt blanco #FFFFFF sobre el slab magenta (glifo ~210x39u centrado en (0,592.1)); medido en P3 sobre las 3 baselines TMP: 0.2158 / 0.2129 / 0.2162 (900x1900 / 1600 / 1950); min_fraction 0.13 = 0.2129 - 0.08"
       },
       {
         "state": "defeat",

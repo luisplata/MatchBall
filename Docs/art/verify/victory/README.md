@@ -9,6 +9,15 @@ Gate: `python tools/art/check_screen.py --screen victory --captures`.
 Baselines congelados: `Docs/art/verify/victory/capture/victory_<W>x<H>.png` (3 PNG).
 Capturas frescas: `Temp/screen-captures/victory/` (ignorado por git).
 
+**Refresh 2026-12-21 (change `resultados`)**: la placa `ui_victory_title_01` ya no lleva la barra
+bone placeholder (SVG re-rasterizado, mismo id/path/px/GUID, re-aprobada 2026-12-21) y
+`WinPanel/TitlePlate` suma el TMP `TitleText` `"VICTORY"` 60 pt ink `#1A0E10` con la brand font
+`MatchBallance Display SDF` (brand SDF renderiza en TMP; no hizo falta el fallback
+LiberationSans). Se instalaron 3 baselines nuevas con `Capture("victory", true, null)` el
+2026-12-21 (Edit 6000.3.10f1) y las 3 frescas `Capture("victory", false, null)` de la misma
+sesion quedaron byte-identicas (sin hashes de captura en este README, DRL-4). Las baselines
+viejas (con barra) quedan reemplazadas. Detalle en la seccion **Refresh `resultados`**.
+
 ## Metodo
 
 `UiScreenCapture` (namespace `DarkVoid.ArtContract`, v1.2) renderiza la escena real del contrato a
@@ -97,8 +106,10 @@ tablero ni canvas de juego (las 11 raices visuales estan en `hide`):
   izquierda/derecha/abajo, naranja arriba-derecha/abajo-izquierda, teal de acentos).
 - Placa de titulo `ui_victory_title_01` (750x286 en `(0, 559)`): slab naranja ondulado con rim
   hot-pink, contorno ink, gloss, 4 drips (teal/naranja/magenta/naranja) y confeti magenta/teal/
-  plum/blanco a los lados; **1 barra bone-light placeholder** (398x66) en la ranura de titulo.
-  Sin texto horneado.
+  plum/blanco a los lados; **sin barra placeholder** (2026-12-21): la zona liberada es slab
+  naranja limpio y encima va el TMP **"VICTORY"** 60 pt ink `#1A0E10` con la brand font
+  `MatchBallance Display SDF`, centrado en canvas `(0, 569)` (glifo ~249x44u; contraste 6.79:1).
+  Sin texto horneado en el arte.
 - Medallon `ui_victory_medallion_01` (657x657 en `(0, 86.5)`): anillo trenzado de 3 hebras
   (teal arriba, magenta y bone asomando entre las vueltas) en canal ink, con rim ink exterior;
   disco plum `#46324F` con swirl sutil. Sin personaje ni contenido.
@@ -111,8 +122,9 @@ tablero ni canvas de juego (las 11 raices visuales estan en `hide`):
   bone-light `#FBE6D3` (entra en una linea, margen ~37 u por lado; legible sobre plum y sobre
   teal; el contraste sobre teal es el menor del par y se acepta, ver Open Questions del design).
 
-Diferencias aceptadas vs concepto v14/victory.jpg: sin personaje; sin texto horneado (titulo y
-montos de monedas son barras bone-light placeholder; unico texto = los 2 TMP existentes); las 3
+Diferencias aceptadas vs concepto v14/victory.jpg: sin personaje; sin texto horneado (el titulo
+es el TMP nuevo `"VICTORY"` sobre la placa sin barra; los montos de monedas siguen como barras
+bone-light decorativas; textos vivos = `"VICTORY"`, `"Continue"` y `"Duplicate coins"`); las 3
 monedas son decorativas (el oro se acredita al Continuar y se ve en BallPass); backdrop Layer es
 reinterpretacion de composicion/paleta; el anillo trenzado es vectorial estilizado (3 hebras
 onduladas con la teal al frente).
@@ -125,51 +137,58 @@ Contra el baseline, mismo estado y tamano (`capture.diff` del contrato): `pixel_
 
 ## Probes (`capture.probes` del contrato)
 
-14 probes, `min_fraction 0.9`, rects en unidades canvas 900x1900 centradas. Los rangos RGB se
-midieron en P1a sobre el backdrop aprobado (probes 1-3, mapeando el rect con el fitter
-EnvelopeParent 0.5625 en los 3 tamanos, inset 2 px) y sobre los rasters @2x aprobados (probes
-4-14, inset 1 px). Ajustes de rect documentados en P1a respecto de los nominales del design:
+15 probes (2026-12-21), `min_fraction 0.9` (headline 0.14), rects en unidades canvas 900x1900
+centradas. Los rangos RGB se midieron en P1a sobre el backdrop aprobado (probes 1-3, mapeando el
+rect con el fitter EnvelopeParent 0.5625 en los 3 tamanos, inset 2 px) y sobre los rasters @2x
+aprobados (probes 4-15, inset 1 px; el probe 5 sobre el glifo TMP real en P3). Ajustes de rect
+documentados en P1a respecto de los nominales del design:
 
 - **Probe 3** `[-390,-700,30,20]` -> `[-370,-556,30,20]`: en el backdrop aprobado (candidato A)
   el rect nominal tocaba un blob magenta/naranja abajo-izquierda (R hasta 235, fraccion de ground
   ~0.6); el rect nuevo cae en ground oscuro junto a la pill primaria en los 3 tamanos
   (RGB real (34,14,36)..(43,20,45), rango +-8).
-- **Probe 4** `[0,549,180,34]` -> `[0,569,180,34]`: la barra bone de la placa ocupa y local
-  100..166 (= canvas 536..602); el rect nominal sobresalia 4 px por debajo de la barra (fraccion
-  0.882 < 0.9). El rect nuevo cae 100% dentro de la barra (RGB real (251,230,211) exacto).
+- **Probe de la barra bone (4 viejo, `[0,569,180,34]`) retirado** en `resultados` (2026-12-21):
+  la barra ya no existe. Lo reemplazan el **probe 4** `[160,569,36,20]` (cuerpo naranja limpio
+  en la zona liberada, a la derecha del headline; `(241,123,16)` exacto) y el **probe 5**
+  `[0,569,300,60]` (cobertura de tinta ink `#1A0E10` del TMP `"VICTORY"`; rango +-12 sobre
+  `(26,14,16)`). El probe 5 se fijo en P3 contra las 3 baselines reales: 0.2294 / 0.2229 /
+  0.2301 -> `min_fraction 0.14` (= 0.2229 - 0.08).
 
-No hizo falta cambiar ningun rango en P3. Medicion P3 sobre los 3 baselines (fraccion por
-tamano 900x1900 / 900x1600 / 900x1950):
+Medicion P3 (2026-12-21, baselines nuevas) sobre los 3 baselines (fraccion por tamano 900x1900 /
+900x1600 / 900x1950):
 
 | # | Probe | Rect (canvas) | Que mide | Fraccion 1900 / 1600 / 1950 |
 |---|---|---|---|---|
 | 1 | backdrop ground AR | `[-390, 60, 36, 24]` | ground ink-plum (fuera del chrome) | 1.0000 / 1.0000 / 1.0000 |
 | 2 | backdrop ground DR | `[390, 60, 36, 24]` | ground ink-plum | 1.0000 / 1.0000 / 1.0000 |
 | 3 | backdrop ground abajo-izq | `[-370, -556, 30, 20]` | ground ink-plum junto a la pill primaria | 1.0000 / 1.0000 / 1.0000 |
-| 4 | barra titulo | `[0, 569, 180, 34]` | barra bone-light `#FBE6D3` | 1.0000 / 1.0000 / 1.0000 |
-| 5 | slab naranja | `[-300, 600, 40, 20]` | cuerpo naranja `#F17B10` de la placa | 1.0000 / 1.0000 / 1.0000 |
-| 6 | disco medallon | `[0, 86.5, 90, 90]` | disco plum `#46324F` + swirl sutil | 1.0000 / 1.0000 / 1.0000 |
-| 7 | anillo teal | `[0, 375, 14, 12]` | hebra teal `#09A9B0` en la cima | 0.9940 / 0.9940 / 0.9940 |
-| 8 | token izq | `[-210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
-| 9 | token centro | `[0, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
-| 10 | token der | `[210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
-| 11 | barras monedas | `[0, -446.8, 44, 8]` | barra bone-light central | 1.0000 / 1.0000 / 1.0000 |
-| 12 | pill primaria | `[-226, -568.5, 36, 22]` | cuerpo naranja de Continue | 1.0000 / 1.0000 / 1.0000 |
-| 13 | pill secundaria izq | `[-128, -709.4, 22, 22]` | mitad plum `#46324F` | 1.0000 / 1.0000 / 1.0000 |
-| 14 | pill secundaria der | `[128, -709.4, 22, 22]` | mitad teal `#09A9B0` | 0.9979 / 0.9979 / 0.9979 |
+| 4 | placa zona liberada | `[160, 569, 36, 20]` | cuerpo naranja `#F17B10` limpio a la derecha del headline | 1.0000 / 1.0000 / 1.0000 |
+| 5 | tinta headline VICTORY | `[0, 569, 300, 60]` | cobertura ink `#1A0E10` del TMP 60 pt (min 0.14) | 0.2294 / 0.2229 / 0.2301 |
+| 6 | slab naranja | `[-300, 600, 40, 20]` | cuerpo naranja `#F17B10` de la placa a la izquierda del headline | 1.0000 / 1.0000 / 1.0000 |
+| 7 | disco medallon | `[0, 86.5, 90, 90]` | disco plum `#46324F` + swirl sutil | 1.0000 / 1.0000 / 1.0000 |
+| 8 | anillo teal | `[0, 375, 14, 12]` | hebra teal `#09A9B0` en la cima | 0.9940 / 0.9940 / 0.9940 |
+| 9 | token izq | `[-210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 10 | token centro | `[0, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 11 | token der | `[210, -346, 34, 34]` | nucleo dorado-naranja | 1.0000 / 1.0000 / 1.0000 |
+| 12 | barras monedas | `[0, -446.8, 44, 8]` | barra bone-light central | 1.0000 / 1.0000 / 1.0000 |
+| 13 | pill primaria | `[-226, -568.5, 36, 22]` | cuerpo naranja de Continue | 1.0000 / 1.0000 / 1.0000 |
+| 14 | pill secundaria izq | `[-128, -709.4, 22, 22]` | mitad plum `#46324F` | 1.0000 / 1.0000 / 1.0000 |
+| 15 | pill secundaria der | `[128, -709.4, 22, 22]` | mitad teal `#09A9B0` | 0.9979 / 0.9979 / 0.9979 |
 
-12/14 probes dan 1.0000 en los 3 tamanos; el probe 7 (0.9940) pierde ~5 px de borde
-antialias/AA de la hebra sobre 572 y el 14 (0.9979) ~1 px de AA contra el borde redondeado de la
-pill; ambos muy por encima de `min_fraction 0.9`.
+12/15 probes dan 1.0000 en los 3 tamanos; el probe 8 (0.9940) pierde ~5 px de borde antialias/AA
+de la hebra sobre 572, el 15 (0.9979) ~1 px de AA contra el borde redondeado de la pill y el 5
+mide 0.2229-0.2301 (tinta del glifo TMP sobre el rect de 300x60; `min_fraction 0.14`); todos muy
+por encima de su minimo.
 
 ## Que verifica el gate (`check_screen.py --captures`)
 
 - `CONTRACT` esquema + procedencia + aprobacion; `ASSET-*`/`META-*`/`GUID-REUSED`;
   `WIRE-*` (6 nodos: sprite exacto, RectTransform, fitter, color/preserveAspect/type, labels TMP
   con texto/color/fontSize 50 y 32); `WIRE-LEGACY` (`YouWin.png` guid ausente de `Game.unity`);
-  `INVARIANT-*` (56 `preserve_docs`, 25 docs en `expected_fields`, 3 `inactive_gos`, canvas
-  `Canvas_UI` orden 51, `tap_sfx_markers: []`); `CAPTURE-*` (existencia, tamano, uniformidad,
-  diff contra baseline y los 14 probes).
+  `INVARIANT-*` (60 `preserve_docs` = 56 + `TitleText` `1877100031-034`, 29 docs en
+  `expected_fields` = 25 + GO/RT/CR/TMP del headline, 3 `inactive_gos`, canvas `Canvas_UI` orden
+  51, `tap_sfx_markers: []`); `CAPTURE-*` (existencia, tamano, uniformidad, diff contra baseline
+  y los 15 probes).
 
 ## Negativos (solo `Temp/`; ningun PNG versionado se toco)
 
@@ -208,6 +227,36 @@ Corridos sobre copias sandbox de victory en `Temp/victory-negatives/` con
   ledger); segunda corrida -> 0 writes.
 - Greps: `&1877100001` == 1 en `Game.unity`; guid `22486f09...` == 0; `Button_UI.png` guid
   `8febf562...` == 2 en `Game.unity` (GameOverPanel) y == 14 en `MainMenu.unity`.
+
+### Refresh `resultados` (2026-12-21)
+
+- `python tools/art/build_screen.py --screen victory --dry-run` -> `DRIFT ui_victory_title_01`
+  (unico); `--ack-sha ui_victory_title_01` -> 3 writes (PNG + manifiesto + fila del ledger,
+  fecha 2026-12-21); segunda corrida -> 0 writes; `.meta` GUID intacto
+  (`ebee493d51727e852e2e8431fd22c778`).
+- `check_screen.py --screen victory` y `--no-wiring` -> PASS (0 hallazgos).
+- `check_screen.py --screen victory --captures` -> PASS (0 hallazgos; 3/3 archivos, 1 estado x 3
+  tamanos, 15 probes). Frescas `Capture("victory", false, null)` byte-identicas a las 3
+  baselines nuevas `Capture("victory", true, null)`.
+- `check_screen.py --screen defeat|pvpresult|...` (los otros 16 screens) -> PASS; las otras 14
+  pantallas con frescas nuevas (72/72 PNG byte-identicos a sus baselines).
+- `selftest_screen_kit.py` -> PASS 43/43; `selftest_art_gates.py` -> FAIL (25 casos, 4
+  hallazgos) = baseline; `audit_art_manifest.py` -> VIOLACIONES 4 en 2 reglas, ORPHAN 25, PX 6/6
+  = baseline; `check_placeholder_wiring.py --plan` y `--require-captures` -> PASS;
+  `check_placeholders.py` -> 33 GENERATED, 3 bloqueadas, 2 hallazgos = baseline;
+  `check_capture_diff.py --verify-manifest` -> PASS.
+- Negativos (sandbox `Temp/neg-resultados/` con `--root`, archivos reales intactos):
+  `m_text VICTORY -> WIN` en `1877100034` -> `INVARIANT-EXPECTED &1877100034: m_text expected
+  VICTORY, actual WIN`; `m_fontSize 60 -> 48` -> `INVARIANT-EXPECTED &1877100034: m_fontSize
+  expected 60, actual 48`; `m_fontSizeBase 60 -> 48` -> `INVARIANT-EXPECTED &1877100034:
+  m_fontSizeBase expected 60, actual 48`; borrar el doc TMP `1877100034` ->
+  `INVARIANT-PRESERVE &1877100034: expected doc present in scene, actual missing`; bajar el probe
+  5 a `min_fraction 0.30` -> 3 `CAPTURE-PROBE` (0.2294/0.2229/0.2301); mover el probe 4 (cuerpo
+  en zona liberada) a `[0,569,60,24]` (zona con glifos) -> 3 `CAPTURE-PROBE`; sandbox restaurado
+  -> PASS.
+- Revision visual (baselines 900x1900 / 1600 / 1950): "VICTORY" legible en ink sobre el slab
+  naranja, brand SDF renderiza en TMP (sin tofu, sin fallback), sin restos de la barra bone,
+  centrado en `(0,569)`; `Continue` / `Duplicate coins` y resto del panel sin cambios.
 
 ## Probe edit-mode (Unity MCP, sin Play)
 
@@ -276,18 +325,21 @@ codigo, primero mirar la captura fresca: un layout roto no se "arregla" re-basel
 ## Maquina / version
 
 - Unity **6000.3.10f1** (Unity 6.3 LTS), Windows Editor, proyecto MatchBall, Editor pid 2312.
-- Baselines generados 2026-12-19 desde el Editor abierto con `Capture("victory", true, null)`
-  sobre `Assets/Scenes/Game.unity` en el commit `53604c4` (P2); frescas de la misma sesion con
-  `Capture("victory", false, null)`: byte-identicas a los baselines. PNG RGBA8 900xW (alpha 255
-  en el 100% de los pixeles).
+- Baselines originales 2026-12-19 (`Capture("victory", true, null)` sobre `Assets/Scenes/Game.unity`
+  en el commit `53604c4`); **refresh 2026-12-21** (change `resultados`, commits `62fb223`/
+  `05a4126`/`fa2d2d0`): `Capture("victory", true, null)` reescribio los 3 PNG y
+  `Capture("victory", false, null)` de la misma sesion quedo byte-identico. PNG RGBA8 900xW
+  (alpha 255 en el 100% de los pixeles).
 - Los pixeles de UI renderizada pueden variar levemente entre GPU/driver/version de Unity: por
   eso el gate usa tolerancia (0.5% pixeles malos, mean abs <= 2.0) + probes, no hashes. Si otra
   maquina da drift sistematico, re-baselinear ahi y anotar la maquina en este README.
 
 ## Limites declarados (A1-A8 y notas de captura)
 
-- **A1**: el titulo y las monedas son barras bone-light placeholder (sin TMP de titulo ni de
-  montos; no se inventa texto ni localizacion).
+- **A1**: el titulo es el TMP `"VICTORY"` 60 pt ink con la brand font `MatchBallance Display
+  SDF` sobre la placa sin barra (2026-12-21); las 3 monedas siguen con barras bone-light
+  placeholder decorativas (sin TMP de montos; no se inventa texto adicional ni localizacion). El
+  fallback documentado (LiberationSans SDF bold) no hizo falta: la SDF renderizo en TMP.
 - **A2**: las 3 monedas son decorativas; el oro se acredita al Continuar (`AddCoinsAndLoadScene`)
   y se ve en BallPass, no en el panel.
 - **A3**: backdrop Layer = reinterpretacion de composicion/paleta del concepto (splats no
@@ -298,11 +350,22 @@ codigo, primero mirar la captura fresca: un layout roto no se "arregla" re-basel
   v25-verify capturas reales; referencia `v14/victory.jpg`.
 - **A6**: `"Duplicate coins"` a 32 pt (en vez de 50) para entrar en la pill 292x88; `"Continue"`
   50 pt en 552x157.
-- **A7**: sin C# runtime nuevo ni cambios a `GameManager`/`GameOverPanel`/`TutorialOverlay`/HUD;
-  sin reordenar paneles como Canvas roots.
+- **A7**: `GameManager` agrega reveal/guard en runtime (CanvasGroup runtime + DOTween/UniTask,
+  0 campos serializados nuevos, 0 cambios de YAML ni del doc `1489016467`) desde el change
+  `resultados`; sin tocar `GameOverPanel`/`TutorialOverlay`/HUD; sin reordenar paneles como
+  Canvas roots. El timing (fade 0.25 s + guarda 0.75 s) NO lo cubren las capturas edit-mode
+  (estaticas, sin `Awake`/`ResolveGameOver`): se verifica por Play smoke (seccion siguiente).
 - **A8**: retiro v1 documentado solo de `ui_result_win_01` (`Assets/Sprites/YouWin.png`): PNG y
   `.meta` quedan; `GameOver.png` queda para derrota; `Button_UI.png` y la fuente TMP siguen
   compartidas.
+- **A9**: primer uso en escena de la brand font `MatchBallance Display SDF` (`e8d387...`) en
+  `TitleText`; sin outline (ink `#1A0E10` sobre naranja `#F17B10` = 6.79:1). El candidato de
+  placa con barra (v24) queda superado; wave de produccion `resultados` = v63 (previews + mocks
+  con brand TTF), verificacion = v64-verify. **Desviacion declarada**: el design tabulaba
+  `local (0,-10)` (canvas 549); el eje real de la barra retirada es canvas 569 = `local (0,+10)`
+  (signo de y local de Unity), donde se centro el TMP.
+- **Empates**: sin estado `DRAW` (no existe en `WinResult`; TimeAttack empata a P1, en PvP
+  `PvPWinner` faltante => izquierda gana) — diferido, documentado.
 - **Captura edit-mode**: el panel se renderiza con el layout estatico del YAML (sin `Awake` de
   `GameManager`, sin animaciones/transiciones); el estado `victory` oculta el juego con el `hide`
   de 11 raices porque la captura renderiza toda la escena vista por `main camera`.

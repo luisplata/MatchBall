@@ -253,13 +253,14 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `victory_900x1950.png`; frescas en `Temp/screen-captures/victory/`.
 - Tolerancias de diff iguales a Splash/Login/MainMenu/BallPass: `pixel_tolerance 16`,
   `bad_ratio_max 0.005`, `mean_abs_max 2.0`; sin hashes de captura (DRL-4).
-- 15 probes, `min_fraction 0.9` (headline 0.12 provisional), rects nominales del design afinados
-  en P1a contra los rasters aprobados y rangos medidos en P1a; confirmados sobre los 3 baselines en
-  P3 (ver `Docs/art/verify/victory/README.md`). El probe de la barra bone (zona liberada) se
-  reemplazo por dos probes: cuerpo naranja en la zona liberada `[160,569,36,20]` y cobertura de
-  tinta del headline `[0,569,300,60]` (ink `#1A0E10`, `min_fraction 0.12` provisional, se fija =
-  medido - 0.08 en P3); su rect mide el glifo TMP de la escena, no un raster. Los 3 probes de
-  backdrop se midieron sobre
+- 15 probes, `min_fraction 0.9` (headline 0.14), rects nominales del design afinados en P1a
+  contra los rasters aprobados y rangos medidos en P1a; confirmados sobre los 3 baselines en P3
+  (ver `Docs/art/verify/victory/README.md`). El probe de la barra bone (zona liberada) se
+  reemplazo por dos probes: cuerpo naranja en la zona liberada `[160,569,36,20]` (fraccion 1.000
+  en los 3 tamanos) y cobertura de tinta del headline `[0,569,300,60]` (ink `#1A0E10`; medido en
+  P3 sobre las 3 baselines TMP 0.2294 / 0.2229 / 0.2301 -> `min_fraction 0.14` = 0.2229 - 0.08);
+  su rect mide el glifo TMP de la escena, no un raster. Los 3 probes de backdrop se midieron
+  sobre
   `ui_victory_backdrop_01.png` (1080x1920) mapeando el rect de canvas a pixel con el nodo Backdrop
   full-stretch + AspectRatioFitter EnvelopeParent 0.5625 (`Wr = 0.5625*H`, `Hr = H`, centrado;
   `ix = (cx + Wr/2)/Wr*1080`, `iy = (H/2 - cy)/H*1920`; crop con inset 2 px) en los 3 tamanos y
@@ -268,8 +269,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   inset 1 px). Rango del probe 8 (hebra teal): (9,169,176) exacto; probe 12 (barra bone-light de
   monedas): (251,230,211) exacto; probe 6 (slab naranja): (241,123,16) exacto; probe 4 (cuerpo
   naranja en la zona liberada): (241,123,16) exacto; probes 14/15: (70,50,79)/(9,169,176)
-  exactos. El probe 5 (cobertura de tinta del headline) y el 4 se confirman sobre las baselines
-  TMP en P3.
+  exactos. El probe 5 (cobertura de tinta del headline) se midio en P3 sobre las baselines TMP:
+  0.2294 / 0.2229 / 0.2301 (`min_fraction 0.14`); el probe 4 da 1.000 en los 3 tamanos.
 
 ## Bloque json (unico, maquina)
 
@@ -1320,8 +1321,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
             28
           ]
         ],
-        "min_fraction": 0.12,
-        "why": "cobertura de tinta del headline TMP 'VICTORY' 60pt ink #1A0E10 sobre el slab naranja (glifo ~260x44u centrado en (0,569)); min_fraction provisional 0.12, se fija = medido - 0.08 en P3"
+        "min_fraction": 0.14,
+        "why": "cobertura de tinta del headline TMP 'VICTORY' 60pt ink #1A0E10 sobre el slab naranja (glifo ~249x44u centrado en (0,569)); medido en P3 sobre las 3 baselines TMP: 0.2294 / 0.2229 / 0.2301 (900x1900 / 1600 / 1950); min_fraction 0.14 = 0.2229 - 0.08"
       },
       {
         "state": "victory",

@@ -7,10 +7,11 @@ enfrentados (card izq P1 naranja / card der P2 teal) y ganador marcado sin ambig
 dorado + corona sobre la card ganadora y velo dim sobre la perdedora. Referencia: design
 `sdd/pvp-result/design` (no hay jpg de concepto horizontal previo; el concepto compuesto es
 `Docs/art/evidence/concepts/v50/pvpresult_horizontal_concept.png`).
-Target: `Assets/Scenes/PvPResult.unity` (modo escena, **123 docs**; escena nueva, 0 altas/bajas
-en escenas existentes). Contrato: `Docs/art/screens/pvpresult.md` (bloque `capture`: 3 tamanos
-horizontales, 2 estados, diff 16/0.005/2.0, **28 probes / 42 entradas**; 12 piezas, 16 nodos,
-123 `preserve_docs`, 83 `expected_fields`, `canvases` scaler `[1900, 900, 0]`).
+Target: `Assets/Scenes/PvPResult.unity` (modo escena, **135 docs** = 123 + 12 del change
+`resultados` en P2a: `TitleText` headline `WINNER` + `BadgeLeft`/`BadgeRight`; escena nueva, 0
+altas/bajas en escenas existentes). Contrato: `Docs/art/screens/pvpresult.md` (bloque `capture`:
+3 tamanos horizontales, 2 estados, diff 16/0.005/2.0, **34 probes / 50 entradas**; 12 piezas, 16
+nodos, 135 `preserve_docs`, 95 `expected_fields`, `canvases` scaler `[1900, 900, 0]`).
 Herramienta: `Assets/Editor/ArtContract/UiScreenCapture.cs` (**sin cambios de C#**; kit v1.4 =
 delta Python en `check_screen.py`/`screen_contract.py`; `selftest_screen_kit.py` 43/43).
 Gate: `python tools/art/check_screen.py --screen pvpresult --captures`.
@@ -19,8 +20,15 @@ Baselines congelados: `Docs/art/verify/pvpresult/capture/` (6 PNG RGBA 1900x900 
 
 | Estado | 1900x900 | 1600x900 | 1950x900 |
 |---|---|---|---|
-| `pvpresult_left_wins` | `pvpresult_left_wins_1900x900.png` sha256 `3a53c944e051e353a1832b8880284a21730e41579768fea38944bc8c000d8942` | `pvpresult_left_wins_1600x900.png` sha256 `b6c670657e22156b42e48ab12a14218a90fdf07bd77ce9e6f03143d00752754d` | `pvpresult_left_wins_1950x900.png` sha256 `c9def8f7f209e65d775c58a3a899a7aadc7157275a30681d7ce7421383c435ce` |
-| `pvpresult_right_wins` | `pvpresult_right_wins_1900x900.png` sha256 `bc45ee13fba6c8c45ccefe1ed8c094696bcf11716721c62ff8fd727d12449483` | `pvpresult_right_wins_1600x900.png` sha256 `cb2a6965a8822207fa44c43eb87e3d7c0c344bf46f2bbcf686382a652ec8c805` | `pvpresult_right_wins_1950x900.png` sha256 `d6c785385957a32bb54a9cf1016ebee839fe2a9e842543c48f04b55cfeeb12a8` |
+| `pvpresult_left_wins` | `pvpresult_left_wins_1900x900.png` sha256 `b7a77d30d63114af6150077afe138bfd67fa1cb4a9963d2debed81b1a2282bae` | `pvpresult_left_wins_1600x900.png` sha256 `4cf5680dd6dcb172fdb6208e081130c39cf7c44e00f23e09f9abfbc686af15e1` | `pvpresult_left_wins_1950x900.png` sha256 `0a08e14a34d25cb272b67984d61a75cbce23f4e5189b781cf2f04f604bd32e7a` |
+| `pvpresult_right_wins` | `pvpresult_right_wins_1900x900.png` sha256 `e951b7700c9c40e2f5b19cc29da63c0d55c947642298ae032314d20b45edf075` | `pvpresult_right_wins_1600x900.png` sha256 `28ff7642756840cc4a0c60dffb096155365923974c81978ee2b4a6428ddf6441` | `pvpresult_right_wins_1950x900.png` sha256 `33f800c0edfac8ae5c28e4028ea088a511b55f08d6bb97414f35396ba2c37b0c` |
+
+**Refresh 2026-12-21 (change `resultados`)**: las 12 piezas NO cambian; `PvPResult.unity` suma 12
+docs TMP (`TitleText` `"WINNER"` 64 pt bone-light en `TitlePlate` + `BadgeLeft`/`BadgeRight`
+`"WINNER"` 40 pt ink dentro de `WinnerLeft`/`WinnerRight`, brand font `MatchBallance Display
+SDF`) y `PvPResultScreen.cs` suma reveal/guard (0 serializados nuevos). Las 6 baselines se
+re-capturaron con `Capture("pvpresult", true, null)` el 2026-12-21 y las 6 frescas
+`Capture("pvpresult", false, null)` de la misma sesion quedaron byte-identicas.
 
 Capturas frescas: `Temp/screen-captures/pvpresult/` (ignorado por git). `Capture("pvpresult",
 false, null)` = exit 0; los 6 PNG quedaron **byte-identicos** a los baselines (mismos sha256,
@@ -75,9 +83,20 @@ python tools/art/check_screen.py --screen pvpresult --captures
 
 ## Que muestran las baselines (inspeccion visual vs `v50/pvpresult_horizontal_concept.png`)
 
+- **Headline y badge (2026-12-21)**: encima de la placa, a la derecha del logo, el TMP **"WINNER"**
+  64 pt bone-light `#FBE6D3` (brand font; glifo ~233x45u centrado en canvas `(80, 352)`, dentro
+  de la zona libre px 230..770, contraste 12.8:1 sobre plum); sobre la tarjeta ganadora, el badge
+  TMP **"WINNER"** 40 pt ink `#1A0E10` en `(+-500, -286)` (dentro de `WinnerLeft`/`WinnerRight`):
+  solo el lado ganador lo muestra; el lado perdedor queda con backdrop ground en esa zona (sin
+  badge). Contraste medido del badge sobre la banda del aura (medicion P3, baselines 1900/1600/
+  1950): ink `(27,14,16)` vs fondo en la banda del glifo: medio ~3.0-3.2:1 (umbral AA de texto
+  grande = 3:1; 40 pt bold), ~5.4:1 en el cuarto claro (p75) y ~9:1 en el 20% mas claro; la
+  franja superior del glifo toca la zona oscura de la banda (p25 ~1.4:1). Se mantiene ink segun
+  design R4 (large/bold 40 pt sobre aura) y se documenta la medicion; legible en las 6 baselines.
 - `pvpresult_left_wins` 1900x900: backdrop D full-bleed (ground plum/ink, swirls magenta/
   naranja/teal/plum-violeta en bordes y esquinas; centro calmo), placa plum con acentos magenta
-  (izq) / teal (der) y logo `MATCHBALLANCE` cian a la izquierda; card izq 440x520 con rim naranja,
+  (izq) / teal (der), logo `MATCHBALLANCE` cian a la izquierda y TMP "WINNER" 64 pt bone-light a
+  la derecha; card izq 440x520 con rim naranja,
   interior oscuro plano, avatar plasma 200x200 con aro naranja, TMP "Player" bone-light 36pt y
   score pill oscura con rim bone y digito "0"; card der con rim teal, aro teal, "Player 2" y "0"
   bajo velo dim (se ve oscurecida, ~alpha 0.62); burst VS 190x190 ink/borde naranja/nucleo
@@ -86,7 +105,8 @@ python tools/art/check_screen.py --screen pvpresult --captures
   banda y gemas) sobre el borde superior de la card izq; pill naranja glossy "Continue" 50pt
   ink al pie. El ganador es inequivoco: card izq encendida con corona/aura, card der velada.
 - `pvpresult_right_wins` 1900x900: espejo exacto (corona/aura sobre la card der, velo sobre la
-  izq; rim teal encendido en la der, rim naranja oscurecido en la izq).
+  izq; rim teal encendido en la der, rim naranja oscurecido en la izq; badge "WINNER" dentro de
+  `WinnerRight` en `(500, -286)` y sin badge en la izq).
 - 1600x900: backdrop encaja exacto; layout centrado (s 0.842).
 - 1900x900 / 1950x900: backdrop recorta 84.4 / 98.4 unidades arriba y abajo (EnvelopeParent
   cover); el contenido cabe en el safe core (x -800..800, y -426..427; margen vertical >= 11.46,
@@ -98,10 +118,12 @@ python tools/art/check_screen.py --screen pvpresult --captures
 - Comparado con el concepto compuesto v50: mismas piezas, posiciones y estado `left_wins`; la
   compuesta no dibuja TMP (se revisan aqui y en el smoke) y coincide en glow/corona/velo.
 
-## Probes (28; 42 entradas) y afinado P3
+## Probes (34; 50 entradas) y afinado P3
 
 Rect en unidades de canvas centradas (`s = W/1900`); fraccion medida = minimo entre los estados
-que evalua cada probe ("both" = ambos estados) para cada tamano (1900 / 1600 / 1950).
+que evalua cada probe ("both" = ambos estados) para cada tamano (1900 / 1600 / 1950). Probes
+1-28 = pvp-result (2026-12-20, sin cambios de rect/rango tras el refresh: re-medidos en las
+baselines nuevas y dan los mismos valores); probes 29-34 = `resultados` (2026-12-21, tabla 2).
 
 | # | Estado | Que (why) | rect (canvas) | rgb (min..max por canal) | min_fraction | fraccion medida (1900 / 1600 / 1950) |
 |---|---|---|---|---|---|---|
@@ -152,6 +174,29 @@ Afinado P3 sobre las baselines reales (sin tocar escena ni piezas):
   el glifo da ~0.235 de pixeles bone (min 0.18). El probe 1-3 (ground) usa la banda central
   libre `(31,6,36)`.
 
+Probes de `resultados` (2026-12-21; rects provisionales de P2a, `min_fraction` fijado en P3 =
+minimo medido - 0.08):
+
+| # | Estado | Que (why) | rect (canvas) | rgb (min..max por canal) | min_fraction | fraccion medida (1900 / 1600 / 1950) |
+|---|---|---|---|---|---|---|
+| 29 | both | placa titulo cuerpo plum en la zona libre px 230..770 a la derecha del headline (sin glifos; medido del raster (50,32,47) sd 1) | `[250, 352, 40, 16]` | `[[40, 62], [22, 43], [37, 58]]` | 0.9 | 1.000 / 1.000 / 1.000 |
+| 30 | both | cobertura de tinta bone-light `#FBE6D3` del headline TMP `"WINNER"` 64 pt (glifo ~233x45u en (80,352)) | `[80, 352, 300, 60]` | `[[239, 255], [218, 242], [199, 223]]` | 0.20 | 0.2882 / 0.2801 / 0.2850 |
+| 31 | pvpresult_left_wins | cobertura de tinta ink `#1A0E10` del badge TMP `"WINNER"` 40 pt en `WinnerLeft` (-500,-286) sobre la banda del aura (glifo ~146x29u) | `[-500, -286, 300, 36]` | `[[14, 38], [2, 28], [4, 28]]` | 0.09 | 0.1829 / 0.1802 / 0.1794 |
+| 32 | pvpresult_right_wins | cobertura de tinta ink del badge `"WINNER"` en `WinnerRight` (500,-286) (espejo) | `[500, -286, 300, 36]` | `[[14, 38], [2, 28], [4, 28]]` | 0.09 | 0.1820 / 0.1806 / 0.1789 |
+| 33 | pvpresult_left_wins | lado perdedor (der) sin badge: backdrop ground plum-ink en (500,-286) (el ink (26,14,16) queda fuera del rango por B=16 < 26) | `[500, -286, 60, 16]` | `[[21, 42], [0, 17], [26, 46]]` | 0.9 | 1.000 / 1.000 / 1.000 |
+| 34 | pvpresult_right_wins | lado perdedor (izq) sin badge: backdrop ground plum-ink en (-500,-286) | `[-500, -286, 60, 16]` | `[[21, 42], [0, 17], [26, 46]]` | 0.9 | 1.000 / 1.000 / 1.000 |
+
+- El probe 31/32 (badge) usa solo la banda del glifo bajo la tarjeta (`y -304..-268`, 36u de
+  alto): el rect completo 360x72 incluiria el contorno ink de la tarjeta y mezclaria senales.
+  El 33/34 elige 60x16 en el centro del badge ausente: ground `(31,7,36)` (rango +-10..11) que
+  excluye el ink del badge; con el estado espejo (badge en el lado equivocado) ese rect ve glow
+  dorado + ink y falla (ver negativos N10).
+- El probe 7 viejo (`[-60, 352, 30, 12]`, plum de la placa) sigue a la izquierda del glifo (el
+  glifo arranca en x ~-40) y da 1.000 en ambos estados; el 29 lo complementa del lado derecho.
+- Los probes 1-28 se re-midieron sobre las 6 baselines nuevas: mismos valores que la tabla 1
+  (probe 4/24 0.9821-0.9929, 12 0.850-0.857, 14 0.834-0.846, 17/24 0.875-0.923, 18/25 0.991-
+  0.994, 21/28 0.235-0.243, resto 1.000).
+
 ## Negativos (todos fallan como se espera; sandboxes `Temp/pvp-result/neg` y `negcap` con `--root`; archivos reales intactos)
 
 ### Estaticos (P2; `Temp/pvp-result/neg/`)
@@ -179,6 +224,17 @@ Afinado P3 sobre las baselines reales (sin tocar escena ni piezas):
 | NC3 | fresco `pvpresult_left_wins 1900x900` con rect verde 400x400 | exit 1, `CAPTURE-DIFF pvpresult_left_wins 1900x900: bad ratio 0.01173 (max 0.0050) | mean abs 0.948 (max 2.00)` |
 | NC4 | sandbox restaurado | exit 0, `PASS` (0 hallazgos) |
 
+### Negativos `resultados` (2026-12-21; sandbox `Temp/neg-resultados/` con `--root`; archivos reales intactos)
+
+| id | mutacion | resultado |
+|---|---|---|
+| NR1 | TMP headline `2084700304` `m_fontAsset` brand SDF `e8d387...` -> LiberationSans `8f586378...` | exit 1, `INVARIANT-EXPECTED &2084700304: m_fontAsset expected {fileID: 11400000, guid: e8d387...}, actual {fileID: 11400000, guid: 8f586378...}` |
+| NR2 | RT `BadgeLeft` `2084700312` `m_Father` `2084700152` (WinnerLeft) -> `2084700192` (WinnerRight) | exit 1, `INVARIANT-EXPECTED &2084700312: m_Father expected {fileID: 2084700152}, actual {fileID: 2084700192}` |
+| NR3 | GUID legacy `ed2b35ab...` (BG.jpeg) reinyectado en `PvPResult.unity` | exit 1, `WIRE-LEGACY: forbidden legacy guid ed2b35ab... expected 0 occurrences ... actual 1` |
+| NR4 | probe 29 (cuerpo plum a la derecha del headline) movido a `[80,352,40,16]` (encima de los glifos) | exit 1, 6 `CAPTURE-PROBE` (both x 3 tamanos; `actual` < 0.9) |
+| NR5 | frescas `left_wins` reemplazadas por las `right_wins` (badge en el lado equivocado) | exit 1, 30 hallazgos: `CAPTURE-DIFF` (`bad ratio 0.246 | mean abs 15.9`) + `CAPTURE-PROBE` (badge izq 0.000, ground perdedor, etc.) |
+| NR6 | sandbox restaurado | exit 0, `PASS` (0 hallazgos) en los 3 screens |
+
 ## Probe edit-mode via MCP (sin Play)
 
 `execute_code` sobre `PvPResult.unity` abierta y limpia tras P2:
@@ -192,6 +248,16 @@ NameRight "Player 2" idem, VsText "Vs" 80 raycast false bone-light, Label "Conti
 GameTitle; `Continue` Button targetGraphic Continue, 0 persistent calls, Image raycast true,
 pos (0,-356); `m_Children` de Canvas: `BG,LeftCard,RightCard,VsBurst,WinnerLeft,WinnerRight,
 TitlePlate,Title,Continue`; `missingComponents=0`; escena `dirty=False`; buildIndex 7.
+
+Refresh `resultados` (P2a/P3a, 2026-12-21; verificado por los gates y las capturas): `TitleText`
+(`2084700301-304`) hijo de `TitlePlate` RT `2084700022` (`m_Children [2084700302]`) en
+`(80,0)` 520x110, TMP `"WINNER"` 64 pt bone-light brand SDF autosizing 0 raycast 0;
+`BadgeLeft`/`BadgeRight` (`2084700311-314` / `2084700321-324`) hijos de `WinnerLeft`/
+`WinnerRight` en `(-+500,-286)` 360x72, TMP `"WINNER"` 40 pt ink brand SDF; `WinnerLeft`/
+`WinnerRight` siguen `m_IsActive 0` en disco (badges `m_IsActive 1`, heredan el apagado);
+`continueButton` interactable 1 en el YAML (solo `Awake` lo apaga en runtime); doc `2084700253`
+`PvPResultScreen` con sus 6 refs intactas (0 serializados nuevos); 135 docs, 0 scripts faltantes,
+escena `dirty=False` tras las capturas.
 
 ## Smoke Play (honesto: que se observo y que no)
 
@@ -252,6 +318,36 @@ ejercitaron `GoTo`, `ResolveGameOver` y `PvPResultScreen` reales); click fisico 
 sobre Continue (se invoco `onClick` del Button); rotacion real del dispositivo; audio audible
 (`music_win`/`music_lose`/`sfx` via MCP no se oye); interstitial/ads; `Duplicate` (no existe
 en PvP).
+
+## Refresh `resultados` (2026-12-21) — capturas, probes, gates y negativos
+
+- `check_screen.py --screen pvpresult [--captures]` y `--no-wiring` -> PASS (0 hallazgos; 6/6
+  archivos, 2 estados x 3 tamanos, 34 probes / 50 entradas). `Capture("pvpresult", false, null)`
+  byte-identico a las 6 baselines nuevas `Capture("pvpresult", true, null)`.
+- Gates de arte: `selftest_screen_kit.py` PASS 43/43; `selftest_art_gates.py` FAIL (25 casos, 4
+  hallazgos) = baseline; `audit_art_manifest.py` VIOLACIONES 4 en 2 reglas, ORPHAN 25, PX 6/6 =
+  baseline; `check_placeholder_wiring.py --plan` y `--require-captures` PASS;
+  `check_placeholders.py` 33 GENERATED / 3 bloqueadas / 2 hallazgos = baseline;
+  `check_capture_diff.py --verify-manifest` PASS. Otras 14 pantallas con frescas nuevas: 72/72
+  PNG byte-identicos a sus baselines.
+- Negativos `resultados` (NR1-NR6, tabla de arriba): font guid, padre del badge, legacy guid,
+  probe de cuerpo movido sobre glifos, estado espejo con badge en el lado equivocado; todos
+  fallan con el fileID/probe nombrado y el sandbox restaurado vuelve a PASS.
+- Revision visual de las 6 baselines: "WINNER" 64 pt bone-light legible en la placa (brand SDF
+  sin tofu, sin fallback); badge "WINNER" ink sobre la banda del aura solo en la tarjeta ganadora
+  (`left_wins` -> izq; `right_wins` -> der), lado perdedor velado sin badge; sin recortes ni
+  solapes nuevos; `Continue`/labels/medallas intactos.
+- Limitaciones de este refresh: (1) el timing reveal/guard (fade 0.35 s + guarda 0.35 s tras
+  1.5 s de splash = ~2.2 s) solo se verifica por Play smoke; las capturas edit-mode son estaticas
+  (no corren `Awake`/`Start`/DOTween); (2) el badge ink sobre la banda del aura mide ~3.0-3.2:1
+  medio (large text AA 3:1, 40 pt bold), ~5.4:1 en el cuarto claro y ~9:1 en el 20% mas claro;
+  la franja superior del glifo toca la zona oscura de la banda (p25 ~1.4:1) — se mantiene ink
+  segun design R4 y se documenta; (3) sin estado `DRAW`/empates (diferido: TimeAttack empata a
+  P1, `PvPWinner` faltante => izquierda gana); (4) mocks v63 con la brand TTF no son baseline
+  (la baseline es la captura Unity TMP).
+- Nota de desviacion: `WinnerLeft`/`WinnerRight` no cambiaron; el badge se anexa al final de su
+  `m_Children` (despues de Glow/Crown/Dim) y `TitleText` a `m_Children` de `TitlePlate`. El
+  design ya pedia `(80,0)` y `(+-500,-286)`; sin desviacion de geometria en pvpresult.
 
 ## Limitaciones declaradas
 
