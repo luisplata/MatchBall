@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - Identidad final: logo + tipografia</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.55 system-ui, sans-serif; padding:24px; max-width:1280px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:34px 0 4px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  a { color:#F66D25; }
+  code { color:#e7dce9; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; align-items:start; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  .icon { max-width:330px; }
+  .tiny { max-width:230px; }
+  .sw { display:flex; flex-wrap:wrap; gap:10px; }
+  .sw div { width:118px; border-radius:10px; overflow:hidden; border:2px solid #2a1f2f; font-size:11px; background:var(--plum); }
+  .sw i { display:block; height:52px; }
+  .sw span { display:block; padding:4px 7px; color:#e7dce9; }
+  ul { margin:6px 0 0; padding-left:18px; font-size:13px; color:#c9bccb; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance &mdash; Identidad final: logo + tipografia</h1>
+  <p class="lead">Todo derivado de lo que eligio el cliente en la ronda de logos (<code>game-logo</code>): el
+  <b>Wordmark C</b> (<a href="../v50-logo/wordmark_candidate_c_d52d04f3.jpg?v=65">v50-logo/wordmark_candidate_c_d52d04f3.jpg</a>:
+  "MATCH" naranja arriba + "BALL" [bola] "ANCE" teal abajo) y la <b>1.&#170; M</b>
+  (<a href="../v50-logo/monogram_candidate_a_d63b2d44.jpg?v=65">monogram_candidate_a_d63b2d44.jpg</a>) para el logo chico.
+  Ahora son <b>vectores propios</b> armados con los glifos de la tipografia de marca
+  <b>MatchBallance Display v1.1</b>, sin contorno horneado en la fuente (el borde tinta, sombra y brillos
+  son capas SVG / material TMP). <b>0 CU</b> (sin Layer ni generacion IA en esta etapa).
+  Fuentes: <code>Docs/art/brand/src/*.svg</code> (generador <code>tools/art/brand/build_brand_assets.py</code>),
+  rasterizado con Chrome headless &rarr; <code>Docs/art/brand/export/*.png</code>.
+  Galeria general: <a href="../index.html?v=65">index.html</a> &middot; notas: <a href="reuse-notes.md?v=65">reuse-notes.md</a>.</p>
+
+  <h2>Logo principal &mdash; MATCH BALLANCE (lockup vertical)</h2>
+  <div class="grid">
+    <figure class="wide"><a href="logo_on_ink.png?v=65" target="_blank"><img src="logo_on_ink.png?v=65" alt="Logo MatchBallance sobre tinta"></a><figcaption><b>Logo principal sobre tinta &mdash; 2200x1300</b>MATCH naranja con arco jugueton; BALL + bola glossy + ANCE teal (el nombre completo BALLANCE con la bola de adorno en el medio, como el candidato elegido); contorno tinta #1A0E10, sombra, splash magenta y gotas naranja/teal; fondo tinta/plum con halo. SVG vectorial <code>logo_on_ink.svg</code>.</figcaption></figure>
+    <figure class="wide"><a href="logo_primary_transparent.png?v=65" target="_blank"><img src="logo_primary_transparent.png?v=65" alt="Logo MatchBallance sobre plum"></a><figcaption><b>Logo principal &mdash; fondo transparente (RGBA, 2200x1300)</b>Mismo lockup sin fondo (<code>logo_primary.svg</code>); se ve sobre el plum de la ficha. Para fondos oscuros.</figcaption></figure>
+  </div>
+
+  <h2>Logo chico / icono de app &mdash; la M (monograma)</h2>
+  <div class="grid">
+    <figure class="icon"><a href="app_icon_rounded_512.png?v=65" target="_blank"><img src="app_icon_rounded_512.png?v=65" alt="Icono de app redondeado 512"></a><figcaption><b>Icono de app &mdash; preview redondeado 512x512</b>M de la tipografia de marca con gradiente naranja &rarr; magenta, contorno tinta, sombra y gotas teal/bone/magenta; fondo plum con glow magenta. Misma pieza que <code>app_icon_rounded_512.svg</code> (clip redondeado r 228/1024).</figcaption></figure>
+    <figure class="icon"><a href="app_icon_512.png?v=65" target="_blank"><img src="app_icon_512.png?v=65" alt="Icono de app full-bleed 512"></a><figcaption><b>Icono de app &mdash; full-bleed 512x512 (RGB)</b>Version cuadrada completa (<code>app_icon_512.svg</code>, export 1024 tambien en <code>app_icon_1024.png</code>). Marca centrada con margen amplio (safe zone adaptativa: altura de la M 470/1024, dentro del circulo central del 66%).</figcaption></figure>
+    <figure class="icon"><a href="monogram_transparent.png?v=65" target="_blank"><img src="monogram_transparent.png?v=65" alt="Monograma M transparente"></a><figcaption><b>Monograma M &mdash; transparente (1024x1024 RGBA)</b>Solo la M (<code>monogram.svg</code>) para usarla como logo chico sobre cualquier fondo oscuro / marca de agua. Es la version vectorial de la 1.&#170; M elegida.</figcaption></figure>
+  </div>
+
+  <h2>Origen &mdash; eleccion del cliente (ronda 2, Layer)</h2>
+  <div class="grid">
+    <figure><a href="../v50-logo/wordmark_candidate_c_d52d04f3.jpg?v=65" target="_blank"><img src="../v50-logo/wordmark_candidate_c_d52d04f3.jpg?v=65" alt="Wordmark C candidato original"></a><figcaption><b>Wordmark C (candidato Layer) &mdash; la base</b>Raster IA de 1024; se paso a vector con la tipografia propia conservando composicion, paleta y la bola entre BALL y ANCE.</figcaption></figure>
+    <figure><a href="../v50-logo/monogram_candidate_a_d63b2d44.jpg?v=65" target="_blank"><img src="../v50-logo/monogram_candidate_a_d63b2d44.jpg?v=65" alt="Monograma A candidato original"></a><figcaption><b>1.&#170; M (candidato Layer) &mdash; la base del logo chico</b>Raster IA con marco cuadrado y sello rojo abajo (artefactos); se limpio todo eso y se rearmo como icono vectorial con gradiente y paleta de marca.</figcaption></figure>
+  </div>
+
+  <h2>Tipografia de marca &mdash; MatchBallance Display v1.1</h2>
+  <div class="grid">
+    <figure class="wide"><a href="../v60-typography/display-sheet.png?v=65" target="_blank"><img src="../v60-typography/display-sheet.png?v=65" alt="Hoja de glifos MatchBallance Display"></a><figcaption><b>Hoja de glifos (svg-mcp, 2400x2760, 10 filas)</b>142 glifos: A-Z, a-z, 0-9, puntuacion, acentos es/fr/it y &#161;&#191;. e y s rediseñadas en v1.1. SVG <a href="../v60-typography/display-sheet.svg?v=65">display-sheet.svg</a> &middot; TTF <a href="../v60-typography/MatchBallanceDisplay-Regular.ttf?v=65">MatchBallanceDisplay-Regular.ttf</a>.</figcaption></figure>
+    <figure class="wide"><a href="../v60-typography/unity_tmp_specimen.png?v=65" target="_blank"><img src="../v60-typography/unity_tmp_specimen.png?v=65" alt="Especimen Unity TMP"></a><figcaption><b>Unity TMP real (1600x900)</b>Font Asset SDF estatico <code>Assets/Fonts/MatchBallance/MatchBallance Display SDF.asset</code> (GUID <code>e8d387e46e6028b44be7d3f70cf99724</code>, atlas 2048x2048, 90pt, 142/142 glifos): sin contorno horneado, el borde/brillo se hace con material TMP.</figcaption></figure>
+  </div>
+
+  <h2>En juego &mdash; la tipografia de marca ya renderizada por Unity TMP</h2>
+  <div class="grid">
+    <figure><a href="../v64-verify/02_pve_win_full_1.00s.jpg?v=65" target="_blank"><img src="../v64-verify/02_pve_win_full_1.00s.jpg?v=65" alt="VICTORY con la tipografia de marca"></a><figcaption><b>Victoria PvE &mdash; "VICTORY" 60 pt</b>Titular de resultado con <code>MatchBallance Display SDF</code> sobre el slab naranja (change <code>resultados</code>, v64-verify).</figcaption></figure>
+    <figure><a href="../v64-verify/04_pve_lose_full_1.00s.jpg?v=65" target="_blank"><img src="../v64-verify/04_pve_lose_full_1.00s.jpg?v=65" alt="DEFEAT con la tipografia de marca"></a><figcaption><b>Derrota PvE &mdash; "DEFEAT" 56 pt</b>Titular de resultado con la brand font sobre el slab magenta.</figcaption></figure>
+    <figure><a href="../v64-verify/pvpresult_left_wins_1600x900.jpg?v=65" target="_blank"><img src="../v64-verify/pvpresult_left_wins_1600x900.jpg?v=65" alt="WINNER con la tipografia de marca"></a><figcaption><b>Resultado PvP &mdash; "WINNER" 64 pt + badge</b>Placa PvP horizontal con la brand font en el titular y el badge del lado ganador.</figcaption></figure>
+  </div>
+
+  <h2>Paleta de marca</h2>
+  <div class="sw">
+    <div><i style="background:#1A0E10"></i><span>Ink <b>#1A0E10</b></span></div>
+    <div><i style="background:#46324F"></i><span>Plum <b>#46324F</b></span></div>
+    <div><i style="background:#F17B10"></i><span>Orange <b>#F17B10</b></span></div>
+    <div><i style="background:#EC0E4D"></i><span>Magenta <b>#EC0E4D</b></span></div>
+    <div><i style="background:#09A9B0"></i><span>Teal <b>#09A9B0</b></span></div>
+    <div><i style="background:#C6BBBE"></i><span>Bone <b>#C6BBBE</b></span></div>
+  </div>
+
+  <h2>Archivos y lo que queda</h2>
+  <ul>
+    <li><code>Docs/art/brand/src/</code>: <code>logo_primary.svg</code>, <code>logo_on_ink.svg</code>, <code>monogram_1024.svg</code>, <code>app_icon_512.svg</code>, <code>app_icon_1024.svg</code>, <code>app_icon_rounded_512.svg</code> (generador: <code>tools/art/brand/build_brand_assets.py</code>).</li>
+    <li><code>Docs/art/brand/export/</code>: <code>logo_on_ink_2200x1300.png</code>, <code>logo_primary_transparent_2200x1300.png</code>, <code>monogram_transparent_1024.png</code>, <code>app_icon_512.png</code>, <code>app_icon_1024.png</code>, <code>app_icon_rounded_512.png</code>.</li>
+    <li>Tipografia: <code>Assets/Fonts/MatchBallance/</code> (TTF + TMP SDF, ya en uso en <code>Game.unity</code> y <code>PvPResult.unity</code> para VICTORY/DEFEAT/WINNER).</li>
+    <li><b>Pendiente</b> (no en esta entrega): reemplazar el icono verde de compliance en el pipeline Android (<code>tools/icons/generate_icons.py</code> + <code>verify_aab_icons.py</code>, <code>AppIconBuildGuard.cs</code>, <code>Docs/release/play-store.md</code>, <code>store-icon-512.png</code>) por este nuevo icono; y extender la tipografia al resto de las pantallas (MainMenu, botones, labels) con sus materiales TMP.</li>
+  </ul>
+</body>
+</html>
