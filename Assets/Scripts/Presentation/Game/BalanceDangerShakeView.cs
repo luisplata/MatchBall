@@ -103,6 +103,9 @@ namespace Presentation.Game
             _hasBase = true;
         }
 
+        /// <summary>Stops the buzz now and puts the authored pose back (used before a result beat takes over).</summary>
+        public void StopImmediately() { StopPulse(); }
+
         private void StopPulse()
         {
             RestoreBase();

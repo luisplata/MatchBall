@@ -110,6 +110,7 @@ public class Player : MonoBehaviour, IMediatorBalance, IMediatorBallZone, IPlaye
     }
 
     private bool _isGameOver;
+    private GameOverCause _lastGameOverCause = GameOverCause.Unknown;
     private IGameManager _gameManager;
     private int _countOfPoints = 0;
 
@@ -199,8 +200,16 @@ public class Player : MonoBehaviour, IMediatorBalance, IMediatorBallZone, IPlaye
         else Debug.LogWarning("[Player] nameText is not wired.");
     }
 
+    public GameOverCause LastGameOverCause => _lastGameOverCause;
+
     public void GameOver()
     {
+        _isGameOver = true;
+    }
+
+    public void GameOver(GameOverCause cause)
+    {
+        if (cause != GameOverCause.Unknown) _lastGameOverCause = cause;
         _isGameOver = true;
     }
 

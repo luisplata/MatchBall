@@ -21,6 +21,7 @@ public sealed class HumanP2Player : IPlayer, IMediatorBalance, IMediatorBallZone
     private readonly CommandQueue _commandQueue;
 
     private bool _isGameOver;
+    private GameOverCause _lastGameOverCause = GameOverCause.Unknown;
     private bool _readyToPlay;
     private IGameManager _gameManager;
     private int _coins;
@@ -145,8 +146,16 @@ public sealed class HumanP2Player : IPlayer, IMediatorBalance, IMediatorBallZone
         return _coins;
     }
 
+    public GameOverCause LastGameOverCause => _lastGameOverCause;
+
     public void GameOver()
     {
+        _isGameOver = true;
+    }
+
+    public void GameOver(GameOverCause cause)
+    {
+        if (cause != GameOverCause.Unknown) _lastGameOverCause = cause;
         _isGameOver = true;
     }
 

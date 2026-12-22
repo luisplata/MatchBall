@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using App.UseCase.GameConfiguration;
 using Commander;
+using Spaguetti.Game;
 using UnityEngine;
 
 internal class MachinePlayer : IPlayer, IMediatorBalance, IMediatorBallZone
@@ -11,6 +12,7 @@ internal class MachinePlayer : IPlayer, IMediatorBalance, IMediatorBallZone
     private readonly IBallZone _ballZone;
 
     private bool _isGameOver;
+    private GameOverCause _lastGameOverCause = GameOverCause.Unknown;
     private IGameManager _gameManager;
     private int _coins;
     private IAiMachine _aiMachine;
@@ -140,8 +142,17 @@ internal class MachinePlayer : IPlayer, IMediatorBalance, IMediatorBallZone
         }
     }
 
+    public GameOverCause LastGameOverCause => _lastGameOverCause;
+
     public void GameOver()
     {
+        _isGameOver = true;
+        _aiMachine.NotifyGameOver();
+    }
+
+    public void GameOver(GameOverCause cause)
+    {
+        if (cause != GameOverCause.Unknown) _lastGameOverCause = cause;
         _isGameOver = true;
         _aiMachine.NotifyGameOver();
     }

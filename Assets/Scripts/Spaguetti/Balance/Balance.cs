@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Domain.Services;
+using Spaguetti.Game;
 using UnityEngine;
 #if UNITY_EDITOR || UNITY_STANDALONE
 using UnityEngine.InputSystem;
@@ -38,6 +39,10 @@ public class Balance : MonoBehaviour, IBalance
     private int _countOfColumns = 36;
     private int _multiplier = 1;
     private float _lastAwardAt;
+    private bool _isBalancing;
+
+    /// <summary>True while a balance settle loop is running its moves and art updates.</summary>
+    public bool IsBalancing => _isBalancing;
 
     public void Configure(IMediatorBalance player)
     {
@@ -73,7 +78,7 @@ public class Balance : MonoBehaviour, IBalance
     {
         if (!leftPath.HaveSpace() || !rightPath.HaveSpace())
         {
-            _player.GameOver();
+            _player.GameOver(GameOverCause.Overflow);
             return;
         }
 
@@ -139,6 +144,7 @@ public class Balance : MonoBehaviour, IBalance
 
     public async UniTask BalanceBothPaths()
     {
+        _isBalancing = true;
         while (true)
         {
             // Log the current state for debugging
@@ -149,7 +155,7 @@ public class Balance : MonoBehaviour, IBalance
             if (leftPath.GetCounterBalance() < 0 || rightPath.GetCounterBalance() < 0)
             {
                 Debug.LogError("Counter balance cannot be negative.");
-                _player.GameOver();
+                _player.GameOver(GameOverCause.Unknown);
                 break;
             }
 
@@ -209,14 +215,14 @@ public class Balance : MonoBehaviour, IBalance
             if (leftPath.IsTheLastPositionFulled() || rightPath.IsTheLastPositionFulled())
             {
                 //Debug.Log("GameOver too many balls");
-                _player.GameOver();
+                _player.GameOver(GameOverCause.Overflow);
             }
 
             //count the counter balance
             if (Mathf.Abs(leftPath.GetOnlyBalls() - rightPath.GetOnlyBalls()) > BalanceRiskPolicy.MaxImbalance)
             {
                 //Debug.Log("GameOver too many counter balance");
-                _player.GameOver();
+                _player.GameOver(GameOverCause.Imbalance);
             }
 
             if (leftPath.GetBallCount() == rightPath.GetBallCount())
@@ -243,6 +249,7 @@ public class Balance : MonoBehaviour, IBalance
             }
         }
 
+        _isBalancing = false;
         foreach (var ballanceControllerArt in ballancesControllerArt)
         {
             ballanceControllerArt.UpdatePositions();

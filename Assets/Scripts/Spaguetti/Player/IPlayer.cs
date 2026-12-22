@@ -1,9 +1,11 @@
 ﻿using System.Collections.Generic;
 using Commander;
+using Spaguetti.Game;
 
 public interface IPlayer
 {
     string Id { get; }
+    GameOverCause LastGameOverCause { get; }
     void AddCommand(ICommand command);
     bool IsBusy();
     void Configure(IGameManager gameManager, IReadOnlyList<PowerUpData> powerUps);
