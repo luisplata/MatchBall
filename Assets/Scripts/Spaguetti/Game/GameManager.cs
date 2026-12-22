@@ -7,6 +7,7 @@ using Commander;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Infra.UnityAudio;
+using Presentation.Game;
 using Presentation.Tutorial;
 using Spaguetti.Game;
 using TMPro;
@@ -51,6 +52,10 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     private RevealTarget[] _revealTargets;
     private CanvasGroup _revealPanel;
     private int _revealGeneration;
+
+    // Balance pre-beat run counter (runtime only): a stale beat continuation must never reveal a
+    // result that a newer resolution already took over.
+    private int _resultBeatGeneration;
 
     /// <summary>Opponent HUD state captured before the tutorial hid it, so it can be handed back.</summary>
     private bool _opponentHudWasActive;
@@ -280,6 +285,17 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         // for local PvP is that a result resolves in both directions and no account is credited.
         bool playerWon = result.Winner == Player1;
 
+        // Read the cause before any GameOver(): the generic call keeps a cause already recorded by
+        // Balance, and Objective only comes from the round rule (nobody was marked).
+        var cause = ResolveCause(result);
+        var featured = cause == GameOverCause.Objective ? result.Winner : result.Loser;
+        int generation = ++_resultBeatGeneration;
+        Debug.Log($"[GameOver] cause={cause}, featured={featured?.Id}");
+
+        // P2 dies on every resolved result, PvP or not: in PvE the machine used to keep tapping
+        // behind the game-over panel. GameOver is what ends its cycle, and it cannot be resumed.
+        player2.GetPlayer()?.GameOver();
+
         if (_isLocalPvP)
         {
             // Local PvP resolves on its own horizontal screen: no Win/GameOver panel, no XP, no wallet.
@@ -288,38 +304,85 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
             storage.SaveDataGlobal(GlobalData.PvPScoreLeft, Player1.GetCoins().ToString());
             storage.SaveDataGlobal(GlobalData.PvPScoreRight, (player2.GetPlayer()?.GetCoins() ?? 0).ToString());
             ServiceLocator.Instance.GetService<IMusicController>().PlayMusic(playerWon ? "music_win" : "music_lose");
+            // Both boards are dead for either outcome (P2 was marked above). Player1.GameOver also
+            // makes a queued FreezeBall's EnableControls a no-op, so no straggler revives P1.
             Player1.GameOver();
-            player2.GetPlayer()?.GameOver();
-            // The rotation starts under the splash so the vertical board is never shown sideways.
-            Screen.orientation = ScreenOrientation.LandscapeLeft;
-            ServiceLocator.Instance.GetService<ITransitionService>()
-                .ShowSplashScreen(() => SceneManager.LoadScene("PvPResult"));
+            PlayBalanceThenPvPAsync(featured, cause, generation).Forget();
             return;
         }
+
+        PlayBalanceThenPvEAsync(featured, cause, playerWon, generation).Forget();
+    }
+
+    /// <summary>
+    /// Derives the cause shown by the balance pre-beat. A marked loser carries the cause its
+    /// balance recorded (Overflow stays Overflow; Imbalance and a defensive Unknown fall back to
+    /// Imbalance); an unmarked loser means the round rule ended the match, so Objective.
+    /// </summary>
+    private static GameOverCause ResolveCause(WinResult result)
+    {
+        var loser = result.Loser;
+        if (loser != null && loser.IsGameOver())
+        {
+            return loser.LastGameOverCause == GameOverCause.Overflow
+                ? GameOverCause.Overflow
+                : GameOverCause.Imbalance;
+        }
+
+        return GameOverCause.Objective;
+    }
+
+    /// <summary>
+    /// Runs the balance beat, then the unchanged PvE result reveal. The beat is wrapped so a
+    /// failure can only delay the panel within its own nominal duration, never swallow the result.
+    /// </summary>
+    private async UniTaskVoid PlayBalanceThenPvEAsync(IPlayer featured, GameOverCause cause, bool playerWon, int generation)
+    {
+        try
+        {
+            await BalanceResultCinematics.PlayAsync(featured, cause, this);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning($"[GameManager] balance beat failed: {exception}", this);
+        }
+
+        if (this == null || generation != _resultBeatGeneration) return;
 
         if (playerWon)
         {
             ShowResultPanel(youWinPanel);
             ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_win");
-            if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(true).Forget();
+            ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(true).Forget();
         }
         else
         {
             ShowResultPanel(gameOverPanel);
             ServiceLocator.Instance.GetService<IMusicController>().PlayMusic("music_lose");
-            if (!_isLocalPvP) ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(false).Forget();
+            ServiceLocator.Instance.GetService<ILoginUseCase>().AddExperience(false).Forget();
         }
+    }
 
-        if (_isLocalPvP)
+    /// <summary>
+    /// Runs the balance beat, then rotates and sends the unchanged splash → PvPResult flow.
+    /// </summary>
+    private async UniTaskVoid PlayBalanceThenPvPAsync(IPlayer featured, GameOverCause cause, int generation)
+    {
+        try
         {
-            // Both boards are dead for either outcome. GameOver also makes a queued FreezeBall's
-            // EnableControls a no-op, so a straggler command cannot revive a finished board.
-            Player1.GameOver();
+            await BalanceResultCinematics.PlayAsync(featured, cause, this);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning($"[GameManager] balance beat failed: {exception}", this);
         }
 
-        // P2 dies on every resolved result, PvP or not: in PvE the machine used to keep tapping
-        // behind the game-over panel. GameOver is what ends its cycle, and it cannot be resumed.
-        player2.GetPlayer()?.GameOver();
+        if (this == null || generation != _resultBeatGeneration) return;
+
+        // The rotation starts under the splash so the vertical board is never shown sideways.
+        Screen.orientation = ScreenOrientation.LandscapeLeft;
+        ServiceLocator.Instance.GetService<ITransitionService>()
+            .ShowSplashScreen(() => SceneManager.LoadScene("PvPResult"));
     }
 
     /// <summary>
