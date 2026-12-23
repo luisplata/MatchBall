@@ -57,6 +57,18 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     // result that a newer resolution already took over.
     private int _resultBeatGeneration;
 
+    // Fallen balance pose/physics left by an Imbalance/Overflow beat (runtime only). PvE restores it
+    // once the result panel fade is opaque (or on the arm/fallback paths); the scene unload on
+    // OnDestroy always abandons it instead.
+    private BalanceBeatHandle _beatHandle;
+
+    private void ReleaseBeatHandle()
+    {
+        var handle = _beatHandle;
+        _beatHandle = null;
+        if (handle != null) handle.Release();
+    }
+
     /// <summary>Opponent HUD state captured before the tutorial hid it, so it can be handed back.</summary>
     private bool _opponentHudWasActive;
     private bool _opponentHudHidden;
@@ -338,16 +350,23 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     /// </summary>
     private async UniTaskVoid PlayBalanceThenPvEAsync(IPlayer featured, GameOverCause cause, bool playerWon, int generation)
     {
+        BalanceBeatHandle handle = null;
         try
         {
-            await BalanceResultCinematics.PlayAsync(featured, cause, this);
+            handle = await BalanceResultCinematics.PlayAsync(featured, cause, this);
         }
         catch (System.Exception exception)
         {
             Debug.LogWarning($"[GameManager] balance beat failed: {exception}", this);
         }
 
-        if (this == null || generation != _resultBeatGeneration) return;
+        if (this == null || generation != _resultBeatGeneration)
+        {
+            handle?.Abandon();
+            return;
+        }
+
+        _beatHandle = handle;
 
         if (playerWon)
         {
@@ -368,16 +387,25 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     /// </summary>
     private async UniTaskVoid PlayBalanceThenPvPAsync(IPlayer featured, GameOverCause cause, int generation)
     {
+        BalanceBeatHandle handle = null;
         try
         {
-            await BalanceResultCinematics.PlayAsync(featured, cause, this);
+            handle = await BalanceResultCinematics.PlayAsync(featured, cause, this);
         }
         catch (System.Exception exception)
         {
             Debug.LogWarning($"[GameManager] balance beat failed: {exception}", this);
         }
 
-        if (this == null || generation != _resultBeatGeneration) return;
+        if (this == null || generation != _resultBeatGeneration)
+        {
+            handle?.Abandon();
+            return;
+        }
+
+        // The fallen pan/balls stay live under the splash; LoadScene("PvPResult") unloads the
+        // scene and OnDestroy abandons the handle without restoring.
+        _beatHandle = handle;
 
         // The rotation starts under the splash so the vertical board is never shown sideways.
         Screen.orientation = ScreenOrientation.LandscapeLeft;
@@ -454,7 +482,11 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     /// </summary>
     private void ShowResultPanel(GameObject panel)
     {
-        if (panel == null) return;
+        if (panel == null)
+        {
+            ReleaseBeatHandle();
+            return;
+        }
         var group = panel.GetComponent<CanvasGroup>();
         if (group == null) group = panel.AddComponent<CanvasGroup>();
         Finish();
@@ -524,7 +556,8 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
             _reveal = sequence;
             if (_revealPanel != null)
             {
-                sequence.Insert(0f, _revealPanel.DOFade(1f, won ? 0.15f : 0.18f).SetEase(Ease.OutQuad));
+                // Once the panel is fully opaque the fallen balance can be restored unseen.
+                sequence.Insert(0f, _revealPanel.DOFade(1f, won ? 0.15f : 0.18f).SetEase(Ease.OutQuad).OnComplete(ReleaseBeatHandle));
             }
 
             if (medallion != null)
@@ -582,6 +615,7 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
             // A broken reveal must never swallow the result: warn, restore and let the arm timer
             // open the panel on time.
             Debug.LogWarning($"[GameManager] result reveal failed: {exception}", this);
+            ReleaseBeatHandle();
             Finish();
         }
     }
@@ -611,6 +645,8 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
         Finish();
         group.alpha = 1f;
         group.interactable = true;
+        // Fallback: if the panel fade never completed, the panel is opaque now anyway.
+        ReleaseBeatHandle();
     }
 
     /// <summary>
@@ -652,6 +688,12 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
     private void OnDestroy()
     {
+        // Scene unload: a beat handle still live (PvP splash → PvPResult, or a result navigated
+        // away) is dropped without restoring; the scene teardown cleans its runtime objects.
+        var beat = _beatHandle;
+        _beatHandle = null;
+        if (beat != null) beat.Abandon();
+
         // The tutorial never creates the AI player, so its commands were never queued.
         if (player2 != null && player2.GetPlayer() != null)
         {
