@@ -4,11 +4,13 @@ Evidencia de `balanza-cine-fisica` (delta de `resultados-claros`): beat de balan
 física 2D runtime real para las causas de derrame, handle de restauración diferida y hook en
 `GameManager`.
 
-> **Estado de este run (sdd-verify): Play smoke R1–R7 EJECUTADO** (Editor 6000.3.10f1 + Unity MCP,
-> `Game.unity`, `Time.captureFramerate=60`, reloj unscaled). 28 capturas Play reales 900×1900 en
-> `captures/` (abajo §7.4). Física, restore exacto, release diferido, armado y flujos medidos en §7;
-> hallazgos y límites honestos en §7.5. Evidencia previa del apply (compilación, reflexión, gates,
-> sha256, curvas offline en `previews/` — **no** capturas — y 2 corridas de sanidad) queda en §4–§6.
+> **Estado de este run (sdd-verify, re-verificación ronda de tuning 2 sobre `3e8445f`): Play smoke
+> R1–R7 RE-EJECUTADO** (Editor 6000.3.10f1 + Unity MCP, `Game.unity`, `Time.captureFramerate=60`,
+> reloj unscaled). **27** capturas Play reales 900×1900 en `captures/` (abajo §7.4; se retiró
+> `10_overflow_spill_late` y se renumeró 11..28 → 10..27; los 27 PNG son de esta ronda). Física,
+> restore exacto, release diferido, armado y flujos medidos en §7; hallazgos y límites honestos en
+> §7.5. Evidencia previa del apply (compilación, reflexión, gates, sha256, curvas offline en
+> `previews/` — **no** capturas — y 2 corridas de sanidad) queda en §4–§6.
 
 ## 1. Slices, commits y archivos
 
@@ -104,8 +106,8 @@ material runtime 0.55/0.25); plato con `Rigidbody2D` (mass 1.2, gs 1.4, damping 
 ω `outward·140°/s`) + `BoxCollider2D` de diseño **0.64×0.52** apoyado del lado opuesto a la primera
 bola en reposo (`offset y = −ballSide·0.40`) y `Physics2D.IgnoreCollision` plato↔bolas del derrame
 (el plato queda entre las bolas en el tablero PvP flip 180°; se deshace en `Release()`); piso
-`BalanceSpillFloor` **26×0.5** con borde superior `= lowest − 1.0` (`lowest` = pieza más baja
-entre plato y bolas) bajo `owner.transform`; impulsos en espacio mundo: eje
+`BalanceSpillFloor` **26×0.5** con borde superior `= lowest − 1.0` (`lowest = min(panY, ballY − radio)`
+de las bolas del derrame) bajo `owner.transform`; impulsos en espacio mundo: eje
 `outward = (spillLeft ? −1 : +1)·sign(root.right.x)` e `inward = −outward`, velocidad lateral
 `bringIn = clamp((fueraDeCuadro + 0.5)/(0.6·t_caída), 0, 8)` (vista ortográfica de `Camera.main`;
 fallback `±4.74`) aplicada a todo el cúmulo (Imbalance lateral `bringIn`, lift 2.0; Overflow
@@ -168,12 +170,13 @@ gmField=BalanceBeatHandle gmRelease=yes
 | `audit_art_manifest.py` | FAIL | **preexistente/ajeno** (`FORMAT-JPG`, `MODE-TARGET ball_shadow_01.png`) |
 | `check_placeholders.py` | FAIL (2 hallazgos) | **preexistente/ajeno** (`game_board_zone_veil_01.png` RGB≠RGBA) |
 
-Re-corridos en `sdd-verify` (post smoke R1–R7): mismos resultados exactos (kit 43/43;
-`check_screen` static 17/17 y `--captures` 17/17 PASS 0 hallazgos; `check_capture_diff
---verify-manifest` PASS; `check_placeholder_wiring --plan` PASS 283 YAML; FAIL preexistentes
-`selftest_art_gates` 25 casos/4 hallazgos, `audit_art_manifest`, `check_placeholders` 2 hallazgos);
-sha256 de §4.4 re-verificados idénticos tras el smoke. La consola del Editor y `Editor.log` no
-tuvieron errores/warnings del código nuevo (§7.5).
+Re-corridos en `sdd-verify` (post smoke R1–R7 y de nuevo en la re-verificación ronda 2 sobre
+`3e8445f`): mismos resultados exactos (kit 43/43; `check_screen` static 17/17 y `--captures`
+17/17 PASS 0 hallazgos; `check_capture_diff --verify-manifest` PASS; `check_placeholder_wiring
+--plan` PASS 283 YAML; FAIL preexistentes `selftest_art_gates` 25 casos/4 hallazgos,
+`audit_art_manifest`, `check_placeholders` 2 hallazgos); sha256 de §4.4 re-verificados idénticos
+tras el smoke. La consola del Editor y `Editor.log` de las corridas nuevas no tuvieron
+errores/warnings del código nuevo (§7.5).
 
 ### 4.4 sha256 de referencia (sin cambios)
 
@@ -250,31 +253,49 @@ DelayedCall(..., ignoreTimeScale: true)` como en `sanity2`. Consola MCP tras amb
 errores**, 0 entradas de `BalanceResultCinematics`/`BalancePhysicsSpill`/`GameManager`; Play
 detenido, Editor en edit mode, `Game.unity` activa.
 
-## 7. Play smoke R1–R7 — EJECUTADO en `sdd-verify` (Editor 6000.3.10f1 + Unity MCP, 7 corridas reales)
+## 7. Play smoke R1–R7 — RE-EJECUTADO en `sdd-verify` ronda 2 (`3e8445f`; Editor 6000.3.10f1 + Unity MCP, 7 corridas reales)
 
-> Estado: **R1–R7 ejecutados** (7 corridas Play reales, partida fresca cada una), **28 capturas PNG
-> 900×1900** en `captures/`. El harness/evidencia del verify vive fuera del repo en
-> `%TEMP%/opencode/balanza-fisica/` (`template.cs`, `gen_harness.py`, `h_R1..R7.cs`, `run_one.sh`,
-> `mcp.py`, `exec_code.py`, `state.py`, `analyze.py`, `report.py`, logs `run-R*.log`). La consola
-> del Editor y `Editor.log` no registraron ningún error/warning del código nuevo (§7.5).
+> Estado: **smoke re-capturado con la ronda de tuning 2** (verificado sobre `main` @ `3e8445f`:
+> 7 corridas Play reales, partida fresca cada una), **27 capturas PNG 900×1900** en `captures/`.
+> Los números de §7.2–§7.5 reemplazan a los del smoke 1 (commit `ec8e478`, magnitudes viejas:
+> gs 2.2/2.0, material 0.35/0.40, piso 10.4×0.5, sin `bringIn`, collider de plato 1.44×0.70).
+> Cambios de capturas: se retiró `10_overflow_spill_late.png` (en R2 el derrame no alcanza
+> `spillDisp ≥ 3.0`: el piso queda a 1.0 u de la pieza más baja y el desplazamiento máximo es
+> 1.44 u) y se renumeró 11..28 → 10..27 (mismos archivos, 27 PNG). Harness/evidencia fuera del repo
+> en `%TEMP%/opencode/balanza-fisica/` (`template.cs` con diagnóstico de encuadre, `gen_harness.py`,
+> `h_R1..R7.cs`, `run_one.sh`, `run_all.sh`, `mcp.py`, `exec_code.py`, `state.py`, `analyze2.py`,
+> `summ.py`, logs `run-R*.log`; la primera corrida de R3, `run-R3-bad.log`, se descartó: la IA
+> había jugado durante el arranque lento del Editor — `p2=coins 3`, `R.only=1` — y `BalanceBothPaths`
+> no resolvió (`featuredOver=False`), derivando en un Overflow natural a f13; se re-corrió con
+> limpieza previa de las bolas de la IA, `R3_CLEAN clearedL=0 clearedR=1`, y se verificó el
+> escenario Imbalance). La consola del Editor y `Editor.log` de las corridas nuevas no registraron
+> ningún error/warning del código nuevo (§7.5).
 
 ### 7.1 Método exacto
 
 - **Acceso**: `mcp-for-unity` (stdio, `mcpforunityserver==10.2.0`) contra el Editor vivo
-  (`Assets/Scenes/Game.unity` en edit mode); `manage_editor play` → prelude `DevGame` → `Game`;
-  `execute_code` instala el harness en Play; `manage_editor stop` tras cada corrida
-  (`mcp.py`/`exec_code.py`/`state.py`/`run_one.sh`).
+  (`Assets/Scenes/Game.unity` en edit mode tras `refresh_unity` force/all/request: `compiling=False`,
+  consola 0 errores); `manage_editor play` → prelude `DevGame` → `Game`; `execute_code` instala el
+  harness en Play; `manage_editor stop` tras cada corrida (`mcp.py`/`exec_code.py`/`state.py`/
+  `run_one.sh`). El bridge devolvió `No Unity Editor instances found` de forma intermitente al
+  inicio: se reintentó (wrapper `call.sh`) y se completó sin cambios de código.
 - **Reloj**: `Time.timeScale = 1`; `Time.captureFramerate = 60` al quedar `ArePlayersReady()`;
   disparo 0.45 s escalados después; muestreo por frame escalado (`f`, `ds = Time.time - ts0`) y por
   `DOVirtual.DelayedCall(..., ignoreTimeScale: true)` en la ventana del release (`u1.36..u2.26`).
-  En el Editor sin foco el tiempo real (`du = Time.unscaledTime - t0`) avanza ~1.15–1.28× el
-  escalado (`ds`): el beat/armado (unscaled) y la física/fades (escalados) se reportan en ambas
-  unidades; a 60 fps reales `du == ds`.
+  En el Editor sin foco el tiempo real (`du = Time.unscaledTime - t0`) avanzó ~1.13–1.30× el
+  escalado (`ds`): beat/armado (unscaled) y física/fades (escalados) se reportan en ambas unidades;
+  a 60 fps reales `du == ds`.
+- **Muestreo de encuadre**: cada muestra `PHYS` registra `pan(x,y)` (además de `v,w,z,d,bc`) y
+  `INF(pan=bool,n=k/4)` con el **centro** dentro de `|x| ≤ 4.737, |y| ≤ 10.0` (900×1900, cámara
+  ortográfica size 10; radio de bola 0,6 u no descontado). `[floor]` registra `y/top/width` al
+  primer sample con piso. `SUMMARY_FRAME` cuenta `panIn`, `allIn` y `ballsIn[0..3]` sobre todas las
+  muestras con física; `SUMMARY_BALL[i]` da `maxV/maxW/maxDisp/bounce` por bola (`bounce` = flips
+  `vy < −0.5 → vy > +0.4` entre muestras; muestreo ~0.017–0.05 s ⇒ subcuenta contactos breves).
 - **Capturas**: `ScreenCapture.CaptureScreenshot` (900×1900 PNG) disparadas por **estado/pose**
-  (umbral de pose o primer frame con `panRB`/`spillDisp`/`mCgInt`/handle), no por tiempo fijo;
-  `[autocap ...]` en el log registra el instante real de cada PNG.
+  (umbral de pose o primer frame con `panRB`/`spillDisp`/`bounce`/`mCgInt`/handle), no por tiempo
+  fijo; `[autocap ...]` en el log registra el instante real de cada PNG (§7.4).
 - **Clicks**: `ExecuteEvents.Execute(Continue, PointerEventData, pointerClickHandler)` sobre el
-  botón real; 1 click programado en pleno beat (`f24`, sin panel → `noTarget`) y 3/2 clicks
+  botón real; 1 click programado en pleno beat (`f24`, sin panel → `noTarget`) y clicks
   **guiados por estado**: durante el fade (`0.02 < cg < 0.98`), en guarda (`cg=1, !interactable`) y
   tras armado (`interactable` en el `CanvasGroup`); en `PvPResult` cuando `continueButton` está
   deshabilitado y cuando pasa a interactable.
@@ -283,320 +304,343 @@ detenido, Editor en edit mode, `Game.unity` activa.
   acción (hallazgo #4930). PRE = pose de stem/panes/Line/LineaBase/bolas, LRs (ws+puntos), firma de
   física de cada bola (componentes/campos) y del plato, `_suspended`, piso/material ausentes,
   paneles inactivos. La acción real se ejecuta después: `TryBall` (Overflow L81), `BalanceBothPaths`
-  (Imbalance L225), `AddPoints`/`_elapsedGameTime=61` (Objective).
+  (Imbalance L225), `AddPoints`/`_elapsedGameTime=61` (Objective). En R3 el harness limpia primero
+  las bolas que la IA pudo colocar durante el arranque de Play (`ballQueue` ajeno a 28/30/32/34 →
+  null + GO desactivado; `_counterBalance` 0/0) para reproducir el estado fresco (en la re-corrida:
+  `clearedL=0 clearedR=1`, `L.only=4 R.only=0 L.count=R.count=4`).
 
 ### 7.2 Estado sintético inyectado y reglas activas
 
 | # | WC (log) | Seed monedas | Inyección (pre) + acción (post-PRE) | Resolve (du) |
 |---|---|---|---|---|
-| R1 | FirstTo100PointsRule | `p1._coins=23` | `left.ballQueue[28/30/32/34]=BallBlue/Green/Orange/Purple` en `pathPoints[i]`, `right._counterBalance=4`, `L.only=4 R.only=0 L.count=R.count=4, lastFulled=False`; acción `BalanceBothPaths()` → `Succeeded, over=True cause=Imbalance` | f1 0.046 |
-| R2 | TimeAttackRule | `p1._coins=23` | `left.ballQueue[28/30/32]=B/G/O`, `[34]=BallPurple`; `L.haveSpace=False nextFree=36, R.haveSpace=True`; acción `TryBall(bb, Left)` → `Succeeded, over=True cause=Overflow` | f1 0.035 |
-| R3 | TimeAttackRule | `p1._coins=37` | igual a R1 sobre la balanza de **P2 (MachinePlayer, root `Player (2)` en (5.35,0,0) rot 0, right=(+1,0,0))**; `BalanceBothPaths()` → `p2 over=True cause=Imbalance` | f1 0.080 |
-| R4 | TimeAttackRule | — | sin inyección; `_elapsedGameTime=61; AddPoints(p1,5)` → `p1=5 p2=0` | f1 0.034 |
-| R5 | FirstTo100PointsRule | `p1=100, p2=40` | Overflow (como R2) sobre P2 humano **flip 180°** (root `Player (2)` en (−0.73,0,0) rot 180, right=(−1,0,0)); `TryBall` → `p2 over=True cause=Overflow` | f1 0.036 |
-| R6 | FirstTo100PointsRule | `p1=100, p2=40` | Imbalance (como R1) sobre P2 flip; `BalanceBothPaths()` → `p2 over=True cause=Imbalance` | f1 0.045 |
-| R7 | FirstTo100PointsRule | — | sin inyección; `AddPoints(p2,100)` → `p2=100 p1=0` | f1 0.029 |
+| R1 | FirstTo100PointsRule | `p1._coins=23` | `left.ballQueue[28/30/32/34]=BallBlue/Green/Orange/Purple` en `pathPoints[i]`, `right._counterBalance=4`, `L.only=4 R.only=0 L.count=R.count=4, lastFulled=False`; acción `BalanceBothPaths()` → `Succeeded, over=True cause=Imbalance` | f1 0.051 |
+| R2 | TimeAttackRule | `p1._coins=23` | `left.ballQueue[28/30/32]=B/G/O`, `[34]=BallPurple`; `L.haveSpace=False nextFree=36, R.haveSpace=True`; acción `TryBall(bb, Left)` → `Succeeded, over=True cause=Overflow` | f1 0.039 |
+| R3 | TimeAttackRule | `p1._coins=37` | `R3_CLEAN clearedL=0 clearedR=1 L.cb=0 R.cb=0`; luego igual a R1 sobre la balanza de **P2 (MachinePlayer, root `Player (2)` en (5.35,0,0) rot 0, right=(+1,0,0))**; `BalanceBothPaths()` → `Succeeded, p2 over=True cause=Imbalance` | f1 0.044 |
+| R4 | TimeAttackRule | — | sin inyección; `_elapsedGameTime=61; AddPoints(p1,5)` → `p1=5 p2=0` | f1 0.033 |
+| R5 | FirstTo100PointsRule | `p1=100, p2=40` | Overflow (como R2) sobre P2 humano **flip 180°** (root `Player (2)` en (−0.73,0,0) rot 180, right=(−1,0,0)); `TryBall` → `p2 over=True cause=Overflow` | f1 0.043 |
+| R6 | FirstTo100PointsRule | `p1=100, p2=40` | Imbalance (como R1) sobre P2 flip; `BalanceBothPaths()` → `p2 over=True cause=Imbalance` | f1 0.046 |
+| R7 | FirstTo100PointsRule | — | sin inyección; `AddPoints(p2,100)` → `p2=100 p1=0` | f1 0.028 |
 
 Lado derramado en R1–R7: **izquierda** (`L.only=4 ≥ R.only=0` ⇒ `_spillLeft=true`,
 `spillPath=leftPath`, `pan=BalanceLeftArt`). `outward = (spillLeft ? −1 : +1)·sign(root.right.x)`:
-R1–R4 (right=+1) → −x mundo; R5/R6 (right=−1, flip 180°) → **+x mundo** (sale del lado exterior de
-su plato, verificado por velocidades iniciales `pan v=(0.96,−11.84)`/`w=+73°/s` y bolas `v≈(+1.2..+2.1, +0.5)`).
+R1–R4 (right=+1) → `outward=−x`, `inward=+x`; R5/R6 (right=−1, flip 180°) → `outward=+x`,
+`inward=−x`. Con el tuning 2 las **velocidades** usan `inward` (hacia el eje del tablero) y
+`outward` queda sólo para el signo de giro del plato (`ω = outward·140°/s`): verificado por las `v`
+iniciales (R1 pan `v (7.19,0.32)`/`w −139.7`, bolas `vx +7.99`; R5 pan `v (−0.80,0.42)`/`w +139.7`,
+bolas `vx −1.09..−1.37`; R6 pan `v (−7.20,0.32)`/`w +139.7`, bolas `vx −7.99`).
 
 ### 7.3 Resultados por corrida (medidos)
 
 Tiempos como `du` (reloj real del Editor) y `ds`/`f÷60` (frame escalado). Nominal = design §4.2.
 
 **R1 — PvE Imbalance, P1 pierde → DEFEAT (ámbar `GameOverPanel`)**
-- Resolve f1 `du=0.046`. Tilt: cap `01` `du=0.316` (stem 8.80°); **detach** primer `panRB=True` f24
-  `du=0.548` (nominal beat-rel 0.45; beat arrancó ≈0.08–0.10 s tras el trigger medido por el fin
-  `1.55−1.50`); stem exacto `67.00°`, `panL dy=−3.509`, `panMaxDisp 6.62`, `panMaxRot 66.2°`.
-- Handle `_beatHandle != null`: primera muestra `u1.42 du=1.553` (= beat 1.50 + latencia resolve)
-  hasta `f75 du=1.751`; **release ∈ (1.751, 1.765] s** = panel visible (1.553) + fade 0.18 (≈1.73)
-  + muestreo; panel `cg` 0→1 durante el fade; click en fade `du=1.614` y guarda `du=1.751`
-  `isIntBefore=False handled=True sceneAfter=Game` (ignorados); **armado** `int=True` entre
-  `f126 du=2.618` y `f129 du=2.671` (nominal 2.60); click accepted → `BallPass`.
-- Física: plato `Rigidbody2D gs=2.00 simulated=True`, `v` inicial `(−0.64,−0.28)`/`w=−79.8°/s`
-  (nominal `(−0.70,−0.20)`, ω −80°), `BoxCollider2D 1.44×0.70 @(0,−0.07)` (bounds reales del sprite
-  `Square (2)` ×0.92, no 0.64×0.64), `maxV 9.49`, `maxW 252°/s`, `maxDisp 6.62`, `maxRot 66.2°`;
-  **contacto plato-piso/bolas a `du≈1.22`** (`y≈−7.79`, `v` salta `(−0.63,−5.34)→(3.21,+1.41)`:
-  **cambio de signo de `vy`** +ω −47, `dw −25`); bolas (4, `gs=2.20, isTrigger=False, enabled=True,
-  mat=BalanceSpill`), detach en `(−5.05,−4.74) (−6.15,−4.28) (−7.26,−3.80) (−8.36,−3.33)`, `v` init
-  `1.09–1.48`, `maxV 9.7–18.5`, `maxW 128–567°/s`, `maxDisp 4.78–7.97 u`; contactos pelota-pelota
-  persistentes (`minSep 1.19` ≤ diámetro 1.2, `pairClose 92` muestras) y pelota-plato/bolas a
-  `du≈1.22` (bola0 `vy` salta `dvy_exc +8.7`, `w −220→+567`; bola1 `dvx −4.35`); `floorSamples 33`
-  (`floorY=−8.85`, superficie `−8.60`). **Ninguna bola toca el piso** (`bounce=0`): caen por
-  `x ≤ −5.7`, fuera del ancho del piso (±5.2) y del frame (±4.74) → ver §7.5.
-- Restore: `f75 du=1.765` en adelante `restOk=True` en las 48 muestras restantes (`rest
-  p=0.0000 r=0.00 s=0.0000`, `lines ws=True maxd=0.0000`, `sigDiff=0`, `panSigOk=True`
-  `rb=0 bc=0 cols=0 childs=2`, `floor=False`, `mat=0`, `susp=0`); pasada obligatoria de
-  `UpdatePositions()`: `dAfter=0.00000 lrAfter=0.00000 suspAfter=0` (`[postrelease-resume]`).
-- `OTHER` (P2 IA): desvío máximo **0.000000**. Fin: `END scene=BallPass gold=2470` (2447+23 =
-  23 coins × mult 1), `passLen 1593→1593`.
+- Resolve f1 `du=0.051`. Tilt: cap `01` `du=0.319` (stem 9.39°); **detach** primer `panRB=True`
+  f23 `du=0.554` (nominal beat-rel 0.45 + resolve); sostén stem `67.00°`, `panL dy −3.435`; cap `02` `du=0.554`.
+- Handle `_beatHandle != null` primera muestra `u1.42 du=1.563`; última `u1.60 du=1.768`;
+  **release ∈ (1.768, 1.789] s** = panel `cg=1.000` en `f69 du=1.789` (nominal beat 1.50 + fade
+  0.18 + resolve 0.05 = 1.73; `releaseDu=1.789`); panel `cg` 0→1 durante el fade; clicks en fade
+  `du=1.635` y guarda `du=1.789` `isIntBefore=False handled=True sceneAfter=Game` (ignorados);
+  **armado** `int=True` entre `f117 du=2.660` y `f120 du=2.707` (nominal 2.60); click accepted →
+  `BallPass`.
+- Física (piso `BalanceSpillFloor` `y=−6.59 top=−6.34 width 26.00`): plato `gs=1.40 sim=True`,
+  `v` init `(7.19,0.32)`/`w −139.7`, `maxV 8.15 maxW 1019.0°/s maxDisp 5.79 maxRot 90.4°`, flips
+  de `vy` muestreados 1; bolas (4, `gs=1.20 trig=False en=True mat=BalanceSpill`), detach en
+  `(−4.92,−4.72) (−6.02,−4.25) (−7.13,−3.78) (−8.23,−3.31)` (las 4 nacen fuera de cuadro: x −4.92..−8.23),
+  `v` init `(7.99,1.76)` (hacia adentro +x, arriba), `w ±143..358°/s`, `maxV 9.24`,
+  `maxW 149–443°/s`, `maxDisp 5.98–6.29`, `minSep 1.20 pairClose 56`.
+  **Encuadre** (32 muestras post-detach `ds 0.383..1.150` = 0.767 s hasta el release): plato
+  **32/32 (100 %)**; bolas **93/68/43/34 %** — entran al cuadro en `ds 0.417/0.550/0.700/0.867` y
+  las 4 quedan juntas en cuadro 11/32 muestras (`ds ≈ 0.87–1.15`); **rebotes muestreados: bola1=1,
+  bola2=1** (bola0/bola3=0 por RNG; el plato rebota con cambio de signo de `vy`).
+- Restore: desde `f69 du=1.789` `restOk=True` en las 49 muestras restantes (`rest p=0.0000 r=0.00
+  s=0.0000`, `lines ws=True maxd=0.0000`, `sigDiff=0`, `panSigOk=True rb=0 bc=0 cols=0 childs=2`,
+  `floor=False mat=0 susp=0`); `[postrelease-resume] du=1.789 called=1 dAfter=0.00000
+  lrAfter=0.00000 suspAfter=0`.
+- `OTHER` (P2 IA): máx `0.000000`. Fin: `END scene=BallPass gold=2816` (2793+23), `passLen
+  1593→1593`.
 
 **R2 — PvE Overflow, P1 pierde → DEFEAT**
-- Resolve f1 `du=0.035`. Squash: cap `07` `du=0.291` (`panSy 0.963, panSx 1.012, panDy −0.240`);
-  sostén `panSy 0.840 panSx 1.060 dy −0.450` (cap `08`); **detach** f19 `du=0.439` (nominal 0.35 +
-  latencia/resolve).
-- Handle `u1.36 du=1.436` → `f72 du=1.597`; **release ∈ (1.597, 1.643] s** = 1.436 + fade 0.18
-  (1.62) ✓; clicks fade `du=1.495` y guarda `du=1.643` ignorados (`isIntBefore=False handled=True
-  sceneAfter=Game`); **armado** entre `f123 du=2.502` y `f126 du=2.551` (nominal 2.50); click
-  accepted → `BallPass`.
-- Física: plato `gs=2.00`, `v` init `(−1.04,0.01)`/`w −139.7°/s` (nominal `(−0.90,+0.40)`/ω −140),
-  `maxV 12.97`, `maxW 846°/s` (giro por colisiones), `maxDisp 7.35`, `maxRot 51.2°`; **múltiples
-  contactos del plato** `du 1.418–1.597` (`y −7.71..−8.52`: `v` salta `(−1.52,−12.88)→
-  (−7.98,−4.65)` con `dw +464`, luego `(−5.89,−3.66) w +846` — piso/bordes de bolas); bolas (4)
-  detach en `x=−3.63..−3.64, y −2.13..1.18`, `v` init `1.39–2.06`, `maxV 12.7–14.8`, `maxDisp
-  5.85–6.94`; contactos pelota-pelota (`minSep 1.10`, `pairClose 54`) y pelota-plato a
-  `du≈1.42` (bola0 `dvx +2.84 dvy_exc +6.76`, `w −178→−665`; bola1 `dvy_exc +4.0`) y `du≈1.60`
-  (bola1 `dvx −5.76 dvy_exc +10.83`, bola2/3 `dvy_exc +7.0`); `floorSamples 35`. Ninguna bola llega
-  a asentarse: al release (`du 1.62`, física escalada ≈0.85 s) están en `y −4.5..−7.9, x −4.4..−5.8`.
-- Restore: desde `f72 du=1.643` `restOk=True` en las 51 muestras restantes; `sigDiff=0 panSigOk=True
-  floor=False mat=0 susp=0`; `[postrelease-resume] dAfter=0.00000 lrAfter=0.00000 suspAfter=0`.
-- `OTHER` (P2 IA): `0.6036 u` en f30 (bola IA en vuelo preexistente, igual a `balanza-cine` R3/R7;
-  root 0.0000). Fin: `BallPass gold=2493` (+23), `passLen 1593→1593`.
+- Resolve f1 `du=0.039`. Squash: cap `07` `du=0.304` (`panSy 0.957 panSx 1.014 panDy −0.271`);
+  sostén `1.060/0.840/−0.450`; **detach** f16 `du=0.437`; cap `08` `du=0.437`.
+- Handle `u1.36 du=1.457` → última `1.644`; **release ∈ (1.644, 1.681] s** (panel `cg=1.000` en
+  `f69 du=1.681`); clicks fade `du=1.538` y guarda `du=1.681` ignorados; **armado** entre
+  `f111 du=2.525` y `f114 du=2.578` (nominal 2.50); accepted → `BallPass`.
+- Física (piso `y=−3.83 top=−3.58 width 26.00`): plato `gs=1.40`, `v` init `(0.80,0.70)`/`w −140.0`,
+  `maxV 3.22 maxW 412.2°/s maxDisp 1.44 maxRot 38.5°`, flips de `vy` 2; bolas detach en
+  `x=−3.62, y −1.95..1.08`, `v` init `(1.13..1.25, 2.22..2.74)`, `w 180–491°/s`, `maxV 3.74–3.99`,
+  `maxDisp 0.82–1.30`, `bounce bola1=1 bola2=1` (total 2), `minSep 1.01 pairClose 53` (el aplaste
+  0.84 solapa la columna, ver §7.5). **Encuadre: 100 %** — plato 37/37 y las 4 bolas 37/37 durante
+  todo el beat (la columna ya cae dentro del cuadro; el piso está 1.0 u bajo la pieza más baja).
+  El desplazamiento queda bajo 1.5 u (ver §7.5, delta de spec).
+- Restore: desde `f69 du=1.681` `restOk=True` (50 muestras), `sigDiff=0 panSigOk=True floor=False
+  mat=0 susp=0`; `[postrelease-resume] du=1.681 dAfter=0.00000 lrAfter=0.00000`. `OTHER` 0.0. Fin:
+  `gold=2839` (+23), `passLen 1593`.
 
 **R3 — PvE Imbalance, P2 (IA) pierde → VICTORY (protagonista `Player (2)` en (5.35,0,0))**
-- Resolve f1 `du=0.080`; tilt cap `13` `du=0.422` (stem 21.38°); **detach** f20 `du=0.584`
-  (nominal 0.45 + resolve 0.08 + muestreo).
-- Handle `u1.42 du=1.580`; **release ∈ (1.580, 1.774] s** (stall del Editor de ~0.1 s entre muestras;
-  esperado 1.58 + fade 0.15 = 1.73); clicks en guarda `du=1.774` ignorado; **armado** entre
-  `f123 du=2.601` y `f126 du=2.644` (nominal 2.55 + resolve 0.08 = 2.63 ✓); accepted → `BallPass`.
-- Física (**visible y legible**: tablero P2 derrama hacia el centro de la pantalla): plato
-  `gs=2.00 v (−0.63,−0.28) w −79.8`; `maxV 9.95 maxW 265.5°/s maxDisp 6.58 maxRot 66.7°`; **bounce
-  del plato** a `du=1.211` (`y≈−7.78`: `v (−0.45,−8.76)→(3.15,+1.20)`) ✓ signo de `vy`; bolas
-  detach en `(−0.37,−4.74) (−1.47,−4.27) (−2.58,−3.80) (−3.68,−3.33)`, `maxV 10.0–13.2`, `maxDisp
-  3.33–5.10`, **rebotes en piso contados por signo de `vy`: bola0=2, bola1=2, bola3=1** (bola2=0,
-  frena en colisión), `minSep 1.19 pairClose 86`, `floorSamples 36`.
-- Restore: desde `u1.60 du=1.774` `restOk=True` en las 49 muestras restantes; `sigDiff=0
-  panSigOk=True floor=False mat=0 susp=0`; `[postrelease-resume] dAfter=0.00000 lrAfter=0.00000`.
-- `OTHER` (P1): **0.000000**. Fin: `BallPass gold=2530` (2493 + 37 = 37 coins × mult 1),
-  `passLen 1593→1594` (`AddExperience(true)` persistió el doc).
+- Resolve f1 `du=0.044`; `R3_CLEAN clearedL=0 clearedR=1`; tilt cap `12` `du=0.374`
+  (stem 22.28°); **detach** f21 `du=0.536`; sostén `67.00°`; pan en `(0.20,−4.97)` `v (1.22,0.32)`
+  `w −139.7`.
+- Handle `u1.42 du=1.608` → última `1.731`; **release ∈ (1.731, 1.765] s** (panel `cg=1.000` en
+  `u1.60 du=1.765`); clicks fade `du=1.608` y guarda `du=1.765` ignorados; **armado** entre
+  `f135 du=2.582` y `f138 du=2.629` (nominal 2.55 + resolve 0.044 = 2.59 ✓); accepted → `BallPass`.
+- Física (**visible y legible**, derrame hacia el centro): piso `y=−6.59 top=−6.34 width 26.00`;
+  plato `gs=1.40 v init (1.26,0.32) w −139.7 maxV 4.47 maxW 222.4°/s maxDisp 4.18 maxRot 66.5°`,
+  flips `vy` 2; bolas detach en `(−0.36,−4.73) (−1.47,−4.26) (−2.57,−3.79) (−3.67,−3.32)`,
+  `v init (1.35,1.76)`, `w 262–354°/s`, `maxV 4.96–6.85`, `maxDisp 1.75–2.47`, **rebotes: bola0=2,
+  bola1=1, bola2=1, bola3=1 (total 5)**, `minSep 1.19 pairClose 55`. **Encuadre: 100 %** (plato
+  39/39, 4 bolas 39/39, 106/106 en `SUMMARY_FRAME`).
+- Restore: desde `u1.60 du=1.765` `restOk=True` (47 muestras), `sigDiff=0 panSigOk=True floor=False
+  mat=0 susp=0`; `[postrelease-resume] du=1.765 dAfter=0.00000 lrAfter=0.00000`. `OTHER` (P1)
+  0.0. Fin: `gold=2918` (2881+37), `passLen 1593→1594`.
 
 **R4 — PvE Objective, P1 gana → VICTORY (sin física ni handle)**
-- Resolve f1 `du=0.034`; celebración: cap `16` `du=0.321` (`stemAng 4.34°, panSy 1.065, panSx 1.036,
-  panDy 0.304`, p≈0.25–0.30; curva actual); `_beatHandle` **nunca** no-null, `panRB/panBC/floor/
-  mat` nunca presentes (`physSamples 102`, `floorSamples 0`); **restaurado al fin del beat**:
-  `restOk=True` desde `f54 du=1.046` (panel activo) en las 58 muestras restantes.
-- Panel `WinPanel` activo en `f54 du=1.046` (beat 1.0 + resolve); click en fade `du=1.122` y guarda
-  `du=1.229` ignorados; **armado** entre `u1.96 du=2.094` y `f117 du=2.129` (nominal 2.05 + paso de
-  frame); accepted → `BallPass`.
-- `OTHER` (P2 IA): `0.6036 u` (bola IA en vuelo, preexistente). Fin: `gold=2535` (2530 + 5 =
-  `AddPoints(p1,5)` × mult 1), `passLen 1594→1593`.
+- Resolve f1 `du=0.033`; cap `15` `du=0.327` (`stemAng 4.41°, panSy 1.066, panSx 1.037,
+  panDy 0.310`); `_beatHandle` **nunca** no-null (`handleFirstDu=-1`), `panRB/panBC/floor/mat`
+  nunca presentes (`physSamples 101`, `floorSamples 0`); **restaurado al fin del beat**:
+  `restOk=True` desde `f51 du=1.037` (58 muestras, `sigDiff=0`).
+- Panel `WinPanel` activo; clicks fade `du=1.135` y guarda `du=1.205` ignorados; **armado** entre
+  `f108 du=2.054` y `f111 du=2.108` (nominal 2.05); accepted → `BallPass`.
+- `OTHER` (P2 IA en juego): **máx 1.7078 u** — el tablero de la IA estaba activo durante el beat
+  (READY con `time=10.7 s`; su propia colocación/`BalanceBothPaths` mueve su arte mientras corre
+  el beat de P1; en smoke 1 fue 0.6036 por una bola IA en vuelo). No es efecto del rig
+  protagonista. Fin: `gold=2881` (2876+5), `passLen 1594→1593`.
 
 **R5 — PvP local Overflow, P2 humano pierde (tablero flip 180°) → `PvPWinner="1"`, WinnerLeft**
-- Resolve f1 `du=0.036`; squash cap `18` `du=0.312` (`panSy 0.948 panSx 1.017 panDy −0.355`);
-  **detach** f19 `du=0.432`; `pvpPrefs(W='1',L='100',R='40')` en las 95 muestras de `Game`;
-  `gold=2535` y `passLen 1593` intactos.
-- Handle: `f75 du=1.454` (beat 1.40 + resolve) y **sigue vivo** en todas las muestras `Game` hasta
-  `f162 du=2.987` (última del escenario); `releaseDu=-1` (nunca `Release()`); `PvPResult` primer
-  sample `f168 du=4.450` (la carga de escena consumió ~1.4 s reales): `floor=False spillMat=0`
-  (piso/material/componentes runtime destruidos con la descarga; `OnDestroy → Abandon`),
-  `winL=True winR=False scores=0/0→100/40`, `reveal` (fade-out splash 1.5 s escalado) primera
-  detección `f258 du=5.940 ds=4.300`; **armado** `contInt=True` entre `f336 ds=5.600` y `f338
-  ds=5.633` (f÷60) (nominal 5.80 @60fps; en Editor `ds/du≈0.87` por el ratio escalado/unscaled);
-  click bloqueado en `PvPResult` `du=4.450` (`isIntBefore=False handled=True sceneAfter=PvPResult`)
-  y accepted tras armado `du=7.321` → `BallPass`.
-- Física (frame flip): plato `gs=2.00 v (+0.96,−0.28→) init (1.08,·) w +145.6°/s` (signo **+**
-  coherente con `outward=+x`), `maxV 34.68 maxW 657°/s maxDisp 37.2 maxRot 102.5°`; bolas detach en
-  `(3.58, 1.97/0.92/−0.14/−1.20)` (a la derecha del centro), `v` init `1.48–2.09`, contactos
-  plato↔bola1/bola2 a `du≈1.16` (`bola1 dvx +6.96 dvy_exc +4.22`, `bola2 dvx +2.74`; plato `dw
-  −122`) los desvían a `x +5.5..+8.7`; bola3 toca el **borde derecho del piso** (`du≈1.356`, `x
-  5.27`, `vy −13.9→+5.43`, `bounce=1`); el resto cae fuera del piso (`x>5.2`) y **sigue cayendo
-  bajo el splash** (`maxDisp 35–55 u`, `maxV 34–46 u/s` a `du 2.99`; `20_pvp_overflow_splash` los
-  muestra ya fuera de cuadro).
+- Resolve f1 `du=0.043`; squash cap `17` `du=0.321` (`panSy 0.944 panSx 1.019 panDy −0.376`);
+  **detach** f16 `du=0.435`; `pvpPrefs(W='1',L='100',R='40')` en las 95 muestras `Game`;
+  `gold=2881 passLen=1593` intactos.
+- Handle `u1.36 du=1.526` vivo hasta `f163 du=3.046` (última muestra `Game`); `releaseDu=-1`;
+  `PvPResult` primer sample `f168 du=3.848`: `winL=True winR=False scores=100/40 floor=False
+  spillMat=0`; `revealFirst f264 du=5.524 ds=4.400`; **armado** `contInt=True` entre
+  `f338 ds=5.633` y `f340 ds=5.667` (`du 6.817→6.849`; nominal 5.80 @60fps; en Editor `ds/du≈0.83`);
+  click bloqueado `du=3.848` (`isIntBefore=False handled=True sceneAfter=PvPResult`) y accepted
+  `du=6.849` → `BallPass`.
+- Física (piso `y=−3.05 top=−2.80 width 26.00`): plato `gs=1.40 v init (−0.80,0.42..0.70)
+  w +139.7` (`outward=+x`, movimiento hacia adentro −x), `maxV 9.07 maxW 675.4°/s maxDisp 3.64
+  maxRot 175.2°`; bolas detach en `x=3.57, y 1.97/0.91/−0.15/−1.21`, `v init (−1.09..−1.37,
+  2.16..2.31)`, `w 192–535°/s`, `maxV 5.20–6.33`, `maxDisp 1.94–7.23`, **rebotes 8** (bola0=3,
+  bola1=2, bola2=3, bola3=0), `minSep 1.06 pairClose 3`.
+  **Encuadre** (80 muestras post-detach `ds 0.267..2.717`): bolas **100/100/91/100 %** (sobre las
+  95 muestras `Game`: 95/95/88/95); plato **54/80 = 67 %** (en cuadro durante el beat visible;
+  sale por el borde der. bajo el splash hasta `x=6.09`); las 4 bolas juntas en cuadro 73/80.
+  Caps `17/18/19`; PvPResult cap `20`.
 
 **R6 — PvP local Imbalance, P2 humano pierde (flip 180°) → `PvPWinner="1"`, WinnerLeft**
-- Resolve f1 `du=0.045`; tilt cap `22` `du=0.358` (16.58°); **detach** f25 `du=0.548`; stem 67.00°;
-  `pvpPrefs(W='1',L='100',R='40')` en las 96 muestras `Game`; `gold/passLen` intactos.
-- Handle `f78 du=1.551` vivo hasta `f168 du=3.110`; `releaseDu=-1`; `PvPResult` primer sample
-  `f174 du=3.799`: `floor=False spillMat=0`, `winL=True winR=False`, `revealFirst f264 du=5.286
-  ds=4.400`; **armado** entre `f340 ds=5.667` y `f342 ds=5.700` (f÷60; nominal 5.90 @60fps);
-  blocked click `du=3.799` ignorado; armed `du=6.638` → `BallPass`.
-- Física: plato `v init (0.63,0.28) w +79.8°/s maxV 44.38 maxW 494.8°/s maxDisp 51.01 maxRot
-  179.7°`; bolas detach en `(4.14,4.50) (5.55,3.90) (6.65,3.43) (7.75,2.96)` (ya fuera de cuadro
-  salvo la primera), `minSep 1.19 pairClose 46`, contacto plato↔bola0 `du≈1.602` (`dvx +5.75
-  dvy_exc +17.31`, `w −110→−969`; plato `dvx +3.12 dw −524`); `bounce=0` (todas caen fuera del piso
-  `x>5.2`), `maxV 33–49 u/s`, `maxDisp 35–61 u` al final del splash.
+- Resolve f1 `du=0.046`; tilt cap `21` `du=0.354` (16.22°); **detach** f23 `du=0.545`;
+  `pvpPrefs(W='1',L='100',R='40')` en las 96 muestras `Game`; `gold=2881 passLen=1593` intactos.
+- Handle `f78 du=1.546` hasta `f169 du=3.114`; `releaseDu=-1`; `PvPResult` primer sample `f174
+  du=3.824`: `winL=True winR=False scores=100/40 floor=False spillMat=0`; `revealFirst f264
+  du=5.345 ds=4.400`; **armado** entre `f340 ds=5.667` y `f342 ds=5.700` (`du 6.661→6.693`;
+  nominal 5.90 @60fps); bloqueado `du=3.824`; accepted `du=6.693` → `BallPass`.
+- Física (piso `y=+1.11 top=+1.36 width 26.00`): plato `gs=1.40 v init (−7.20,0.32) w +139.7
+  maxV 10.27 maxW 1139.4°/s maxDisp 11.18 maxRot 178.5°`, flips `vy` 6; bolas detach en
+  `x 4.34/5.44/6.55/7.65, y 4.39/3.92/3.45/2.98` (3 de 4 nacen fuera de cuadro), `v init
+  (−7.99,1.76)` (hacia adentro −x), `w 247–356°/s`, `maxV 9.24–11.39`, `maxDisp 13.23–17.61`,
+  **rebotes 13** (bola0=3, bola1=3, bola2=4, bola3=3), `minSep 1.19 pairClose 22`.
+  **Encuadre**: bolas dentro del cuadro por intervalo `ds 0.383–1.517 / 0.483–1.883 / 0.617–2.317 /
+  0.767–2.617` (40/48/53/53 de 74 muestras post-detach = 54/65/72/72 %), las 4 juntas 21/74; plato
+  51/74 (68 %); al final de la ventana (`ds 2.817`, bajo el splash) las bolas cruzaron el cuadro y
+  salen por el borde izq. (`x −13.10..−5.54`), el plato en `x −7.64`. Caps `21/22/23`; PvPResult
+  cap `24`.
 
 **R7 — PvP local Objective, P2 gana → `PvPWinner="2"`, WinnerRight (sin física/handle)**
-- Resolve f1 `du=0.029`; `ACT FirstTo100 AddPoints(p2,100)`; cap `26` `du=0.322` (`stemAng 4.40°,
-  panSy 1.066, panSx 1.037, panDy 0.310`); cap `27` splash `du=1.710 ds=1.600` (restaurado
-  `rest=0.0000`, ya bajo el splash); `_beatHandle` nunca presente; `panRB/floor/mat` nunca;
-  `restOk=True` desde `f57 du=1.075` en las 46 muestras; `pvpPrefs(W='2',L='0',R='100')` en las 91
-  muestras `Game`; `gold=2535 passLen=1593` intactos.
-- `PvPResult` primer sample `f147 du=3.201 ds=2.467`: `floor=False spillMat=0`, `winL=False
-  winR=True scores=0/0→0/100`, `revealFirst f240 du=4.763 ds=4.017`; **armado** entre `f318
-  ds=5.300` y `f320 ds=5.333` (f÷60; nominal 5.40 @60fps); blocked click `du=3.201` ignorado;
-  armed `du=6.128` → `BallPass`.
-- `OTHER` (P1): **0.000000**.
+- Resolve f1 `du=0.028`; cap `25` `du=0.318` (`stemAng 4.42°, panSy 1.067, panSx 1.037,
+  panDy 0.312`); cap `26` splash `du=1.708 ds=1.567` (restaurado `rest=0.0000`); `_beatHandle`
+  nunca presente (`handleFirstDu=-1`), `panRB/floor/mat` nunca (`physSamples 90`); `restOk=True`
+  desde `f54 du=1.054` (46 muestras, `sigDiff=0`); `pvpPrefs(W='2',L='0',R='100')` en las 91
+  muestras `Game`; `gold=2881 passLen=1593` intactos.
+- `PvPResult` primer sample `f144 du=2.619`: `winL=False winR=True scores=0/100 floor=False
+  spillMat=0`, `revealFirst f241 du=4.830 ds=4.017`; **armado** entre `f314 ds=5.233` y
+  `f316 ds=5.267` (`du 6.103→6.136`; nominal 5.40 @60fps); bloqueado `du=2.619`; accepted
+  `du=6.136` → `BallPass`. `OTHER` (P1): 0.0.
 
-**Restore — resumen (R1–R4, R7)**: en TODAS las muestras posteriores al release/fin de beat:
-`rest(p,r,s) = 0.0000 / 0.00 / 0.0000`, `LineRenderer` `useWorldSpace=True` y `maxd=0.0000` (el
-corte del haz y el espacio local se deshacen), bolas con `gravityScale=0.00`, velocidad 0,
-`interpolation/collisionDetectionMode/angularDamping/interpolation` originales (`sigDiff=0`:
-firma por bola igual a PRE: `rb=1 col=1 gs=0.0000 ld=0.0000 ad=0.0500 ip=0 cd=0 sim=True cEn=True
+**Restore — resumen (R1–R4, R7)**: en TODAS las muestras posteriores al release/fin de beat
+(R1 49, R2 50, R3 47, R4 58, R7 46 muestras): `rest(p,r,s) = 0.0000 / 0.00 / 0.0000`,
+`LineRenderer` `useWorldSpace=True` y `maxd=0.0000` (el corte del haz y el espacio local se
+deshacen), bolas con `gravityScale=0.00`, velocidad 0, campos originales (`sigDiff=0`: firma por
+bola igual a PRE: `rb=1 col=1 gs=0.0000 ld=0.0000 ad=0.0500 ip=0 cd=0 sim=True cEn=True
 trig=True mat=null`), plato sin `Rigidbody2D`/`BoxCollider2D` (`panSig rb=0 bc=0 cols=0 childs=2`),
 `BalanceSpillFloor` ausente, `PhysicsMaterial2D "BalanceSpill"` ausente (`mat=0`),
-`BallanceControllerArt._suspended=0` en ambos controllers, y la pasada `UpdatePositions()` tras el
-release es no-op (`dAfter=0.00000 lrAfter=0.00000`). Sin pop visible: el release ocurre con el
-panel ya opaco (`cg=1.000`, R1–R4) o nunca (PvP, `Abandon` en descarga).
+`BallanceControllerArt._suspended=0`, y la pasada `UpdatePositions()` tras el release es no-op
+en R1–R3 (`[postrelease-resume] dAfter=0.00000 lrAfter=0.00000 suspAfter=0`; en R4/R7 no hay
+handle/física ⇒ el harness no re-invoca `UpdatePositions`, `resumeChecked=False`). Sin pop
+visible: el release ocurre con el panel ya opaco (`cg=1.000`, R1–R4) o nunca (PvP, `Abandon` en
+descarga; `PvPResult` `floor=False spillMat=0` en R5/R6/R7).
 
-### 7.4 Índice de capturas Play (`captures/`, 28 PNG 900×1900; instante real de `[autocap]`)
+### 7.4 Índice de capturas Play (`captures/`, **27** PNG 900×1900 re-capturados en la ronda 2; instante real de `[autocap]`)
 
 | # | Archivo | Corrida | du / ds / f | Qué se ve |
 |---|---|---|---|---|
-| 1 | `01_imbalance_tilt.png` | R1 | 0.316 / 0.250 / 15 | P1 inclinándose: stem 8.80°, `panL dy −0.444`; las 4 bolas de colores en el borde izq. |
-| 2 | `02_imbalance_detach.png` | R1 | 0.548 / 0.400 / 24 | desprendimiento: stem 67.00°, `pan dy −3.509`; plato izq. + bolas saliendo del borde izq. |
-| 3 | `03_imbalance_spill_early.png` | R1 | 0.861 / 0.633 / 38 | plato/bolas cayendo (`panDisp 4.22`, `spillDisp 0.71`); plato a media caída en borde izq. |
-| 4 | `04_imbalance_spill_late.png` | R1 | 1.221 / 0.917 / 55 | plato abajo-izq (`panDisp 6.33`), bolas ya fuera de cuadro (`spillDisp 3.04`) — ver §7.5 |
-| 5 | `05_imbalance_settle_late.png` | R1 | 1.338 / 0.967 / 58 | fin del beat (`panDisp 6.33`, `spillDisp 3.62`); plato casi saliendo por abajo-izq. |
-| 6 | `06_pve_defeat_imbalance_panel.png` | R1 | 2.671 / 2.167 / 130 | panel DEFEAT completo (armado, cg=1.000, Continue/Duplicate activos) |
-| 7 | `07_overflow_squash.png` | R2 | 0.291 / 0.250 / 15 | P1 aplastándose: `panSy 0.963 panSx 1.012 dy −0.240` |
-| 8 | `08_overflow_detach.png` | R2 | 0.439 / 0.317 / 19 | sostén `1.060/0.840/−0.450` + detach: plato y 4 bolas (borde izq.) desprendidos |
-| 9 | `09_overflow_spill_early.png` | R2 | 0.725 / 0.533 / 32 | plato/bolas cayendo (`panDisp 2.30`, `spillDisp 0.72`) |
-| 10 | `10_overflow_spill_late.png` | R2 | 1.128 / 0.867 / 52 | bolas alineadas en el borde izq. (parcialmente cortadas), plato abajo-izq. |
-| 11 | `11_overflow_settle_late.png` | R2 | 1.249 / 0.917 / 55 | fin del beat: plato en `−8.0`, bolas cayendo en borde izq. |
-| 12 | `12_pve_defeat_overflow_panel.png` | R2 | 2.551 / 2.117 / 127 | panel DEFEAT completo (armado) |
-| 13 | `13_pve_victory_imbalance_tilt.png` | R3 | 0.422 / 0.250 / 15 | P2 (IA) inclinándose 21.38° sobre el centro-derecha |
-| 14 | `14_pve_victory_imbalance_spill.png` | R3 | 0.956 / 0.700 / 42 | **derrame visible**: 4 bolas desparramadas en el aire (centro-izq.) y plato de P2 cayendo |
-| 15 | `15_pve_victory_imbalance_panel.png` | R3 | 2.644 / 2.117 / 127 | panel VICTORY completo (armado) |
-| 16 | `16_objective_mid.png` | R4 | 0.321 / 0.267 / 16 | P1 celebrando: stem 4.34°, `panSy 1.065 dy 0.304` |
-| 17 | `17_pve_objective_panel.png` | R4 | 2.129 / 1.967 / 118 | panel VICTORY completo (armado) |
-| 18 | `18_pvp_overflow_squash.png` | R5 | 0.312 / 0.267 / 16 | P2 flip aplastándose: `panSy 0.948 panSx 1.017 dy −0.355` |
-| 19 | `19_pvp_overflow_spill.png` | R5 | 0.735 / 0.617 / 37 | P2 flip: plato desprendido arriba-der. (`panDisp 1.09`), bolas saliendo por der. |
-| 20 | `20_pvp_overflow_splash.png` | R5 | 1.905 / 1.717 / 103 | splash oscureciendo el Game: plato volando arriba-centro; bolas ya fuera de cuadro |
-| 21 | `21_pvpresult_winner_left.png` | R5 | 6.138 / 4.500 / 270 | PvPResult WinnerLeft: tarjeta izq. resaltada, scores contando (53/21 → 100/40) |
-| 22 | `22_pvp_imbalance_tilt.png` | R6 | 0.358 / 0.300 / 18 | P2 flip inclinándose 16.58° (arriba-centro) |
-| 23 | `23_pvp_imbalance_spill.png` | R6 | 0.954 / 0.817 / 49 | P2 flip a 67°: plato/bolas ya hacia el borde der. (`spillDisp 1.90`) |
-| 24 | `24_pvp_imbalance_splash.png` | R6 | 2.047 / 1.817 / 109 | splash sobre P2 inclinado; plato cayendo al borde der. (`panDisp 15.6`) |
-| 25 | `25_pvpresult_winner_left_imbalance.png` | R6 | 5.485 / 4.600 / 276 | PvPResult WinnerLeft (scores contando; → 100/40) |
-| 26 | `26_pvp_objective_mid.png` | R7 | 0.322 / 0.283 / 17 | P2 flip celebrando: stem 4.40°, `panSy 1.066 dy 0.310` |
-| 27 | `27_pvp_objective_splash.png` | R7 | 1.710 / 1.600 / 96 | splash sobre el Game ya restaurado (sin física) |
-| 28 | `28_pvpresult_winner_right.png` | R7 | 4.964 / 4.217 / 253 | PvPResult WinnerRight: tarjeta der. resaltada, scores contando (→ 0/100) |
+| 1 | `01_imbalance_tilt.png` | R1 | 0.319 / 0.233 / 14 | P1 inclinándose: stem 9.39°, `panL dy −0.470`; 4 bolas de colores en el borde izq. |
+| 2 | `02_imbalance_detach.png` | R1 | 0.554 / 0.383 / 23 | desprendimiento: stem 67.00°, `pan dy −3.435`; plato izq. + bolas saliendo del borde izq. (`panDisp 3.53`) |
+| 3 | `03_imbalance_spill_early.png` | R1 | 0.730 / 0.483 / 29 | plato/bolas entrando al cuadro (`panDisp 3.53`, `spillDisp 0.80`) |
+| 4 | `04_imbalance_spill_late.png` | R1 | 1.094 / 0.767 / 46 | **derrame en cuadro**: 4 bolas (naranja/verde/azul/rojo) y plato visibles a la izq.-centro (`spillDisp 3.04`) |
+| 5 | `05_imbalance_settle_late.png` | R1 | 1.342 / 0.917 / 55 | las 4 bolas juntas en cuadro junto al plato desprendido (`spillDisp 4.27`); fin del beat |
+| 6 | `06_pve_defeat_imbalance_panel.png` | R1 | 2.707 / 2.017 / 121 | panel DEFEAT completo (armado, cg=1.000, Continue/Duplicate activos) |
+| 7 | `07_overflow_squash.png` | R2 | 0.304 / 0.217 / 13 | P1 aplastándose: `panSy 0.957 panSx 1.014 dy −0.271` |
+| 8 | `08_overflow_detach.png` | R2 | 0.437 / 0.267 / 16 | sostén `1.060/0.840/−0.450` + detach: plato y 4 bolas (columna izq., en cuadro) desprendidos |
+| 9 | `09_overflow_spill_early.png` | R2 | 0.904 / 0.650 / 39 | plato/bolas cayendo dentro del cuadro (`panDisp 1.43`, `spillDisp 0.73`) |
+| 10 | `10_overflow_settle_late.png` | R2 | 1.153 / 0.817 / 49 | bolas rebotando en el piso en cuadro (`spillDisp 1.20`, `bounce=2`), plato girado |
+| 11 | `11_pve_defeat_overflow_panel.png` | R2 | 2.578 / 1.917 / 115 | panel DEFEAT completo (armado) |
+| 12 | `12_pve_victory_imbalance_tilt.png` | R3 | 0.374 / 0.283 / 17 | P2 (IA) inclinándose 22.28° sobre el centro-derecha |
+| 13 | `13_pve_victory_imbalance_spill.png` | R3 | 1.202 / 1.017 / 61 | **derrame visible**: 4 bolas (violeta/naranja/verde/azul) girando en cuadro con el plato desprendido y el haz cortado |
+| 14 | `14_pve_victory_imbalance_panel.png` | R3 | 2.629 / 2.317 / 139 | panel VICTORY completo (armado) |
+| 15 | `15_objective_mid.png` | R4 | 0.327 / 0.250 / 15 | P1 celebrando: stem 4.41°, `panSy 1.066 dy 0.310` |
+| 16 | `16_pve_objective_panel.png` | R4 | 2.108 / 1.867 / 112 | panel VICTORY completo (armado) |
+| 17 | `17_pvp_overflow_squash.png` | R5 | 0.321 / 0.233 / 14 | P2 flip aplastándose: `panSy 0.944 panSx 1.019 dy −0.376` |
+| 18 | `18_pvp_overflow_spill.png` | R5 | 1.433 / 1.267 / 76 | P2 flip: 4 bolas (azul/verde/naranja/violeta) en cuadro a la der. y plato desprendido en el borde der. (`panDisp 2.85`, `spillDisp 1.61`) |
+| 19 | `19_pvp_overflow_splash.png` | R5 | 1.999 / 1.750 / 105 | splash empezando sobre el Game: plato y bolas aún en cuadro (`panDisp 2.92`, `spillDisp 3.48`); handle vivo |
+| 20 | `20_pvpresult_winner_left.png` | R5 | 5.726 / 4.600 / 276 | PvPResult WinnerLeft: tarjeta izq. resaltada, scores 100/40 |
+| 21 | `21_pvp_imbalance_tilt.png` | R6 | 0.354 / 0.267 / 16 | P2 flip inclinándose 16.22° (arriba-centro) |
+| 22 | `22_pvp_imbalance_spill.png` | R6 | 0.738 / 0.583 / 35 | P2 flip a 67°: plato en el borde der. y primeras bolas entrando (`panDisp 4.05`, `spillDisp 1.59`) |
+| 23 | `23_pvp_imbalance_splash.png` | R6 | 1.997 / 1.767 / 106 | bajo el splash: 4 bolas (verde/naranja/violeta/azul) en cuadro a la izq.-centro con el plato desprendido y el haz cortado (`spillDisp 10.84`, `bounce=8`) |
+| 24 | `24_pvpresult_winner_left_imbalance.png` | R6 | 5.543 / 4.600 / 276 | PvPResult WinnerLeft (scores 100/40) |
+| 25 | `25_pvp_objective_mid.png` | R7 | 0.318 / 0.250 / 15 | P2 flip celebrando: stem 4.42°, `panSy 1.067 dy 0.312` |
+| 26 | `26_pvp_objective_splash.png` | R7 | 1.708 / 1.567 / 94 | splash sobre el Game ya restaurado (sin física) |
+| 27 | `27_pvpresult_winner_right.png` | R7 | 5.030 / 4.217 / 253 | PvPResult WinnerRight: tarjeta der. resaltada, scores 0/100 |
 
-### 7.5 Hallazgos y límites honestos del smoke
+### 7.5 Hallazgos y límites honestos del smoke (ronda 2)
 
-> **Ronda de tuning 2 (post-verify #4932; sólo `BalancePhysicsSpill.cs`, mismas duraciones/handle/restore).**
-> Corrige el WARNING 1 (derrame fuera de cuadro / sin rebote en P1 y PvP flip) y la SUGGESTION 2
-> (collider del plato 1.44×0.70 que pateaba la pila): bolas con gravedad 1.2, arco ascendente
-> (lift 2.0 Imb; Overflow 2–3) y velocidad lateral calculada contra el borde horizontal real de la
-> cámara (`bringIn`: la bola más afuera entra al cuadro al 60 % de su tiempo de caída; mismo empuje
-> al plato 0.9·`bringIn`); plato con caja 0.64×0.52 del lado opuesto a las bolas +
-> `Physics2D.IgnoreCollision` plato↔bolas (deshecho en `Release`); piso 26×0.5 con borde
-> `lowest − 1.0` (sigue al derrame, no un y fijo); rebote 0.55 / fricción 0.25; las velocidades se
-> escriben al final de `Build` (configurar colliders hace que Physics2D resuelva solapamientos al
-> instante). Play sanity 5 corridas (mismos escenarios R1/R2/R3/R5/R6, 900×1900, ventana de física
-> ds): R1 Imb P1: plato 100 % en cuadro, bolas 93/65/51/41 % en cuadro (1.03 s), las 4 caen al piso
-> en cuadro (`bounce` muestreado 4; bola0 rueda, 1–3 rebotan); R2 Ovf P1: plato y 4 bolas 100 % en
-> cuadro todo el beat, rebotes en cuadro (bola0 0.6 s; bola3 ~1.08 s); R3 Imb P2: 100 % plato y
-> bolas, 4 rebotes; R5 Ovf PvP flip: bolas 100 % en cuadro (2.35 s), plato en cuadro durante todo
-> el beat visible (~1.5 s), 10 rebotes muestreados; R6 Imb PvP flip: las 4 bolas en cuadro juntas
-> entre ~0.45 y ~1.05 s post-detención (entran desde x 7.7), 13 rebotes muestreados, plato en
-> cuadro ~1.4 s. Restore exacto en R1–R3 (`dAfter=0.00000 lrAfter=0.00000 suspAfter=0 sigDiff=0
-> floor=False mat=0`), PvPResult sin piso/material. Los números de este §7.3–§7.4 corresponden al
-> smoke 1 (commit `ec8e478`, magnitudes viejas) y deben re-capturarse en verify con este tuning.
-
-- **WARNING (legibilidad visual / encuadre y cobertura del piso; magnitudes fijadas por el spec,
-  no desviación de código)** *(smoke 1; resuelto en la ronda de tuning 2 — ver nota arriba)*:
-  - En el tablero **P1** (root x=0, R1/R2) el sostén Imbalance a 67° (pivote = punto medio de los
-    platos, según design §5.3) lleva el plato a `x≈−4.4` y sus 4 bolas se desprenden en
-    `x −5.05..−8.36` (mitad-ancho visible 4.74 en 900×1900): 3–4 bolas ya nacen fuera de cuadro y
-    el plato queda medio cortado; el piso `BalanceSpillFloor` mide 10.4 de ancho (`x ∈ [−5.2,5.2]`)
-    y las 4 bolas caen por `x ≤ −5.7` ⇒ **ninguna toca el piso** (`bounce=0` en R1; en R2 el plato
-    sí colisiona cerca de `y −7.7..−8.5`, pero las bolas se desvían a `x −4.4..−5.8` y sólo rozan
-    el borde). En Overflow el aplaste no rota, así que las bolas salen de `x≈−3.6` y son algo más
-    visibles (R2 `10_overflow_spill_late`: parcialmente cortadas en el borde).
-  - En **PvP** (P2 flip 180° en `−0.73`) el derrame sale hacia **+x**: el plato desprende en
-    `x≈+3.5` y las bolas en `x +3.6..+7.75` (R6) o son desviadas por el plato a `+5..+8.7` (R5);
-    sólo las capturas `19/23` los muestran un instante antes de salir; luego caen fuera del piso
-    (`x>5.2`; sólo bola3 de R5 toca el borde y rebota) y **siguen cayendo ~3 s bajo el splash**
-    (hasta `y −20..−30`, `v 34–49 u/s`, lejos de cuadro).
-  - Único derrame **plenamente visible y legible**: **R3** (tablero P2 de PvE en `x=5.35` derrama
-    hacia el centro): `14_pve_victory_imbalance_spill` muestra las 4 bolas girando en el aire y
-    luego rebotando en el piso (bola0/1/3, `bounce 2/2/1`; plato rebota en `y −7.78`).
-  - Sugerencias concretas para otra ronda de **tuning (sólo magnitudes; las duraciones no se
-    tocan)**: (1) ampliar `FloorWidth` p.ej. a 24–28 centrado en 0 (o centrarlo bajo el lado que
-    derrama al construir el piso) para que todo lo que cae aterrice dentro del piso; (2) reducir el
-    impulso horizontal `outward` (Imb `U(0.6,1.5)→~U(0.2,0.6)`; Ovf `U(1.2,2.4)→~U(0.4,1.0)`) y/o
-    la velocidad del plato para que las bolas caigan más cerca del eje y dentro del cuadro; (3) si
-    se quiere payoff visible en P1/PvP, revisar en design el ángulo de sostén (67° con pivote en el
-    medio de los platos saca el plato del cuadro en tableros centrados/rotados) o un encuadre/cámara
-    de beat; (4) opcional: acotar la física PvP durante el splash (p.ej. desactivar simulación al
-    completarse el fade-in) para no acelerar cuerpos en el vacío.
-  - El spec fija la fórmula `outward`, la curva 67° y el piso 10.4×0.5 ⇒ el código **cumple** el
-    contrato; esto es una observación de legibilidad/ajuste, no un FAIL de conformidad.
-- **Nota de tuning del collider del plato**: el `BoxCollider2D` runtime mide **1.44×0.70**
-  (`offset (0,−0.07)`), derivado de `SpriteRenderer.localBounds × localScale × 0.92` reales de
-  `Square (2)` (el design estimaba ~0.64×0.64). Con las bolas apoyadas sobre el plato al
-  desprender, el plato ancho colisiona con su propia pila y produce los desvíos fuertes de R5
-  (`+7 u/s` a bola1). Física válida; si se quiere un derrame más limpio, considerar margen menor o
-  no colisionar plato↔bolas durante los primeros ~0.1 s.
-- **Reloj Editor (`captureFramerate=60`)**: `du` (real, unscaled) avanza 1.15–1.28× `ds`
-  (escalado). El beat/armado corren unscaled (du) y la física y los fades scaled (ds): en el Editor
-  el beat contiene ~0.8–0.9 s de simulación en vez de 1.05 s y los aterrizajes caen al final del
-  beat (R1 contacto `du 1.22`, release `1.76`; R3 rebotes antes del release). A 60 fps reales
-  (`du == ds`) el armado PvP = beat + 1.5 + 1.5 + 1.40 nominal (5.80/5.90/5.40) y la física tiene
-  1.05 s completos; medido en frames escalados en el Editor: R5 `(5.600, 5.633]`, R6
-  `(5.667, 5.700]`, R7 `(5.300, 5.333]` (≈ nominal × ds/du + 3.0 fades) — se reporta la distorsión,
-  no se oculta. PvE armado en `du`: R1 `(2.618,2.671]`, R2 `(2.502,2.551]`, R3 `(2.601,2.644]`
-  (incluye 0.08 de resolve), R4 `(2.094,2.129]` vs nominal 2.60/2.50/2.55/2.05.
-- **RNG**: `UnityEngine.Random.Range` ⇒ velocidades y trayectorias varían por corrida (R1 se
-  observó 3 veces: detach `0.542/0.548/0.566`, `maxDisp 4.8–8.0`); se verifican rangos, signos y
-  cotas, no instantáneas. Fricción/rebote `0.35/0.40` aplicados vía `sharedMaterial`; el conteo de
-  rebotes es por muestreo (paso 3 frames ≈ 0.05 s) y puede subestimar contactos breves.
-- **No ejercitado en Play** (sólo código/estático): derrame por el lado **derecho** (`right` con más
-  `GetOnlyBalls()`; empate → izquierda verificado por `_sign >=`), `Abandon()` por generación vieja,
-  fallo de `Detach` (catch → warning + release parcial), nodos faltantes/`null` handle, espera
-  acotada de `IsBalancing` (≤0.35 s), `panel == null`, `PlayReveal` catch; `OnDestroy → Abandon`
-  es implícito en R5/R6 (handle vivo hasta la descarga, sin restore visible, `PvPResult` sin piso ni
-  material runtime), el campo `_beatHandle` post-`OnDestroy` no es muestreable (GameManager
-  destruido). Clics "durante fade" sólo se dispararon en R1/R2/R4 (en R3 el fade quedó entre
-  muestras por stall; la guarda sí).
+- **W1 (derrame fuera de cuadro / sin rebote en P1 y PvP flip) — RESUELTO por el tuning 2,
+  verificado en Play**: en los 5 escenarios con física el plato y las bolas están en cuadro y hay
+  contacto con el piso evidenciado por cambios de signo de `vy`:
+  - R1 (P1 Imbalance): plato **32/32 = 100 %**; bolas **93/68/43/34 %** del tramo post-detach
+    (entran en `ds 0.417/0.550/0.700/0.867`; las 4 juntas 11/32 muestras, `ds ≈ 0.87–1.15` del
+    tramo `0.383–1.150`); **rebotes muestreados 2** (bola1=1, bola2=1) + 1 flip de `vy` del plato.
+  - R2 (P1 Overflow): plato y 4 bolas **100 %** (`37/37`), **rebotes 2** (bola1, bola2), plato
+    gira 38.5°.
+  - R3 (P2 Imbalance PvE): plato y 4 bolas **100 %** (`39/39`), **rebotes 5** (2/1/1/1).
+  - R5 (PvP Overflow flip): bolas **100/100/91/100 %** (`95/95/88/95` sobre `Game`), plato
+    **54/80 = 67 %** post-detach (sale de cuadro recién bajo el splash), **rebotes 8** (3/2/3/0).
+  - R6 (PvP Imbalance flip): bolas en cuadro `ds 0.383–1.517 / 0.483–1.883 / 0.617–2.317 /
+    0.767–2.617` (40/48/53/53 de 74 post-detach; las 4 juntas 21/74), plato **51/74 = 68 %**,
+    **rebotes 13** (3/3/4/3), piso en `y +1.36` (arriba del centro, en cuadro).
+  - **Límites honestos de W1**: en R1 las bolas 2–3 nacen fuera (`x −7.13/−8.23`) y recién entran
+    a `ds 0.70/0.87` de un tramo de 0.77 s (release en `ds 1.17`); en R6 las bolas cruzan todo el
+    cuadro y salen por el borde izq. (`x −13.1..−5.5`) al final de la ventana, bajo el splash; el
+    plato PvP queda fuera de cuadro después del beat. El conteo de rebotes es por muestreo
+    (~0.05 s máximo) y por RNG: R1 dio 2 rebotes (bola0/bola3=0), corridas previas del tuning
+    dieron 3.
+- **W2 (nuevo; delta de magnitudes/redacción del spec #4926, pendiente de aplicar en archive)**:
+  el código cumple la intención del beat físico pero el texto de #4926 quedó con las magnitudes
+  del tuning 1. Deltas exactos: (1) bolas `gravityScale` **2.2 → 1.2** (damping 0.05/0.25,
+  Interpolate, Continuous sin cambio); (2) plato `gravityScale` **2.0 → 1.4** (mass 1.2,
+  damping 0.05/0.1 sin cambio); (3) `BoxCollider2D` del plato: **derivado del sprite ×0.92 →
+  caja fija 0.64×0.52** con `offset = (centerX, −ballSide·0.40)` del lado opuesto a la primera
+  bola en reposo + `Physics2D.IgnoreCollision(panCollider, col, true)` para las bolas del derrame
+  (deshecho con `false` en `Release()` antes de destruir los colliders); (4) piso:
+  **10.4×0.5 en `y = min(−8.6, panY − 1.5)` → 26×0.5 con borde superior = pieza más baja
+  desprendida (plato o `ballY − radio`) − 1.0**, centrado en x=0 (sigue bajo `owner`); (5)
+  material: **bounciness 0.35 / friction 0.40 → 0.55 / 0.25**; (6) impulsos: `outward` queda sólo
+  para el signo de `ω` del plato; las velocidades usan `inward = −outward` y un `bringIn` ligado
+  al encuadre real (`Camera.main` ortográfica, fallback ±4.74): `bringIn = clamp((maxOutside +
+  0.5) / (0.6·t_vuelo), 0, 8)` con `t_vuelo` balístico (lift 2.0 Imb / 3.0 Ovf, g 9.81·1.2); bolas
+  Imb `v = (inward·max(0.6, bringIn), 2.0)` (ω ±U(120,360) sin cambio); plato Imb
+  `v = (inward·max(0.6, 0.9·bringIn), 0.6)`, `ω = outward·140`; bolas Ovf
+  `v = (inward·max(U(0.8,1.6), bringIn), U(2.0,3.0))` (ω ±U(180,540) sin cambio); plato Ovf
+  `v = (inward·0.8, 0.7)`, `ω = outward·140`; (7) escenario "Física de derrame runtime": `gs
+  2.0/2.2 → 1.4/1.2`, "aceleración ~21.6 u/s² → **~11.8 u/s²**", "desplazamiento ≥1.5 u" →
+  medido **R1 5.98–6.29 / R3 1.75–2.47 / R5 1.94–7.23 / R6 13.23–17.61** (≥1.5) pero **R2
+  (Overflow centrado) 0.82–1.30 u en bolas y 1.44 u en el plato (<1.5)**: con el piso a 1.0 u de
+  la pieza más baja y lift 2–3, las bolas aterrizan/rebotan en ~0.4–0.6 s y el desplazamiento
+  neto es ~1 u. El delta debe bajar el umbral (p. ej. ≥0.8 u para Overflow centrado) o fijar
+  ≥1.0 u; (8) redacción "impulsos hacia afuera/arriba" (Overflow) y "outward = …" como dirección
+  de impulso → **hacia adentro (eje del tablero) y arriba**, con arco; (9) el resto (curvas 67°/
+  0.84, duraciones 1.50/1.40/1.00, detach 0.30/0.25, handle, release diferido, Abandon en
+  descarga, restore, preservación) sin cambios y verificado.
+- **S1 (collider del plato) — RESUELTO**: caja 0.64×0.52 + `IgnoreCollision` plato↔bolas; se
+  eliminó el puntapié a la pila al desprender (R5/R6 ya no hay `+7 u/s` a bola1 por el plato).
+  Queda el solapamiento propio de Overflow (`minSep 1.01` en R2: el aplaste 0.84 comprime la
+  columna y los círculos se depenetran entre sí al desprender; sin efecto sobre el encuadre).
+- **Reloj del Editor (`captureFramerate=60`)**: `du` (real, unscaled) avanzó **1.13–1.30×** `ds`
+  (escalado). Beat/armado corren unscaled (`du`) y la física/fades scaled (`ds`): la ventana de
+  física en el beat es `ds` 0.767 s (R1) / 0.866 s (R2) / 1.067 s (R3) en vez de 1.05 s, y en PvP
+  la simulación sigue 2.45 s mientras el splash/subida se escalan. PvE armado en `du`: R1
+  `(2.660,2.707]`, R2 `(2.525,2.578]`, R3 `(2.582,2.629]` (con resolve 0.04), R4 `(2.054,2.108]` vs
+  nominal 2.60/2.50/2.55/2.05 (+latencia de muestreo). PvP armado en `ds`/f÷60: R5 `(5.633,5.667]`,
+  R6 `(5.667,5.700]`, R7 `(5.233,5.267]` vs nominal 5.80/5.90/5.40 @60fps reales (se reporta la
+  distorsión, no se oculta).
+- **RNG**: `UnityEngine.Random.Range` ⇒ velocidades/ángulos/trayectorias varían por corrida
+  (p. ej. R1 `bounce` 2 aquí vs 3 en el tuning; R6 `maxDisp` 13.2–17.6); se verifican rangos,
+  signos y cotas, no instantáneas. Rebotes contados por muestreo (~3 frames) ⇒ subcuenta
+  contactos breves.
+- **No ejercitado en Play** (sólo código/estático): derrame por el lado **derecho** (`right` con
+  más `GetOnlyBalls()`; empate → izquierda), `Abandon()` por generación vieja, fallo de `Detach`
+  (catch → warning + release parcial), nodos faltantes/`null` handle, espera acotada de
+  `IsBalancing` (≤0.35 s), `panel == null`, `PlayReveal` catch; `OnDestroy → Abandon` es
+  implícito en R5/R6 (handle vivo hasta la descarga, sin restore visible, `PvPResult` limpio).
+  El `UpdatePositions()` post-release sólo se re-invocó en R1–R3 (R4/R7 no tienen handle/física;
+  Objective restaura en el fin del beat sin pasar por `Release`). Clics "durante fade" se
+  dispararon en R1/R2/R3/R4 (en R3 el click de fade salió en `f78 du=1.608` con `cg=0.559`,
+  `isIntBefore=False handled=True`; la guarda en `du=1.765`).
+- **R3 y el arranque lento de Play**: el Editor tardó ~40 s en entrar a Play en dos corridas; la
+  IA (MachinePlayer) alcanzó a colocar bolas antes de que el harness se instalara (`READY` con
+  `time=10.7–12.3 s`). La primera R3 se descartó (Overflow natural de la IA; `run-R3-bad.log`); la
+  re-corrida limpió 1 bola de la IA (`clearedR=1`), inyectó el estado fresco y resolvió Imbalance
+  (`featuredOver=True`). En `Editor.log` apareció **una** `System.IndexOutOfRangeException` en
+  `Path.TryGetBallInPosition` llamada desde `AiSnapshotBuilder.ToLane(Path)` (bug preexistente
+  cuando `GetNextFreeIndex() == 36` en el path lleno de la propia IA), durante la R3 descartada;
+  no ocurrió en la re-corrida (consola final limpia) ni la toca este cambio.
+- **R4 `OTHER`**: 1.7078 u (la IA jugaba en su tablero durante el beat de P1; en R1/R2/R3/R5/R6/R7
+  `OTHER` = 0.0000). Sin relación con el rig protagonista.
 - **Límites de plataforma**: `Screen.orientation` es no-op en Editor; audio no audible vía MCP;
   física 2D a 50 Hz (`fixedDeltaTime 0.02`) bajo captura; QA en dispositivo 60 fps pendiente.
-- **Consola / logs**: `read_console` (error+warning, 6 entradas): 4 warnings `MCP-FOR-UNITY`
-  (bridge del harness), 1 `Exception: Service Commander.ICommandQueue not found` y 1 `Error getting
+- **Consola / logs (corridas nuevas)**: `read_console` (error+warning, 8 entradas): 6 warnings
+  `MCP-FOR-UNITY` ("Suppressed duplicate command resent on a new connection", bridge del harness
+  por reintentos), 1 `Exception: Service Commander.ICommandQueue not found` y 1 `Error getting
   rewards, load dummys: Service IRewardFactoryService not found` (ruido preexistente del prelude
-  dev, igual a `balanza-cine`); **0** de `GameManager`/`BalanceResultCinematics`/
-  `BalancePhysicsSpill`/`BallanceControllerArt`. `Editor.log`: 0 líneas con
-  `BalanceResultCinematics|BalancePhysicsSpill|balance beat failed|detach failed`.
-- **Gates re-corridos en verify** (idénticos al apply): `selftest_screen_kit` PASS 43/43;
-  `check_screen` static+captures 17/17 PASS; `check_capture_diff --verify-manifest` PASS (0
-  hallazgos); `check_placeholder_wiring --plan` PASS (283 YAML); FAIL preexistentes ajenos sin
-  cambio: `selftest_art_gates` (25 casos, 4 hallazgos), `audit_art_manifest`, `check_placeholders`
-  (2 hallazgos `game_board_zone_veil_01.png`); sha256 de `Game.unity`, `PvPResult.unity`,
+  dev); **0** de `GameManager`/`BalanceResultCinematics`/`BalancePhysicsSpill`/
+  `BallanceControllerArt` (0 `NullReference`, 0 `detach failed`). `Editor.log` posterior a las
+  corridas: 0 líneas de `BalancePhysicsSpill|BalanceResultCinematics|balance beat failed|detach
+  failed` (sí un `[SpillDbg]` de una sesión de tuning previa al commit, fuera de las corridas
+  nuevas).
+- **Gates re-corridos en la ronda 2** (idénticos al apply/verify anterior):
+  `selftest_screen_kit` PASS 43/43; `check_screen` static 17/17 PASS y `--captures` 17/17 PASS (0
+  hallazgos); `check_capture_diff --verify-manifest` PASS (0 hallazgos); `check_placeholder_wiring
+  --plan` PASS (283 YAML); FAIL preexistentes ajenos sin cambio: `selftest_art_gates` (25 casos, 4
+  hallazgos), `audit_art_manifest`, `check_placeholders` (2 hallazgos
+  `game_board_zone_veil_01.png`); sha256 de `Game.unity`, `PvPResult.unity`,
   `Physics2DSettings.asset`, `TimeManager.asset` y los 17 contratos idénticos a §4.4.
 
-## 8. Checklist de prueba de restore — verificado en Play (§7.3)
+## 8. Checklist de prueba de restore — verificado en Play (ronda 2, §7.3)
 
 - [x] PvE Imbalance/Overflow (R1–R3), tras el release al completarse el fade (panel `cg=1.000`):
       transforms de stem, panes, `Line`, `LineaBase`, bolas == PRE (`p=0.0000 r=0.00 s=0.0000` en
-      todas las muestras post-release; R1 desde `du 1.765`, R2 `1.643`, R3 `1.774`).
+      todas las muestras post-release; R1 desde `du 1.789`, R2 `1.681`, R3 `1.765`).
 - [x] `LineRenderer` de `Line`+sombra y `LineaBase`+sombra: `useWorldSpace == true` y puntos
       originales (`ws=True maxd=0.0000`; el corte del haz se deshace).
 - [x] Bolas del tablero: `Rigidbody2D.gravityScale == 0`, `linearVelocity == 0`,
       `angularVelocity == 0`, `interpolation`/`collisionDetectionMode` originales;
       `CircleCollider2D.enabled/isTrigger/sharedMaterial` originales; sin componentes nuevos en
       bolas (`sigDiff=0` en todas las muestras post-release).
-- [x] Plato: sin `Rigidbody2D`, sin `BoxCollider2D` (`panSig rb=0 bc=0 cols=0 childs=2`).
+- [x] Plato: sin `Rigidbody2D`, sin `BoxCollider2D` (`panSig rb=0 bc=0 cols=0 childs=2`); la
+      exclusión `Physics2D.IgnoreCollision(panCollider, bola, true)` se deshace con `false` en
+      `Release()` antes de destruir los colliders (verificado en código, `BalancePhysicsSpill.cs`
+      :121; en runtime el par desaparece con el collider destruido y la firma de las bolas vuelve a
+      `mat=null`).
 - [x] `GameObject.Find("BalanceSpillFloor") == null`; sin `PhysicsMaterial2D("BalanceSpill")`
       residual (`mat=0`); en `PvPResult` de R5/R6/R7 `floor=False spillMat=0`.
 - [x] `BallanceControllerArt._suspended == false` en todos (`ctrls=2/susp=0`); invocar
-      `UpdatePositions()` no mueve nada (`[postrelease-resume] dAfter=0.00000 lrAfter=0.00000`).
-- [x] Release ocurrió en `beat + 0.15 s` (victoria) / `beat + 0.18 s` (derrota) y `_beatHandle`
-      quedó null (R1 `∈(1.751,1.765]` = 1.553+0.18; R2 `∈(1.597,1.643]` = 1.436+0.18; R3
-      `∈(1.580,1.774]` = 1.580+0.15 + stall de muestreo; fallback de armado no dispara un segundo
-      restore visible).
+      `UpdatePositions()` no mueve nada (`[postrelease-resume] dAfter=0.00000 lrAfter=0.00000
+      suspAfter=0` en R1 `du=1.789`, R2 `1.681`, R3 `1.765`). En R4/R7 (Objective, sin
+      handle/física) el harness no re-invoca `UpdatePositions` (`resumeChecked=False`): el restore
+      al fin del beat se verifica por `restOk=True` (R4 desde `du 1.037`, R7 `1.054`).
+- [x] Release ocurrió al completarse el fade del panel (`beat + 0.15 s` victoria / `0.18 s`
+      derrota) y `_beatHandle` quedó null: R1 `∈(1.768,1.789]` (esperado 1.50+0.05 resolve+0.18 =
+      1.73), R2 `∈(1.644,1.681]` (esperado 1.62), R3 `∈(1.731,1.765]` (esperado 1.50+0.04+0.15 =
+      1.69), con latencia de muestreo/frame; el fallback de armado no dispara un segundo restore
+      visible.
 - [x] PvP (R5–R6): sin restore visible (`releaseDu=-1`, handle vivo hasta la descarga);
       `BalanceSpillFloor` y componentes runtime desaparecen con la descarga de escena
       (`PvPResult` `floor=False spillMat=0`); `_beatHandle` abandonado en `OnDestroy` (observado
       indirectamente: sin restore en `Game` y escena vieja destruida; campo no muestreable tras
       destruir GameManager).
 - [x] Objective (R4/R7): sin `Rigidbody2D`/piso añadidos en ningún sample (`panRB/floor/mat`
-      nunca; `physSamples 102/91`); restaurado exacto al final del beat (`restOk` desde `du 1.046`
-      R4 / `1.075` R7); `_beatHandle == null` siempre (`handleFirstDu=-1`).
-- [x] `OTHER` == PRE en todos los samples (R1/R3/R5/R6/R7 `0.000000`; R2/R4 `0.6036 u` = bola IA
-      en vuelo preexistente, igual a `balanza-cine` R3/R7).
+      nunca; `physSamples 101/90`); restaurado exacto al final del beat (`restOk` desde `du 1.037`
+      R4 / `1.054` R7); `_beatHandle == null` siempre (`handleFirstDu=-1`).
+- [x] `OTHER` == PRE en todos los samples de R1/R2/R3/R5/R6/R7 (`0.000000`); R4 `1.7078 u` = la
+      IA jugando en su propio tablero durante el beat de P1 (actividad preexistente de
+      `AiMachine`, no del rig protagonista; en smoke 1 fue 0.6036 u por una bola IA en vuelo).
 
 ## 9. Desviaciones del design y notas de implementación (apply P2)
 
@@ -623,13 +667,15 @@ panel ya opaco (`cg=1.000`, R1–R4) o nunca (PvP, `Abandon` en descarga).
 
 ## 10. Riesgos y límites abiertos
 
-- **Tuning visual (actualizado tras el smoke R1–R7, §7.5)**: el derrame es visible y legible
-  cuando el tablero protagonista derrama hacia el centro (R3, tablero P2 de PvE en x=5.35: 4 bolas
-  girando y rebotando en el piso). En el tablero P1 centrado (R1/R2) y en PvP flip 180° (R5/R6) el
-  sostén a 67° + impulso `outward` sacan plato y bolas del cuadro 900×1900 y del piso de 10.4 de
-  ancho ⇒ las bolas no rebotan/asientan en pantalla (sugerencias de magnitudes en §7.5). El plato
-  mide 1.44×0.70 real (no ~0.64×0.64) y colisiona con su pila de bolas al desprender (desvíos de
-  hasta +7 u/s en R5). No es desviación del spec (fórmulas/curvas fijadas); es ajuste pendiente.
+- **Tuning visual ronda 2 (verificado en el smoke re-ejecutado, §7.3–§7.5)**: el derrame quedó
+  **dentro del cuadro y con rebote en el piso** en los cinco escenarios con física (R1: plato
+  32/32 = 100 % post-detección y bolas 93/68/43/34 % del tramo post-detección, las 4 juntas
+  11/32, 2 rebotes; R2: plato y 4 bolas 100 %, 2 rebotes; R3: 100 %, 5 rebotes; R5: bolas
+  100/100/91/100 % y plato 54/80 = 67 % post-detección, 8 rebotes; R6: plato 51/74 = 68 % y bolas
+  54/65/72/72 % post-detección con 13 rebotes). Persiste un delta de **magnitudes/redacción del
+  spec #4926** (gs 1.2/1.4, material 0.55/0.25, piso 26×0.5, impulsos `inward`/lift,
+  `IgnoreCollision` plato↔bolas) y en Overflow centrado (R2) el desplazamiento es 0.82–1.44 u
+  (<1.5 u del texto viejo) — lista exacta de deltas en §7.5.
 - **RNG** (`UnityEngine.Random.Range`) no determinista ⇒ el smoke verifica rangos/desplazamientos
   mínimos, no trayectorias exactas.
 - **PvP local** (handle vivo bajo el splash + `Abandon` en `OnDestroy`): **verificado en Play**
@@ -637,9 +683,11 @@ panel ya opaco (`cg=1.000`, R1–R4) o nunca (PvP, `Abandon` en descarga).
   spillMat=0`). `OnDestroy` en sí no es muestreable (GameManager destruido); queda la evidencia
   indirecta de que no hubo restore visible y de que nada runtime sobrevivió a la carga de escena.
 - **Inyección sintética y resync**: ver §6 (llamar `UpdatePositions` tras inyectar antes del PRE).
-- **Colisión del aplaste**: el `BoxCollider2D` del plato se derivó del sprite con la escala local
-  del arte; durante el sostén Overflow la escala del pan (1.06/0.84) multiplica el collider en mundo
-  (≈0.68×0.54) — aceptado en P1.
+- **Colisión del plato (ronda 2)**: caja fija 0.64×0.52 con offset del lado opuesto a la primera
+  bola en reposo + `Physics2D.IgnoreCollision` plato↔bolas del derrame (deshecho en `Release()`);
+  ya no hay puntapié del plato a su pila (S1 resuelto). En Overflow la columna queda comprimida por
+  el aplaste 0.84 (`minSep 1.01`) y los círculos se depenetran entre sí al desprender — sin efecto
+  sobre el encuadre.
 - **Borde conocido**: si una bola del protagonista estuviera en un `DOMove` de un comando en vuelo al
   desprenderse, DOTween y la física pelearían por su transform; en juego real el path ya está
   asentado. Documentado, sin manejo extra.
