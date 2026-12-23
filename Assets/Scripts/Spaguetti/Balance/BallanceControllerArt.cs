@@ -7,9 +7,17 @@ public class BallanceControllerArt : MonoBehaviour
     [SerializeField] private Transform leftBase, rightBase;
     [SerializeField] private Transform anchorLeft, anchorRight;
 
+    private bool _suspended;
+
     private void Start()
     {
         balance.AddBallanceArt(this);
+    }
+
+    /// <summary>Freezes UpdatePositions while a result beat owns the balance art (its panes and lines).</summary>
+    public void SetSuspended(bool suspended)
+    {
+        _suspended = suspended;
     }
 
     // Update is called once per frame
@@ -17,7 +25,7 @@ public class BallanceControllerArt : MonoBehaviour
     {
         //Scene teardown destroys this controller together with the paths; a late
         //callback must not touch path points, balls or anchors.
-        if (this == null) return;
+        if (this == null || _suspended) return;
 
         //Quiero que los dos puntos del linerender coinsidan con los anchorLeft y anchorRight
         //left path
