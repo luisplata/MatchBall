@@ -96,16 +96,23 @@ y limpia listas sin restaurar; la descarga de escena limpia los objetos runtime)
 - `ShowResultPanel`/`PlayReveal` (salvo el `OnComplete` y el catch)/`Finish`/Continue/Duplicate/
   NextScene/oro/XP/música/flags PvP sin cambios.
 
-### 2.5 `BalancePhysicsSpill` y `BallanceControllerArt` (P1, sin cambios en P2)
+### 2.5 `BalancePhysicsSpill` y `BallanceControllerArt` (P1; magnitudes re-calibradas en la ronda de tuning 2)
 
-Ver commit `08cbbf4` y design #4927 §6–§7: bolas reutilizan `Rigidbody2D` (gravityScale 2.2,
-damping 0.05/0.25, Interpolate, Continuous) y `CircleCollider2D` (enabled, no-trigger, material
-runtime 0.35/0.40); plato con `Rigidbody2D` (mass 1.2, gs 2.0, damping 0.05/0.1) + `BoxCollider2D`
-del sprite `Square (2)` ×0.92; piso `BalanceSpillFloor` 10.4×0.5 en
-`y = min(−8.6, panY − 1.5)` bajo `owner.transform`; impulsos por causa con
-`outward = (spillLeft ? −1 : +1)·sign(root.right.x)`; `Release()` idempotente restaura campo a campo
-y destruye RB/BoxCollider2D/piso/material. `BallanceControllerArt.SetSuspended(bool)` +
-early-return en `UpdatePositions()`.
+Ver design #4927 §6–§7 y §7.5 (ronda de tuning 2): bolas reutilizan `Rigidbody2D` (gravityScale
+1.2, damping 0.05/0.25, Interpolate, Continuous) y `CircleCollider2D` (enabled, no-trigger,
+material runtime 0.55/0.25); plato con `Rigidbody2D` (mass 1.2, gs 1.4, damping 0.05/0.1,
+ω `outward·140°/s`) + `BoxCollider2D` de diseño **0.64×0.52** apoyado del lado opuesto a la primera
+bola en reposo (`offset y = −ballSide·0.40`) y `Physics2D.IgnoreCollision` plato↔bolas del derrame
+(el plato queda entre las bolas en el tablero PvP flip 180°; se deshace en `Release()`); piso
+`BalanceSpillFloor` **26×0.5** con borde superior `= lowest − 1.0` (`lowest` = pieza más baja
+entre plato y bolas) bajo `owner.transform`; impulsos en espacio mundo: eje
+`outward = (spillLeft ? −1 : +1)·sign(root.right.x)` e `inward = −outward`, velocidad lateral
+`bringIn = clamp((fueraDeCuadro + 0.5)/(0.6·t_caída), 0, 8)` (vista ortográfica de `Camera.main`;
+fallback `±4.74`) aplicada a todo el cúmulo (Imbalance lateral `bringIn`, lift 2.0; Overflow
+lateral `max(U(0.8,1.6), bringIn)`, lift `U(2,3)`) y al plato (`0.9·bringIn`, mín 0.6; Overflow
+0.8). `Release()` idempotente restaura campo a campo (y deshace `IgnoreCollision`) y destruye
+RB/BoxCollider2D/piso/material. `BallanceControllerArt.SetSuspended(bool)` + early-return en
+`UpdatePositions()`.
 
 ## 3. Matriz causa → protagonista → tiempos
 
@@ -469,8 +476,28 @@ panel ya opaco (`cg=1.000`, R1–R4) o nunca (PvP, `Abandon` en descarga).
 
 ### 7.5 Hallazgos y límites honestos del smoke
 
+> **Ronda de tuning 2 (post-verify #4932; sólo `BalancePhysicsSpill.cs`, mismas duraciones/handle/restore).**
+> Corrige el WARNING 1 (derrame fuera de cuadro / sin rebote en P1 y PvP flip) y la SUGGESTION 2
+> (collider del plato 1.44×0.70 que pateaba la pila): bolas con gravedad 1.2, arco ascendente
+> (lift 2.0 Imb; Overflow 2–3) y velocidad lateral calculada contra el borde horizontal real de la
+> cámara (`bringIn`: la bola más afuera entra al cuadro al 60 % de su tiempo de caída; mismo empuje
+> al plato 0.9·`bringIn`); plato con caja 0.64×0.52 del lado opuesto a las bolas +
+> `Physics2D.IgnoreCollision` plato↔bolas (deshecho en `Release`); piso 26×0.5 con borde
+> `lowest − 1.0` (sigue al derrame, no un y fijo); rebote 0.55 / fricción 0.25; las velocidades se
+> escriben al final de `Build` (configurar colliders hace que Physics2D resuelva solapamientos al
+> instante). Play sanity 5 corridas (mismos escenarios R1/R2/R3/R5/R6, 900×1900, ventana de física
+> ds): R1 Imb P1: plato 100 % en cuadro, bolas 93/65/51/41 % en cuadro (1.03 s), las 4 caen al piso
+> en cuadro (`bounce` muestreado 4; bola0 rueda, 1–3 rebotan); R2 Ovf P1: plato y 4 bolas 100 % en
+> cuadro todo el beat, rebotes en cuadro (bola0 0.6 s; bola3 ~1.08 s); R3 Imb P2: 100 % plato y
+> bolas, 4 rebotes; R5 Ovf PvP flip: bolas 100 % en cuadro (2.35 s), plato en cuadro durante todo
+> el beat visible (~1.5 s), 10 rebotes muestreados; R6 Imb PvP flip: las 4 bolas en cuadro juntas
+> entre ~0.45 y ~1.05 s post-detención (entran desde x 7.7), 13 rebotes muestreados, plato en
+> cuadro ~1.4 s. Restore exacto en R1–R3 (`dAfter=0.00000 lrAfter=0.00000 suspAfter=0 sigDiff=0
+> floor=False mat=0`), PvPResult sin piso/material. Los números de este §7.3–§7.4 corresponden al
+> smoke 1 (commit `ec8e478`, magnitudes viejas) y deben re-capturarse en verify con este tuning.
+
 - **WARNING (legibilidad visual / encuadre y cobertura del piso; magnitudes fijadas por el spec,
-  no desviación de código)**:
+  no desviación de código)** *(smoke 1; resuelto en la ronda de tuning 2 — ver nota arriba)*:
   - En el tablero **P1** (root x=0, R1/R2) el sostén Imbalance a 67° (pivote = punto medio de los
     platos, según design §5.3) lleva el plato a `x≈−4.4` y sus 4 bolas se desprenden en
     `x −5.05..−8.36` (mitad-ancho visible 4.74 en 900×1900): 3–4 bolas ya nacen fuera de cuadro y
