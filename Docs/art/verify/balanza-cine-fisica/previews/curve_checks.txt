@@ -1,0 +1,75 @@
+
+== Constants ==
+PASS ImbalanceSeconds                           got=1.50000    want=1.50000   
+PASS OverflowSeconds                            got=1.40000    want=1.40000   
+PASS ObjectiveSeconds                           got=1.00000    want=1.00000   
+PASS TiltSeconds                                got=0.45000    want=0.45000   
+PASS SquashSeconds                              got=0.35000    want=0.35000   
+PASS DetachProgress(Imbalance)                  got=0.30000    want=0.30000   
+PASS DetachProgress(Overflow)                   got=0.25000    want=0.25000   
+PASS DetachProgress(Objective)                  got=1.00000    want=1.00000   
+
+== Imbalance (sign=+1): design #4927 §4.3 checks ==
+PASS p=0.045 (tp=0.15 anticipation) angle       got=-5.00000   want=-5.00000  
+PASS p=0.045 (tp=0.15 anticipation) dy          got=-0.00000   want=0.00000   
+PASS p=0.15 (tp=0.5 fall) angle                 got=7.20761    want=7.20000   
+PASS p=0.15 (tp=0.5 fall) dy                    got=-0.21194   want=-0.21200  
+PASS p=0.30 (detach hold) angle                 got=67.00000   want=67.00000  
+PASS p=0.30 (detach hold) dy                    got=-1.25000   want=-1.25000  
+PASS p=0.5 (hold) angle                         got=67.00000   want=67.00000  
+PASS p=0.5 (hold) dy                            got=-1.25000   want=-1.25000  
+PASS p=1 (hold, no recovery) angle              got=67.00000   want=67.00000  
+PASS p=1 (hold, no recovery) dy                 got=-1.25000   want=-1.25000  
+PASS sign=-1 mirrors angle                      got=-67.00000  want=-67.00000 
+PASS sign=-1 keeps dy                           got=-1.25000   want=-1.25000  
+PASS p=0 exact rest angle                       got=0.00000    want=0.00000   
+PASS p=0 exact rest sx                          got=1.00000    want=1.00000   
+PASS p=0 exact rest sy                          got=1.00000    want=1.00000   
+PASS p=0 exact rest dy                          got=0.00000    want=0.00000   
+
+== Overflow: design #4927 §4.3 checks ==
+PASS p=0.25 (detach hold) sx                    got=1.06000    want=1.06000   
+PASS p=0.25 (detach hold) sy                    got=0.84000    want=0.84000   
+PASS p=0.25 (detach hold) dy                    got=-0.45000   want=-0.45000  
+PASS p=0.25 (detach hold) dx                    got=0.00000    want=0.00000   
+PASS p=0.5 (hold) sx                            got=1.06000    want=1.06000   
+PASS p=0.5 (hold) sy                            got=0.84000    want=0.84000   
+PASS p=0.5 (hold) dy                            got=-0.45000   want=-0.45000  
+PASS p=0.5 (hold) dx                            got=0.00000    want=0.00000   
+PASS p=1 (hold, no rebound) sx                  got=1.06000    want=1.06000   
+PASS p=1 (hold, no rebound) sy                  got=0.84000    want=0.84000   
+PASS p=1 (hold, no rebound) dy                  got=-0.45000   want=-0.45000  
+PASS p=1 (hold, no rebound) dx                  got=0.00000    want=0.00000   
+PASS swell peak sx (tp=0.15)                    got=0.98500    want=0.98500   
+PASS swell peak sy (tp=0.15)                    got=1.03000    want=1.03000   
+PASS swell peak dy (tp=0.15)                    got=0.05000    want=0.05000   
+PASS squash mid sx (p=0.125)                    got=0.99772    want=0.99772   
+PASS squash mid sy (p=0.125)                    got=0.99779    want=0.99779   
+PASS squash mid dy (p=0.125)                    got=-0.03478   want=-0.03478  
+PASS squash mid dx (rattle, p=0.125)            got=-0.00827   want=-0.00827  
+PASS p=0 exact rest                             got=1.00000    want=1.00000   
+
+== Objective: design #4927 §4.3 checks (unchanged curve) ==
+PASS p=0.25 sy                                  got=1.06364    want=1.06364   
+PASS p=0.25 dy                                  got=0.38891    want=0.38891   
+PASS p=0.25 angle                               got=4.24264    want=4.24264   
+PASS p=0.50 (top) sy                            got=1.09000    want=1.09000   
+PASS p=0.50 (top) dy                            got=0.55000    want=0.55000   
+PASS p=0.50 (top) angle                         got=0.00000    want=0.00000   
+PASS p=0.75 (landing) sy                        got=1.06364    want=1.06364   
+PASS p=0.75 (landing) dy                        got=0.27073    want=0.27073   
+PASS p=0.75 (landing) angle                     got=-4.24264   want=-4.24264  
+PASS p=1 rest angle                             got=-0.00000   want=0.00000   
+PASS p=1 rest sx                                got=1.00000    want=1.00000   
+PASS p=1 rest sy                                got=1.00000    want=1.00000   
+PASS p=1 rest dy                                got=-0.00000   want=0.00000   
+
+== Continuity at p step 0.001 (max |delta| per cause) ==
+PASS Imbalance  max|dAngle|=0.5636 deg max|dScale|=0.00000 max|dShift|=0.00978
+PASS Overflow   max|dAngle|=0.0000 deg max|dScale|=0.00178 max|dShift|=0.00469
+PASS Objective  max|dAngle|=0.0377 deg max|dScale|=0.00028 max|dShift|=0.00173
+
+== Summary ==
+RESULT: PASS
+
+frames written: 01_imbalance_p0.10_fall.png, 02_imbalance_p0.30_detach_hold.png, 03_overflow_p0.15_squash.png, 04_overflow_p0.25_detach_hold.png, 05_objective_p0.25_lift.png, 06_objective_p0.50_top.png
