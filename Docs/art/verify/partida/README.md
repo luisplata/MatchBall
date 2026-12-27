@@ -168,6 +168,44 @@ archivos | 1 estado(s) x 3 tamano(s) | fresh=Temp/screen-captures/partida |
 baseline=Docs/art/verify/partida/capture)`, `RESULTADO PASS (0 hallazgos)`, exit 0. 14 probes x
 3 tamanos = 42 evaluaciones, todas PASS (fraccion 1.000 cada una).
 
+### Re-medicion S1b — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1b: los 19 TMP de `Game.unity` pasan
+a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`; `m_fontStyle 0` ya era
+0). `expected_fields` congela `m_fontAsset` + `m_sharedMaterial` de marca en los 4 TMP vivos
+`657906931`/`798647882`/`1656619207`/`1976662514`; tamanos sin retune (1400/1400/1600/1600).
+El estado `partida` de `Game.unity` no cambia geometria: solo glifos. Re-medidos los 14 probes
+sobre las 3 baselines nuevas (`min_fraction 0.9`): todos PASS, fraccion **1.000** en los 42
+casos (la tipografia no invade ningun rect de probe):
+
+| # | estado | rect | mediana RGB (por tamano) | fraccion (por tamano) |
+|---|---|---|---|---|
+| 1 | partida | [-353,399,16,12] | (55,27,57)/(57,28,58)/(56,28,58) | 1.000/1.000/1.000 |
+| 2 | partida | [-4,350,16,12] | (55,27,57)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 3 | partida | [364,399,16,12] | (56,27,58)/(56,28,58)/(56,26,57) | 1.000/1.000/1.000 |
+| 4 | partida | [-306,36,16,12] | (56,27,58)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 5 | partida | [0,-50,16,12] | (56,27,58)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 6 | partida | [340,40,16,12] | (56,27,57)/(56,27,58)/(56,27,57) | 1.000/1.000/1.000 |
+| 7 | partida | [-235,-395,16,12] | (56,27,58)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 8 | partida | [144,-400,16,12] | (56,27,58)/(57,28,59)/(56,27,58) | 1.000/1.000/1.000 |
+| 9 | partida | [317,-339,16,12] | (54,26,56)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 10 | partida | [-114,-270,16,12] | (55,26,57)/(56,27,58)/(55,26,57) | 1.000/1.000/1.000 |
+| 11 | partida | [-42,-740,16,12] | (56,28,58)/(54,25,53)/(57,28,59) | 1.000/1.000/1.000 |
+| 12 | partida | [-230,-744,16,12] | (57,28,59)/(56,27,58)/(56,28,58) | 1.000/1.000/1.000 |
+| 13 | partida | [197,-700,16,12] | (57,28,59)/(57,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 14 | partida | [55,225,16,12] | (56,27,58)/(56,27,57)/(56,27,58) | 1.000/1.000/1.000 |
+
+Gate: `check_screen.py --screen partida --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0; `--no-wiring` idem.
+
+Glifos medidos en la baseline 900x1900 (antes con LiberationSans): "Player" 89x27 px en la pill
+124x40 (margenes ~17 px por lado), "AI" 26x21, "0" 18x25 en la pill 82x40; centrados y sin
+desborde en los 3 altos. La brand Regular iguala la altura de mayusculas de LiberationSans
+Regular (+0-3%) y suma ~2-9% de avance: no hizo falta retune. El reporte edit-mode de P3 de
+arriba (que decia `LiberationSans SDF`) es el estado previo a S1b.
+
 ## Negativos (solo `Temp/`, nunca PNG versionados)
 
 Copia de contrato+escena+assets en `Temp/neg_partida_*` con `check_screen.py --root`:

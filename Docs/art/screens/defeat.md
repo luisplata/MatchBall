@@ -171,12 +171,18 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   Image `1096598812` sprite `4fbed11a264c6618c17c53cabf6bf387`, `m_Type 1->0`,
   `m_PreserveAspect 0->1`, raycast 1; Button `1096598811` intacto; TMP `1616301572`
   `m_RaycastTarget 1->0`, `m_fontColor32.rgba 4281479730->437129471`, `m_fontColor {r: 0.1019608,
-  g: 0.054902, b: 0.0627451, a: 1}`, fontSize/Base 50.
+  g: 0.054902, b: 0.0627451, a: 1}`, fontSize/Base 50, brand font **MatchBallance Display SDF**
+  (S1b: `m_fontAsset` `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+  `m_sharedMaterial` default de marca `{fileID: 2606188074476775290, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`; glifo ~200x36 u).
 - `Duplicate` (`884172399`) -> pill secundaria: RT `884172400` pos `(0, -691.8)` size `304x128`;
   Image `884172402` sprite `7945b35b9e145f28c129449ea272c485`, `m_Type 1->0`, `m_PreserveAspect
   0->1`, raycast 1; Button `884172401` intacto; TMP `1094079064` `m_RaycastTarget 1->0`,
   `m_fontColor32.rgba 4281479730->437129471`, `m_fontColor {r: 0.1019608, g: 0.054902,
-  b: 0.0627451, a: 1}`, fontSize/Base 50->32.
+  b: 0.0627451, a: 1}`, fontSize/Base 50->32, brand font S1b (mismos `m_fontAsset`/
+  `m_sharedMaterial` de marca; glifo ~222x29 u en la pill 304x128, margen ~41 u por lado; sin
+  retune: brand Regular iguala la altura de mayusculas de LiberationSans Regular y suma ~2-4%
+  de avance).
 - GOs nuevos: `TitlePlate` (`1877100041-044`) y `Tokens` (`1877100051-054`) insertados en
   `m_Children` de `1796818362` orden `[1974334987, 1877100042, 1877100052, 1096598810,
   884172400]`; `AspectRatioFitter` `1877100060` agregado a `m_Component` de `1796818361`. En P2a
@@ -203,7 +209,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   (TutorialOverlay: instancia de prefab sin doc class-1 propia).
 - `expected_fields` congela 29 docs (Canvas/CanvasScaler/Raycaster, GameOverPanel RT/Image/fitter,
   TitlePlate, TitleText GO/RT/CR/TMP (texto, brand font, tamano, color, alineacion, raycast,
-  autosizing), Tokens, Image, Continue Image/Button/TMP, Duplicate Image/Button/TMP, GameManager
+  autosizing), Tokens, Image, Continue Image/Button/TMP y Duplicate Image/Button/TMP (los 2
+  labels TMP con brand font `m_fontAsset`/`m_sharedMaterial`, S1b), GameManager
   refs, camara orthographic, inactivos WinPanel y MessagesUI). Los `expected_fields` de victory
   sobre `1796818361` (`m_IsActive "0"`), `664787916` (`m_IsActive "0"`) y `1489016467` se
   conservan.
@@ -1077,7 +1084,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
         "m_fontStyle": "0",
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
-        "m_VerticalAlignment": "512"
+        "m_VerticalAlignment": "512",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "884172400": {
         "m_AnchoredPosition": "{x: 0, y: -691.8}",
@@ -1101,7 +1110,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
         "m_fontStyle": "0",
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
-        "m_VerticalAlignment": "512"
+        "m_VerticalAlignment": "512",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1489016467": {
         "gameOverPanel": "{fileID: 1796818361}",

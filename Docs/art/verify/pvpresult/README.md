@@ -197,6 +197,30 @@ minimo medido - 0.08):
   (probe 4/24 0.9821-0.9929, 12 0.850-0.857, 14 0.834-0.846, 17/24 0.875-0.923, 18/25 0.991-
   0.994, 21/28 0.235-0.243, resto 1.000).
 
+### Re-medicion S1b — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (6 PNG) tras el rollout tipografico S1b: los 6 TMP de `PvPResult.unity`
+pasan a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`).
+`expected_fields` congela `m_fontAsset` + `m_sharedMaterial` de marca en `2084700074`/`0064`/
+`0124`/`0114`/`0244`/`0144`; los 3 TMP de `resultados` (`2084700304`/`0314`/`0324`) ya eran de
+marca y no cambian. Tamanos 36/44/36/44/80/50 y autoajuste sin retune. Re-medidos los 34 probes
+sobre las 6 baselines nuevas: todos PASS (holgura minima +0.080 sobre `min_fraction`, probe 30
+a 1600x900). Las tablas 1/2 siguen vigentes salvo los probes del digito: 21 = 0.427/0.421/
+0.423 y 28 = 0.427/0.425/0.424 (antes 0.235-0.243) porque el "0" de marca es mas grueso (glifo
+23x33 u en (500,-180)); `min_fraction 0.18` se mantiene. Resto de probes sin cambio (4 =
+0.982/0.989/0.993, 12 = 0.850/0.857/0.850, 14 = 0.846/0.834/0.835, 17/24 0.875-0.923, 18/25
+0.991-0.994, 30-32 = 0.288/0.280/0.285 y 0.183/0.180/0.179, resto 1.000).
+
+Gate: `check_screen.py --screen pvpresult --captures` -> `CAPTURES checked (6/6 archivos | 2
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos medidos en 1900x900 (antes con LiberationSans): "Player" 106x35 u (centro 449.5,523),
+"Player 2" 138x35 u (1449.5,523), "0" 23x33 u (449,629 / 1449,629), "Continue" 200x38 u
+(949.5,805.5), "Vs" 85x59 u (948,389); el autoajuste queda en 36 (nombres) y 44 (scores), sin
+reduccion ni desborde en los 3 tamanos horizontales.
+
 ## Negativos (todos fallan como se espera; sandboxes `Temp/pvp-result/neg` y `negcap` con `--root`; archivos reales intactos)
 
 ### Estaticos (P2; `Temp/pvp-result/neg/`)

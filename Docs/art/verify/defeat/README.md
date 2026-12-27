@@ -191,6 +191,27 @@ y -680..-709): probe 14 ocupa x -125..-111 (5 px a la izquierda del label) y pro
 -721..-713 (4 px debajo del label); ambos quedan dentro del cuerpo de la pill y fuera del TMP.
 Probe 13 ocupa x -185..-155, lejos del label "Continue" (x -97..97).
 
+### Re-medicion S1b — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1b: los 19 TMP de `Game.unity` pasan
+a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`). `expected_fields`
+congela `m_fontAsset` + `m_sharedMaterial` de marca en `Continue` `1616301572` y `Duplicate
+coins` `1094079064`; `TitleText` `1877100038` ya era de marca. Tamanos sin retune (50/32/56,
+`m_fontStyle 0`). Re-medidos los 15 probes sobre las 3 baselines nuevas: mismos valores que la
+tabla de arriba (probe 5 = 0.216/0.213/0.216 ink del headline; resto 1.000; todos PASS,
+holgura minima +0.083 sobre `min_fraction`).
+
+Gate: `check_screen.py --screen defeat --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): "Continue" 200x36 px en la pill 522x205; "Duplicate coins" 222x29 px en la
+pill 304x128, margen ~41 px por lado; los probes 14/15 (y los demas) siguen fuera del glifo y
+sin recorte en los 3 altos. La brand Regular iguala la altura de mayusculas de LiberationSans
+Regular (+0-3%) y suma ~2-4% de avance: no hizo falta retune. `TitleText` "DEFEAT" (ya brand)
+no cambia.
+
 ## Que verifica el gate (`check_screen.py --captures`)
 
 - `CONTRACT` esquema + procedencia + aprobacion; `ASSET-*`/`META-*`/`GUID-REUSED`;

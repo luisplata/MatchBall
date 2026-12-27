@@ -180,6 +180,27 @@ de la hebra sobre 572, el 15 (0.9979) ~1 px de AA contra el borde redondeado de 
 mide 0.2229-0.2301 (tinta del glifo TMP sobre el rect de 300x60; `min_fraction 0.14`); todos muy
 por encima de su minimo.
 
+### Re-medicion S1b — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1b: los 19 TMP de `Game.unity` pasan
+a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`). `expected_fields`
+congela `m_fontAsset` + `m_sharedMaterial` de marca en `Continue` `2099411412` y `Duplicate
+coins` `1754454152`; `TitleText` `1877100034` ya era de marca. Tamanos sin retune (50/32/60,
+`m_fontStyle 0`). Re-medidos los 15 probes sobre las 3 baselines nuevas: mismos valores que la
+tabla de arriba (probe 5 = 0.229/0.223/0.230 ink del headline; probe 8 = 0.994; probe 15 =
+0.998; resto 1.000; todos PASS, holgura minima +0.083 sobre `min_fraction`).
+
+Gate: `check_screen.py --screen victory --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): "Continue" 200x35 px (antes 200x37 con LiberationSans) en la pill 552x157;
+"Duplicate coins" 222x28 px (antes 213x29) en la pill 292x88, margen ~35-36 px por lado; sin
+recorte en los 3 altos. La brand Regular iguala la altura de mayusculas de LiberationSans
+Regular (+0-3%) y suma ~2-4% de avance: no hizo falta retune. `TitleText` "VICTORY" (ya brand)
+no cambia.
+
 ## Que verifica el gate (`check_screen.py --captures`)
 
 - `CONTRACT` esquema + procedencia + aprobacion; `ASSET-*`/`META-*`/`GUID-REUSED`;

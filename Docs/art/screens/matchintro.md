@@ -63,15 +63,16 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
   - `ui_matchintro_count_plate_01` (viewBox 440x300, centro (220,150)): panel plum
     `x3 y3 434x294 rx64` con contorno ink w 6; hairline bone w 2.5 opacidad 0.85
     `x14 y14 412x272 rx54`; tick teal arriba `x190 y24 60x10 rx5`; dots magenta laterales
-    `(55,150)` y `(385,150)` r 6. El texto vivo "Start in\nN" (64pt) ocupa ~203x148 px
-    centrado; los probes de fill evitan la banda de texto y los dots quedan a 12 px del
-    hairline.
+    `(55,150)` y `(385,150)` r 6. El texto vivo "Start in\nN" (64pt) ocupa ~228x117 px
+    con la brand font S1b (195x119 con LiberationSans SDF), centrado; los probes de fill
+    evitan la banda de texto y los dots quedan a 12 px del hairline.
   - `ui_matchintro_mode_plate_01` (viewBox 860x170, centro (430,85)): panel plum
     `x3 y3 854x164 rx82` con contorno ink w 6; hairline bone w 2.5 `x14 y14 832x142 rx71`;
     pill teal arriba-izq `x70 y26 60x10 rx5`; pill magenta arriba-der `x730 y26 60x10 rx5`.
-    Texto vivo GameMode 36pt: preview 1 linea 568 px (local x 146..714, y ~64..106);
-    TimeAttack 2 lineas 742/650 px (local x ~59..801, y ~42..128) libre de pills (y 26..36)
-    por ~6 px y del hairline.
+    Texto vivo GameMode 36pt con la brand font S1b: preview 1 linea 592 px (local x
+    134..726, glifo y ~72..104); TimeAttack 2 lineas ~785/695 px (local x ~37..823 / ~82..778;
+    glifos y ~51..126) libre de pills (y 26..36) por ~15 px y del hairline inferior por ~30 px.
+    (Con LiberationSans: preview 568 px, TimeAttack 742/650 px.)
   - `ui_matchintro_burst_01` (viewBox 640x640, centro (320,320)): halo radial peach/pink r 300
     (`#FF9A8A` .85 -> `#F25C86` .45 a 0.66 -> alpha 0 a r 300; r 300 < 320: 4 esquinas alpha
     0); ticks 14x34 rx7: teal `(68,303)`, magenta `(558,303)`, bone `(313,553)`; dots r 4.5
@@ -122,15 +123,19 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
 - TMP de conteo (`1144126794`, `1090185520`, `191536824`, `102088795`, `662015722`):
   `m_fontSize 64`, `m_fontSizeBase 64`, `m_fontColor` bone-light `#FBE6D3`
   `{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}`, `m_fontColor32.rgba 4226208767`,
-  `m_RaycastTarget 0`. Intactos: GO, Animator, `m_text` multilinea ("Start in\n5".."Start
-  in\n1"), alineacion 2/512, wrapping 1, overflow 0, autoSizing 0, fontAsset/material.
+  `m_RaycastTarget 0`; brand font **MatchBallance Display SDF** (S1b: `m_fontAsset` `{fileID:
+  11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de
+  marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+  `m_fontStyle 0`). Intactos: GO, Animator, `m_text` multilinea ("Start in\n5".."Start
+  in\n1"), alineacion 2/512, wrapping 1, overflow 0, autoSizing 0.
 - `GameMode` (GO `393492712`, TMP `393492714`): RT `393492713` anchors `(0.5,0.5)`, pos
   `(0,295)`, sizeDelta `(800,150)`, pivot `.5`, father `1742248664` (centra el texto en la
   mode plate; 800 de ancho da wrap de 2 lineas para TimeAttack). TMP: `m_fontSize 36`,
   `m_fontSizeBase 36`, bone-light, `rgba 4226208767`, `m_RaycastTarget 0`,
   `m_VerticalAlignment 512` (era 256 Top -> Middle), `m_text: 'Game Mode: First to 100 points
   win'` (single-quoted YAML por el ": "; preview con la copia real del modo First to 100;
-  `GameManager.Start()` L160 la sobreescribe en runtime con el modo sorteado). Horizontal 2,
+  `GameManager.Start()` L160 la sobreescribe en runtime con el modo sorteado). Brand font S1b
+  (`m_fontAsset`/`m_sharedMaterial` de marca, ver conteo). Horizontal 2,
   wrapping 1, overflow 0, autoSizing 0, style 0, textAlignment 65535 quedan.
 - Intactos: `TimeLineToStart` `1806038872-874`, `PlayableDirector 1806038873` (7 bindings:
   `-7161974884757793723->1742248663`, `3873456742160097511->1144126792`,
@@ -170,7 +175,8 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
   `GameMode` `393492712-715`, `GameManager` `1489016466-468`. `Expected_fields` congela
   strings exactos del YAML (ver bloque json): `m_IsActive`/`m_Sprite`/rects/colores de
   nodos y contenedor, los 5 TMP de conteo (fontSize/base, color, rgba, raycast, alineacion,
-  wrap, overflow, autoSizing, style), `GameMode` (incluido `m_text` con comillas YAML),
+  wrap, overflow, autoSizing, style, brand font `m_fontAsset`/`m_sharedMaterial`), `GameMode`
+  (incluido `m_text` con comillas YAML, brand font `m_fontAsset`/`m_sharedMaterial`),
   RT `393492713`, `PlayableDirector` (`m_PlayableAsset`, `m_InitialState`, `m_WrapMode`,
   `m_DirectorUpdateMode`) y `AudioSource` (`m_PlayOnAwake`).
 - Nota: `m_SceneBindings` y `m_text` multilinea de los conteos no son expresables en
@@ -228,7 +234,8 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
   100 points win") o TimeAttackRule ("Time Attack (60 seg): Player with the most points when
   time runs out wins.", 85 chars con prefijo) y sobreescribe `m_text`. El preview en disco es
   la copia real de First to 100; TimeAttack envuelve en 2 lineas en el RT de 800 px (simulado
-  742/650 px; margen ~6 px a pills, ~14 px al hairline).
+  con la brand font 785/695 px; la linea 1 entra en el rect de 800 px con ~7 px por lado y
+  queda ~15 px bajo las pills y ~30 px sobre el hairline inferior).
 - **L2** El conteo y la visibilidad del overlay los maneja `Starting.playable` (~5 s, un
   conteo por segundo, `m_PostPlaybackState 3`); la captura edit-mode muestra un estado
   estatico (`show` contenedor + conteo "Start in\n3") y no prueba el playback: lo cubre el
@@ -795,7 +802,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1090185520": {
         "m_fontSize": "64",
@@ -808,7 +817,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "191536824": {
         "m_fontSize": "64",
@@ -821,7 +832,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "102088795": {
         "m_fontSize": "64",
@@ -834,7 +847,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "662015722": {
         "m_fontSize": "64",
@@ -847,7 +862,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "393492714": {
         "m_text": "'Game Mode: First to 100 points win'",
@@ -861,7 +878,9 @@ border [0,0,0,0]}`; build `{op fit, fit cover, resample lanczos, to px}`.
         "m_TextWrappingMode": "1",
         "m_overflowMode": "0",
         "m_enableAutoSizing": "0",
-        "m_fontStyle": "0"
+        "m_fontStyle": "0",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "393492713": {
         "m_AnchorMin": "{x: 0.5, y: 0.5}",

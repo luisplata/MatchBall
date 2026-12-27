@@ -212,13 +212,15 @@ Extras sin pieza:
 - `NameLeft` (`2084700071`/RT `2084700072`/TMP `2084700074`) y `NameRight`
   (`2084700121`/RT `2084700122`/TMP `2084700124`): hijos de LeftCard/RightCard en `(0, -70)`
   400x54, 36pt (autoajuste 20..36), bone-light `rgba 4226208767`; H center / V middle,
-  `raycastTarget 0`; textos authored "Player" / "Player 2".
+  `raycastTarget 0`; textos authored "Player" / "Player 2"; brand font S1b (glifos en 1900x900:
+  "Player" ~106x35 u, "Player 2" ~138x35 u; el autoajuste queda en 36).
 - `ScoreLeft` (`2084700061`/RT `2084700062`/TMP `2084700064`) y `ScoreRight`
   (`2084700111`/RT `2084700112`/TMP `2084700114`): hijos de ScorePillLeft/Right en `(0, 0)`
-  200x70, 44pt (autoajuste 20..44), bone-light `rgba 4226208767`; texto authored "0".
+  200x70, 44pt (autoajuste 20..44), bone-light `rgba 4226208767`; texto authored "0"; brand
+  font S1b (glifo "0" ~23x33 u; el autoajuste queda en 44).
 - `VsText` (`2084700141`/RT `2084700142`/TMP `2084700144`): TMP "Vs" 80pt bone-light
   220x60 en `(0, 0)` hijo de `VsBurst` (centro canvas `(0, 60)` = centro del burst),
-  H center / V middle, `raycastTarget 0`.
+  H center / V middle, `raycastTarget 0`; brand font S1b (glifo ~85x59 u).
 - `WinnerLeft` (`2084700151`/RT `2084700152`) y `WinnerRight` (`2084700191`/RT `2084700192`):
   padres vacios en `(0, 0)` (size `0x0`), `m_IsActive 0` -> `inactive_gos`; hijos Glow/Crown/Dim
   con posiciones de canvas.
@@ -240,7 +242,15 @@ Extras sin pieza:
   centrado en `-286` => `-300..-272`, debajo del borde de la tarjeta (`-260`), sobre el glow
   (`y -340..340`, `x 200..800`), sin tocar `Continue` (`x +-260`, `y -426..-286`).
 - `Label` (`2084700241`/RT `2084700242`/TMP `2084700244`): TMP "Continue" 50pt ink
-  `rgba 437129471` 440x120 en `(0, 0)` hijo de Continue, H center / V middle, `raycastTarget 0`.
+  `rgba 437129471` 440x120 en `(0, 0)` hijo de Continue, H center / V middle, `raycastTarget 0`;
+  brand font S1b (glifo ~200x36 u en la pill 520x140).
+- Los 6 TMP de la pantalla pasan en S1b a **MatchBallance Display SDF** (`m_fontAsset` `{fileID:
+  11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de
+  marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+  `m_fontStyle 0`) con los mismos tamanos (36/44/36/44/80/50) y autoajuste; los 3 TMP de
+  `resultados` (`2084700304`/`0314`/`0324`) ya eran de marca y no cambian. Brand Regular iguala
+  la altura de mayusculas de LiberationSans Regular y suma ~2-6% de avance; todo entra en pills y
+  cards sin retune.
 - Todos los TMP `raycastTarget 0`; todas las Images `raycastTarget 0` salvo la de Continue (`1`).
 - Extremos del contenido (canvas 1900x900, safe core 1950x900 -> x `+-950`, y `+-438.46`):
   x `+-800` (glow), y `-426` (Continue) .. `+427` (TitlePlate) -> dentro del safe core con
@@ -283,7 +293,8 @@ card perdedora.
   EventSystem, Canvas, Rules, los docs de nodos/extras y `SceneRoots` `9223372036854775807`).
 - `expected_fields`: 95 fileIDs: scaler/canvas/raycaster/LetterBoxer/camara, RT del Canvas, los
   16 GOs + RTs + Images de nodos (rect, sprite, tipo, preserveAspect, raycastTarget, color), el
-  fitter `2084700005` (mode 4, ratio 1.7777778), Title (logo), los 6 TMP (texto, fontSize,
+  fitter `2084700005` (mode 4, ratio 1.7777778), Title (logo), los 6 TMP (texto, brand font
+  `m_fontAsset`/`m_sharedMaterial` S1b, fontSize,
   fontSizeMin/Max, autoajuste, alineacion, color/rgba, raycastTarget), WinnerLeft/Right (inactivos),
   Continue/Button (transition, targetGraphic), `Rules` con las 6 referencias de
   `PvPResultScreen`, y los 3 nodos TMP de P2a (`TitleText` GO/RT/CR/TMP y `BadgeLeft`/`BadgeRight`
@@ -2048,7 +2059,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "rgba": "4226208767"
+        "rgba": "4226208767",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700041": {
         "m_Name": "AvatarLeft",
@@ -2114,7 +2127,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "rgba": "4226208767"
+        "rgba": "4226208767",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700081": {
         "m_Name": "RightCard",
@@ -2160,7 +2175,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "rgba": "4226208767"
+        "rgba": "4226208767",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700091": {
         "m_Name": "AvatarRight",
@@ -2226,7 +2243,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "rgba": "4226208767"
+        "rgba": "4226208767",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700131": {
         "m_Name": "VsBurst",
@@ -2417,7 +2436,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
-        "rgba": "437129471"
+        "rgba": "437129471",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700011": {
         "m_Name": "Title",
@@ -2463,7 +2484,9 @@ card perdedora.
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "rgba": "4226208767"
+        "rgba": "4226208767",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2084700151": {
         "m_Name": "WinnerLeft",

@@ -151,6 +151,48 @@ El gate en esta corrida: `check_screen.py --screen matchintro --captures` -> `CA
 (3/3 archivos | 1 estado(s) x 3 tamano(s) | fresh=Temp/screen-captures/matchintro |
 baseline=Docs/art/verify/matchintro/capture)`, `RESULTADO PASS (0 hallazgos)`, exit 0.
 
+### Re-medicion S1b — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1b: los 19 TMP de `Game.unity` pasan
+a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`). `expected_fields`
+congela `m_fontAsset` + `m_sharedMaterial` de marca en los 5 conteos `1144126794`/`1090185520`/
+`191536824`/`102088795`/`662015722` y en `GameMode` `393492714`; tamanos sin retune (64/36).
+Re-medidos los 18 probes sobre las 3 baselines nuevas (`min_fraction 0.9`): todos PASS, minimo
+**0.969** (probe 11, los 3 tamanos); mismos valores que la tabla de arriba:
+
+| # | estado | rect | mediana RGB (por tamano) | fraccion (por tamano) |
+|---|---|---|---|---|
+| 1 | matchintro | [-360,-260,16,12] | (55,26,57)/(57,28,59)/(55,26,57) | 1.000/1.000/1.000 |
+| 2 | matchintro | [-230,-440,16,12] | (56,27,58)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 3 | matchintro | [-60,-520,16,12] | (55,27,57)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 4 | matchintro | [120,-560,16,12] | (55,27,57)/(57,28,59)/(56,27,58) | 1.000/1.000/1.000 |
+| 5 | matchintro | [360,-320,16,12] | (56,27,58)/(56,27,58)/(56,27,58) | 1.000/1.000/1.000 |
+| 6 | matchintro | [180,-650,16,12] | (56,27,58)/(57,28,59)/(57,28,59) | 1.000/1.000/1.000 |
+| 7 | matchintro | [-140,102,14,10] | (62,44,68)/(62,44,68)/(62,44,68) | 1.000/1.000/1.000 |
+| 8 | matchintro | [140,-102,14,10] | (62,44,68)/(62,44,68)/(62,44,68) | 1.000/1.000/1.000 |
+| 9 | matchintro | [0,121,24,6] | (14,163,164)/(14,163,164)/(14,163,164) | 1.000/1.000/1.000 |
+| 10 | matchintro | [-165,0,8,8] | (222,27,79)/(222,27,79)/(222,27,79) | 1.000/1.000/1.000 |
+| 11 | matchintro | [165,0,8,8] | (222,27,79)/(222,27,79)/(222,27,79) | 0.969/0.969/0.969 |
+| 12 | matchintro | [-394,295,16,10] | (62,44,68)/(62,44,68)/(62,44,68) | 1.000/1.000/1.000 |
+| 13 | matchintro | [394,295,16,10] | (62,44,68)/(62,44,68)/(62,44,68) | 1.000/1.000/1.000 |
+| 14 | matchintro | [-330,349,24,6] | (14,163,164)/(14,163,164)/(14,163,164) | 1.000/1.000/1.000 |
+| 15 | matchintro | [330,349,24,6] | (222,27,79)/(222,27,79)/(222,27,79) | 1.000/1.000/1.000 |
+| 16 | matchintro | [-245,0,8,14] | (14,162,166)/(14,162,166)/(14,162,166) | 1.000/1.000/1.000 |
+| 17 | matchintro | [245,0,8,14] | (222,28,80)/(222,28,80)/(222,28,80) | 1.000/1.000/1.000 |
+| 18 | matchintro | [0,-250,8,14] | (224,213,209)/(224,213,209)/(224,213,209) | 1.000/1.000/1.000 |
+
+Gate: `check_screen.py --screen matchintro --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos: conteo "Start in\n3" 64 pt ~228x117 px centrado (antes 195x119 con LiberationSans) en
+la placa 440x300; `GameMode` de 1 linea (First to 100) ~592 px de ancho (antes 568), glifo en
+y 642..674 de la captura = local y ~72..104 de la placa, ~15 px bajo las pills (y 26..36) y
+~30 px sobre el hairline inferior. TimeAttack en runtime (2 lineas, no capturado): ~785/695 px
+con la brand (antes 742/650); la linea 1 entra en el RT de 800 px con ~7 px por lado ->
+conserva el wrap en 2 lineas. Sin desborde en los 3 altos.
+
 ## Chequeo Python read-only de bindings y m_text
 
 `m_SceneBindings` (PlayableDirector `1806038873`) y `m_text` multilinea de los conteos no son

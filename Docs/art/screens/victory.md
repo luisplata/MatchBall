@@ -49,8 +49,13 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   `#1A0E10` (0.1019608, 0.054902, 0.0627451, 1); `Duplicate` conserva sus 2 llamadas
   (`GameManager.DuplcateCoins` y `GameObject.SetActive(false)` sobre `1954591725`) y su label TMP
   `"Duplicate coins"` baja a 32 pt bone-light `#FBE6D3` (0.9843137, 0.9019608, 0.827451, 1) para
-  caber en la pill 292x88 (~217 u de ancho, margen ~37 u por lado). Ambos labels con
-  `m_RaycastTarget 0`; las Images de los botones conservan raycast 1; el Image del backdrop
+  caber en la pill 292x88 (~220 u de ancho con la brand font, margen ~36 u por lado). Ambos
+  labels en **MatchBallance Display SDF** Regular (S1b: `m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+  2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`; sin
+  retune de tamano: brand Regular iguala la altura de mayusculas de LiberationSans Regular y
+  suma ~2-4% de avance), con `m_RaycastTarget 0`; las Images de los botones conservan raycast
+  1; el Image del backdrop
   (`664787918`) pasa a opaco con raycast 1 (modal). `RestartApplication` acredita el oro
   (`Player1.GetCoins() * _multiplier`) y carga `BallPass`; el monto no se muestra en el panel.
 - El cableado de la escena se ejecuta en P2 (`Game.unity`); este contrato y el builder no tocan la
@@ -194,7 +199,8 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
   incluye `240425793/240425794` (TutorialOverlay: instancia de prefab sin doc class-1 propia).
 - `expected_fields` congela 29 docs (Canvas/CanvasScaler/Raycaster, WinPanel RT/Image/fitter,
   TitlePlate, TitleText GO/RT/CR/TMP (texto, brand font, tamano, color, alineacion, raycast,
-  autosizing), Coins, WinImage, Continue Image/Button/TMP, Duplicate Image/Button/TMP, GameManager
+  autosizing), Coins, WinImage, Continue Image/Button/TMP y Duplicate Image/Button/TMP (los 2
+  labels TMP con brand font `m_fontAsset`/`m_sharedMaterial`, S1b), GameManager
   refs, camara orthographic, inactivos).
 - El orden de `m_Children` no lo comprueba `doc_field` (multi-linea): se verifica en P3 por
   revision visual (z-order) y grep del bloque.
@@ -1060,7 +1066,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
         "m_fontStyle": "0",
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
-        "m_VerticalAlignment": "512"
+        "m_VerticalAlignment": "512",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1954591726": {
         "m_AnchoredPosition": "{x: 0, y: -709.4}",
@@ -1084,7 +1092,9 @@ v1.2). El contrato es este documento: prosa para humanos + un unico bloque cerca
         "m_fontStyle": "0",
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
-        "m_VerticalAlignment": "512"
+        "m_VerticalAlignment": "512",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1489016467": {
         "youWinPanel": "{fileID: 664787916}",

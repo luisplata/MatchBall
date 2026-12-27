@@ -126,11 +126,17 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
   1600`; los 4 con `m_enableAutoSizing 0`, `m_fontStyle 0`, `m_RaycastTarget 0`,
   `m_HorizontalAlignment 2`, `m_VerticalAlignment 512`, `m_TextWrappingMode 0`, `m_overflowMode 0`,
   `m_fontColor {r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}` (bone-light `#FBE6D3`),
-  `m_fontColor32.rgba 4226208767`, mismo fontAsset/material; `m_text` y referencias de scripts
+  `m_fontColor32.rgba 4226208767`, brand font **MatchBallance Display SDF** (S1b: `m_fontAsset`
+  `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial`
+  default de marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type:
+  2}`); `m_text` y referencias de scripts
   (`Player`/`OtherPlayer`/`MachinePlayer`/`HumanP2Player`/`ScoreFeedbackView`) intactas; sin
   C#. `MultiplierBadge` RTs `9100000002`/`9100000012` (anchors `.5,0` de `Points`, pos `(0,-80)`,
-  size 4000x1600, pivot `.5,1`) y TMPs `9100000004`/`9100000014` ("x2" 1400 blanco) intactos,
-  `m_IsActive 0`; plantillas `9100000021`/`9100000031` intactas.
+  size 4000x1600, pivot `.5,1`) y TMPs `9100000004`/`9100000014` ("x2" 1400 blanco; geometria
+  intacta, brand font S1b) `m_IsActive 0`; plantillas `9100000021`/`9100000031` intactas (TMPs
+  `9100000024`/`9100000034` "+1" 60, brand font S1b). S1b: los 19 TMP de `Game.unity` pasan a la
+  brand font (`check_typography_rollout.py`; los 2 ya de marca `1877100034`/`1877100038` no
+  cambian).
 - Backdrop: solo `m_Sprite` de `Image 193576576` pasa a `guid 6374eb32a3aa7149e55566671fafa2b3`;
   RT `193576575` (sizeDelta `(3383.79,0)`, preserveAspect 1) ya cubre full-bleed (1068.75x1900
   en 900x1900, 900x1600 exacto, 1096.9x1950 en 900x1950). `BG.jpeg` sigue referenciado por el
@@ -177,9 +183,10 @@ quedan registrados. `HudPlate` (`1877100072`/`1877100082`) es la PRIMERA hija de
   `1877100071-074`, `1877100081-084`, `1877100091-094`, `1877100101-104`), GameManager
   `1489016466, 1489016467, 1489016468`, Main Camera `519420028, 519420029, 519420031, 519420032,
   519420033` (106 unicos).
-- `expected_fields`: strings EXACTOS al YAML tras P2 (ver bloque json). Cubren canvases/scaler/
-  imagenes, RTs nuevos/editados, los 4 TMP normalizados (texto, tamano, autosize, estilo, raycast,
-  alineacion, wrap, color, material), wiring de GameManager (`youWinPanel`/`gameOverPanel`/
+- `expected_fields`: strings EXACTOS al YAML tras P2 (ver bloque json; los 4 TMP actualizados en
+  S1b a brand font). Cubren canvases/scaler/imagenes, RTs nuevos/editados, los 4 TMP normalizados
+  (texto, brand font `m_fontAsset`/`m_sharedMaterial`, tamano, autosize, estilo, raycast,
+  alineacion, wrap, color), wiring de GameManager (`youWinPanel`/`gameOverPanel`/
   `messagePanel`), camara ortografica y los 3 paneles inactivos. `m_Children` (multilinea) se
   verifica por grep + revision visual (orden: `[HudPlate, Picture, Name]` en Profile,
   `[1877100092, 1877100102, 1665584348, 9100000022, 9100000032]` en `1002574012`).
@@ -1051,7 +1058,8 @@ burst (58,37,70).
         "m_VerticalAlignment": "512",
         "m_TextWrappingMode": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "m_sharedMaterial": "{fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}"
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "798647882": {
         "m_text": "AI",
@@ -1064,7 +1072,8 @@ burst (58,37,70).
         "m_VerticalAlignment": "512",
         "m_TextWrappingMode": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "m_sharedMaterial": "{fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}"
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1656619207": {
         "m_text": "0",
@@ -1077,7 +1086,8 @@ burst (58,37,70).
         "m_VerticalAlignment": "512",
         "m_TextWrappingMode": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "m_sharedMaterial": "{fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}"
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1976662514": {
         "m_text": "0",
@@ -1090,7 +1100,8 @@ burst (58,37,70).
         "m_VerticalAlignment": "512",
         "m_TextWrappingMode": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
-        "m_sharedMaterial": "{fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}"
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1877100071": {
         "m_IsActive": "1"
