@@ -248,6 +248,48 @@ README de P3: p4/p8 bone (224,213,209); p5/p7/p9 plum (62,44,68); p6 teal (14,16
 (197,183,182); p11 magenta (222,28,80); p12 sello (225,203,203); p13 crema (228,193,182); p14
 burst (58,37,70).
 
+## Estado `pvp` (kit v1.5) — PvP local en landscape
+
+Segundo estado `pvp` del mismo `Game.unity` (el estado `partida`, sus 14 probes y sus 3 baselines
+quedan intactos): captura el layout landscape que `LocalPvPLandscapeLayout.Apply()` (PR1) aplica en
+runtime al Game de PvP local. Usa las capacidades v1.5 del kit: `sizes` propios
+`["1900x900","1600x900","1950x900"]` (baselines `pvp_1900x900.png`, `pvp_1600x900.png`,
+`pvp_1950x900.png`) y `layout` aplicado en memoria solo para este estado y restaurado al terminar
+(`RestoreLayout` en el `finally` del estado; el estado siguiente y la escena reabierta ven los
+valores authored). `show [1002574008]` / `hide [1594678063, 413823414]` igual que `partida`.
+
+Paridad override ↔ runtime (constantes de `LocalPvPLandscapeLayout`; canvas 1900x900, bloque `UI`
+`K = 0.022100804`; medido sobre las 3 baselines):
+
+| Override (`layout`) | Runtime (PR1) | Medido en 1900x900 / 1600x900 / 1950x900 |
+|---|---|---|
+| `scaler [1900,900]` | 4 CanvasScalers a refRes (1900,900) match 0 (`873050378`, `1073092605`, `1002574010`, `1564453751`) | ancho de canvas en unidades ref = 1900 en los 3; escala `s = W/1900` = 1 / 0.8421 / 1.0263 |
+| `letterbox [19,9]` | `LetterBoxer` 519420034 x=19 y=9 | no interviene en edit-mode (la captura renderiza el frame completo del RT); en runtime fija el frame 19:9 |
+| `bg` RT 193576575 (GO `193576574`): anchors (.5,.5), pos (0,0), size (1900,1068.75) + sprite `ui_pvpresult_backdrop_01` en Image `193576576` | `bgRect` + `bgImage` (cover 1920x1080) | backdrop 16:9 full-bleed en los 3 (1900x900 recorta ~84 px arriba/abajo; 1600x900 exacto; 1950x900 recorta ~24 px) |
+| `Player (1)` RT 1921406767: pos (-21480.9,-4615.2), anchors (.5,1) | placa P1 a 102 u del top (top-center) | centro bone a 101.5 / 85.5 / 104.0 px del top (`102*s`); bbox bone x 318..631 / 268..531 / 327..648 |
+| `Player (2)` RT 1417645906: pos (21480.9,-36107.2), anchors (.5,1) | placa P2 espejada: 798 u del top = 102 u del bottom en 1900x900 | centro bone a 797.5 / 671.5 / 818.5 px del top = 102.5 / 228.5 / 81.5 px del bottom; bbox bone x 1268..1581 / 1068..1331 / 1301..1622 |
+| `Profile` P2 GO 343385680 RT 343385681 `rotZ 180` + `Points` P2 GO 2018968556 RT 2018968557 `rotZ 180` | `PlayerBoardView.ApplyOrientation(true)` rota `Profile`/`Points` 180 en su centro | placa P2 y glifos ("IV", "0") boca abajo; avatar `BALLPASS11` rotado; acento gris y punto magenta a la izquierda del score |
+| `StarBadge` RT 1877100092: pos (0,-56), anchors (.5,1) | sello top-centre a 56 u del top | centro 949.5,55.5 / 799.5,46.5 / 974.5,56.5 px (`56*s`) |
+| `PowerUpOrnament` RT 1877100102: anchors (.5,0), pos (0,140) | ornamento bottom-centre a 140 u del bottom | centro del boton crema a 137 / 118.5 / 144.5 px del bottom (`140*s`) |
+
+**GO corregido vs design**: el design listaba `{"go": 2018968555, "rect_file_id": 2018968557,
+"rotZ": 180}` para `Points` P2; en `Game.unity` el GO dueno del RT `2018968557` es `2018968556`
+(`Points`) y `2018968555` no existe en la escena. El contrato usa `2018968556` (valida en
+`screen_contract.py` y en la captura real).
+
+Probes `pvp` (12, `state "pvp"`, `min_fraction 0.9`): con `layout.scaler [1900,900]` y `match 0`
+(heredado de `invariants.canvases[0].scaler = [900,1900,0]`) se evaluan con `s = W/1900` sobre el
+canvas centrado; el alto del canvas en unidades ref es `1900*H/W` = 900 / 1068.75 / 876.92 y los
+elementos anclados arriba/abajo se corren en ese marco (`t = 950*H/W` = 450 / 534.375 / 438.46), por
+eso los probes de chrome se eligieron en la zona de solape comun a los 3 tamanos. Los 12 se midieron
+sobre las 3 baselines: 9 del backdrop `ui_pvpresult_backdrop_01` (centro, 4 blobs de esquina,
+medio-izq/der, arriba-centro, centro-abajo) + 3 de chrome (placa P1 bone `[-360,380,12,10]`, placa P2
+bone `[600,-311,10,8]`, boton crema del ornamento `[0,-348,12,8]`). Fracciones: 1.000 en los 36
+casos salvo el blob naranja abajo-der `[780,-330]` (0.990 / 0.986 / 0.980). El chrome que no tiene
+solape de un solo rect en los 3 tamanos (teal/plum de P1, gris/magenta de P2, sello, burst) se midio
+en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
+`Docs/art/verify/partida/README.md` (seccion "Estado `pvp`").
+
 ## Limitaciones declaradas
 
 - **A1** captura solo chrome HUD + backdrop: tablero/bolas del concepto son ilustrativos y el
@@ -1245,6 +1287,110 @@ burst (58,37,70).
           1594678063,
           413823414
         ]
+      },
+      {
+        "id": "pvp",
+        "sizes": [
+          "1900x900",
+          "1600x900",
+          "1950x900"
+        ],
+        "show": [
+          1002574008
+        ],
+        "hide": [
+          1594678063,
+          413823414
+        ],
+        "layout": {
+          "scaler": [
+            1900,
+            900
+          ],
+          "letterbox": [
+            19,
+            9
+          ],
+          "rects": [
+            {
+              "go": 193576574,
+              "rect_file_id": 193576575,
+              "anchorMin": [
+                0.5,
+                0.5
+              ],
+              "anchorMax": [
+                0.5,
+                0.5
+              ],
+              "anchoredPosition": [
+                0,
+                0
+              ],
+              "sizeDelta": [
+                1900,
+                1068.75
+              ]
+            },
+            {
+              "go": 1921406766,
+              "rect_file_id": 1921406767,
+              "anchoredPosition": [
+                -21480.9,
+                -4615.2
+              ]
+            },
+            {
+              "go": 1417645905,
+              "rect_file_id": 1417645906,
+              "anchoredPosition": [
+                21480.9,
+                -36107.2
+              ]
+            },
+            {
+              "go": 343385680,
+              "rect_file_id": 343385681,
+              "rotZ": 180
+            },
+            {
+              "go": 2018968556,
+              "rect_file_id": 2018968557,
+              "rotZ": 180
+            },
+            {
+              "go": 1877100091,
+              "rect_file_id": 1877100092,
+              "anchoredPosition": [
+                0,
+                -56
+              ]
+            },
+            {
+              "go": 1877100101,
+              "rect_file_id": 1877100102,
+              "anchorMin": [
+                0.5,
+                0
+              ],
+              "anchorMax": [
+                0.5,
+                0
+              ],
+              "anchoredPosition": [
+                0,
+                140
+              ]
+            }
+          ],
+          "sprites": [
+            {
+              "go": 193576574,
+              "file_id": 193576576,
+              "sprite_path": "Assets/Art/UI/PvpResult/ui_pvpresult_backdrop_01.png"
+            }
+          ]
+        }
       }
     ],
     "diff": {
@@ -1602,6 +1748,306 @@ burst (58,37,70).
         ],
         "min_fraction": 0.9,
         "why": "backdrop ground plum full-bleed centro-arriba (1.000 en los 3 tamanos); probes chrome originales p4-p14 medidos en README con y desplazada por anclaje"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          0,
+          0,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            19,
+            43
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            24,
+            48
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop ui_pvpresult_backdrop_01 ground plum centro (medido 31,6,36; 1.000 en 1900x900/1600x900/1950x900)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          -720,
+          390,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            236,
+            255
+          ],
+          [
+            102,
+            126
+          ],
+          [
+            0,
+            22
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop blob naranja arriba-izq (medido 248,114,10; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          800,
+          370,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            72,
+            122
+          ],
+          [
+            34,
+            72
+          ],
+          [
+            87,
+            132
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop blob purpura arriba-der (medido 89,50,108; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          -780,
+          -400,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            0,
+            22
+          ],
+          [
+            159,
+            183
+          ],
+          [
+            175,
+            199
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop blob teal abajo-izq (medido 10,171,187; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          780,
+          -330,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            237,
+            255
+          ],
+          [
+            107,
+            131
+          ],
+          [
+            2,
+            26
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop blob naranja abajo-der (medido 249,119,14; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          -720,
+          150,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            19,
+            44
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            24,
+            50
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop ground plum medio-izq (medido 32,7,37; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          760,
+          0,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            19,
+            44
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            24,
+            50
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop ground plum medio-der (medido 32,7,37; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          0,
+          250,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            19,
+            44
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            24,
+            50
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop ground plum arriba-centro (medido 31,6,36; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          0,
+          -100,
+          16,
+          12
+        ],
+        "rgb": [
+          [
+            19,
+            44
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            24,
+            50
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: backdrop ground plum centro-abajo (medido 31,6,36; 1.000 en los 3 tamanos)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          -360,
+          380,
+          12,
+          10
+        ],
+        "rgb": [
+          [
+            212,
+            236
+          ],
+          [
+            201,
+            225
+          ],
+          [
+            197,
+            221
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: placa P1 (Player (1) arriba-izq) bone, interior estable en los 3 tamanos (medido 224,213,209; 1.000)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          600,
+          -311,
+          10,
+          8
+        ],
+        "rgb": [
+          [
+            212,
+            236
+          ],
+          [
+            201,
+            225
+          ],
+          [
+            197,
+            221
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: placa P2 (Player (2) abajo-der, girada 180) bone, interior estable en los 3 tamanos (medido 224,213,209; 1.000)"
+      },
+      {
+        "state": "pvp",
+        "rect": [
+          0,
+          -348,
+          12,
+          8
+        ],
+        "rgb": [
+          [
+            214,
+            242
+          ],
+          [
+            178,
+            206
+          ],
+          [
+            166,
+            196
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "pvp: ornamento power-up (PowerUpOrnament abajo-centro) boton crema en los 3 tamanos (medido 228,192,181; 1.000)"
       }
     ]
   }

@@ -1,0 +1,74 @@
+=== INSPECT pve/game t=9,23 scene=Game ===
+screen=900x1900 batch=False orientationReq=Portrait
+cam: rect=(x:0.0000, y:0.0000, width:1.0000, height:1.0000) aspect=0,474 ortho=10 halfW=4,737 pixelRect=(x:0, y:0, width:900, height:1900) enabled=True cullingMask=-1 clear=SolidColor bg=RGBA(0.000, 0.000, 0.000, 1.000) pos=(0.0, 0.0, -1.4) near/far=0,3/1000
+canvases: [Canvas_UI_In_Game mode=ScreenSpaceCamera order=50 active=True cam=Main Camera] [Canvas mode=ScreenSpaceOverlay order=90 active=True cam=null] [Canvas_UI mode=ScreenSpaceCamera order=51 active=True cam=Main Camera] [Canvas mode=ScreenSpaceCamera order=20 active=True cam=Main Camera] [Canvas_BG mode=ScreenSpaceCamera order=-1 active=True cam=Main Camera] [Canvas mode=ScreenSpaceOverlay order=90 active=False cam=null] [Canvas mode=ScreenSpaceOverlay order=100 active=True cam=null]
+gm: IsLocalPvP=False IsTutorialMode=False IsGameOver=False pvpLayoutWired=True
+layout found: True
+letterBoxer: x=9 y=19 onUpdate=True compGO=Main Camera
+scaler[0] Canvas_BG: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[1] Canvas: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[2] Canvas_UI_In_Game: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[3] Canvas_UI: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+pvpBackdrop: ui_pvpresult_backdrop_01 (1920, 1080)
+bgRect: pos=(0.00, 0.00) size=(3383.79, 0.00) amin=(0.50, 0.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=True
+bgRect px: [x -1241,9..2141,9 y 0,0..1900,0 (top 0,0, bottom 0,0)] root=900,0x1900,0
+bgImage: sprite=ui_partida_backdrop_01 preserveAspect=True enabled=True
+introRect: pos=(0.00, 0.00) size=(3383.79, 0.00) amin=(0.50, 0.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=False
+introRect px: [x -1241,9..2141,9 y 0,0..1900,0 (top 0,0, bottom 0,0)] root=900,0x1900,0
+introImage: sprite=ui_matchintro_backdrop_01 preserveAspect=True enabled=True
+introRootActive(ancestors): False
+player1Hud: pos=(-10253.09, -14725.48) size=(14705.35, 6379.86) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(-2.39, 6.57, 100.41) active=True
+player1Hud px: [x 60,9..385,9 y 1504,1..1645,1 (top 254,9, bottom 1504,1)] root=900,0x1900,0
+player2Hud: pos=(10253.09, -14725.48) size=(14705.35, 6379.86) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(2.39, 6.57, 100.41) active=True
+player2Hud px: [x 514,1..839,1 y 1504,1..1645,1 (top 254,9, bottom 1504,1)] root=900,0x1900,0
+player2Hud child rotations z: [Profile z=0,0] [Points z=0,0]
+starBadge: pos=(0.00, -331.85) size=(80.00, 80.00) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 6.51, 98.57) active=True
+starBadge px: [x 410,0..490,0 y 1528,2..1608,2 (top 291,9, bottom 1528,2)] root=900,0x1900,0
+ornament: pos=(-118.51, 275.00) size=(240.00, 240.00) amin=(1.00, 0.00) amax=(1.00, 0.00) rotZ=0,00 world=(3.49, -7.11, 98.57) active=True
+ornament px: [x 661,5..901,5 y 155,0..395,0 (top 1505,0, bottom 155,0)] root=900,0x1900,0
+messagesPanel: pos=(0.00, 0.00) size=(-270.96, -1097.39) amin=(0.00, 0.00) amax=(1.00, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=False parent=MessagesUI parentActive=False
+messagesPanel px: [x 135,5..764,5 y 548,7..1351,3 (top 548,7, bottom 548,7)] root=900,0x1900,0
+player1Root: pos=(0.000, 0.000, 0.000) rotZ=0,0
+player2Root: pos=(5.350, 0.000, 0.000) rotZ=0,0
+player2BoardView field: PlayerBoardView
+--- all PlayerBoardView ---
+boardView Player (2): centerX=2,310 rootPos=(5.350, 0.000, 0.000) rotZ=0,00 hudCluster=Player (2) pos=(10253.1, -14725.5)
+boardView Player (1): centerX=-2,350 rootPos=(0.000, 0.000, 0.000) rotZ=0,00 hudCluster=null
+
+=== INSPECT pve/late t=11,34 scene=Game ===
+screen=900x1900 batch=False orientationReq=Portrait
+cam: rect=(x:0.0000, y:0.0000, width:1.0000, height:1.0000) aspect=0,474 ortho=10 halfW=4,737 pixelRect=(x:0, y:0, width:900, height:1900) enabled=True cullingMask=-1 clear=SolidColor bg=RGBA(0.000, 0.000, 0.000, 1.000) pos=(0.0, 0.0, -1.4) near/far=0,3/1000
+canvases: [Canvas_UI_In_Game mode=ScreenSpaceCamera order=50 active=True cam=Main Camera] [Canvas mode=ScreenSpaceOverlay order=90 active=True cam=null] [Canvas_UI mode=ScreenSpaceCamera order=51 active=True cam=Main Camera] [Canvas mode=ScreenSpaceCamera order=20 active=True cam=Main Camera] [Canvas_BG mode=ScreenSpaceCamera order=-1 active=True cam=Main Camera] [Canvas mode=ScreenSpaceOverlay order=90 active=False cam=null] [Canvas mode=ScreenSpaceOverlay order=100 active=True cam=null]
+gm: IsLocalPvP=False IsTutorialMode=False IsGameOver=False pvpLayoutWired=True
+layout found: True
+letterBoxer: x=9 y=19 onUpdate=True compGO=Main Camera
+scaler[0] Canvas_BG: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[1] Canvas: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[2] Canvas_UI_In_Game: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+scaler[3] Canvas_UI: refRes=(900, 1900) matchMode=MatchWidthOrHeight match=0,00 scaleFactor=1,000 rootRect=(900.0, 1900.0)
+pvpBackdrop: ui_pvpresult_backdrop_01 (1920, 1080)
+bgRect: pos=(0.00, 0.00) size=(3383.79, 0.00) amin=(0.50, 0.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=True
+bgRect px: [x -1241,9..2141,9 y 0,0..1900,0 (top 0,0, bottom 0,0)] root=900,0x1900,0
+bgImage: sprite=ui_partida_backdrop_01 preserveAspect=True enabled=True
+introRect: pos=(0.00, 0.00) size=(3383.79, 0.00) amin=(0.50, 0.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=False
+introRect px: [x -1241,9..2141,9 y 0,0..1900,0 (top 0,0, bottom 0,0)] root=900,0x1900,0
+introImage: sprite=ui_matchintro_backdrop_01 preserveAspect=True enabled=True
+introRootActive(ancestors): False
+player1Hud: pos=(-10253.09, -14725.48) size=(14705.35, 6379.86) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(-2.39, 6.57, 100.41) active=True
+player1Hud px: [x 60,9..385,9 y 1504,1..1645,1 (top 254,9, bottom 1504,1)] root=900,0x1900,0
+player2Hud: pos=(10253.09, -14725.48) size=(14705.35, 6379.86) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(2.39, 6.57, 100.41) active=True
+player2Hud px: [x 514,1..839,1 y 1504,1..1645,1 (top 254,9, bottom 1504,1)] root=900,0x1900,0
+player2Hud child rotations z: [Profile z=0,0] [Points z=0,0]
+starBadge: pos=(0.00, -331.85) size=(80.00, 80.00) amin=(0.50, 1.00) amax=(0.50, 1.00) rotZ=0,00 world=(0.00, 6.51, 98.57) active=True
+starBadge px: [x 410,0..490,0 y 1528,2..1608,2 (top 291,9, bottom 1528,2)] root=900,0x1900,0
+ornament: pos=(-118.51, 275.00) size=(240.00, 240.00) amin=(1.00, 0.00) amax=(1.00, 0.00) rotZ=0,00 world=(3.49, -7.11, 98.57) active=True
+ornament px: [x 661,5..901,5 y 155,0..395,0 (top 1505,0, bottom 155,0)] root=900,0x1900,0
+messagesPanel: pos=(0.00, 0.00) size=(-270.96, -1097.39) amin=(0.00, 0.00) amax=(1.00, 1.00) rotZ=0,00 world=(0.00, 0.00, 98.57) active=False parent=MessagesUI parentActive=False
+messagesPanel px: [x 135,5..764,5 y 548,7..1351,3 (top 548,7, bottom 548,7)] root=900,0x1900,0
+player1Root: pos=(0.000, 0.000, 0.000) rotZ=0,0
+player2Root: pos=(5.350, 0.000, 0.000) rotZ=0,0
+player2BoardView field: PlayerBoardView
+--- all PlayerBoardView ---
+boardView Player (2): centerX=2,310 rootPos=(5.350, 0.000, 0.000) rotZ=0,00 hudCluster=Player (2) pos=(10253.1, -14725.5)
+boardView Player (1): centerX=-2,350 rootPos=(0.000, 0.000, 0.000) rotZ=0,00 hudCluster=null
+
