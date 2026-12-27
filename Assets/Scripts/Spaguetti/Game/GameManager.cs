@@ -87,6 +87,10 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
     private float _elapsedGameTime;
     [SerializeField] private TextMeshProUGUI gameMode;
 
+    // Local PvP only: runtime landscape reflow of this portrait scene (null in other scenes/scenes
+    // without it wired, and never touched by PvE or the tutorial).
+    [SerializeField] private LocalPvPLandscapeLayout pvpLayout;
+
     private void Awake()
     {
         //hide result panels before any fallible boot code runs
@@ -96,8 +100,6 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
         //set FPS to 60
         Application.targetFrameRate = 60;
-        //lock to portrait mode
-        Screen.orientation = ScreenOrientation.Portrait;
         //set screen dont sleep
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
         //set dont restart app if it was paused
@@ -107,6 +109,11 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
         ConsumeTutorialMode();
         ConsumeLocalPvP();
+
+        // Orientation is chosen after the transient flags are consumed: local PvP is landscape end
+        // to end (PvPPowerUps -> Game -> PvPResult); PvE, the tutorial and every other route keep
+        // the app's portrait default. Set in Awake, under the still-opaque splash.
+        Screen.orientation = _isLocalPvP ? ScreenOrientation.LandscapeLeft : ScreenOrientation.Portrait;
     }
 
     /// <summary>
@@ -141,8 +148,9 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
     /// <summary>
     /// Reads the transient local-PvP flag and consumes it immediately, so a second boot is a normal
-    /// match. In PvP it also flips the second board so it reads upright from the opposite seat; in
-    /// PvE and the tutorial nothing here runs and the board keeps its authored transform.
+    /// match. In PvP it reflows the scene into the landscape layout and flips the second board so it
+    /// reads upright from the opposite seat; in PvE and the tutorial nothing here runs and the
+    /// scene keeps its authored portrait layout and transforms.
     /// </summary>
     private void ConsumeLocalPvP()
     {
@@ -158,8 +166,16 @@ public class GameManager : MonoBehaviour, IGameManager, IGameWinConditionContext
 
         Debug.Log("[PvP] local PvP mode active: P2 is human, no Matching, no ad, no Lobby.");
 
-        // P2 sits opposite P1: mirror its board about its own columns and turn it 180 degrees.
-        // Runs in Awake, before the splash hides, so no unflipped frame is ever rendered.
+        // Everything runs in Awake, before the splash hides, so no portrait or unflipped frame is
+        // ever rendered. The layout also places both boards (P1 left, P2 right) and, for P2,
+        // mirrors it about its own columns and turns it 180 degrees so it faces its owner.
+        if (pvpLayout != null)
+        {
+            pvpLayout.Apply();
+            return;
+        }
+
+        Debug.LogError("[PvP] GameManager has no LocalPvPLandscapeLayout wired; local PvP stays in the portrait layout.");
         var boardView = player2 != null ? player2.GetComponent<PlayerBoardView>() : null;
         if (boardView == null)
         {

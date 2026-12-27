@@ -79,8 +79,13 @@ namespace Presentation.UI
             }
 
             _isNavigating = true;
-            // Every exit (Confirm -> Game, Cancel -> MainMenu) restores the app's portrait default.
-            Screen.orientation = ScreenOrientation.Portrait;
+            // Confirm -> Game keeps the landscape lock this screen took in Start, so the local PvP
+            // flow never flips back to portrait between the power-up picker and the match. Every
+            // exit to the menu restores the app's portrait default.
+            if (sceneName != "Game")
+            {
+                Screen.orientation = ScreenOrientation.Portrait;
+            }
             ServiceLocator.Instance.GetService<ITransitionService>()
                 .ShowSplashScreen(() => SceneManager.LoadScene(sceneName));
         }

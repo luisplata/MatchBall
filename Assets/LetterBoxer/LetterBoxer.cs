@@ -43,6 +43,19 @@ public class LetterBoxer : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Sets a new target aspect and re-applies the viewport rect immediately, so a runtime layout
+    /// switch does not have to wait for the next Update. Safe to call from another Awake before
+    /// this component's own Awake has cached the camera.
+    /// </summary>
+    public void ApplyAspect(float aspectX, float aspectY)
+    {
+        x = Mathf.Max(1f, aspectX);
+        y = Mathf.Max(1f, aspectY);
+        if (cam == null) cam = GetComponent<Camera>();
+        if (cam != null) PerformSizing();
+    }
+
     private void OnValidate()
     {
         x = Mathf.Max(1, x);
