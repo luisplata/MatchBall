@@ -214,6 +214,19 @@ Tamanos retuneados S1a (fontStyle 0; `expected_fields` congela `m_fontAsset` +
 27, Save 41, English/Frances/Italiano/Espanol 32, Music 34, Volumen of music 33, Rename
 (float) 32, Enter text... 26 (sin italic), input 26.
 
+### Re-medicion S2 — logo de marca en MainMenu (2026-12-27)
+
+Change `feedback-cliente`, slice S2 (logo de marca como titulo de MainMenu, pieza
+`ui_mainmenu_logo_01` 556x245; se retiran placa `ui_mainmenu_title_01` y label TMP "MATCH
+BALLANCE"; Card + 4 botones -88). Las 12 baselines de configuracion se regeneraron con Unity
+6000.3.10f1 batchmode (`BatchCaptureScreen -uiScreen configuracion -uiScreenBaseline`: PASS 12
+capturas, 0 fallos) y salieron **byte-identicas** a las de S1a (0 cambiadas): el modal
+Configuration y su backdrop tapan el menu de fondo, asi que el layout nuevo de MainMenu no
+asoma en ninguno de los 4 estados. Contrato sin cambios; los 28 probes se re-midieron sobre
+las 12 baselines (`min_fraction 0.9`): 84/84 PASS, minimo **0.990** (probes 1 @900x1950 y 13
+en los 3 altos; probe 7 0.995), resto 1.000. `check_screen.py --screen configuracion
+--captures` PASS 0 hallazgos (12/12).
+
 
 ## Negativos (solo `Temp/`, restaurado; `git status` limpio)
 

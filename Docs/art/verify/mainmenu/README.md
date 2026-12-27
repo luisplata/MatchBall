@@ -71,7 +71,7 @@ ScreenSpaceCamera, camara `180168347`, plane 100, sorting order 0; `CanvasScaler
 
 | Estado | show | hide | Que se ve |
 |---|---|---|---|
-| `menu` | `1765404667` (Canvas) | `[]` | Menu completo: BG full-bleed + placa/titulo + card + 4 botones + 6 labels TMP |
+| `menu` | `1765404667` (Canvas) | `[]` | Menu completo: BG full-bleed + logo de marca (titulo) + card + 4 botones + 5 labels TMP (S2) |
 
 | Tamano | Rol | Archivos |
 |---|---|---|
@@ -94,9 +94,11 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
 
 - Fondo de blobs full-bleed (bg `ui_mainmenu_bg_01`, cover 1080x1920 con AspectRatioFitter
   EnvelopeParent 0.5625), sin oscurecimiento del filtro legacy ni chrome/counters/paneles.
-- Placa de titulo oscura `#2A1524` (medida ~RGB 39..48 / 18..25 / 33..39) con "MATCH BALLANCE"
-  blanco MatchBallance Display SDF regular (64 px) con outline oscuro, centrada en la placa; la placa queda detras de la card (la card
-  arranca ~3 px debajo del borde visible de la placa, igual que el concepto).
+- Titulo = logo de marca `ui_mainmenu_logo_01` (556x245, 2x desde el approved @2x 1112x490):
+  "MATCH" naranja + "BALL" [bola] "ANCE" teal con contorno tinta, splash magenta y gotas,
+  centrado en `[0, 676.5]`. S2 reemplazo la placa oscura `#2A1524` (RGB ~39..48 / 18..25 /
+  33..39) + label TMP "MATCH BALLANCE" (64 px, outline oscuro) por el logo; ver "S2 — logo de
+  marca como titulo". Es la unica pieza con texto horneado del pipeline (excepcion declarada).
 - Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) + 3
   bolas (naranja 241,123,16; teal 9,169,176; magenta 236,14,77) con highlights y bordes oscuros, y
   tagline "EQUILIBRA LAS BOLAS" blanco centrado sobre la pill oscura del pie de la card.
@@ -105,8 +107,9 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
   `#1A0E10`, sin outline). Labels legibles y sin recorte; BALLPASS/SETTINGS ocupan casi todo el
   ancho del boton (44.4% = 400 px, igual que el concepto).
 - Centrado uniforme en los 3 altos (sin estirar verticalmente): en 900x1600 el contenido entra
-  completo dentro del safe core (placa visible desde ~67 px del borde superior; boton SETTINGS
-  termina a ~92 px del borde inferior); en 900x1900 y 900x1950 conserva el mismo centro.
+  completo dentro del safe core (S2: logo visible desde 1 px del borde superior, y 799; boton
+  SETTINGS termina a ~3.7 px del borde inferior, -796.33; ambos dentro de +-800; en S1 era
+  placa desde ~67 px y SETTINGS a ~92 px); en 900x1900 y 900x1950 conserva el mismo centro.
 - Tipografia de marca **MatchBallance Display SDF Regular** (`m_fontAsset` guid `e8d387e4...`,
   `m_fontStyle 0`; 142 glifos) + outline via material preset TMP (`mainmenu_label_outline_020`
   / `_015`, reapuntados en S1a al atlas de marca 2048x2048, keyword `OUTLINE_ON`), no Arial
@@ -200,6 +203,50 @@ bolas, 4 franjas superiores de botones y fondo lateral). Tamanos retuneados S1a 
 titulo 64, tagline 26, PLAY 64, SHOP 62, BALLPASS 47, SETTINGS 49; labels sin recorte en los 3
 altos.
 
+### S2 — logo de marca como titulo (2026-12-27)
+
+Change `feedback-cliente`, slice S2: el titulo de MainMenu es el logo de marca
+`ui_mainmenu_logo_01` (556x245, approved @2x 1112x490, alpha-crop del export de marca
+`logo_primary_transparent_2200x1300.png`, 0 CU) en el mismo GO Title `98294573` / Image
+`98294577` (RT `98294574` a `pos [0, 676.5]`, `sizeDelta [556, 245]`, `m_Children []`). Se
+borraron el GO `TitleLabel` `1985000101`, RT `1985000102`, CR `1985000103` y TMP `1985000104`
+("MATCH BALLANCE") y la pieza `ui_mainmenu_title_01` salio del contrato/manifiesto/ledger (su
+PNG + `.meta` y `src`/`approved` se conservan sin referencias). Card y 4 botones bajan 88
+unidades (Card `[0, 253.67]`; PLAY `[0, -147.17]`, SHOP `[0, -333.83]`, BALLPASS `[0, -521.33]`,
+SETTINGS `[0, -708.83]`). El logo es la unica pieza con texto horneado (excepcion declarada en
+`Docs/art/screens/mainmenu.md` y `Docs/art/pipeline-ui-screens-v1.md`); los 5 labels restantes
+(tagline + 4 botones) siguen en TMP de marca.
+
+Baselines `menu_900x{1900,1600,1950}.png` regeneradas con Unity 6000.3.10f1 batchmode
+(`BatchCaptureScreen -uiScreen mainmenu -uiScreenBaseline`, sin `-nographics`: PASS 3
+capturas, 0 fallos). Revision visual: logo legible como titulo (MATCH naranja / BALL+bola+ANCE
+teal) sin placa ni texto TMP duplicado; en 900x1600 logo arriba en `y 799` (1 px del borde) y
+SETTINGS abajo en `-796.33` (~3.7 px del borde), todo dentro de +-800; card y botones centrados
+en los 3 altos.
+
+Probes re-medidos sobre las 3 baselines nuevas (`min_fraction 0.9`): 10/10 PASS, minimo
+**1.000**. Probes 2-9 corrieron su `y` -88 (card/bolas/franjas acompanan el layout); el probe 1
+cambio de la placa al relleno naranja solido de las letras `MATCH` del logo
+(`[-62, 744, 40, 14]`, medido RGB 239..245 / 120..130 / 13..22, mediana 242,123,18); el probe
+10 (fondo lateral) no cambio. Rango `rgb` del probe 1: R 225..255, G 105..141, B 0..36.
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | menu | [-62,744,40,14] | (242,123,18)/(242,123,18)/(242,123,18) | 1.000/1.000/1.000 |
+| 2 | menu | [-200,378.67,30,24] | (238,26,85)/(238,26,85)/(238,26,85) | 1.000/1.000/1.000 |
+| 3 | menu | [-112.5,153.67,24,24] | (241,123,16)/(241,123,16)/(241,123,16) | 1.000/1.000/1.000 |
+| 4 | menu | [16.67,187,24,24] | (9,169,176)/(9,169,176)/(9,169,176) | 1.000/1.000/1.000 |
+| 5 | menu | [133.33,162,24,24] | (236,14,77)/(236,14,77)/(236,14,77) | 1.000/1.000/1.000 |
+| 6 | menu | [0,-87.17,80,12] | (243,132,30)/(243,132,30)/(243,132,30) | 1.000/1.000/1.000 |
+| 7 | menu | [0,-273.83,80,12] | (92,194,193)/(92,194,193)/(92,194,193) | 1.000/1.000/1.000 |
+| 8 | menu | [0,-464,80,12] | (230,94,141)/(230,94,141)/(230,94,141) | 1.000/1.000/1.000 |
+| 9 | menu | [0,-648.83,80,12] | (225,215,213)/(225,215,213)/(225,215,213) | 1.000/1.000/1.000 |
+| 10 | menu | [-370,140,20,40] | (53,18,42)/(44,15,35)/(53,18,42) | 1.000/1.000/1.000 |
+
+Gate: `check_screen.py --screen mainmenu --captures` PASS 0 hallazgos (3/3) con las baselines
+regeneradas copiadas a `Temp/screen-captures/mainmenu/`; `build_screen.py --screen mainmenu
+--dry-run` 0 writes; `configuracion` (12 baselines regeneradas, byte-identicas) PASS 0.
+
 ## Que verifica el gate (`check_screen.py --captures`)
 
 Por estado x tamano (3 pares): `CAPTURE-MISSING` (falta fresco o baseline, naming cual),
@@ -284,11 +331,13 @@ roto no se "arregla" re-baselinando.
   Tutorial sigue alcanzable via GameOptions cuando `TutorialCompleted != true`.
 - Tipografia de marca MatchBallance Display SDF Regular (S1a) en vez de Arial Black, con outline
   por material preset TMP (`OUTLINE_ON`, `_OutlineWidth`, `_OutlineColor`) en vez de campos del
-  componente que TMP no serializa; el wordmark "MATCH BALLANCE" sigue siendo TMP vivo en
-  MainMenu (S2 lo reemplaza por el logo). Glifos fuera del set de marca (142) caen al fallback
+  componente que TMP no serializa. S2 reemplazo el wordmark TMP "MATCH BALLANCE" por el logo de
+  marca `ui_mainmenu_logo_01` (unica pieza con texto horneado, excepcion declarada; ya no hay
+  label TMP de titulo). Glifos fuera del set de marca (142) caen al fallback
   LiberationSans SDF declarado en `TMP Settings.m_fallbackFontAssets`.
 - Ancho de boton 400 (44.4% de 900) siguiendo al concepto por encima de la guia de 1/3.
-- Placeholder wordmark no aplica (el wordmark real es el titulo TMP "MATCH BALLANCE").
+- Placeholder wordmark no aplica (desde S2 el titulo es el logo de marca
+  `ui_mainmenu_logo_01`, texto horneado de marca como excepcion declarada).
 - El diff por tolerancia deja pasar cambios localizados chicos (< 0.5% de pixeles con |delta| >
   16 y mean abs <= 2.0): los probes cubren las regiones semanticas (placa, card, 3 bolas, 4
   franjas de botones, fondo lateral); un cambio de arte fuera de esas regiones se juzga en review

@@ -28,6 +28,18 @@ tocar el kit.
 > `ui_splash_btn_login_01` (asset `Assets/Art/UI/Splash/ui_splash_btn_login_01.png` conservado
 > sin referencias en la escena).
 
+> **Excepcion de texto horneado — logo de MainMenu (`feedback-cliente` S2, 2026-12-27).** La
+> pieza `ui_mainmenu_logo_01` (556x245, `provenance.source: composite` del export de marca
+> `Docs/art/brand/export/logo_primary_transparent_2200x1300.png`, 0 CU) es la **unica** pieza
+> de pantalla del pipeline que puede llevar texto horneado: el logo de marca "MATCH BALLANCE".
+> Reemplaza a la placa `ui_mainmenu_title_01` y al label TMP "MATCH BALLANCE" (`1985000101`-
+> `1985000104`), que se retiraron de escena/contrato/manifiesto/ledger: MainMenu **no tiene
+> titulo localizable**. Todo el demas texto de MainMenu (tagline y labels de botones) y de
+> todas las demas pantallas sigue siendo TMP vivo; ninguna otra pieza puede declarar texto
+> horneado. La excepcion se registra tambien en `Docs/art/screens/mainmenu.md` (prosa +
+> `recipe` de la pieza). Revision:
+> `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`.
+
 ## Mapa de archivos
 
 | Ruta | Quien lo escribe | Rol |
@@ -125,8 +137,9 @@ viewport exacto y fondo transparente:
    `provenance.approved_piece`. El builder exige coincidencia exacta.
 3. Wordmark (Splash): el "slot de wordmark" es la receta declarada dentro de la pieza `title`
    (blob naranja placeholder `blob-orange-v1`, aceptado para este ciclo). No se inventa texto en
-   la imagen; el unico texto de esa pantalla es el TMP "Login" de la escena. MainMenu usa dos SVG
-   sin `<text>` y seis labels TMP en la escena.
+   la imagen; el unico texto de esa pantalla es el TMP "Login" de la escena. MainMenu usa un SVG
+   sin `<text>` (card), el logo de marca `ui_mainmenu_logo_01` con texto horneado (unica
+   excepcion; ver arriba) y cinco labels TMP en la escena.
 
 ### 4. Contrato (`Docs/art/screens/<screen>.md`)
 

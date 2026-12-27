@@ -19,10 +19,15 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   guia de 1/3 de ancho.
 - Piezas nuevas bajo `Assets/Art/UI/MainMenu/` (`art_dir: "MainMenu"`), presupuesto **0 CU**
   (`estimated_cu: 0`, `cap_cu: 0`, `spent_cu: 0`): 5 reusos byte-identicos de insumos del
-  concepto + 2 SVG extraidos de `menu.svg`. El builder solo baja el raster aprobado con
-  LANCZOS al `px_entrega`; no rasteriza SVG.
+  concepto + 1 SVG extraido de `menu.svg` + 1 logo de marca derivado del export de marca. El
+  builder solo baja el raster aprobado con LANCZOS al `px_entrega`; no rasteriza SVG.
   - `ui_mainmenu_bg_01.png` 1080x1920 opaco (copia de `Docs/art/ui/bg/bg1.jpg`, fit cover).
-  - `ui_mainmenu_title_01.png` 810x230 cutout (SVG placa oscura `#2A1524` + sombra, sin texto).
+  - `ui_mainmenu_logo_01.png` 556x245 cutout: **logo de marca "MATCH BALLANCE"** (lockup
+    `MATCH` naranja + `BALL` [bola] `ANCE` teal con contorno tinta y splash magenta) recortado
+    del export de marca `Docs/art/brand/export/logo_primary_transparent_2200x1300.png`
+    (alpha-crop + resize lanczos). **Unica pieza con texto horneado de todo el pipeline**
+    (excepcion declarada en `Docs/art/pipeline-ui-screens-v1.md`): el titulo ya no es texto
+    localizable.
   - `ui_mainmenu_card_01.png` 680x600 cutout (SVG card magenta + 3 bolas + pill, sin texto).
   - `ui_mainmenu_btn_play_01.png` 400x168, `ui_mainmenu_btn_shop_01.png` 400x175,
     `ui_mainmenu_btn_ballpass_01.png` 400x167, `ui_mainmenu_btn_settings_01.png` 400x175:
@@ -30,10 +35,22 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
     `fit stretch` (500x210 -> px de entrega; el concepto usa `preserveAspectRatio="none"` y el
     rect del nodo conserva los flotantes 400x168.33 / 175 / 166.67 / 175 con
     `m_PreserveAspect 0`).
+- Retiro (S2): la placa de titulo `ui_mainmenu_title_01` (810x230) y su label TMP "MATCH
+  BALLANCE" (GO `1985000101`, RT `1985000102`, CR `1985000103`, TMP `1985000104`) se retiraron
+  del contrato, manifiesto, ledger y escena; su PNG + `.meta`
+  (`Assets/Art/UI/MainMenu/ui_mainmenu_title_01.png`) y su fuente/approved
+  (`Docs/art/ui/mainmenu/{src,approved}/`) se conservan sin referencias (precedente
+  `login`/`splash`).
 - 7 nodos: BG (`138677706`/Image `138677708` + AspectRatioFitter nuevo `138677711`), Title
-  (`98294573`/Image `98294577`), Card (`1667539686`/Image `1667539688`) y 4 botones (PLAY
-  `686077421`, SHOP `244726868`, BALLPASS `1295401738`, SETTINGS `202596974`), con 6 labels
-  TMP nuevos (GO/TMP `1985000101`-`1985000154`) hijos de Title, Card y cada boton.
+  (`98294573`/Image `98294577`, ahora el sprite del logo), Card (`1667539686`/Image
+  `1667539688`) y 4 botones (PLAY `686077421`, SHOP `244726868`, BALLPASS `1295401738`,
+  SETTINGS `202596974`), con 5 labels TMP nuevos (GO/TMP `1985000111`-`1985000154`) hijos de
+  Card y cada boton; el Title ya no tiene label.
+- Layout S2: el Title pasa a `pos [0, 676.5]`, `sizeDelta [556, 245]` (logo 2.27:1, `m_Children
+  []`) y Card + 4 botones bajan 88 unidades (Card `[0, 253.67]`; PLAY `[0, -147.17]`, SHOP
+  `[0, -333.83]`, BALLPASS `[0, -521.33]`, SETTINGS `[0, -708.83]`). En el safe core 900x1600:
+  logo arriba `676.5 + 122.5 = 799`, SETTINGS abajo `-708.83 - 87.5 = -796.33`; todo dentro de
+  +-800 (logo a 1 px del borde superior, SETTINGS a 3.7 px del inferior).
 - El cableado de la escena, los 2 materiales TMP de outline y el retiro de placeholders v1 se
   ejecutan en P2 (`MainMenu.unity`); este contrato y el builder no tocan la escena.
 
@@ -41,29 +58,38 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 
 - Concepto de referencia: `Docs/art/ui/menu.svg`, sha256
   `cfc4736163dd4b1f8d3b5693d081ba2b7f2a084127fa1967510fcc45248ef098`.
-- Fuentes SVG en `Docs/art/ui/mainmenu/src/`: `ui_mainmenu_title_01.svg` (width 972, height
-  276, viewBox `54 20 972 276`, filtro `soft` blur 10) y `ui_mainmenu_card_01.svg` (width 816,
-  height 720, viewBox `132 190 816 720`, `cardGrad` + `soft`); ninguno contiene `<text>` (los
-  textos son TMP en la escena).
-- Rasters aprobados @2x producidos con Google Chrome 159.0.8154.108 headless (`--screenshot`,
-  `--default-background-color=00000000`, `--force-device-scale-factor=1`, viewport exacto
-  1944x552 y 1632x1440, wrapper HTML con `img` al tamano de viewport) e ingeridos en
-  `Docs/art/ui/mainmenu/approved/`:
-  `ui_mainmenu_title_01@2x.png` sha256 `95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e`
-  y `ui_mainmenu_card_01@2x.png` sha256 `dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0`.
-  El downscale 2.4x es exacto y sin recorte (`fit cover`).
+- Fuentes SVG en `Docs/art/ui/mainmenu/src/`: `ui_mainmenu_card_01.svg` (width 816, height
+  720, viewBox `132 190 816 720`, `cardGrad` + `soft`); no contiene `<text>` (los textos son
+  TMP en la escena). La fuente retirada `ui_mainmenu_title_01.svg` (width 972, height 276,
+  viewBox `54 20 972 276`, filtro `soft` blur 10) se conserva sin referencias (S2).
+- Rasters aprobados @2x en `Docs/art/ui/mainmenu/approved/`:
+  - `ui_mainmenu_card_01@2x.png` sha256 `dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0`,
+    producido con Google Chrome 159.0.8154.108 headless (`--screenshot`,
+    `--default-background-color=00000000`, `--force-device-scale-factor=1`, viewport 1632x1440,
+    wrapper HTML con `img` al tamano de viewport); downscale 2.4x exacto y sin recorte
+    (`fit cover`).
+  - `ui_mainmenu_logo_01@2x.png` 1112x490 sha256
+    `c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6`: derivado 100% del
+    logo de marca `Docs/art/brand/export/logo_primary_transparent_2200x1300.png` (sha256
+    `a077d952d5da74f82ad021407b84308f1067eb0fb12395d845c29d8621a0fd6b`, 2200x1300 RGBA, export
+    de `Docs/art/brand/src/logo_primary.svg`): recorte al bounding box del canal alfa
+    (50,263..2152,1190 -> 2102x927, aspecto 2.2675) + resize LANCZOS a 1112x490; el builder
+    baja 2:1 exacto (`fit cover`) a 556x245. 0 CU, sin generacion IA.
+  - La placa retirada `ui_mainmenu_title_01@2x.png` (1944x552) se conserva sin referencias.
 - Reusos: `ui_mainmenu_bg_01.jpg` = `Docs/art/ui/bg/bg1.jpg` sha
   `238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b`; botones =
   `norm/orange.png` `dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169`,
   `norm/teal.png` `7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466`,
   `norm/magenta.png` `ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f`,
   `norm/bone.png` `54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825`.
-- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`), fecha
-  2026-12-17; pagina de revision `https://luisplata.github.io/MatchBall/v18/index.html`
-  (title/card: `v18/mainmenu_title_preview_2x.png` y `v18/mainmenu_card_preview_2x.png`).
-  Cada pieza registra `approval.state = approved`, `approved_by`, `date`, `review_url`,
-  `approved_piece` y `approved_sha256`; los composites registran `inputs[{path,sha256}]` +
-  `recipe` con sha reales verificados por el contrato. Costo 0 CU.
+- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`): fecha
+  2026-12-17 para bg/card/botones (pagina de revision
+  `https://luisplata.github.io/MatchBall/v18/index.html`; card:
+  `v18/mainmenu_card_preview_2x.png`) y fecha 2026-12-27 para `ui_mainmenu_logo_01`
+  (`https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`). Cada pieza
+  registra `approval.state = approved`, `approved_by`, `date`, `review_url`, `approved_piece`
+  y `approved_sha256`; los composites registran `inputs[{path,sha256}]` + `recipe` con sha
+  reales verificados por el contrato. Costo 0 CU.
 
 ## Reglas de entrega
 
@@ -73,19 +99,23 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   alphaIsTransparency, Bilinear, calidad 50. GUID deterministico
   `md5("darkvoid.screenkit/v1:mainmenu:{piece_id}")` en 8-4-4-4-12:
   bg `2fe3b924-1779-f53f-3bf9-7e000ad1b1df`,
-  title `7a7aebc4-89a6-1657-5018-2cc483510e0e`,
+  logo `9b8c514c-e8df-9062-62bb-285e7c615786`,
   card `dbb1744a-ff3d-f388-487a-4d36d6bd883b`,
   play `6635985b-f8c3-43b1-d5ed-b5ad07705288`,
   shop `a420ca45-f35a-7c73-8738-9fb008145e80`,
   ballpass `ee99df79-e4be-83f4-e38a-cc9b2a252f31`,
   settings `84665398-30cc-8f69-a4bf-eaab2b954cfa`.
+  (La placa retirada `ui_mainmenu_title_01` tenia `7a7aebc4-89a6-1657-5018-2cc483510e0e`; su
+  `.meta` se conserva.)
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
-  (`composite`/`svg`), `fecha` = 2026-12-17. Manifiesto: `Docs/art/screens/mainmenu.build.json`.
-- Labels TMP: 6 GOs nuevos hijos de Title, Card y los 4 botones; textos literales
-  `"MATCH BALLANCE"`, `"EQUILIBRA LAS BOLAS"`, `"PLAY"`, `"SHOP"`, `"BALLPASS"`,
-  `"SETTINGS"`; tamanos 64 / 26 / 64 / 62 / 47 / 49 (retune S1a: MatchBallance Display
-  Regular es ~0.88x el ancho de LiberationSans SDF Bold a igual tamano; se subio ~4-6% para
-  igualar la altura de mayusculas); **MatchBallance Display SDF** Regular (`m_fontAsset`
+  (`composite`/`svg`), `fecha` = 2026-12-17 (logo `ui_mainmenu_logo_01`: 2026-12-27). La fila
+  `ui_mainmenu_title_01.png` se quito del ledger en S2. Manifiesto:
+  `Docs/art/screens/mainmenu.build.json`.
+- Labels TMP: 5 GOs nuevos hijos de Card y los 4 botones (el Title ya no tiene label); textos
+  literales `"EQUILIBRA LAS BOLAS"`, `"PLAY"`, `"SHOP"`, `"BALLPASS"`, `"SETTINGS"`; tamanos
+  26 / 64 / 62 / 47 / 49 (retune S1a: MatchBallance Display Regular es ~0.88x el ancho de
+  LiberationSans SDF Bold a igual tamano; se subio ~4-6% para igualar la altura de
+  mayusculas); **MatchBallance Display SDF** Regular (`m_fontAsset`
   `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`, sin
   bold sintetico); fill blanco + outline `#1A0E10` (~0.2; tagline ~0.15) mediante **material
   preset TMP standalone** referenciado por `m_sharedMaterial` (`mainmenu_label_outline_020` /
@@ -93,32 +123,34 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   nunca se escriben en el YAML), salvo SETTINGS con fill `#1A0E10`, sin outline y material
   default de la fuente de marca (`{fileID: 2606188074476775290, guid:
   e8d387e46e6028b44be7d3f70cf99724, type: 2}`). `expected_fields` congela `m_fontAsset` en los
-  6 labels TMP y `m_sharedMaterial` en SETTINGS; los 5 labels con outline los valida
+  5 labels TMP y `m_sharedMaterial` en SETTINGS; los 4 labels con outline los valida
   `WIRE-LABEL-OUTLINE` contra su preset. Los presets `mainmenu_label_outline_020` / `_015` se
   reapuntaron al atlas de marca (S1a: `_MainTex` `{fileID: 4476316700971885379, guid:
   e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `_TextureWidth/Height` 2048, `_GradientScale 10`,
   `_ScaleRatioA/B/C` 0.9/1/0.73125, `_FaceDilate 0`, keyword `OUTLINE_ON`, `_OutlineWidth`
   0.2/0.15, `_OutlineColor` ink). Alineacion medio-centro (`m_HorizontalAlignment 2`, `m_VerticalAlignment 512`),
-  `m_RaycastTarget 0`, fijadas via `expected_fields`. Los 5 labels de placa/botones quedan
-  centrados en su nodo; la tagline sobre la pill de la card lleva offset
+  `m_RaycastTarget 0`, fijadas via `expected_fields`. Los 4 labels con outline (tagline y
+  botones) quedan centrados en su nodo; el label del Title ("MATCH BALLANCE", GO
+  `1985000101`-TMP `1985000104`) se elimino en S2 junto con su doc; la tagline sobre la pill de
+  la card lleva offset
   `m_AnchoredPosition {x: 0, y: -198.33}` en su TR `1985000112` (centro en canvas y 143.33,
   pill del concepto svg y 788 -> `y = (960 - 788) * 5/6`), afinado en P3 tras la revision
   visual de las primeras capturas y fijado via `expected_fields`. El `Button` inerte del Title
   (`98294576`, `m_Interactable 0`, `m_Transition 1`, `m_TargetGraphic 98294577`) tiene
   `m_DisabledColor {r: 1, g: 1, b: 1, a: 1}` (antes el default `0.784,0.784,0.784,0.502`):
-  en `Disabled`, `Selectable` aplicaba ese tint al `CanvasRenderer` de la Image y la placa se
-  capturaba al ~50% de opacidad con el fondo transparentandose; con blanco opaco la placa se
-  renderiza a la opacidad del SVG (92%) sin cambiar el estado deshabilitado ni el onClick.
-  Fijado via `expected_fields`.
+  con blanco opaco el estado `Disabled` no altera la opacidad del sprite del Titulo (el logo se
+  renderiza a plena opacidad; antes la placa se oscurecia al ~50%) sin cambiar el estado
+  deshabilitado ni el onClick. Fijado via `expected_fields`.
 - `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect = [x, y, w, h]` en
   unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
   `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes estan afinados contra los 3 baselines
-  reales (tabla medida en `Docs/art/verify/mainmenu/README.md`): la placa de titulo se muestrea
-  debajo del texto (`[-300, 630, 80, 20]`, fuera del label y de la sombra de la card), las
-  franjas de boton se ubican +60 unidades de canvas sobre el centro del boton (por encima de
-  las mayusculas TMP centradas; BALLPASS en `y -376` dentro del cuerpo magenta), y el probe de
-  fondo lateral oscuro queda en el borde izquierdo (`[-370, 140, 20, 40]`), fuera de la caja
-  del titulo y de la card.
+  reales (tabla medida en `Docs/art/verify/mainmenu/README.md`): el probe 1 muestrea el
+  relleno naranja solido de las letras `MATCH` del logo (`[-62, 744, 40, 14]`, centro del
+  logo); el cuerpo magenta de la card (`[-200, 378.67, 30, 24]`) y las 3 bolas (probes 3-5,
+  `y 153.67 / 187 / 162`) acompanan el corrimiento y-88 de la Card; las franjas de boton 6-9 se
+  ubican +60 unidades de canvas sobre el centro del boton (por encima de las mayusculas TMP
+  centradas; BALLPASS en `y -464` dentro del cuerpo magenta); y el probe de fondo lateral
+  oscuro (10) queda en el borde izquierdo (`[-370, 140, 20, 40]`), sin cambios.
 
 ## Limitaciones temporales
 
@@ -136,6 +168,13 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   con outline via material preset TMP en vez de campos del componente; los glifos fuera del set
   de marca (p.ej. `# @ ^ { } ~`) caen al fallback LiberationSans SDF declarado en `TMP Settings`
   `m_fallbackFontAssets`. El Font Asset de marca y su atlas no se modifican.
+- **Excepcion de texto horneado (S2)**: el titulo de MainMenu es el logo de marca
+  `ui_mainmenu_logo_01`, cuya imagen contiene el texto "MATCH BALLANCE" horneado (marca, no
+  texto de UI). Es la **unica** pieza con texto horneado de todo el pipeline de pantallas y se
+  registra en `Docs/art/pipeline-ui-screens-v1.md`; MainMenu no tiene titulo localizable. El
+  resto del texto de MainMenu (tagline `1985000114`, labels de botones `1985000124`-`154`) sigue
+  siendo TMP vivo; no se hornea ningun otro texto. El label TMP del Title ("MATCH BALLANCE") y
+  la placa `ui_mainmenu_title_01` se retiraron.
 - El ancho de boton 400 (44.4%) sigue al concepto por encima de la guia de 1/3.
 
 ## Captura
@@ -146,7 +185,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Docs/art/verify/mainmenu/capture/menu_<W>x<H>.png`; frescas en
   `Temp/screen-captures/mainmenu/`.
 - Tolerancias de diff iguales a Splash: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
-  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes iniciales 10 (placa de titulo,
+  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes 10 (relleno naranja del logo,
   cuerpo magenta de card, 3 bolas, 4 franjas superiores de botones y fondo lateral oscuro),
   `min_fraction 0.9`.
 
@@ -230,11 +269,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       }
     },
     {
-      "id": "ui_mainmenu_title_01",
-      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_title_01.png",
+      "id": "ui_mainmenu_logo_01",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_logo_01.png",
       "px": [
-        810,
-        230
+        556,
+        245
       ],
       "alpha": "cutout",
       "sprite": {
@@ -253,30 +292,21 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/mainmenu/src/ui_mainmenu_title_01.svg",
-          "viewBox": "54 20 972 276"
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.108 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            1944,
-            552
-          ],
-          "approved_px": [
-            1944,
-            552
-          ],
-          "scale": "2x"
-        },
-        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_title_01@2x.png",
-        "approved_sha256": "95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e",
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/brand/export/logo_primary_transparent_2200x1300.png",
+            "sha256": "a077d952d5da74f82ad021407b84308f1067eb0fb12395d845c29d8621a0fd6b"
+          }
+        ],
+        "recipe": "brand logo: alpha-crop of the brand export (bbox 50,263..2152,1190 -> 2102x927, aspect 2.2675) resized lanczos to approved @2x 1112x490; build fit cover 1112x490 -> 556x245 (exact 2:1 downscale, no crop). Baked-text exception: brand mark MATCH BALLANCE is part of the logo image; no TMP title",
+        "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_logo_01@2x.png",
+        "approved_sha256": "c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-17",
-          "review_url": "https://luisplata.github.io/MatchBall/v18/mainmenu_title_preview_2x.png"
+          "date": "2026-12-27",
+          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
         }
       },
       "build": {
@@ -284,8 +314,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "fit": "cover",
         "resample": "lanczos",
         "to": [
-          810,
-          230
+          556,
+          245
         ]
       }
     },
@@ -600,7 +630,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       }
     },
     {
-      "piece": "ui_mainmenu_title_01",
+      "piece": "ui_mainmenu_logo_01",
       "go": 98294573,
       "path": "Canvas/Title",
       "component": "Image",
@@ -618,11 +648,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          668.33
+          676.5
         ],
         "sizeDelta": [
-          810,
-          230
+          556,
+          245
         ],
         "pivot": [
           0.5,
@@ -635,27 +665,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         1,
         1
       ],
-      "preserveAspect": 1,
-      "label": {
-        "go": 1985000101,
-        "component": 1985000104,
-        "text": "MATCH BALLANCE",
-        "color": [
-          1,
-          1,
-          1,
-          1
-        ],
-        "fontSize": 64,
-        "fontStyle": 0,
-        "outlineColor": [
-          0.1019608,
-          0.05490196,
-          0.0627451,
-          1
-        ],
-        "outlineWidth": 0.2
-      }
+      "preserveAspect": 1
     },
     {
       "piece": "ui_mainmenu_card_01",
@@ -676,7 +686,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          341.67
+          253.67
         ],
         "sizeDelta": [
           680,
@@ -734,7 +744,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          -59.17
+          -147.17
         ],
         "sizeDelta": [
           400,
@@ -797,7 +807,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          -245.83
+          -333.83
         ],
         "sizeDelta": [
           400,
@@ -860,7 +870,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          -433.33
+          -521.33
         ],
         "sizeDelta": [
           400,
@@ -923,7 +933,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          -620.83
+          -708.83
         ],
         "sizeDelta": [
           400,
@@ -1191,13 +1201,6 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       "1684275016": {
         "cardsParent": "{fileID: 986348771}"
       },
-      "1985000104": {
-        "m_RaycastTarget": "0",
-        "m_HorizontalAlignment": "2",
-        "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "64",
-        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
-      },
       "1985000112": {
         "m_AnchorMin": "{x: 0, y: 0}",
         "m_AnchorMax": "{x: 1, y: 1}",
@@ -1300,33 +1303,33 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "menu",
         "rect": [
-          -300,
-          630,
-          80,
-          20
+          -62,
+          744,
+          40,
+          14
         ],
         "rgb": [
           [
-            20,
-            70
+            225,
+            255
           ],
           [
-            5,
-            45
+            105,
+            141
           ],
           [
-            15,
-            55
+            0,
+            36
           ]
         ],
         "min_fraction": 0.9,
-        "why": "dark title plate visible in menu state"
+        "why": "brand logo orange MATCH letter fill visible in menu state"
       },
       {
         "state": "menu",
         "rect": [
           -200,
-          466.67,
+          378.67,
           30,
           24
         ],
@@ -1351,7 +1354,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           -112.5,
-          241.67,
+          153.67,
           24,
           24
         ],
@@ -1376,7 +1379,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           16.67,
-          275,
+          187,
           24,
           24
         ],
@@ -1401,7 +1404,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           133.33,
-          250,
+          162,
           24,
           24
         ],
@@ -1426,7 +1429,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           0,
-          0.83,
+          -87.17,
           80,
           12
         ],
@@ -1451,7 +1454,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           0,
-          -185.83,
+          -273.83,
           80,
           12
         ],
@@ -1476,7 +1479,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           0,
-          -376,
+          -464,
           80,
           12
         ],
@@ -1501,7 +1504,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "state": "menu",
         "rect": [
           0,
-          -560.83,
+          -648.83,
           80,
           12
         ],

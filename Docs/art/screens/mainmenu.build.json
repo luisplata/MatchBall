@@ -66,16 +66,16 @@
       "source": "svg",
       "source_sha256": "dd5f9afa43b4739ea15d8c3403a3d29aadadfd7a9ad6b417f33f0945fa0a9cc0"
     },
-    "ui_mainmenu_title_01": {
-      "guid": "7a7aebc4-89a6-1657-5018-2cc483510e0e",
-      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_title_01.png",
+    "ui_mainmenu_logo_01": {
+      "guid": "9b8c514c-e8df-9062-62bb-285e7c615786",
+      "output": "Assets/Art/UI/MainMenu/ui_mainmenu_logo_01.png",
       "px": [
-        810,
-        230
+        556,
+        245
       ],
-      "sha256": "15d6e9f1cdc9cfecb3fc98de596d47dc3e99ae379aa10d9d1b3634e565f4f3fd",
-      "source": "svg",
-      "source_sha256": "95bb6ba5443c0f62a5f4585a96568c358870c7de37d9911066d5bdc74a593c2e"
+      "sha256": "52193127a7f1d6ff22efdcbf81bda47e4abfef7b3c22f5235d579b87410b597c",
+      "source": "composite",
+      "source_sha256": "c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6"
     }
   },
   "screen": "mainmenu"
