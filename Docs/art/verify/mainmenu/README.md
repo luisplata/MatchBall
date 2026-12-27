@@ -95,7 +95,7 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
 - Fondo de blobs full-bleed (bg `ui_mainmenu_bg_01`, cover 1080x1920 con AspectRatioFitter
   EnvelopeParent 0.5625), sin oscurecimiento del filtro legacy ni chrome/counters/paneles.
 - Placa de titulo oscura `#2A1524` (medida ~RGB 39..48 / 18..25 / 33..39) con "MATCH BALLANCE"
-  blanco bold con outline oscuro, centrada en la placa; la placa queda detras de la card (la card
+  blanco MatchBallance Display SDF regular (64 px) con outline oscuro, centrada en la placa; la placa queda detras de la card (la card
   arranca ~3 px debajo del borde visible de la placa, igual que el concepto).
 - Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) + 3
   bolas (naranja 241,123,16; teal 9,169,176; magenta 236,14,77) con highlights y bordes oscuros, y
@@ -107,9 +107,12 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
 - Centrado uniforme en los 3 altos (sin estirar verticalmente): en 900x1600 el contenido entra
   completo dentro del safe core (placa visible desde ~67 px del borde superior; boton SETTINGS
   termina a ~92 px del borde inferior); en 900x1900 y 900x1950 conserva el mismo centro.
-- Tipografia LiberationSans SDF Bold (fuente TMP default del proyecto) + outline via material
-  preset TMP (`mainmenu_label_outline_020` / `_015`, keyword `OUTLINE_ON`), no Arial Black: las
-  letras se ven algo mas angostas/finas que el concepto (desviacion aceptada A2).
+- Tipografia de marca **MatchBallance Display SDF Regular** (`m_fontAsset` guid `e8d387e4...`,
+  `m_fontStyle 0`; 142 glifos) + outline via material preset TMP (`mainmenu_label_outline_020`
+  / `_015`, reapuntados en S1a al atlas de marca 2048x2048, keyword `OUTLINE_ON`), no Arial
+  Black: glifos bubble redondeados; el ancho de mayusculas es ~0.88x LiberationSans Bold a igual
+  tamano, por eso S1a retuno los tamanos 64 / 26 / 64 / 62 / 47 / 49 (+4-6% sobre los previos
+  61.67 / 25 / 61.67 / 58.33 / 45 / 46.67). Ver "Re-medicion S1a" en Probes.
 
 Ajustes hechos en la revision visual de P3 (escena + contrato + baselines regenerados):
 
@@ -171,6 +174,31 @@ fijo ~50% de opacidad, BALLPASS en `y -373.33` daba 0.9542 (borde oscuro del glo
 en `[-420, 0, 20, 40]` daba 0.876 a 900x1600 / 0.934 a 900x1950 (el crop horizontal del BG cambia
 con el alto). Se movieron los rects a las zonas medidas de arriba; si cambia el arte o el layout,
 re-medir y re-tunear rangos/rects en el contrato (mismos `why` y semantica).
+
+### Re-medicion S1a — tipografia de marca (2026-12-27)
+
+Baselines regeneradas con el rollout tipografico S1a (`MatchBallance Display SDF` Regular en
+los 58 TMP de `MainMenu.unity`; contratos/probes sin mover rects). Re-medidos los 10 probes
+sobre las 3 baselines nuevas (`min_fraction 0.9`): todos PASS, minimo **1.000**. Medianas RGB y
+fracciones por tamano (900x1900 / 900x1600 / 900x1950):
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | menu | [-300,630,80,20] | (48,18,37)/(45,19,36)/(48,18,37) | 1.000/1.000/1.000 |
+| 2 | menu | [-200,466.67,30,24] | (238,26,85)/(238,26,85)/(238,26,85) | 1.000/1.000/1.000 |
+| 3 | menu | [-112.5,241.67,24,24] | (241,123,16)/(241,123,16)/(241,123,16) | 1.000/1.000/1.000 |
+| 4 | menu | [16.67,275,24,24] | (9,169,176)/(9,169,176)/(9,169,176) | 1.000/1.000/1.000 |
+| 5 | menu | [133.33,250,24,24] | (236,14,77)/(236,14,77)/(236,14,77) | 1.000/1.000/1.000 |
+| 6 | menu | [0,0.83,80,12] | (243,132,30)/(243,132,30)/(243,132,30) | 1.000/1.000/1.000 |
+| 7 | menu | [0,-185.83,80,12] | (92,193,193)/(92,193,193)/(92,193,193) | 1.000/1.000/1.000 |
+| 8 | menu | [0,-376,80,12] | (230,94,141)/(230,94,141)/(230,94,141) | 1.000/1.000/1.000 |
+| 9 | menu | [0,-560.83,80,12] | (225,215,213)/(225,215,213)/(225,215,213) | 1.000/1.000/1.000 |
+| 10 | menu | [-370,140,20,40] | (53,18,42)/(44,15,35)/(53,18,42) | 1.000/1.000/1.000 |
+
+La tipografia no invade ninguna region de probe (placa de titulo debajo del label, card, 3
+bolas, 4 franjas superiores de botones y fondo lateral). Tamanos retuneados S1a (fontStyle 0):
+titulo 64, tagline 26, PLAY 64, SHOP 62, BALLPASS 47, SETTINGS 49; labels sin recorte en los 3
+altos.
 
 ## Que verifica el gate (`check_screen.py --captures`)
 
@@ -254,9 +282,11 @@ roto no se "arregla" re-baselinando.
 - Quedan ocultas las entradas a Help/Instruccions/Tutorial, Profile panel, Heroes y los contadores
   vivos de copas/monedas (siguen activos y actualizandose en TMP inactivo; nunca se hornean).
   Tutorial sigue alcanzable via GameOptions cuando `TutorialCompleted != true`.
-- Tipografia LiberationSans SDF Bold (default TMP) en vez de Arial Black (desviacion aceptada A2),
-  con outline por material preset TMP (`OUTLINE_ON`, `_OutlineWidth`, `_OutlineColor`) en vez de
-  campos del componente que TMP no serializa.
+- Tipografia de marca MatchBallance Display SDF Regular (S1a) en vez de Arial Black, con outline
+  por material preset TMP (`OUTLINE_ON`, `_OutlineWidth`, `_OutlineColor`) en vez de campos del
+  componente que TMP no serializa; el wordmark "MATCH BALLANCE" sigue siendo TMP vivo en
+  MainMenu (S2 lo reemplaza por el logo). Glifos fuera del set de marca (142) caen al fallback
+  LiberationSans SDF declarado en `TMP Settings.m_fallbackFontAssets`.
 - Ancho de boton 400 (44.4% de 900) siguiendo al concepto por encima de la guia de 1/3.
 - Placeholder wordmark no aplica (el wordmark real es el titulo TMP "MATCH BALLANCE").
 - El diff por tolerancia deja pasar cambios localizados chicos (< 0.5% de pixeles con |delta| >

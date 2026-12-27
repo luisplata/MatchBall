@@ -83,12 +83,22 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   (`composite`/`svg`), `fecha` = 2026-12-17. Manifiesto: `Docs/art/screens/mainmenu.build.json`.
 - Labels TMP: 6 GOs nuevos hijos de Title, Card y los 4 botones; textos literales
   `"MATCH BALLANCE"`, `"EQUILIBRA LAS BOLAS"`, `"PLAY"`, `"SHOP"`, `"BALLPASS"`,
-  `"SETTINGS"`; tamanos 61.67 / 25 / 61.67 / 58.33 / 45 / 46.67; LiberationSans SDF Bold
-  (fuente TMP default del proyecto, desviacion aceptada en lugar de Arial Black); fill blanco
-  + outline `#1A0E10` (~0.2; tagline ~0.15) mediante **material preset TMP standalone**
-  referenciado por `m_sharedMaterial` (TMP no serializa `m_outlineColor`/`m_outlineWidth` en el
-  componente: esas claves nunca se escriben en el YAML), salvo SETTINGS con fill `#1A0E10` y
-  sin outline. Alineacion medio-centro (`m_HorizontalAlignment 2`, `m_VerticalAlignment 512`),
+  `"SETTINGS"`; tamanos 64 / 26 / 64 / 62 / 47 / 49 (retune S1a: MatchBallance Display
+  Regular es ~0.88x el ancho de LiberationSans SDF Bold a igual tamano; se subio ~4-6% para
+  igualar la altura de mayusculas); **MatchBallance Display SDF** Regular (`m_fontAsset`
+  `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`, sin
+  bold sintetico); fill blanco + outline `#1A0E10` (~0.2; tagline ~0.15) mediante **material
+  preset TMP standalone** referenciado por `m_sharedMaterial` (`mainmenu_label_outline_020` /
+  `_015`; TMP no serializa `m_outlineColor`/`m_outlineWidth` en el componente: esas claves
+  nunca se escriben en el YAML), salvo SETTINGS con fill `#1A0E10`, sin outline y material
+  default de la fuente de marca (`{fileID: 2606188074476775290, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`). `expected_fields` congela `m_fontAsset` en los
+  6 labels TMP y `m_sharedMaterial` en SETTINGS; los 5 labels con outline los valida
+  `WIRE-LABEL-OUTLINE` contra su preset. Los presets `mainmenu_label_outline_020` / `_015` se
+  reapuntaron al atlas de marca (S1a: `_MainTex` `{fileID: 4476316700971885379, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `_TextureWidth/Height` 2048, `_GradientScale 10`,
+  `_ScaleRatioA/B/C` 0.9/1/0.73125, `_FaceDilate 0`, keyword `OUTLINE_ON`, `_OutlineWidth`
+  0.2/0.15, `_OutlineColor` ink). Alineacion medio-centro (`m_HorizontalAlignment 2`, `m_VerticalAlignment 512`),
   `m_RaycastTarget 0`, fijadas via `expected_fields`. Los 5 labels de placa/botones quedan
   centrados en su nodo; la tagline sobre la pill de la card lleva offset
   `m_AnchoredPosition {x: 0, y: -198.33}` en su TR `1985000112` (centro en canvas y 143.33,
@@ -122,8 +132,10 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 - Los placeholders legacy `ui_menu_btn_play_pressed_01` y
   `ui_hud_btn_settings_pressed_01` se retiran: PLAY y SETTINGS pasan a `m_Transition 1`
   (ColorTint) con `m_PressedSprite` limpiado.
-- Tipografia LiberationSans SDF Bold (default TMP) en lugar de Arial Black, con outline via
-  material preset TMP en vez de campos del componente.
+- Tipografia de marca MatchBallance Display SDF Regular (142 glifos) en lugar de Arial Black,
+  con outline via material preset TMP en vez de campos del componente; los glifos fuera del set
+  de marca (p.ej. `# @ ^ { } ~`) caen al fallback LiberationSans SDF declarado en `TMP Settings`
+  `m_fallbackFontAssets`. El Font Asset de marca y su atlas no se modifican.
 - El ancho de boton 400 (44.4%) sigue al concepto por encima de la guia de 1/3.
 
 ## Captura
@@ -634,8 +646,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 61.67,
-        "fontStyle": 1,
+        "fontSize": 64,
+        "fontStyle": 0,
         "outlineColor": [
           0.1019608,
           0.05490196,
@@ -692,8 +704,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 25,
-        "fontStyle": 1,
+        "fontSize": 26,
+        "fontStyle": 0,
         "outlineColor": [
           0.1019608,
           0.05490196,
@@ -755,8 +767,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 61.67,
-        "fontStyle": 1,
+        "fontSize": 64,
+        "fontStyle": 0,
         "outlineColor": [
           0.1019608,
           0.05490196,
@@ -818,8 +830,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 58.33,
-        "fontStyle": 1,
+        "fontSize": 62,
+        "fontStyle": 0,
         "outlineColor": [
           0.1019608,
           0.05490196,
@@ -881,8 +893,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 45,
-        "fontStyle": 1,
+        "fontSize": 47,
+        "fontStyle": 0,
         "outlineColor": [
           0.1019608,
           0.05490196,
@@ -944,8 +956,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 46.67,
-        "fontStyle": 1
+        "fontSize": 49,
+        "fontStyle": 0
       }
     }
   ],
@@ -1183,7 +1195,8 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "61.67"
+        "m_fontSizeBase": "64",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1985000112": {
         "m_AnchorMin": "{x: 0, y: 0}",
@@ -1196,31 +1209,37 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "25"
+        "m_fontSizeBase": "26",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1985000124": {
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "61.67"
+        "m_fontSizeBase": "64",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1985000134": {
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "58.33"
+        "m_fontSizeBase": "62",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1985000144": {
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "45"
+        "m_fontSizeBase": "47",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1985000154": {
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "46.67"
+        "m_fontSizeBase": "49",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "138677711": {
         "m_AspectMode": "4",

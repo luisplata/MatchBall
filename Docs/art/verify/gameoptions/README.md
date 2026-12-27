@@ -70,7 +70,7 @@ fueron **byte-identicas** a los 3 baselines (`bad_ratio 0.0`, `mean_abs 0.0`,
 
 | Estado | Que muestra | Tamanos / baselines |
 |---|---|---|
-| `gameoptions` | Backdrop `bg1` full-bleed (fitter `EnvelopeParent 0.5625`: 1068.75x1900 / 900x1600 / 1096.875x1950), placa ink con drips teal/naranja `(0,640)` 760x148 + TMP "SELECT MODE" 46 bold blanco, CardSingle magenta `(0,255)` 820x480 + TMP "Single Player" 40 bold blanco + Play pill naranja `(0,-150)` 340x143 + TMP "Play" 44 bold ink, CardMulti plum `(0,-255)` 820x480 + TMP "Multiplayer local" 40 bold blanco + Play pill teal `(0,-150)` 340x143 + TMP "Play" 44 bold ink, ButtonBack teal `(0,-670)` 215x95 con flecha bone izquierda; menu oculto | `gameoptions_900x1900.png`, `gameoptions_900x1600.png`, `gameoptions_900x1950.png` |
+| `gameoptions` | Backdrop `bg1` full-bleed (fitter `EnvelopeParent 0.5625`: 1068.75x1900 / 900x1600 / 1096.875x1950), placa ink con drips teal/naranja `(0,640)` 760x148 + TMP "SELECT MODE" 49 regular blanco, CardSingle magenta `(0,255)` 820x480 + TMP "Single Player" 43 regular blanco + Play pill naranja `(0,-150)` 340x143 + TMP "Play" 46 regular ink, CardMulti plum `(0,-255)` 820x480 + TMP "Multiplayer local" 43 regular blanco + Play pill teal `(0,-150)` 340x143 + TMP "Play" 46 regular ink, ButtonBack teal `(0,-670)` 215x95 con flecha bone izquierda; menu oculto | `gameoptions_900x1900.png`, `gameoptions_900x1600.png`, `gameoptions_900x1950.png` |
 
 A 900x1600 el backdrop encaja exacto (900x1600); a 900x1900 y 900x1950 el host del fitter
 mide 1068.75x1900 y 1096.875x1950 (full-bleed). El CanvasScaler es 900x1900 match 0: los 3
@@ -88,17 +88,17 @@ barras bone placeholder y centrada sin bandas en los 3 tamanos:
   `Docs/art/ui/bg/bg1.jpg` (0 CU; misma familia que MainMenu, coherencia al llegar por PLAY).
 - **Placa de titulo** `ui_gameoptions_title_01`: placa ink `#1B0F11` rx40 con rim `#2A1A1E`,
   gloss 5%, drips teal `#0FB0B8->#05A5A5` TL/TR y naranja `#F58A2B->#F67613` BL/BR con
-  contorno ink 5u; TMP **"SELECT MODE"** 46pt bold blanco centrado (unico literal nuevo).
+  contorno ink 5u; TMP **"SELECT MODE"** 49pt MatchBallance Display SDF regular blanco centrado (unico literal nuevo).
 - **CardSingle** `ui_gameoptions_card_single_01`: card magenta `#DC2C5C->#CE1650->#980A34` rx48
   con outer ink `#1A0E10`, highlight blanco .28, medallon de 3 bolas (naranja `#F17B10` r60,
   magenta `#EC0E4D` r56, teal `#09A9B0` r70 encima, strokes ink 5, gloss blanco .5); TMP
-  "Single Player" 40 bold blanco; Play pill naranja (copia `norm/orange.png` estirada
-  500x210 -> 340x143) con "Play" 44 bold ink `#1A0E10`.
+  "Single Player" 43 regular blanco; Play pill naranja (copia `norm/orange.png` estirada
+  500x210 -> 340x143) con "Play" 46 regular ink `#1A0E10`.
 - **CardMulti** `ui_gameoptions_card_multi_01`: card plum `#5A3B5B->#432D46->#3C2742` rx48,
   highlight blanco .16, liquidos teal TL/BR con ink 5, 2 bolas (naranja r58, magenta r56) y
   badge VS (circulo ink `#1B0F11` r32, rim bone `#E2D4CE` 4, rayo bone `#FBE6D3`, sin letras);
-  TMP "Multiplayer local" 40 bold blanco; Play pill teal (copia `norm/teal.png` 500x210 ->
-  340x143) con "Play" 44 bold ink.
+  TMP "Multiplayer local" 43 regular blanco; Play pill teal (copia `norm/teal.png` 500x210 ->
+  340x143) con "Play" 46 regular ink.
 - **ButtonBack** `ui_gameoptions_btn_back_01`: pill teal glossy `#18BCC4->#09A1A6->#05777C`,
   gloss `#7ADBDB` + burbujas `#B6ECEC`, sombra base `#046E74`, flecha bone `#E2D4CE`
   apuntando a la IZQUIERDA con sombra `#045F66` 3u.
@@ -141,6 +141,36 @@ Todas las fracciones en las 3 baselines superan 0.9 (minimo: P1 al 1600 = 0.938)
 | 15 | gameoptions | [-90,-414,24,12] | Play multi pill teal | (14,155,157) | 1.000 / 1.000 / 1.000 |
 | 16 | gameoptions | [-12,-670,14,8] | ButtonBack asta flecha bone | (227,213,206) | 0.991 / 0.991 / 0.991 |
 
+### Re-medicion S1a — tipografia de marca (2026-12-27)
+
+Baselines regeneradas con el rollout tipografico S1a (`MatchBallance Display SDF` Regular en
+los 58 TMP de `MainMenu.unity`, incluidos los 5 labels de GameOptions; rects de probes sin
+cambios). Re-medidos los 16 probes sobre las 3 baselines nuevas (`min_fraction 0.9`): todos
+PASS, minimo **0.938** (probe 1 a 900x1600). Medianas RGB y fracciones por tamano:
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | gameoptions | [-348,727,24,14] | (156,21,97)/(156,21,97)/(157,21,97) | 1.000/0.938/1.000 |
+| 2 | gameoptions | [-340,0,20,10] | (44,15,35)/(45,15,35)/(44,15,36) | 1.000/1.000/1.000 |
+| 3 | gameoptions | [40,-775,20,10] | (25,187,171)/(23,185,171)/(27,183,169) | 0.950/1.000/0.980 |
+| 4 | gameoptions | [350,0,24,12] | (53,18,42)/(53,18,42)/(53,18,42) | 1.000/1.000/1.000 |
+| 5 | gameoptions | [-300,632,30,14] | (27,15,17)/(27,15,17)/(27,15,17) | 1.000/1.000/1.000 |
+| 6 | gameoptions | [-350,692,14,10] | (11,172,177)/(11,172,177)/(11,172,177) | 1.000/1.000/1.000 |
+| 7 | gameoptions | [-350,596,16,10] | (246,118,19)/(246,118,19)/(246,118,19) | 1.000/1.000/1.000 |
+| 8 | gameoptions | [-352,323,24,14] | (209,26,82)/(209,26,82)/(209,26,82) | 1.000/1.000/1.000 |
+| 9 | gameoptions | [-12,269,24,16] | (9,169,176)/(9,169,176)/(9,169,176) | 1.000/1.000/1.000 |
+| 10 | gameoptions | [-116,247,24,16] | (241,123,16)/(241,123,16)/(241,123,16) | 1.000/1.000/1.000 |
+| 11 | gameoptions | [-90,96,24,12] | (235,99,8)/(235,99,8)/(235,99,8) | 1.000/1.000/1.000 |
+| 12 | gameoptions | [-352,-197,24,14] | (72,48,75)/(72,48,75)/(72,48,75) | 1.000/1.000/1.000 |
+| 13 | gameoptions | [-110,-261,24,16] | (241,123,16)/(241,123,16)/(241,123,16) | 1.000/1.000/1.000 |
+| 14 | gameoptions | [86,-259,24,16] | (236,14,77)/(236,14,77)/(236,14,77) | 1.000/1.000/1.000 |
+| 15 | gameoptions | [-90,-414,24,12] | (14,155,157)/(14,155,157)/(14,155,157) | 1.000/1.000/1.000 |
+| 16 | gameoptions | [-12,-670,14,8] | (227,213,206)/(227,213,206)/(227,213,206) | 0.991/0.991/0.991 |
+
+Tamanos retuneados S1a (fontStyle 0, `m_fontAsset` + `m_sharedMaterial` de marca en
+`expected_fields`): SELECT MODE 49, Single Player 43, Multiplayer local 43, Play 46 (x2).
+
+
 ## Probe edit-mode (Unity MCP, sin Play)
 
 Sobre `Assets/Scenes/MainMenu.unity` abierto desde disco (nunca `SaveScene`), consola limpia al
@@ -178,11 +208,11 @@ GlobalObjectId.
   (`{fileID: 7700000201}`): la clase actual `GameOptionMediator.cs` ya no lo declara (solo
   existe en `PvPPowerUpsScreen`), por eso `SerializedObject` no lo expone; el YAML del doc
   `1145341980` se conservo byte a byte (0 diff en ese doc).
-- Labels TMP (`TextMeshProUGUI`, LiberationSans SDF default material `2180264`, align 2/512,
-  raycast `False`, sin material de outline nuevo): `2086000024` "SELECT MODE" 46/46 style 1
-  blanco; `839437607` "Single Player" 40/40 style 1 blanco; `1298978050` "Multiplayer local"
-  40/40 style 1 blanco; `1628394071` y `22362647` "Play" 44/44 style 1 ink
-  `RGBA(0.102,0.055,0.063,1)` (= `#1A0E10`).
+- Labels TMP (`TextMeshProUGUI`, MatchBallance Display SDF Regular + material default de marca
+  `2606188074476775290`, align 2/512, raycast `False`, sin material de outline nuevo):
+  `2086000024` "SELECT MODE" 49/49 style 0 blanco; `839437607` "Single Player" 43/43 style 0
+  blanco; `1298978050` "Multiplayer local" 43/43 style 0 blanco; `1628394071` y `22362647`
+  "Play" 46/46 style 0 ink `RGBA(0.102,0.055,0.063,1)` (= `#1A0E10`).
 - `Container` `859516042`: `activeSelf=False`, `activeInHierarchy=False`.
 - Consola: 0 entradas de error/warning al abrir la escena; sin avisos de CanvasRenderer ni
   "missing script".

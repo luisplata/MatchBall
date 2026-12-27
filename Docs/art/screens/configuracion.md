@@ -36,13 +36,13 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `(0,-10)`; sus RectMask2D `841790893`, `1414379973`, `1493277601`, `1388347821` quedan
   `m_Enabled 0` porque el close X sobresale 24u/34u de la card.
 - Placa de titulo `ui_config_title_01` (464x128) x4 (hub + 3 subpaneles) en `(5,426)`
-  card-local, con labels TMP vivas: `"SETTINGS"` 44 pt ink (hub) y `"Audio Settings"` 34 pt,
-  `"Language"` 36 pt, `"Name"` 36 pt ink (subpaneles).
+  card-local, con labels TMP vivas: `"SETTINGS"` 49 pt ink (hub) y `"Audio Settings"`
+  36 pt, `"Language"` 39 pt, `"Name"` 39 pt ink (subpaneles).
 - Hub (`Canvas/Configuration/Contenedor/SubContainer`): fila Audio `Button_Audio` (`213342509`,
-  riel teal) con label `"Audio"` 25 pt ink; fila Language `Button_Language` (`984918521`, riel
-  naranja) con label `"Language"` 25 pt ink; fila Rename `Button_Name` (`336654287`, field
-  dropdown plum) con label `"Rename"` 28 pt ink; `Button_Return` (`193579648`) pasa a pill
-  naranja glossy con label `"Return"` 38 pt ink (abajo, `(-98,-399)` 367x126); nuevo
+  riel teal) con label `"Audio"` 27 pt ink; fila Language `Button_Language` (`984918521`, riel
+  naranja) con label `"Language"` 27 pt ink; fila Rename `Button_Name` (`336654287`, field
+  dropdown plum) con label `"Rename"` 30 pt ink; `Button_Return` (`193579648`) pasa a pill
+  naranja glossy con label `"Return"` 40 pt ink (abajo, `(-98,-399)` 367x126); nuevo
   `CloseButton` (`2084000061-065`, badge X magenta/bone 138x144 en `(323,506)`) agregado al
   array `closeButton` de `PanelFloatingUiRules` `1120369558` -> `[193579650, 2084000065]`
   (ambos `Hide()`; el nuevo no tiene Sfx propio y el Hide toca `SfxPanelClose`). `Button_Audio`
@@ -51,21 +51,21 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   sprites legacy pressed/disabled.
 - Audio (`Button_Music_Yes` `2005384087` / `Button_Music_No` `1299254314` en el mismo rect
   `(0,190)` 192x98; el script `ConfigAudio` hace `SetActive`): `ui_config_toggle_on_01` (track
-  teal, knob light teal a la derecha, label `"Yes"` 26 pt ink) y `ui_config_toggle_off_01`
-  (track plum, knob bone a la izquierda, label `"No"` 26 pt bone). Slider `585494303`:
+  teal, knob light teal a la derecha, label `"Yes"` 27 pt ink) y `ui_config_toggle_off_01`
+  (track plum, knob bone a la izquierda, label `"No"` 27 pt bone). Slider `585494303`:
   Background `1315504626` = `ui_config_slider_track_01` 584x48; Fill `2077523871` queda con
   `m_Sprite {fileID: 0}` y `m_Color (0.07, 0.66, 0.64, 1)` (quad solido teal, sin pieza,
   raycast 0); Handle `2119896435` = `ui_config_slider_knob_01` 60x60. `Button_Return`
-  (`2026725271`) = bone blob 178x108 en `(206,-394)`. Labels de texto: `"Music"` 32 pt,
-  `"Volumen of music"` 30 pt bone.
+  (`2026725271`) = bone blob 178x108 en `(206,-394)`. Labels de texto: `"Music"` 34 pt,
+  `"Volumen of music"` 33 pt bone.
 - Language: 4 pills `ui_config_btn_choice_01` (520x84) en `(0,250)`, `(0,140)`, `(0,30)`,
   `(0,-80)` con labels `"English"` `"Frances"` [sic] `"Italiano"` `"Español"` 32 pt ink;
   `Button_Return` (`1174561613`) = bone blob 178x108.
 - Name: capsula `ui_config_capsule_01` (579x103) como Image de `InputField (TMP)` `1930145271`
   (el `TMP_InputField` `1930145270` conserva refs; Text Area `1961767839` queda stretch 0..1 con
-  sizeDelta `(-56,-22)`); `Text_Rename` `"Rename"` 30 pt bone; placeholder `"Enter text..."` 26 pt
-  italic bone alpha 0.5; Text input 26 pt bone (contenido runtime `\u200B` existente).
-  `Button_Save` (`1234136656`) = pill naranja 367x126 en `(-98,-399)` con label `"Save"` 38 pt
+  sizeDelta `(-56,-22)`); `Text_Rename` `"Rename"` 32 pt bone; placeholder `"Enter text..."` 26 pt
+  bone alpha 0.5 (sin italic); Text input 26 pt bone (contenido runtime `\u200B` existente).
+  `Button_Save` (`1234136656`) = pill naranja 367x126 en `(-98,-399)` con label `"Save"` 41 pt
   ink; `Button_Return` (`1864346199`) = bone blob 178x108 en `(206,-394)`.
 - Neutralizado el chrome legacy v1 del hub: `1404499340` RawImage (`BG.jpeg`) y `1416102043`
   Image (`GameTitle.png`) -> `m_IsActive 0` y sus refs `m_Texture`/`m_Sprite` -> `{fileID: 0}`;
@@ -111,33 +111,39 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 - Fitters: `2084000075` en GO `2084000071` (Backdrop de Configuration), `2084000085` en
   `2084000081`, `2084000095` en `2084000091`, `2084000105` en `2084000101` (script
   `86710e43...`, `m_AspectMode 4`, `m_AspectRatio 0.5625`).
-- Tabla de labels TMP (14 nodos + 5 textos sueltos):
+- Tabla de labels TMP (15 nodos + 5 textos sueltos):
 
 | TMP | GO | Texto | Tam | Estilo | Color | Alineacion |
 |---|---|---|---|---|---|---|
-| `2084000014` | `2084000011` | `SETTINGS` | 44 | 1 bold | ink | 2 / 512 |
-| `1575804755` | `1575804753` | `Audio Settings` | 34 | 1 | ink | 2 / 512 |
-| `1779950333` | `1779950331` | `Language` | 36 | 1 | ink | 2 / 512 |
-| `772456105` | `772456103` | `Name` | 36 | 1 | ink | 2 / 512 |
-| `868126063` | `868126061` | `Audio` | 25 | 1 | ink | 2 / 512 |
-| `841222888` | `841222886` | `Language` | 25 | 1 | ink | 2 / 512 |
-| `1532619953` | `1532619951` | `Rename` | 28 | 1 | ink | 2 / 512 |
-| `479309528` | `479309526` | `Return` | 38 | 1 | ink | 2 / 512 |
-| `1890699425` | `1890699423` | `Yes` | 26 | 1 | ink | 2 / 512 |
-| `1771753569` | `1771753567` | `No` | 26 | 1 | bone | 2 / 512 |
-| `1846019983` | `1846019981` | `Save` | 38 | 1 | ink | 2 / 512 |
-| `1958412360` | `1958412358` | `English` | 32 | 1 | ink | 2 / 512 |
-| `1538509870` | `1538509868` | `Frances` | 32 | 1 | ink | 2 / 512 |
-| `1176192084` | `1176192082` | `Italiano` | 32 | 1 | ink | 2 / 512 |
-| `1446600205` | `1446600203` | `"Espa\xF1ol"` (YAML crudo) | 32 | 1 | ink | 2 / 512 |
-| `1648868243` | `1648868241` | `Music` | 32 | 1 | bone | 2 / 512 |
-| `1003244651` | `1003244649` | `Volumen of music` | 30 | 1 | bone | 2 / 512 |
-| `1565565509` | `1565565507` | `Rename` | 30 | 1 | bone | 2 / 512 |
-| `2145521999` | `2145521996` | `Enter text...` | 26 | 2 italic | bone a 0.5 | 1 / 512 |
+| `2084000014` | `2084000011` | `SETTINGS` | 49 | 0 | ink | 2 / 512 |
+| `1575804755` | `1575804753` | `Audio Settings` | 36 | 0 | ink | 2 / 512 |
+| `1779950333` | `1779950331` | `Language` | 39 | 0 | ink | 2 / 512 |
+| `772456105` | `772456103` | `Name` | 39 | 0 | ink | 2 / 512 |
+| `868126063` | `868126061` | `Audio` | 27 | 0 | ink | 2 / 512 |
+| `841222888` | `841222886` | `Language` | 27 | 0 | ink | 2 / 512 |
+| `1532619953` | `1532619951` | `Rename` | 30 | 0 | ink | 2 / 512 |
+| `479309528` | `479309526` | `Return` | 40 | 0 | ink | 2 / 512 |
+| `1890699425` | `1890699423` | `Yes` | 27 | 0 | ink | 2 / 512 |
+| `1771753569` | `1771753567` | `No` | 27 | 0 | bone | 2 / 512 |
+| `1846019983` | `1846019981` | `Save` | 41 | 0 | ink | 2 / 512 |
+| `1958412360` | `1958412358` | `English` | 32 | 0 | ink | 2 / 512 |
+| `1538509870` | `1538509868` | `Frances` | 32 | 0 | ink | 2 / 512 |
+| `1176192084` | `1176192082` | `Italiano` | 32 | 0 | ink | 2 / 512 |
+| `1446600205` | `1446600203` | `"Espa\xF1ol"` (YAML crudo) | 32 | 0 | ink | 2 / 512 |
+| `1648868243` | `1648868241` | `Music` | 34 | 0 | bone | 2 / 512 |
+| `1003244651` | `1003244649` | `Volumen of music` | 33 | 0 | bone | 2 / 512 |
+| `1565565509` | `1565565507` | `Rename` | 32 | 0 | bone | 2 / 512 |
+| `2145521999` | `2145521996` | `Enter text...` | 26 | 0 | bone a 0.5 | 1 / 512 |
 | `1559522902` | `1559522900` | (input `\u200B`) | 26 | 0 | bone | 1 / 512 |
 
-  Todos los TMP usan LiberationSans SDF (material default `2180264`), sin outline, y
-  `m_RaycastTarget 0`. Ink `#1A0E10` rgba 437129471; bone `#E2D0D0` rgba 3805335807; bone a 0.5
+  Todos los TMP usan **MatchBallance Display SDF** Regular (`m_fontAsset` `{fileID: 11400000,
+  guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0` en los 20: sin bold ni
+  italic sintetico), material default de marca (`{fileID: 2606188074476775290, guid:
+  e8d387e4..., type: 2}`), sin outline, y `m_RaycastTarget 0`. Retune S1a: brand regular ~0.88x
+  el ancho de LiberationSans Bold a igual tamano; tamanos subidos ~4-10% para igualar altura
+  de mayusculas y ocupar placas/pills como antes. `expected_fields` congela `m_fontAsset` +
+  `m_sharedMaterial` en los 15 labels declarados y en los 5 textos sueltos (mas
+  `m_fontSize`/`m_fontSizeBase`/`m_fontStyle 0` en estos ultimos). Ink `#1A0E10` rgba 437129471; bone `#E2D0D0` rgba 3805335807; bone a 0.5
   rgba 3805335680. En cada edicion de TMP se fijan `m_fontColor` y `m_fontColor32.rgba`.
 
 ## Referencia y aprobacion
@@ -266,7 +272,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   de Name; bone blob = Return de los subpaneles; capsula = fondo del InputField.
 - L2: literales mixtos conservados del YAML/runtime: `"Audio Settings"`, `"Music"`,
   `"Volumen of music"`, `"Rename"`, `"Return"`, `"Save"`, `"Yes"`, `"No"`, `"English"`,
-  `"Frances"` [sic], `"Italiano"`, `"Espa\xF1ol"`; unico literal nuevo `"SETTINGS"` (44 pt ink,
+  `"Frances"` [sic], `"Italiano"`, `"Espa\xF1ol"`; unico literal nuevo `"SETTINGS"` (49 pt ink,
   consistente con el boton SETTINGS y los literales ingleses del modal).
 - L3: quirk pre-existente de `ConfigAudio`: solo `muteButton` tiene listener; `unmuteButton`
   queda expuesto sin listener. No se corrige (fuera de alcance, sin cambios C#).
@@ -1450,8 +1456,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 44,
-        "fontStyle": 1
+        "fontSize": 49,
+        "fontStyle": 0
       }
     },
     {
@@ -1501,8 +1507,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 34,
-        "fontStyle": 1
+        "fontSize": 36,
+        "fontStyle": 0
       }
     },
     {
@@ -1552,8 +1558,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 36,
-        "fontStyle": 1
+        "fontSize": 39,
+        "fontStyle": 0
       }
     },
     {
@@ -1603,8 +1609,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 36,
-        "fontStyle": 1
+        "fontSize": 39,
+        "fontStyle": 0
       }
     },
     {
@@ -1702,8 +1708,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 25,
-        "fontStyle": 1
+        "fontSize": 27,
+        "fontStyle": 0
       }
     },
     {
@@ -1758,8 +1764,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 25,
-        "fontStyle": 1
+        "fontSize": 27,
+        "fontStyle": 0
       }
     },
     {
@@ -1814,8 +1820,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 28,
-        "fontStyle": 1
+        "fontSize": 30,
+        "fontStyle": 0
       }
     },
     {
@@ -1870,8 +1876,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 38,
-        "fontStyle": 1
+        "fontSize": 40,
+        "fontStyle": 0
       }
     },
     {
@@ -1926,8 +1932,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 26,
-        "fontStyle": 1
+        "fontSize": 27,
+        "fontStyle": 0
       }
     },
     {
@@ -1982,8 +1988,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.8156863,
           1
         ],
-        "fontSize": 26,
-        "fontStyle": 1
+        "fontSize": 27,
+        "fontStyle": 0
       }
     },
     {
@@ -2152,8 +2158,8 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 38,
-        "fontStyle": 1
+        "fontSize": 41,
+        "fontStyle": 0
       }
     },
     {
@@ -2338,7 +2344,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "fontSize": 32,
-        "fontStyle": 1
+        "fontStyle": 0
       }
     },
     {
@@ -2394,7 +2400,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "fontSize": 32,
-        "fontStyle": 1
+        "fontStyle": 0
       }
     },
     {
@@ -2450,7 +2456,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "fontSize": 32,
-        "fontStyle": 1
+        "fontStyle": 0
       }
     },
     {
@@ -2506,7 +2512,7 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1
         ],
         "fontSize": 32,
-        "fontStyle": 1
+        "fontStyle": 0
       }
     }
   ],
@@ -3157,43 +3163,51 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "1648868243": {
         "m_text": "Music",
-        "m_fontSize": "32",
-        "m_fontSizeBase": "32",
-        "m_fontStyle": "1",
+        "m_fontSize": "34",
+        "m_fontSizeBase": "34",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}"
+        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1003244651": {
         "m_text": "Volumen of music",
-        "m_fontSize": "30",
-        "m_fontSizeBase": "30",
-        "m_fontStyle": "1",
+        "m_fontSize": "33",
+        "m_fontSizeBase": "33",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}"
+        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1565565509": {
         "m_text": "Rename",
-        "m_fontSize": "30",
-        "m_fontSizeBase": "30",
-        "m_fontStyle": "1",
+        "m_fontSize": "32",
+        "m_fontSizeBase": "32",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}"
+        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2145521999": {
         "m_text": "Enter text...",
         "m_fontSize": "26",
         "m_fontSizeBase": "26",
-        "m_fontStyle": "2",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "1",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 0.5}"
+        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 0.5}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1559522902": {
         "m_fontSize": "26",
@@ -3202,7 +3216,9 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_HorizontalAlignment": "1",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}"
+        "m_fontColor": "{r: 0.8862745, g: 0.8156863, b: 0.8156863, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "868126062": {
         "m_AnchoredPosition": "{x: -218, y: 0}",
@@ -3273,6 +3289,66 @@ las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       "1961767839": {
         "m_AnchoredPosition": "{x: 0, y: 0}",
         "m_SizeDelta": "{x: -56, y: -22}"
+      },
+      "2084000014": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1575804755": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1779950333": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "772456105": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "868126063": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "841222888": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1532619953": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "479309528": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1890699425": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1771753569": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1846019983": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1958412360": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1538509870": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1176192084": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1446600205": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       }
     }
   },

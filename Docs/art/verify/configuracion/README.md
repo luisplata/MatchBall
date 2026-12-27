@@ -82,10 +82,10 @@ pasaron diff contra los 12 baselines (`bad_ratio_max 0.005`, `mean_abs_max 2.0`,
 
 | Estado | Que muestra | Tamanos / baselines |
 |---|---|---|
-| `configuracion` | Hub: backdrop opaco full-bleed, card plum, placa `SETTINGS` 44 pt, CloseButton X, filas Audio (riel teal + label `Audio`), Language (riel naranja + label `Language`), Rename (field plum + pill bone + squiggle + chevron teal + label `Rename`), pill naranja `Return` 38 pt | `configuracion_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
-| `configuracion_audio` | Subpanel Audio: placa `Audio Settings` 34 pt, `Music` 32 pt, toggles ON (track teal/knob light teal/`Yes` 26 pt ink) y OFF (track plum/knob bone/`No` 26 pt bone) estacionados en `(-120,190)`/`(120,190)`, `Volumen of music` 30 pt, slider (track oscuro, fill solido teal, knob light teal al 65%), bone blob Return | `configuracion_audio_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
-| `configuracion_language` | Subpanel Language: placa `Language` 36 pt, 4 pills bone 520x84 (`English`, `Frances`, `Italiano`, `Español` 32 pt ink) y bone blob Return | `configuracion_language_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
-| `configuracion_name` | Subpanel Name: placa `Name` 36 pt, `Rename` 30 pt bone, capsula ink con `TMP_InputField` (placeholder `Enter text...` 26 pt italic bone 0.5), pill naranja `Save` 38 pt y bone blob Return | `configuracion_name_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
+| `configuracion` | Hub: backdrop opaco full-bleed, card plum, placa `SETTINGS` 49 pt, CloseButton X, filas Audio (riel teal + label `Audio`), Language (riel naranja + label `Language`), Rename (field plum + pill bone + squiggle + chevron teal + label `Rename`), pill naranja `Return` 40 pt | `configuracion_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
+| `configuracion_audio` | Subpanel Audio: placa `Audio Settings` 36 pt, `Music` 34 pt, toggles ON (track teal/knob light teal/`Yes` 27 pt ink) y OFF (track plum/knob bone/`No` 27 pt bone) estacionados en `(-120,190)`/`(120,190)`, `Volumen of music` 33 pt, slider (track oscuro, fill solido teal, knob light teal al 65%), bone blob Return | `configuracion_audio_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
+| `configuracion_language` | Subpanel Language: placa `Language` 39 pt, 4 pills bone 520x84 (`English`, `Frances`, `Italiano`, `Español` 32 pt ink) y bone blob Return | `configuracion_language_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
+| `configuracion_name` | Subpanel Name: placa `Name` 39 pt, `Rename` 32 pt bone, capsula ink con `TMP_InputField` (placeholder `Enter text...` 26 pt bone 0.5, sin italic), pill naranja `Save` 41 pt y bone blob Return | `configuracion_name_900x1900.png`, `_900x1600.png`, `_900x1950.png` |
 
 A 900x1600 el backdrop encaja exacto (900x1600); a 900x1900 y 900x1950 el host del fitter mide
 1068.75x1900 y 1096.875x1950 (full-bleed con recorte lateral). Los 3 PNG son RGBA8 del tamano
@@ -110,7 +110,7 @@ Los 4 estados muestran solo el modal sobre el backdrop opaco; no quedan visibles
   ink/canal oscuro, fill solido teal a ~65% y knob light teal; bone blob Return.
 - **Language**: placa `Language`; 4 pills bone identicas con `English`, `Frances` [sic],
   `Italiano`, `Español`; bone blob Return.
-- **Name**: placa `Name`; `Rename`; capsula ink con placeholder italic `Enter text...`;
+- **Name**: placa `Name`; `Rename`; capsula ink con placeholder `Enter text...` (sin italic);
   `Save` en pill naranja glossy; bone blob Return; el Text del InputField es `\u200B` (invisible).
 
 **Concepto vs runtime (declarado)**: `v15/settings.jpg` es una pagina unica aplanada (card, placa,
@@ -170,11 +170,56 @@ Ajustes de P3 respecto de P1a, todos con `why` en el contrato:
 | 27 | configuracion_name | [-216,-402,24,10] | (243,126,37) | 1.000 / 1.000 / 1.000 |
 | 28 | configuracion_name | [166,-404,18,12] | (216,199,191) | 1.000 / 1.000 / 1.000 |
 
+### Re-medicion S1a — tipografia de marca (2026-12-27)
+
+Baselines regeneradas con el rollout tipografico S1a (`MatchBallance Display SDF` Regular en
+los 58 TMP de `MainMenu.unity`, incluidos los 20 de Configuracion: hub + Audio + Language +
+Name). Re-medidos los 28 probes sobre las 12 baselines nuevas (`min_fraction 0.9`): todos PASS,
+minimo **0.990** (probe 1 a 900x1950). Medianas RGB y fracciones por tamano:
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | configuracion | [0,650,30,14] | (46,14,37)/(45,13,36)/(45,13,36) | 1.000/1.000/0.990 |
+| 2 | configuracion | [-380,600,24,16] | (255,2,127)/(252,5,126)/(255,2,127) | 1.000/1.000/1.000 |
+| 3 | configuracion | [30,500,36,12] | (76,50,76)/(76,50,76)/(76,50,76) | 1.000/1.000/1.000 |
+| 4 | configuracion | [-288,496,20,16] | (230,19,84)/(230,19,84)/(230,19,84) | 1.000/1.000/1.000 |
+| 5 | configuracion | [330,-480,20,16] | (233,109,18)/(233,109,18)/(233,109,18) | 1.000/1.000/1.000 |
+| 6 | configuracion | [-154,388,24,10] | (232,109,18)/(232,109,18)/(232,109,18) | 1.000/1.000/1.000 |
+| 7 | configuracion | [122,436,22,10] | (219,204,196)/(219,204,196)/(219,204,196) | 0.995/0.995/0.995 |
+| 8 | configuracion | [323,496,14,14] | (219,203,196)/(219,203,196)/(219,203,196) | 1.000/1.000/1.000 |
+| 9 | configuracion | [-21,252,28,12] | (15,174,182)/(15,174,182)/(15,174,182) | 1.000/1.000/1.000 |
+| 10 | configuracion | [261,252,22,12] | (36,27,48)/(36,27,48)/(36,27,48) | 1.000/1.000/1.000 |
+| 11 | configuracion | [164,145,28,12] | (236,124,32)/(236,124,32)/(236,124,32) | 1.000/1.000/1.000 |
+| 12 | configuracion | [60,17,26,12] | (68,44,68)/(68,44,68)/(68,44,68) | 1.000/1.000/1.000 |
+| 13 | configuracion | [-236,17,16,12] | (212,196,189)/(212,196,189)/(212,196,189) | 0.990/0.990/0.990 |
+| 14 | configuracion | [235,13,10,8] | (18,169,164)/(18,169,164)/(18,169,164) | 1.000/1.000/1.000 |
+| 15 | configuracion | [-216,-402,24,10] | (243,126,36)/(243,126,36)/(243,126,36) | 1.000/1.000/1.000 |
+| 16 | configuracion_audio | [-120,180,20,12] | (15,176,184)/(15,176,184)/(15,176,184) | 1.000/1.000/1.000 |
+| 17 | configuracion_audio | [-70,180,12,12] | (108,199,200)/(108,199,200)/(108,199,200) | 1.000/1.000/1.000 |
+| 18 | configuracion_audio | [124,180,20,12] | (85,56,82)/(85,56,82)/(85,56,82) | 1.000/1.000/1.000 |
+| 19 | configuracion_audio | [68,180,12,12] | (218,201,193)/(218,201,193)/(218,201,193) | 1.000/1.000/1.000 |
+| 20 | configuracion_audio | [190,-80,30,10] | (36,27,48)/(36,27,48)/(36,27,48) | 1.000/1.000/1.000 |
+| 21 | configuracion_audio | [-150,-80,28,10] | (18,168,163)/(18,168,163)/(18,168,163) | 1.000/1.000/1.000 |
+| 22 | configuracion_audio | [88,-80,12,12] | (108,199,200)/(108,199,200)/(108,199,200) | 1.000/1.000/1.000 |
+| 23 | configuracion_language | [-205,239,22,12] | (218,202,194)/(218,202,194)/(218,202,194) | 1.000/1.000/1.000 |
+| 24 | configuracion_language | [-205,-91,22,12] | (218,202,194)/(218,202,194)/(218,202,194) | 1.000/1.000/1.000 |
+| 25 | configuracion_name | [0,30,30,12] | (40,27,53)/(40,27,53)/(40,27,53) | 1.000/1.000/1.000 |
+| 26 | configuracion_name | [-210,74,26,6] | (29,13,25)/(29,13,25)/(29,13,25) | 1.000/1.000/1.000 |
+| 27 | configuracion_name | [-216,-402,24,10] | (243,126,36)/(243,126,36)/(243,126,36) | 1.000/1.000/1.000 |
+| 28 | configuracion_name | [166,-404,18,12] | (216,199,191)/(216,199,191)/(216,199,191) | 1.000/1.000/1.000 |
+
+Tamanos retuneados S1a (fontStyle 0; `expected_fields` congela `m_fontAsset` +
+`m_sharedMaterial` de marca en los 15 labels declarados y en los 5 textos sueltos): SETTINGS
+49, Audio Settings 36, Language 39, Name 39, Audio/Language 27, Rename 30, Return 40, Yes/No
+27, Save 41, English/Frances/Italiano/Espanol 32, Music 34, Volumen of music 33, Rename
+(float) 32, Enter text... 26 (sin italic), input 26.
+
+
 ## Negativos (solo `Temp/`, restaurado; `git status` limpio)
 
 - **(a) sprite de nodo distinto**: cambiar el GUID de `Button_Audio` `213342512` por el de
   `row_language` -> `check_screen --screen configuracion` exit 1, `WIRE-SPRITE`.
-- **(b) fontSize de label**: `868126063` 25 -> 26 -> exit 1, `WIRE-LABEL-FONTSIZE`.
+- **(b) fontSize de label**: `868126063` 27 -> 28 -> exit 1, `WIRE-LABEL-FONTSIZE`.
 - **(c) GUID retirado reinsertado**: GUID de card -> `a311ebcc...` -> exit 1, `WIRE-LEGACY`.
 - **(d) probe fuera de rango**: rango R del probe 11 a `[0,0]` -> `check_screen --captures` exit
   1, 3 `CAPTURE-PROBE` (un hallazgo por tamano); restaurado -> PASS.
@@ -214,10 +259,10 @@ propio, cada uno con hijo `Backdrop` `1068.75x1900` `EnvelopeParent 0.5625`; las
 `ui_config_*.png` resuelven en sus 30 Images (`ui_config_backdrop/card/title/close/row_audio/
 row_language/row_name/toggle_on/off/slider_track/slider_knob/capsule/btn_save/btn_back/btn_choice`);
 16 Buttons con `ColorTint` (transition 1), `targetGraphic` a su Image y `onClick` persistente
-vacio; labels TMP con textos/tamanos/colores/estilos esperados (`SETTINGS` 44, `Audio Settings`
-34, `Language` 36, `Name` 36, `Audio`/`Language` 25, `Rename` 28, `Return` 38, `Yes`/`No` 26,
-`Save` 38, `English`/`Frances`/`Italiano`/`Español` 32, `Music` 32, `Volumen of music` 30,
-`Rename` 30, `Enter text...` 26 italic, Text input `\u200B` 26) con `raycastTarget False`;
+vacio; labels TMP con textos/tamanos/colores/estilos esperados (`SETTINGS` 49, `Audio Settings`
+36, `Language` 39, `Name` 39, `Audio`/`Language` 27, `Rename` 30, `Return` 40, `Yes`/`No` 27,
+`Save` 41, `English`/`Frances`/`Italiano`/`Español` 32, `Music` 34, `Volumen of music` 33,
+`Rename` 32, `Enter text...` 26 sin italic, Text input `\u200B` 26) con `raycastTarget False`;
 `PanelFloatingUiRules` de Configuration: `panel=Configuration`, `close=[Button_Return,CloseButton]`;
 `ConfigMediator` {audio=AudioSettings, language=LanguageSettings, rename=NameSettings};
 `ConfigAudio` {muteButton=Button_Music_No, unmuteButton=Button_Music_Yes,
@@ -268,7 +313,7 @@ ejecutable desatendido, asi que se invoco `Login.StartGame()` (mismo callback
   nuevo ni controles falsos.
 - Literales mixtos conservados (`"Audio Settings"`, `"Music"`, `"Volumen of music"`, `"Rename"`,
   `"Return"`, `"Save"`, `"Yes"`, `"No"`, `"English"`, `"Frances"` [sic], `"Italiano"`,
-  `"Español"`); unico literal nuevo `"SETTINGS"` 44 pt ink.
+  `"Español"`); unico literal nuevo `"SETTINGS"` 49 pt ink.
 - Seleccion de idioma con ColorTint default: feedback sutil (tinte 0.96); sin resaltado fuerte.
 - En edit mode el `TMP_InputField` muestra Placeholder + Text (`\u200B`): el placeholder se ve en
   la baseline `configuracion_name`; en Play TMP maneja la visibilidad.

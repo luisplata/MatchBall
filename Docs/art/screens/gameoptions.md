@@ -97,20 +97,25 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
 | # | Pieza | GO | Path | Image | Rect (pos / size) | Extra |
 |---|---|---|---|---|---|---|
 | N1 | `ui_gameoptions_backdrop_01` | `2086000001` | `Canvas/GameOptions/Backdrop` | `1145341977` | `(0,0)` stretch `0..1` sizeDelta `0` | preserveAspect 1; fitter `2086000003` en GO `2086000001` (EnvelopeParent 4, ratio 0.5625) |
-| N2 | `ui_gameoptions_title_01` | `2086000011` | `Canvas/GameOptions/TitlePlate` | `2086000014` | `(0,640)` 760x148, .5/.5 | preserveAspect 1; label TMP `2086000024` "SELECT MODE" 46 bold blanco |
-| N3 | `ui_gameoptions_card_single_01` | `2086000031` | `Canvas/GameOptions/CardSingle` | `2086000034` | `(0,255)` 820x480, .5/.5 | preserveAspect 1; label TMP `839437607` "Single Player" 40 bold blanco |
-| N4 | `ui_gameoptions_card_multi_01` | `2086000041` | `Canvas/GameOptions/CardMulti` | `2086000044` | `(0,-255)` 820x480, .5/.5 | preserveAspect 1; label TMP `1298978050` "Multiplayer local" 40 bold blanco |
-| N5 | `ui_gameoptions_btn_play_single_01` | `697806330` | `Canvas/GameOptions/CardSingle/Button_Singleplayer` | `697806333` | `(0,-150)` 340x143, .5/.5 | preserveAspect 1; Button `697806332` transition 1 targetGraphic `697806333` onClick vacio; label TMP `1628394071` "Play" 44 bold ink |
-| N6 | `ui_gameoptions_btn_play_multi_01` | `554628199` | `Canvas/GameOptions/CardMulti/Button` | `554628202` | `(0,-150)` 340x143, .5/.5 | preserveAspect 1; Button `554628201` transition 1 targetGraphic `554628202` onClick vacio; label TMP `22362647` "Play" 44 bold ink |
+| N2 | `ui_gameoptions_title_01` | `2086000011` | `Canvas/GameOptions/TitlePlate` | `2086000014` | `(0,640)` 760x148, .5/.5 | preserveAspect 1; label TMP `2086000024` "SELECT MODE" 49 regular blanco |
+| N3 | `ui_gameoptions_card_single_01` | `2086000031` | `Canvas/GameOptions/CardSingle` | `2086000034` | `(0,255)` 820x480, .5/.5 | preserveAspect 1; label TMP `839437607` "Single Player" 43 regular blanco |
+| N4 | `ui_gameoptions_card_multi_01` | `2086000041` | `Canvas/GameOptions/CardMulti` | `2086000044` | `(0,-255)` 820x480, .5/.5 | preserveAspect 1; label TMP `1298978050` "Multiplayer local" 43 regular blanco |
+| N5 | `ui_gameoptions_btn_play_single_01` | `697806330` | `Canvas/GameOptions/CardSingle/Button_Singleplayer` | `697806333` | `(0,-150)` 340x143, .5/.5 | preserveAspect 1; Button `697806332` transition 1 targetGraphic `697806333` onClick vacio; label TMP `1628394071` "Play" 46 regular ink |
+| N6 | `ui_gameoptions_btn_play_multi_01` | `554628199` | `Canvas/GameOptions/CardMulti/Button` | `554628202` | `(0,-150)` 340x143, .5/.5 | preserveAspect 1; Button `554628201` transition 1 targetGraphic `554628202` onClick vacio; label TMP `22362647` "Play" 46 regular ink |
 | N7 | `ui_gameoptions_btn_back_01` | `2086000051` | `Canvas/GameOptions/ButtonBack` | `2086000054` | `(0,-670)` 215x95, .5/.5 | preserveAspect 1; Button `2086000055` transition 1 targetGraphic `2086000054` onClick vacio |
 
-- Copy y tipografia: unico literal nuevo = TMP `2086000024` **"SELECT MODE"** (46pt bold
+- Copy y tipografia: unico literal nuevo = TMP `2086000024` **"SELECT MODE"** (49pt
   blanco `{1,1,1,1}` sobre placa ink; ASCII, consistente con el copy ingles de la pantalla y
   con "SETTINGS" de configuracion). Se conservan sin tocar `m_text` los 4 TMP existentes:
   "Single Player" `839437607`, "Multiplayer local" `1298978050`, "Play" `1628394071` y "Play"
-  `22362647` (restilizados bold: 40pt blanco en cards; 44pt ink `#1A0E10` sobre pills).
-  LiberationSans SDF default (`8f586378...`, material `2180264`), `m_fontStyle 1` en los 5
-  labels, alineacion 2/512, `m_RaycastTarget 0`, sin material de outline nuevo. Contrastes:
+  `22362647` (restilizados S1a: 43pt blanco en cards; 46pt ink `#1A0E10` sobre pills).
+  **MatchBallance Display SDF** Regular (`m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, material default de marca `{fileID:
+  2606188074476775290, guid: e8d387e4..., type: 2}`, `m_fontStyle 0` en los 5 labels),
+  alineacion 2/512, `m_RaycastTarget 0`, sin material de outline nuevo. `expected_fields`
+  congela `m_fontAsset` + `m_sharedMaterial` + `m_fontSize`/`m_fontSizeBase` (49/43/43/46/46) +
+  `m_fontStyle 0`. Retune S1a: brand regular ~0.88x el ancho de LiberationSans Bold a igual
+  tamano; +4-8% para igualar altura de mayusculas y ocupar la placa/pills como antes. Contrastes:
   blanco/ink 15.6, blanco/plum 9.5, blanco/magenta-top ~4.6, ink/naranja 5.7, ink/teal 5.6.
 - Cierre sin C#: `ButtonBack` (`2086000055`) se agrega al array `closeButton` de
   `PanelFloatingUiRules` `1145341979` (junto a Home `108417845` inactivo, SHOP `244726872` y
@@ -181,7 +186,7 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   contenedor inactivo, por eso `forbidden_guids_in_scene` es `[]`. (2) La card "Play With
   Friends" (sin handler; online muerto) queda dormida en `Container`: no se renderiza ni se
   crea una card fantasma. (3) Copy mixto heredado en ingles/voseo ("Single Player",
-  "Multiplayer local", "Play"); unico literal nuevo "SELECT MODE" (46pt bold blanco sobre
+  "Multiplayer local", "Play"); unico literal nuevo "SELECT MODE" (49pt regular blanco sobre
   placa ink). (4) Sin feedback de seleccion especial: los dos handlers existentes
   (`GameOptionMediator`) se conservan sin cambios (Single Player -> Tutorial/Matching segun
   `TutorialCompleted`; Multiplayer local -> PvPPowerUps). (5) Back pill sin SFX propio
@@ -705,8 +710,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 46,
-        "fontStyle": 1
+        "fontSize": 49,
+        "fontStyle": 0
       }
     },
     {
@@ -756,8 +761,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 40,
-        "fontStyle": 1
+        "fontSize": 43,
+        "fontStyle": 0
       }
     },
     {
@@ -807,8 +812,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 40,
-        "fontStyle": 1
+        "fontSize": 43,
+        "fontStyle": 0
       }
     },
     {
@@ -863,8 +868,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 44,
-        "fontStyle": 1
+        "fontSize": 46,
+        "fontStyle": 0
       }
     },
     {
@@ -919,8 +924,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           0.0627451,
           1
         ],
-        "fontSize": 44,
-        "fontStyle": 1
+        "fontSize": 46,
+        "fontStyle": 0
       }
     },
     {
@@ -1225,13 +1230,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "2086000024": {
         "m_text": "SELECT MODE",
-        "m_fontSize": "46",
-        "m_fontSizeBase": "46",
-        "m_fontStyle": "1",
+        "m_fontSize": "49",
+        "m_fontSizeBase": "49",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}"
+        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2086000032": {
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
@@ -1301,13 +1308,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "1628394071": {
         "m_text": "Play",
-        "m_fontSize": "44",
-        "m_fontSizeBase": "44",
-        "m_fontStyle": "1",
+        "m_fontSize": "46",
+        "m_fontSizeBase": "46",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}"
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "554628200": {
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
@@ -1336,13 +1345,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "22362647": {
         "m_text": "Play",
-        "m_fontSize": "44",
-        "m_fontSizeBase": "44",
-        "m_fontStyle": "1",
+        "m_fontSize": "46",
+        "m_fontSizeBase": "46",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}"
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "839437606": {
         "m_Father": "{fileID: 2086000032}",
@@ -1354,13 +1365,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "839437607": {
         "m_text": "Single Player",
-        "m_fontSize": "40",
-        "m_fontSizeBase": "40",
-        "m_fontStyle": "1",
+        "m_fontSize": "43",
+        "m_fontSizeBase": "43",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}"
+        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1298978049": {
         "m_Father": "{fileID: 2086000042}",
@@ -1372,13 +1385,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       },
       "1298978050": {
         "m_text": "Multiplayer local",
-        "m_fontSize": "40",
-        "m_fontSizeBase": "40",
-        "m_fontStyle": "1",
+        "m_fontSize": "43",
+        "m_fontSizeBase": "43",
+        "m_fontStyle": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
         "m_RaycastTarget": "0",
-        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}"
+        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1145341979": {
         "panel": "{fileID: 1145341975}"
