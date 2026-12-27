@@ -1,0 +1,289 @@
+{
+  "character": "robot_test",
+  "source_psd": "char_layers.psd",
+  "canvas": [
+    887,
+    1182
+  ],
+  "ppu": 100,
+  "pivot_space": "canvas_top_left",
+  "bones": [
+    {
+      "name": "head",
+      "parent": "spine",
+      "structural": false,
+      "joint_canvas": [
+        443.0,
+        504.0
+      ]
+    },
+    {
+      "name": "spine",
+      "parent": "hips",
+      "structural": false,
+      "joint_canvas": [
+        444.0,
+        634.0
+      ]
+    },
+    {
+      "name": "arm_up_l",
+      "parent": "spine",
+      "structural": false,
+      "joint_canvas": [
+        345.0,
+        550.5
+      ]
+    },
+    {
+      "name": "arm_lo_l",
+      "parent": "arm_up_l",
+      "structural": false,
+      "joint_canvas": [
+        313.0,
+        553.5
+      ]
+    },
+    {
+      "name": "arm_up_r",
+      "parent": "spine",
+      "structural": false,
+      "joint_canvas": [
+        542.0,
+        547.5
+      ]
+    },
+    {
+      "name": "arm_lo_r",
+      "parent": "arm_up_r",
+      "structural": false,
+      "joint_canvas": [
+        551.0,
+        553.5
+      ]
+    },
+    {
+      "name": "leg_l",
+      "parent": "hips",
+      "structural": false,
+      "joint_canvas": [
+        349.0,
+        733.0
+      ]
+    },
+    {
+      "name": "leg_r",
+      "parent": "hips",
+      "structural": false,
+      "joint_canvas": [
+        539.0,
+        733.0
+      ]
+    },
+    {
+      "name": "hips",
+      "parent": "root",
+      "structural": true,
+      "joint_canvas": [
+        444.0,
+        756.0
+      ]
+    },
+    {
+      "name": "root",
+      "parent": null,
+      "structural": true,
+      "joint_canvas": [
+        443.5,
+        1182.0
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part": "head",
+      "file": "head.png",
+      "bone": "head",
+      "parent": "spine",
+      "canvas_offset": [
+        279,
+        226
+      ],
+      "size": [
+        328,
+        278
+      ],
+      "pivot_norm": [
+        0.5,
+        1.0
+      ],
+      "joint_canvas": [
+        443.0,
+        504.0
+      ],
+      "z": 10
+    },
+    {
+      "part": "torso",
+      "file": "torso.png",
+      "bone": "spine",
+      "parent": "hips",
+      "canvas_offset": [
+        352,
+        512
+      ],
+      "size": [
+        184,
+        244
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ],
+      "joint_canvas": [
+        444.0,
+        634.0
+      ],
+      "z": 9
+    },
+    {
+      "part": "arm_up_l",
+      "file": "arm_up_l.png",
+      "bone": "arm_up_l",
+      "parent": "spine",
+      "canvas_offset": [
+        214,
+        519
+      ],
+      "size": [
+        131,
+        63
+      ],
+      "pivot_norm": [
+        1.0,
+        0.5
+      ],
+      "joint_canvas": [
+        345.0,
+        550.5
+      ],
+      "z": 8
+    },
+    {
+      "part": "arm_lo_l",
+      "file": "arm_lo_l.png",
+      "bone": "arm_lo_l",
+      "parent": "arm_up_l",
+      "canvas_offset": [
+        71,
+        512
+      ],
+      "size": [
+        242,
+        83
+      ],
+      "pivot_norm": [
+        1.0,
+        0.5
+      ],
+      "joint_canvas": [
+        313.0,
+        553.5
+      ],
+      "z": 7
+    },
+    {
+      "part": "arm_up_r",
+      "file": "arm_up_r.png",
+      "bone": "arm_up_r",
+      "parent": "spine",
+      "canvas_offset": [
+        542,
+        519
+      ],
+      "size": [
+        58,
+        57
+      ],
+      "pivot_norm": [
+        0.0,
+        0.5
+      ],
+      "joint_canvas": [
+        542.0,
+        547.5
+      ],
+      "z": 6
+    },
+    {
+      "part": "arm_lo_r",
+      "file": "arm_lo_r.png",
+      "bone": "arm_lo_r",
+      "parent": "arm_up_r",
+      "canvas_offset": [
+        551,
+        512
+      ],
+      "size": [
+        267,
+        83
+      ],
+      "pivot_norm": [
+        0.0,
+        0.5
+      ],
+      "joint_canvas": [
+        551.0,
+        553.5
+      ],
+      "z": 5
+    },
+    {
+      "part": "leg_l",
+      "file": "leg_l.png",
+      "bone": "leg_l",
+      "parent": "hips",
+      "canvas_offset": [
+        280,
+        733
+      ],
+      "size": [
+        138,
+        222
+      ],
+      "pivot_norm": [
+        0.5,
+        0.0
+      ],
+      "joint_canvas": [
+        349.0,
+        733.0
+      ],
+      "z": 4
+    },
+    {
+      "part": "leg_r",
+      "file": "leg_r.png",
+      "bone": "leg_r",
+      "parent": "hips",
+      "canvas_offset": [
+        470,
+        733
+      ],
+      "size": [
+        138,
+        222
+      ],
+      "pivot_norm": [
+        0.5,
+        0.0
+      ],
+      "joint_canvas": [
+        539.0,
+        733.0
+      ],
+      "z": 3
+    }
+  ],
+  "notes": "joint_canvas = punto de union en coordenadas de canvas (origen arriba-izquierda, y hacia abajo). En Unity: x/ppu, (H-y)/ppu. Sprite child offset = (offset + size/2) - joint."
+}
