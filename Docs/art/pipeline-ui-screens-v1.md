@@ -285,7 +285,8 @@ canvases, tap sfx, `inactive_gos`), `CAPTURE-*` con `--captures`. `--no-wiring` 
 
 `UiScreenCapture.cs` (`DarkVoid.ArtContract`) renderiza en edit-mode a WxH desde disco (verticales
 clasicos 900x1900/900x1600/900x1950; v1.4 admite cualquier WxH declarado, p. ej. landscape
-1900x900/1600x900/1950x900): uno o mas estados del contrato y tres tamanos. Splash declara un
+1900x900/1600x900/1950x900; v1.5 permite `sizes` y `layout` propios por estado, ver abajo): uno o
+mas estados del contrato y tres tamanos. Splash declara un
 estado unico (`opening`); Login declara un estado unico (`login`); MainMenu declara un estado
 unico (`menu`) con su root en `show` (un estado con `show` es valido). Menu generico:
 `Tools > Art Contract > Screen capture > Capture screens (fresh)` recorre todos los contratos
@@ -420,6 +421,52 @@ escena gobierna el layout; en v1.4 el unico codigo que cambia es Python (`check_
   authoring con match 0 = 1).
 - **Orientacion del dispositivo**: fuera del kit; el lock landscape por escena es una limitacion
   manual documentada en el README de verify (no se toca C# en v1.4).
+
+#### Capacidades v1.5 (overrides de captura por estado)
+
+v1.5 es aditiva y retrocompatible: los contratos sin `capture.states[].sizes` / `.layout` (las 17
+pantallas v1.1-v1.4) validan y capturan igual que antes; los selftests pasan 43 -> 47
+(`kit-state-layout`, `kit-state-layout-invalid`, `kit-state-layout-check`,
+`kit-state-sizes-probes`). Sin condicionales por pantalla: todo se gatilla por claves opcionales
+del estado.
+
+- **`capture.states[].sizes`** (opcional, ambos modos): lista no vacia de `WxH` sin duplicados.
+  Ese estado se captura en sus propios tamanos en vez de `capture.sizes` (archivos
+  `<state>_<W>x<H>.png`); `check_screen.py --captures` recorre esos tamanos y suma el total
+  esperado por estado (`checked (N/M archivos | K estado(s) x tamanos por estado)`).
+  `-uiScreenSizes` sigue pisando a todos los estados.
+- **`capture.states[].layout`** (opcional, solo target escena `.unity`; en `.prefab` ->
+  ContractError): claves exactas, todas opcionales pero al menos una:
+  - `scaler: [W, H]` (> 0): todos los `CanvasScaler` de la escena pasan a `referenceResolution
+    (W, H)` (match intacto) y es el escaler de los probes de ese estado
+    (`check_screen.py: state_probe_scaler`; el `match` sale de `invariants.canvases[0].scaler[2]`,
+    default 0). El `rect` de los probes sigue en unidades de canvas centradas con ese escaler.
+  - `letterbox: [w, h]` (> 0): campos `x`/`y` de todos los `LetterBoxer` de la escena (el
+    `PerformSizing` de runtime es del componente; en edit-mode la captura renderiza el frame
+    completo del RenderTexture).
+  - `rects: [{go, rect_file_id, anchorMin?, anchorMax?, anchoredPosition?, sizeDelta?, rotZ?}]`:
+    `go` (GameObject fileID) y `rect_file_id` (RectTransform del GO) presentes en el YAML de la
+    escena; `rect_file_id` unico en el estado; `anchorMin`/`anchorMax`/`anchoredPosition`/
+    `sizeDelta` pares `[x, y]` finitos; `rotZ` grados Z (`Quaternion.Euler(0, 0, rotZ)`; ausente =
+    no se toca la rotacion).
+  - `sprites: [{go, file_id, sprite_path}]`: `go` y `file_id` (componente `Image` del GO)
+    presentes en la escena; `file_id` unico en el estado; `sprite_path` relativo bajo `Assets/`
+    con archivo existente; se carga con `AssetDatabase.LoadAssetAtPath<Sprite>` y se asigna a
+    `Image.sprite`.
+  - Claves desconocidas o faltantes -> `ContractError` nombrando `capture.states[i].layout...`
+    (exit 2). `screen_contract.py` valida membership de fileIDs en la escena y existencia del
+    archivo del sprite; `UiScreenCapture.cs` (`ValidateLayoutSchema`) espeja las formas y al
+    aplicar re-valida que el RT/Image pertenezca al `go` y que el sprite cargue.
+- **Aplicar y restaurar por estado**: `UiScreenCapture` aplica el layout en memoria al entrar al
+  estado y lo restaura en un `finally` al terminar sus tamanos (`RestoreLayout`: locals
+  `canvasScaler.referenceResolution`, `letterBoxer.x/y`, campos del RectTransform — anchors, pos,
+  sizeDelta, rotacion local — e `Image.sprite`). El estado siguiente y la escena reabierta desde
+  disco al final ven el layout autorado. Los estados sin `sizes`/`layout` capturan igual que en
+  v1.4.
+- **Sonda de compatibilidad**: `check_screen.py --captures` no cambia el mapeo de probes salvo el
+  `layout.scaler` del estado; `kit-state-sizes-probes` prueba que sin `layout.scaler` un probe
+  horizontal se evalua con el escaler vertical del contrato y cae fuera del PNG, y con
+  `layout.scaler` pasa (6/6 archivos, 3 estados con tamanos por estado).
 
 ## Receta de reemplazo (swap de una pieza aprobada)
 

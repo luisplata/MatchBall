@@ -1,4 +1,14 @@
-// UiScreenCapture: gate de captura de estados para pantallas del Screen Kit v1 (v1.3).
+// UiScreenCapture: gate de captura de estados para pantallas del Screen Kit v1 (v1.5).
+//
+// v1.5 (overrides de captura por estado; aditivo, solo target escena `.unity`): un estado puede
+// declarar `sizes` (WxH propios; pisa `capture.sizes` para ese estado; `-uiScreenSizes` sigue
+// pisando todo) y `layout` {scaler [W,H], letterbox [w,h], rects [{go, rect_file_id, anchorMin?,
+// anchorMax?, anchoredPosition?, sizeDelta?, rotZ?}], sprites [{go, file_id, sprite_path}]}.
+// El layout se aplica EN MEMORIA solo para ese estado y se restaura al terminar el estado
+// (try/finally): CanvasScaler.referenceResolution de todos los scalers de la escena, campos x/y
+// de todos los LetterBoxer, campos del RectTransform (rotZ ausente = NaN en el DTO = no se toca
+// la rotacion) e Image.sprite cargado con AssetDatabase.LoadAssetAtPath<Sprite>(sprite_path).
+// Los estados sin `sizes`/`layout` capturan igual que en v1.2/v1.4.
 //
 // v1.3 (target .prefab; aditivo, el flujo escena v1.2 queda intacto): si el contrato declara
 // `scene` terminado en `.prefab`, `CapturePrefab` captura en una escena temporal EN MEMORIA
@@ -94,6 +104,39 @@ namespace DarkVoid.ArtContract
         public float[] anchoredPosition;
     }
 
+    /// <summary>v1.5: override de RectTransform dentro de `state.layout.rects` (modo escena).</summary>
+    [Serializable]
+    public sealed class UiScreenCaptureLayoutRect
+    {
+        public int go;
+        public int rect_file_id;
+        public float[] anchorMin;
+        public float[] anchorMax;
+        public float[] anchoredPosition;
+        public float[] sizeDelta;
+        /// <summary>Ausente en el JSON = NaN (no se toca la rotacion); presente = grados Z.</summary>
+        public float rotZ = float.NaN;
+    }
+
+    /// <summary>v1.5: override de Image.sprite por path dentro de `state.layout.sprites`.</summary>
+    [Serializable]
+    public sealed class UiScreenCaptureLayoutSprite
+    {
+        public int go;
+        public int file_id;
+        public string sprite_path;
+    }
+
+    /// <summary>v1.5: overrides de layout en memoria por estado (solo target escena).</summary>
+    [Serializable]
+    public sealed class UiScreenCaptureLayout
+    {
+        public float[] scaler;
+        public float[] letterbox;
+        public UiScreenCaptureLayoutRect[] rects;
+        public UiScreenCaptureLayoutSprite[] sprites;
+    }
+
     [Serializable]
     public sealed class UiScreenCaptureState
     {
@@ -101,6 +144,8 @@ namespace DarkVoid.ArtContract
         public int[] show;
         public int[] hide;
         public UiScreenCapturePlace[] place;
+        public string[] sizes;
+        public UiScreenCaptureLayout layout;
     }
 
     /// <summary>v1.3: pieza declarada por el contrato (id/output/px) para el stage de captura.</summary>
@@ -137,6 +182,9 @@ namespace DarkVoid.ArtContract
         public string[] show;
         public string[] hide;
         public UiScreenCapturePrefabPlace[] place;
+        public string[] sizes;
+        /// <summary>v1.5: prohibido en modo prefab; se declara solo para rechazarlo con mensaje.</summary>
+        public UiScreenCaptureLayout layout;
     }
 
     [Serializable]
@@ -334,7 +382,7 @@ namespace DarkVoid.ArtContract
                 return 1;
             }
             string sceneProblem;
-            if (!ValidateContract(contract, out sceneProblem))
+            if (!ValidateContract(contract, root, out sceneProblem))
             {
                 Log("FALLA contrato " + label + ": " + sceneProblem);
                 return 1;
@@ -387,15 +435,33 @@ namespace DarkVoid.ArtContract
                 Dictionary<int, GameObject> gos;
                 Dictionary<int, RectTransform> rects;
                 SceneIndex(scene, out gos, out rects);
+                Dictionary<int, Image> images = ImageIndex(scene);
+                bool perStateSizes = false;
+                for (int s = 0; s < contract.capture.states.Length; s++)
+                {
+                    UiScreenCaptureState candidate = contract.capture.states[s];
+                    if (candidate != null && candidate.sizes != null && candidate.sizes.Length > 0)
+                    {
+                        perStateSizes = true;
+                    }
+                }
 
                 Log("captura " + screen + ": escena " + scenePath + " · " + contract.capture.states.Length
-                    + " estado(s) x " + sizes.Count + " tamano(s) · salida " + outRel
-                    + (baseline ? " (baseline)" : " (fresca)"));
+                    + " estado(s) x " + (perStateSizes ? "tamanos por estado" : sizes.Count + " tamano(s)")
+                    + " · salida " + outRel + (baseline ? " (baseline)" : " (fresca)"));
 
                 foreach (UiScreenCaptureState state in contract.capture.states)
                 {
                     string stateProblem;
                     if (!ApplyState(gos, rects, state, touchedGos, touchedRects, out stateProblem))
+                    {
+                        Log("FALLA estado " + state.id + ": " + stateProblem);
+                        failures++;
+                        continue;
+                    }
+                    List<Size> stateSizes;
+                    if (!ResolveStateSizes(state.sizes, sizesOverride, contract.capture.sizes,
+                        out stateSizes, out stateProblem))
                     {
                         Log("FALLA estado " + state.id + ": " + stateProblem);
                         failures++;
@@ -410,38 +476,56 @@ namespace DarkVoid.ArtContract
                         continue;
                     }
 
-                    foreach (Size size in sizes)
+                    // v1.5: layout en memoria solo para este estado; se restaura al terminar.
+                    LayoutTouch layoutTouch = new LayoutTouch();
+                    try
                     {
-                        string file = state.id + "_" + size.Label + ".png";
-                        string problem;
-                        int colours;
-                        byte[] png;
-                        if (!RenderState(camera, canvas, state.id, size, out png, out colours, out problem))
+                        if (state.layout != null
+                            && !ApplyLayout(scene, gos, rects, images, state.layout, state.id,
+                                layoutTouch, out stateProblem))
                         {
-                            Log("FALLA " + file + ": " + problem);
+                            Log("FALLA estado " + state.id + ": " + stateProblem);
                             failures++;
                             continue;
                         }
-                        if (colours < 2)
+
+                        foreach (Size size in stateSizes)
                         {
-                            Log("FALLA " + file + ": PNG uniforme (" + colours + " color): no es captura");
-                            failures++;
-                            continue;
+                            string file = state.id + "_" + size.Label + ".png";
+                            string problem;
+                            int colours;
+                            byte[] png;
+                            if (!RenderState(camera, canvas, state.id, size, out png, out colours, out problem))
+                            {
+                                Log("FALLA " + file + ": " + problem);
+                                failures++;
+                                continue;
+                            }
+                            if (colours < 2)
+                            {
+                                Log("FALLA " + file + ": PNG uniforme (" + colours + " color): no es captura");
+                                failures++;
+                                continue;
+                            }
+                            string absoluteOut = System.IO.Path.Combine(outDir, file);
+                            try
+                            {
+                                File.WriteAllBytes(absoluteOut, png);
+                            }
+                            catch (Exception error)
+                            {
+                                Log("FALLA " + file + ": no se pudo escribir (" + error.Message + ")");
+                                failures++;
+                                continue;
+                            }
+                            written.Add(file);
+                            Log("CAPTURA " + file + " · " + size.Label + " · " + colours + " colores · "
+                                + outRel + "/" + file);
                         }
-                        string absoluteOut = System.IO.Path.Combine(outDir, file);
-                        try
-                        {
-                            File.WriteAllBytes(absoluteOut, png);
-                        }
-                        catch (Exception error)
-                        {
-                            Log("FALLA " + file + ": no se pudo escribir (" + error.Message + ")");
-                            failures++;
-                            continue;
-                        }
-                        written.Add(file);
-                        Log("CAPTURA " + file + " · " + size.Label + " · " + colours + " colores · "
-                            + outRel + "/" + file);
+                    }
+                    finally
+                    {
+                        RestoreLayout(layoutTouch);
                     }
                 }
             }
@@ -601,7 +685,15 @@ namespace DarkVoid.ArtContract
                         failures++;
                         continue;
                     }
-                    foreach (Size size in sizes)
+                    List<Size> stateSizes;
+                    if (!ResolveStateSizes(state.sizes, sizesOverride, contract.capture.sizes,
+                        out stateSizes, out stateProblem))
+                    {
+                        Log("FALLA estado " + state.id + ": " + stateProblem);
+                        failures++;
+                        continue;
+                    }
+                    foreach (Size size in stateSizes)
                     {
                         string file = state.id + "_" + size.Label + ".png";
                         int colours;
@@ -762,6 +854,18 @@ namespace DarkVoid.ArtContract
                     && (state.hide == null || state.hide.Length == 0))
                 {
                     problem = "capture.states[" + i + "] no declara show ni hide";
+                    return false;
+                }
+                string sizeProblem = ValidateStateSizes(state.sizes, "capture.states[" + i + "].sizes");
+                if (sizeProblem != null)
+                {
+                    problem = sizeProblem;
+                    return false;
+                }
+                if (state.layout != null)
+                {
+                    problem = "capture.states[" + i
+                        + "].layout solo se declara con target .unity (modo escena)";
                     return false;
                 }
                 string listProblem = ValidatePathList(state.show, "capture.states[" + i + "].show");
@@ -1116,7 +1220,7 @@ namespace DarkVoid.ArtContract
             return string.Join("\n", lines, start, end - start);
         }
 
-        static bool ValidateContract(UiScreenContractSlice contract, out string problem)
+        static bool ValidateContract(UiScreenContractSlice contract, string root, out string problem)
         {
             problem = null;
             if (string.IsNullOrEmpty(contract.scene))
@@ -1163,6 +1267,22 @@ namespace DarkVoid.ArtContract
                 {
                     problem = "capture.states[" + i + "] no declara show ni hide";
                     return false;
+                }
+                string sizeProblem = ValidateStateSizes(state.sizes, "capture.states[" + i + "].sizes");
+                if (sizeProblem != null)
+                {
+                    problem = sizeProblem;
+                    return false;
+                }
+                if (state.layout != null)
+                {
+                    string layoutProblem = ValidateLayoutSchema(state.layout,
+                        "capture.states[" + i + "].layout", root);
+                    if (layoutProblem != null)
+                    {
+                        problem = layoutProblem;
+                        return false;
+                    }
                 }
                 if (state.place != null)
                 {
@@ -1620,6 +1740,436 @@ namespace DarkVoid.ArtContract
                 seen.Add(pixels[i]);
             }
             return seen.Count;
+        }
+
+        // ------------------------------------------------------------- layout v1.5
+
+        sealed class LayoutTouch
+        {
+            public CanvasScaler[] Scalers;
+            public Vector2[] ScalerResolutions;
+            public LetterBoxer[] Letterboxes;
+            public Vector2[] LetterboxRatios;
+            public readonly List<RectTransform> Rects = new List<RectTransform>();
+            public readonly List<RectSnapshot> RectSnapshots = new List<RectSnapshot>();
+            public readonly List<Image> Images = new List<Image>();
+            public readonly List<Sprite> Sprites = new List<Sprite>();
+        }
+
+        struct RectSnapshot
+        {
+            public Vector2 AnchorMin;
+            public Vector2 AnchorMax;
+            public Vector2 AnchoredPosition;
+            public Vector2 SizeDelta;
+            public Quaternion LocalRotation;
+        }
+
+        /// <summary>Tamanos del estado: override CLI, sizes propios del estado o capture.sizes.</summary>
+        static bool ResolveStateSizes(string[] stateSizesRaw, string sizesOverride,
+            string[] contractSizes, out List<Size> stateSizes, out string problem)
+        {
+            stateSizes = null;
+            problem = null;
+            string[] texts;
+            if (sizesOverride != null)
+            {
+                texts = sizesOverride.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            }
+            else if (stateSizesRaw != null && stateSizesRaw.Length > 0)
+            {
+                texts = stateSizesRaw;
+            }
+            else
+            {
+                texts = contractSizes;
+            }
+            return ParseSizes(texts, out stateSizes, out problem);
+        }
+
+        static string ValidateStateSizes(string[] sizes, string where)
+        {
+            if (sizes == null)
+            {
+                return null;
+            }
+            if (sizes.Length == 0)
+            {
+                return where + " vacio";
+            }
+            var seen = new HashSet<string>();
+            for (int i = 0; i < sizes.Length; i++)
+            {
+                Size parsed;
+                if (!TryParseSize(sizes[i], out parsed))
+                {
+                    return where + "[" + i + "] no es WxH";
+                }
+                if (!seen.Add(sizes[i].Trim()))
+                {
+                    return where + "[" + i + "] duplicado: " + sizes[i];
+                }
+            }
+            return null;
+        }
+
+        static string ValidatePair(float[] pair, string where)
+        {
+            if (pair == null)
+            {
+                return null;
+            }
+            if (pair.Length != 2)
+            {
+                return where + " debe ser [x, y] (2 numeros)";
+            }
+            for (int c = 0; c < 2; c++)
+            {
+                if (float.IsNaN(pair[c]) || float.IsInfinity(pair[c]))
+                {
+                    return where + "[" + c + "] no es finito";
+                }
+            }
+            return null;
+        }
+
+        /// <summary>v1.5: espeja el schema de `state.layout` (claves desconocidas: ver Python).</summary>
+        static string ValidateLayoutSchema(UiScreenCaptureLayout layout, string where, string root)
+        {
+            if (layout.scaler != null)
+            {
+                if (layout.scaler.Length != 2)
+                {
+                    return where + ".scaler debe ser [width, height] (2 numeros)";
+                }
+                for (int c = 0; c < 2; c++)
+                {
+                    float value = layout.scaler[c];
+                    if (float.IsNaN(value) || float.IsInfinity(value) || value <= 0f)
+                    {
+                        return where + ".scaler[" + c + "] debe ser > 0 y finito";
+                    }
+                }
+            }
+            if (layout.letterbox != null)
+            {
+                if (layout.letterbox.Length != 2)
+                {
+                    return where + ".letterbox debe ser [w, h] (2 numeros)";
+                }
+                for (int c = 0; c < 2; c++)
+                {
+                    float value = layout.letterbox[c];
+                    if (float.IsNaN(value) || float.IsInfinity(value) || value <= 0f)
+                    {
+                        return where + ".letterbox[" + c + "] debe ser > 0 y finito";
+                    }
+                }
+            }
+            if (layout.rects != null)
+            {
+                if (layout.rects.Length == 0)
+                {
+                    return where + ".rects vacio";
+                }
+                var seenRects = new HashSet<int>();
+                for (int r = 0; r < layout.rects.Length; r++)
+                {
+                    UiScreenCaptureLayoutRect item = layout.rects[r];
+                    string rwhere = where + ".rects[" + r + "]";
+                    if (item == null)
+                    {
+                        return rwhere + " es null";
+                    }
+                    if (item.go == 0)
+                    {
+                        return rwhere + ".go debe ser un fileID distinto de 0";
+                    }
+                    if (item.rect_file_id == 0)
+                    {
+                        return rwhere + ".rect_file_id debe ser un fileID distinto de 0";
+                    }
+                    if (!seenRects.Add(item.rect_file_id))
+                    {
+                        return rwhere + ".rect_file_id duplicado: " + item.rect_file_id;
+                    }
+                    string pairProblem = ValidatePair(item.anchorMin, rwhere + ".anchorMin");
+                    if (pairProblem == null)
+                    {
+                        pairProblem = ValidatePair(item.anchorMax, rwhere + ".anchorMax");
+                    }
+                    if (pairProblem == null)
+                    {
+                        pairProblem = ValidatePair(item.anchoredPosition, rwhere + ".anchoredPosition");
+                    }
+                    if (pairProblem == null)
+                    {
+                        pairProblem = ValidatePair(item.sizeDelta, rwhere + ".sizeDelta");
+                    }
+                    if (pairProblem != null)
+                    {
+                        return pairProblem;
+                    }
+                    if (!float.IsNaN(item.rotZ) && float.IsInfinity(item.rotZ))
+                    {
+                        return rwhere + ".rotZ no es finito";
+                    }
+                }
+            }
+            if (layout.sprites != null)
+            {
+                if (layout.sprites.Length == 0)
+                {
+                    return where + ".sprites vacio";
+                }
+                var seenFiles = new HashSet<int>();
+                for (int s = 0; s < layout.sprites.Length; s++)
+                {
+                    UiScreenCaptureLayoutSprite item = layout.sprites[s];
+                    string swhere = where + ".sprites[" + s + "]";
+                    if (item == null)
+                    {
+                        return swhere + " es null";
+                    }
+                    if (item.go == 0)
+                    {
+                        return swhere + ".go debe ser un fileID distinto de 0";
+                    }
+                    if (item.file_id == 0)
+                    {
+                        return swhere + ".file_id debe ser un fileID distinto de 0";
+                    }
+                    if (!seenFiles.Add(item.file_id))
+                    {
+                        return swhere + ".file_id duplicado: " + item.file_id;
+                    }
+                    if (string.IsNullOrEmpty(item.sprite_path))
+                    {
+                        return swhere + ".sprite_path debe ser un path no vacio";
+                    }
+                    if (!File.Exists(System.IO.Path.Combine(root, item.sprite_path)))
+                    {
+                        return swhere + ".sprite_path no existe: " + item.sprite_path;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /// <summary>v1.5: indexa todos los Image de la escena por fileID (mismo criterio que SceneIndex).</summary>
+        static Dictionary<int, Image> ImageIndex(Scene scene)
+        {
+            var images = new Dictionary<int, Image>();
+            GameObject[] roots = scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length; i++)
+            {
+                Image[] found = roots[i].GetComponentsInChildren<Image>(true);
+                for (int j = 0; j < found.Length; j++)
+                {
+                    Image image = found[j];
+                    if (image == null)
+                    {
+                        continue;
+                    }
+                    GlobalObjectId id = GlobalObjectId.GetGlobalObjectIdSlow(image);
+                    if (id.targetPrefabId == 0 && id.targetObjectId != 0)
+                    {
+                        images[unchecked((int)id.targetObjectId)] = image;
+                    }
+                }
+            }
+            return images;
+        }
+
+        /// <summary>
+        /// Aplica `state.layout` en memoria y anota lo tocado en <paramref name="touch"/>: scalers
+        /// de todos los Canvas (referenceResolution), todos los LetterBoxer (x/y), rects del estado
+        /// (anchorMin/anchorMax/anchoredPosition/sizeDelta/rotZ) e Image.sprite por path.
+        /// </summary>
+        static bool ApplyLayout(Scene scene, Dictionary<int, GameObject> gos,
+            Dictionary<int, RectTransform> rects, Dictionary<int, Image> images,
+            UiScreenCaptureLayout layout, string stateId, LayoutTouch touch, out string problem)
+        {
+            problem = null;
+            GameObject[] roots = scene.GetRootGameObjects();
+            if (layout.scaler != null)
+            {
+                var scalers = new List<CanvasScaler>();
+                for (int i = 0; i < roots.Length; i++)
+                {
+                    scalers.AddRange(roots[i].GetComponentsInChildren<CanvasScaler>(true));
+                }
+                touch.Scalers = scalers.ToArray();
+                touch.ScalerResolutions = new Vector2[scalers.Count];
+                for (int i = 0; i < scalers.Count; i++)
+                {
+                    touch.ScalerResolutions[i] = scalers[i].referenceResolution;
+                    scalers[i].referenceResolution = new Vector2(layout.scaler[0], layout.scaler[1]);
+                }
+            }
+            if (layout.letterbox != null)
+            {
+                var boxes = new List<LetterBoxer>();
+                for (int i = 0; i < roots.Length; i++)
+                {
+                    boxes.AddRange(roots[i].GetComponentsInChildren<LetterBoxer>(true));
+                }
+                touch.Letterboxes = boxes.ToArray();
+                touch.LetterboxRatios = new Vector2[boxes.Count];
+                for (int i = 0; i < boxes.Count; i++)
+                {
+                    touch.LetterboxRatios[i] = new Vector2(boxes[i].x, boxes[i].y);
+                    boxes[i].x = layout.letterbox[0];
+                    boxes[i].y = layout.letterbox[1];
+                }
+            }
+            if (layout.rects != null)
+            {
+                foreach (UiScreenCaptureLayoutRect item in layout.rects)
+                {
+                    GameObject owner;
+                    if (!gos.TryGetValue(item.go, out owner) || owner == null)
+                    {
+                        problem = "layout.rects go fileID " + item.go
+                            + " no es un GameObject de la escena";
+                        return false;
+                    }
+                    RectTransform rect;
+                    if (!rects.TryGetValue(item.rect_file_id, out rect) || rect == null)
+                    {
+                        problem = "layout.rects rect_file_id " + item.rect_file_id
+                            + " no es un RectTransform de la escena";
+                        return false;
+                    }
+                    if (rect.gameObject != owner)
+                    {
+                        problem = "layout.rects rect_file_id " + item.rect_file_id
+                            + " no pertenece al GameObject " + item.go;
+                        return false;
+                    }
+                    var snapshot = new RectSnapshot
+                    {
+                        AnchorMin = rect.anchorMin,
+                        AnchorMax = rect.anchorMax,
+                        AnchoredPosition = rect.anchoredPosition,
+                        SizeDelta = rect.sizeDelta,
+                        LocalRotation = rect.localRotation,
+                    };
+                    touch.Rects.Add(rect);
+                    touch.RectSnapshots.Add(snapshot);
+                    if (item.anchorMin != null)
+                    {
+                        rect.anchorMin = new Vector2(item.anchorMin[0], item.anchorMin[1]);
+                    }
+                    if (item.anchorMax != null)
+                    {
+                        rect.anchorMax = new Vector2(item.anchorMax[0], item.anchorMax[1]);
+                    }
+                    if (item.anchoredPosition != null)
+                    {
+                        rect.anchoredPosition = new Vector2(item.anchoredPosition[0], item.anchoredPosition[1]);
+                    }
+                    if (item.sizeDelta != null)
+                    {
+                        rect.sizeDelta = new Vector2(item.sizeDelta[0], item.sizeDelta[1]);
+                    }
+                    if (!float.IsNaN(item.rotZ))
+                    {
+                        rect.localRotation = Quaternion.Euler(0f, 0f, item.rotZ);
+                    }
+                }
+            }
+            if (layout.sprites != null)
+            {
+                foreach (UiScreenCaptureLayoutSprite item in layout.sprites)
+                {
+                    GameObject owner;
+                    if (!gos.TryGetValue(item.go, out owner) || owner == null)
+                    {
+                        problem = "layout.sprites go fileID " + item.go
+                            + " no es un GameObject de la escena";
+                        return false;
+                    }
+                    Image image;
+                    if (!images.TryGetValue(item.file_id, out image) || image == null)
+                    {
+                        problem = "layout.sprites file_id " + item.file_id
+                            + " no es un Image de la escena";
+                        return false;
+                    }
+                    if (image.gameObject != owner)
+                    {
+                        problem = "layout.sprites file_id " + item.file_id
+                            + " no pertenece al GameObject " + item.go;
+                        return false;
+                    }
+                    Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(item.sprite_path);
+                    if (sprite == null)
+                    {
+                        problem = "layout.sprites sprite_path no carga como Sprite: " + item.sprite_path;
+                        return false;
+                    }
+                    touch.Images.Add(image);
+                    touch.Sprites.Add(image.sprite);
+                    image.sprite = sprite;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>v1.5: deshace lo anotado en <paramref name="touch"/> (fin del estado).</summary>
+        static void RestoreLayout(LayoutTouch touch)
+        {
+            if (touch == null)
+            {
+                return;
+            }
+            for (int i = 0; i < touch.Images.Count; i++)
+            {
+                Image image = touch.Images[i];
+                if (image != null)
+                {
+                    image.sprite = touch.Sprites[i];
+                }
+            }
+            for (int i = touch.Rects.Count - 1; i >= 0; i--)
+            {
+                RectTransform rect = touch.Rects[i];
+                if (rect == null)
+                {
+                    continue;
+                }
+                RectSnapshot snapshot = touch.RectSnapshots[i];
+                rect.anchorMin = snapshot.AnchorMin;
+                rect.anchorMax = snapshot.AnchorMax;
+                rect.anchoredPosition = snapshot.AnchoredPosition;
+                rect.sizeDelta = snapshot.SizeDelta;
+                rect.localRotation = snapshot.LocalRotation;
+            }
+            if (touch.Letterboxes != null)
+            {
+                for (int i = 0; i < touch.Letterboxes.Length; i++)
+                {
+                    LetterBoxer box = touch.Letterboxes[i];
+                    if (box == null)
+                    {
+                        continue;
+                    }
+                    box.x = touch.LetterboxRatios[i].x;
+                    box.y = touch.LetterboxRatios[i].y;
+                }
+            }
+            if (touch.Scalers != null)
+            {
+                for (int i = 0; i < touch.Scalers.Length; i++)
+                {
+                    CanvasScaler scaler = touch.Scalers[i];
+                    if (scaler != null)
+                    {
+                        scaler.referenceResolution = touch.ScalerResolutions[i];
+                    }
+                }
+            }
         }
 
         // -------------------------------------------------------------- restaurar

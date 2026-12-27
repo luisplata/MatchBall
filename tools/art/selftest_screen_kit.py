@@ -82,6 +82,25 @@ Casos v1.4 (probes en espacio de canvas del contrato: horizontal / aspect arbitr
                               (400,770,500,830) / (400,945,500,1005); sandbox vertical 3 tamanos
                               --captures PASS (6/6)
 
+Casos v1.5 (overrides de captura por estado: sizes + layout):
+    kit-state-layout          capture.states[0].sizes + layout {scaler, letterbox, rects,
+                              sprites} validos -> load_contract OK y valores preservados;
+                              estado con solo sizes -> OK; contrato sin sizes/layout no declara
+                              las claves (compat v1.4)
+    kit-state-layout-invalid  negativos con ContractError nombrando archivo+campo: clave
+                              desconocida en layout/rects/sprites, scaler/letterbox mal formados,
+                              go/rect_file_id/file_id ausentes de la escena, rect_file_id/file_id
+                              duplicado, par con 3 numeros, rotZ no numerico, sprite_path faltante
+                              o fuera de Assets/, sizes invalidos/vacios/duplicados, layout en
+                              contrato .prefab
+    kit-state-layout-check    check_screen acepta un estado con sizes+layout completo: estatico
+                              PASS; --captures pide los tamanos propios del estado
+                              (CAPTURE-MISSING wide 1900x900)
+    kit-state-sizes-probes    estado wide con sizes propios (1900x900,1600x900) + layout.scaler
+                              [1900,900]: probes en su espacio -> --captures PASS (6/6,
+                              "tamanos por estado"); sin layout.scaler el probe cae fuera del
+                              PNG (804->prueba que el escaler del estado manda)
+
 Uso:
     python tools/art/selftest_screen_kit.py
 Exit: 0 = todos los casos pasan / 1 = alguno falla.
@@ -1943,6 +1962,293 @@ def test_kit_probe_vertical_regression() -> None:
     assert "CAPTURES    checked (6/6" in out, out
 
 
+FAKE_SPRITE_REL = "Assets/Sprites/FakeSprite.png"
+
+
+def write_fake_sprite(root: Path) -> None:
+    path = root / FAKE_SPRITE_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"fake-sprite-bytes")
+
+
+def valid_layout() -> dict:
+    """Layout valido contra Fake.unity (ids 101, 102)."""
+    return {
+        "scaler": [1900, 900],
+        "letterbox": [19, 9],
+        "rects": [
+            {"go": 101, "rect_file_id": 101, "anchorMin": [0.5, 0.5], "anchorMax": [0.5, 0.5],
+             "anchoredPosition": [0, 0], "sizeDelta": [1900, 1068.75]},
+            {"go": 101, "rect_file_id": 102, "anchoredPosition": [10, -5], "rotZ": 180},
+        ],
+        "sprites": [
+            {"go": 101, "file_id": 102, "sprite_path": FAKE_SPRITE_REL},
+        ],
+    }
+
+
+WIDE_STATE_SIZES = ["1900x900", "1600x900"]
+
+
+def with_state_keys(sizes: list, layout: dict | None):
+    def mutate(contract: dict) -> None:
+        state = contract["capture"]["states"][0]
+        if sizes is not None:
+            state["sizes"] = sizes
+        if layout is not None:
+            state["layout"] = layout
+    return mutate
+
+
+def make_layout_sandbox(name: str, mutate=None):
+    base = mutate
+    if base is not None:
+        def chained(contract: dict) -> None:
+            contract["capture"]["states"][0]["sizes"] = ["1900x900", "1600x900"]
+            contract["capture"]["states"][0]["layout"] = valid_layout()
+            base(contract)
+    else:
+        def chained(contract: dict) -> None:
+            contract["capture"]["states"][0]["sizes"] = ["1900x900", "1600x900"]
+            contract["capture"]["states"][0]["layout"] = valid_layout()
+    root, _, _ = make_sandbox(name, mutate=chained)
+    write_fake_sprite(root)
+    return root
+
+
+def test_kit_state_layout() -> None:
+    root = make_layout_sandbox("kit-state-layout")
+    data = sc.load_contract(SCREEN, root=root)
+    state = data["capture"]["states"][0]
+    assert state["sizes"] == ["1900x900", "1600x900"], state.get("sizes")
+    assert state["layout"] == valid_layout(), state.get("layout")
+
+    # Estado con solo sizes (sin layout) es valido.
+    root_sizes, _, _ = make_sandbox("kit-state-layout-sizes-only",
+                                    mutate=with_state_keys(["1900x900"], None))
+    data = sc.load_contract(SCREEN, root=root_sizes)
+    assert data["capture"]["states"][0]["sizes"] == ["1900x900"]
+    assert "layout" not in data["capture"]["states"][0]
+
+    # Compat: contrato sin sizes/layout no declara las claves (v1.4 intacto).
+    plain, _, _ = make_sandbox("kit-state-layout-plain")
+    data = sc.load_contract(SCREEN, root=plain)
+    assert "sizes" not in data["capture"]["states"][0]
+    assert "layout" not in data["capture"]["states"][0]
+
+
+def test_kit_state_layout_invalid() -> None:
+    def expect_error(name: str, mutate, needles: list[str], prefab: bool = False) -> None:
+        if prefab:
+            neg_root, _ = make_prefab_sandbox("kit-state-layout-" + name, mutate=mutate)
+        else:
+            neg_root = make_layout_sandbox("kit-state-layout-" + name, mutate=mutate)
+        try:
+            sc.load_contract(SCREEN, root=neg_root)
+        except sc.ContractError as error:
+            message = str(error)
+            assert "demo.md" in message, (name, message)
+            for needle in needles:
+                assert needle in message, (name, needle, message)
+        else:
+            raise AssertionError("%s: expected ContractError" % name)
+
+    def layout_mutate(mutate_layout):
+        def mutate(contract: dict) -> None:
+            mutate_layout(contract["capture"]["states"][0]["layout"])
+        return mutate
+
+    def state_mutate(mutate_state):
+        def mutate(contract: dict) -> None:
+            mutate_state(contract["capture"]["states"][0])
+        return mutate
+
+    L = "capture.states[0].layout"
+    expect_error("layout-extra-key", layout_mutate(lambda lay: lay.__setitem__("extra", 1)),
+                 [L, "unknown key", "extra"])
+    expect_error("layout-not-object", state_mutate(lambda st: st.__setitem__("layout", [1])),
+                 [L, "must be an object"])
+    expect_error("layout-empty", state_mutate(lambda st: st.__setitem__("layout", {})),
+                 [L, "at least one of"])
+    expect_error("scaler-three", layout_mutate(lambda lay: lay.__setitem__("scaler", [1900, 900, 0])),
+                 [L + ".scaler", "2 finite numbers"])
+    expect_error("scaler-zero", layout_mutate(lambda lay: lay.__setitem__("scaler", [0, 900])),
+                 [L + ".scaler", "> 0"])
+    expect_error("letterbox-negative",
+                 layout_mutate(lambda lay: lay.__setitem__("letterbox", [19, -9])),
+                 [L + ".letterbox", "> 0"])
+    expect_error("rect-extra-key",
+                 layout_mutate(lambda lay: lay["rects"][0].__setitem__("z", 0)),
+                 [L + ".rects[0]", "unknown key", "z"])
+    expect_error("rect-missing-rect-id",
+                 layout_mutate(lambda lay: lay["rects"][0].pop("rect_file_id")),
+                 [L + ".rects[0].rect_file_id", "missing required field"])
+    expect_error("rect-missing-go",
+                 layout_mutate(lambda lay: lay["rects"][0].pop("go")),
+                 [L + ".rects[0].go", "missing required field"])
+    expect_error("rect-go-unknown",
+                 layout_mutate(lambda lay: lay["rects"][0].__setitem__("go", 999)),
+                 [L + ".rects[0].go", "999", "not found in scene"])
+    expect_error("rect-id-unknown",
+                 layout_mutate(lambda lay: lay["rects"][0].__setitem__("rect_file_id", 888)),
+                 [L + ".rects[0].rect_file_id", "888", "not found in scene"])
+    expect_error("rect-id-duplicate",
+                 layout_mutate(lambda lay: lay["rects"][1].__setitem__("rect_file_id", 101)),
+                 [L + ".rects[1].rect_file_id", "duplicate"])
+    expect_error("rect-pair-three",
+                 layout_mutate(lambda lay: lay["rects"][1].__setitem__("anchoredPosition", [1, 2, 3])),
+                 [L + ".rects[1].anchoredPosition", "2 finite numbers"])
+    expect_error("rect-rotz-string",
+                 layout_mutate(lambda lay: lay["rects"][1].__setitem__("rotZ", "180")),
+                 [L + ".rects[1].rotZ", "finite number"])
+    expect_error("rects-empty", layout_mutate(lambda lay: lay.__setitem__("rects", [])),
+                 [L + ".rects", "non-empty list"])
+    expect_error("sprite-missing-path",
+                 layout_mutate(lambda lay: lay["sprites"][0].pop("sprite_path")),
+                 [L + ".sprites[0].sprite_path", "missing required field"])
+    expect_error("sprite-extra-key",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__("sprite", "x")),
+                 [L + ".sprites[0]", "unknown key", "sprite"])
+    expect_error("sprite-go-unknown",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__("go", 999)),
+                 [L + ".sprites[0].go", "not found in scene"])
+    expect_error("sprite-file-unknown",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__("file_id", 777)),
+                 [L + ".sprites[0].file_id", "not found in scene"])
+    expect_error("sprite-file-missing",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__(
+                     "sprite_path", "Assets/Sprites/Nope.png")),
+                 [L + ".sprites[0].sprite_path", "file not found"])
+    expect_error("sprite-outside-assets",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__(
+                     "sprite_path", "Docs/art/evidence/concepts/v12/splash.jpg")),
+                 [L + ".sprites[0].sprite_path", "under Assets/"])
+    expect_error("sprite-traversal",
+                 layout_mutate(lambda lay: lay["sprites"][0].__setitem__(
+                     "sprite_path", "Assets/../x.png")),
+                 [L + ".sprites[0].sprite_path", "under Assets/"])
+    expect_error("sprite-duplicate",
+                 layout_mutate(lambda lay: lay["sprites"].append(
+                     {"go": 101, "file_id": 102, "sprite_path": FAKE_SPRITE_REL})),
+                 [L + ".sprites[1].file_id", "duplicate"])
+    expect_error("sizes-not-wxh", state_mutate(lambda st: st.__setitem__("sizes", ["900", "900x1600"])),
+                 ["capture.states[0].sizes[0]", "must be WxH"])
+    expect_error("sizes-empty", state_mutate(lambda st: st.__setitem__("sizes", [])),
+                 ["capture.states[0].sizes", "non-empty list"])
+    expect_error("sizes-duplicate",
+                 state_mutate(lambda st: st.__setitem__("sizes", ["1900x900", "1900x900"])),
+                 ["capture.states[0].sizes[1]", "duplicate size"])
+    expect_error("prefab-layout",
+                 lambda c: c["capture"]["states"][0].__setitem__("layout", {"scaler": [1900, 900]}),
+                 ["capture.states[0].layout", ".unity"], prefab=True)
+
+
+def test_kit_state_layout_check() -> None:
+    root = make_check_sandbox("kit-state-layout-check")
+
+    def add_wide(data: dict) -> None:
+        data["capture"]["states"].append({
+            "id": "wide", "show": [102], "hide": [101],
+            "sizes": ["1900x900", "1600x900"], "layout": valid_layout(),
+        })
+
+    write_fake_sprite(root)
+    rewrite_check_contract(root, add_wide)
+    loaded = sc.load_contract(SCREEN, root=root)
+    assert loaded["capture"]["states"][1]["layout"] == valid_layout()
+    code, out = run_check("--screen", SCREEN, "--root", str(root))
+    assert code == 0 and "PASS" in out, "static check with layout state failed %d: %s" % (code, out)
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 1, "expected exit 1 without captures, got %d: %s" % (code, out)
+    assert "CAPTURE-MISSING wide 1900x900" in out, out
+    assert "CAPTURE-MISSING wide 1600x900" in out, out
+    assert "CAPTURE-MISSING login 900x1900" in out, out
+    assert "CAPTURE-MISSING login 1900x900" not in out, out
+
+
+WIDE_PROBE_RECT = [-560, 45, 100, 60]
+WIDE_SCALER = (1900.0, 900.0, 0.0)
+WIDE_SIZES = ((1900, 900), (1600, 900))
+
+
+def wide_capture_png(path: Path, width: int, height: int, state: str) -> Path:
+    """PNG horizontal sintetico: fondo plum; en wide el rect naranja del box del probe wide."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img = Image.new("RGBA", (width, height), (40, 25, 55, 255))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((10, 10, 29, 29), fill=(32, 20, 48, 255))
+    if state == "wide":
+        box = check_screen.probe_box({"rect": WIDE_PROBE_RECT}, width, height, WIDE_SCALER)
+        assert box is not None, (width, height)
+        left, top, right, bottom = box
+        draw.rectangle((left, top, right - 1, bottom - 1), fill=(241, 123, 16, 255))
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+    return path
+
+
+def make_state_sizes_sandbox(name: str, with_scaler: bool = True) -> Path:
+    """Sandbox con estado `wide` de sizes propios (layout.scaler opcional) y capturas sinteticas."""
+    root, _, _ = make_sandbox(name)
+    sha = sha_of(root / "Docs/art/ui/demo/approved/ui_demo_btn_01@3x.png")
+    contract = capture_check_contract(sha)
+    wide = {"id": "wide", "show": [102], "hide": [101], "sizes": list(WIDE_STATE_SIZES)}
+    if with_scaler:
+        wide["layout"] = {"scaler": [1900, 900]}
+    contract["capture"]["states"].append(wide)
+    contract["capture"]["probes"] = [
+        {"state": "login", "rect": [0, 0, 40, 20], "rgb": [[200, 255], [80, 190], [0, 90]],
+         "min_fraction": 0.8, "why": "orange only in login"},
+        {"state": "opening", "rect": [0, 0, 40, 20], "rgb": [[20, 80], [10, 60], [20, 90]],
+         "min_fraction": 0.8, "why": "dark ground where the pill would be"},
+        {"state": "wide", "rect": list(WIDE_PROBE_RECT), "rgb": [[200, 255], [80, 190], [0, 90]],
+         "min_fraction": 0.8, "why": "orange only in wide"},
+        {"state": "both", "rect": [0, -100, 20, 20], "rgb": [[20, 80], [10, 60], [20, 90]],
+         "min_fraction": 0.8, "why": "dark below centre in every state"},
+    ]
+    write_contract(root, contract)
+    scene = CHECK_SCENE.replace("__PIECE_GUID__", sc.guid_hex(sc.piece_guid(SCREEN, PIECE_ID)))
+    (root / "Assets/Scenes/Fake.unity").write_text(scene, encoding="utf-8", newline="\n")
+    code, out = run_build("--screen", SCREEN, "--root", str(root))
+    assert code == 0, "state-sizes sandbox build failed %d: %s" % (code, out)
+    for folder in ("Docs/art/verify/demo/capture", "Temp/screen-captures/demo"):
+        for state in CAPTURE_STATES:
+            for width, height in CAPTURE_SIZES:
+                capture_png(root / folder / ("%s_%dx%d.png" % (state, width, height)),
+                            width, height, state)
+        for width, height in WIDE_SIZES:
+            wide_capture_png(root / folder / ("wide_%dx%d.png" % (width, height)),
+                             width, height, "wide")
+    return root
+
+
+def test_kit_state_sizes_probes() -> None:
+    """v1.5: state.layout.scaler manda en los probes de ese estado; sizes propios en el loop."""
+    vertical = {"invariants": {"canvases": [{"scaler": [900, 1900, 0]}]}}
+    assert check_screen.state_probe_scaler(vertical, {"layout": {"scaler": [1900, 900]}}) == WIDE_SCALER
+    fractional = {"invariants": {"canvases": [{"scaler": [900, 1900, 0.25]}]}}
+    assert check_screen.state_probe_scaler(fractional,
+                                           {"layout": {"scaler": [1900, 900]}}) == (1900.0, 900.0, 0.25)
+    assert check_screen.state_probe_scaler(vertical, {"id": "x"}) == (900.0, 1900.0, 0.0)
+    assert check_screen.state_probe_scaler({"invariants": {"canvases": []}},
+                                           {"layout": {"scaler": [1900, 900]}}) == WIDE_SCALER
+
+    root = make_state_sizes_sandbox("kit-state-sizes-probes")
+    code, out = run_check("--screen", SCREEN, "--root", str(root), "--captures")
+    assert code == 0 and "PASS" in out, "state sizes/scaler captures failed %d: %s" % (code, out)
+    assert "CAPTURES    checked (6/6" in out, out
+    assert "3 estado(s) x tamanos por estado" in out, out
+    assert "CAPTURE-MISSING" not in out, out
+
+    # Sin layout.scaler el probe wide se evalua con el escaler del contrato [900,1900,0]:
+    # rect [-560,45,100,60] cae fuera del PNG de 1900x900 -> falla visible.
+    fallback = make_state_sizes_sandbox("kit-state-sizes-probes-fallback", with_scaler=False)
+    code, out = run_check("--screen", SCREEN, "--root", str(fallback), "--captures")
+    assert code == 1, "fallback scaler expected exit 1, got %d: %s" % (code, out)
+    assert "CAPTURE-PROBE wide 1900x900 [wide] orange only in wide" in out, out
+    assert "falls outside the 1900x900 capture" in out, out
+    assert "CAPTURE-DIFF" not in out, out
+
+
 CASES = [
     ("pending", test_pending),
     ("rejected", test_rejected),
@@ -1987,6 +2293,10 @@ CASES = [
     ("kit-prefab-check", test_kit_prefab_check),
     ("kit-probe-horizontal", test_kit_probe_horizontal),
     ("kit-probe-vertical-regression", test_kit_probe_vertical_regression),
+    ("kit-state-layout", test_kit_state_layout),
+    ("kit-state-layout-invalid", test_kit_state_layout_invalid),
+    ("kit-state-layout-check", test_kit_state_layout_check),
+    ("kit-state-sizes-probes", test_kit_state_sizes_probes),
 ]
 
 

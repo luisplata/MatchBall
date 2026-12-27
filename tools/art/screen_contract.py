@@ -40,6 +40,16 @@ Capacidades v1.3 (target `.prefab`; aditivas, sin condicionales por pantalla):
 Capacidades v1.4 (probes horizontales): `invariants.canvases[].scaler` se valida como
 [refW > 0, refH > 0, match 0..1] (check_screen.py deriva de ahi el mapeo de probes
 CAPTURE-PROBE; sin claves nuevas de frame/capture).
+Capacidades v1.5 (overrides de captura por estado, solo target escena `.unity`):
+    * `capture.states[].sizes` opcional: lista no vacia de WxH sin duplicados; pisa
+      `capture.sizes` para ese estado (check_screen.py y UiScreenCapture.cs).
+    * `capture.states[].layout` opcional (prohibido en modo prefab): claves exactas
+      `scaler [W, H]` (> 0), `letterbox [w, h]` (> 0), `rects [{go, rect_file_id,
+      anchorMin?, anchorMax?, anchoredPosition?, sizeDelta?, rotZ?}]` y `sprites
+      [{go, file_id, sprite_path}]`. `go`/`rect_file_id`/`file_id` deben existir en el YAML
+      de la escena, `rect_file_id` y `file_id` unicos dentro de su lista, los pares son 2
+      numeros finitos, `rotZ` un numero finito y `sprite_path` un archivo existente bajo
+      `Assets/`. Claves desconocidas o faltantes -> ContractError nombrando el campo.
 El builder
 NO confia en que la validacion de esquema baste: vuelve a exigir approval.state ==
 "approved", archivo aprobado existente y sha256. Nada de esto escribe.
@@ -587,10 +597,120 @@ def _check_prefab_path(value: object, field: str, label: str,
     return value
 
 
+LAYOUT_KEYS = ("letterbox", "rects", "scaler", "sprites")
+LAYOUT_RECT_KEYS = ("anchorMax", "anchorMin", "anchoredPosition", "go", "rect_file_id",
+                    "rotZ", "sizeDelta")
+LAYOUT_RECT_REQUIRED = ("go", "rect_file_id")
+LAYOUT_SPRITE_KEYS = ("file_id", "go", "sprite_path")
+
+
+def _check_finite_list(value: object, length: int, field: str, label: str,
+                       positive: bool = False) -> None:
+    if (not isinstance(value, list) or len(value) != length
+            or not all(_is_number(v) and math.isfinite(v) for v in value)):
+        _fail(label, field, "must be a list of %d finite numbers" % length)
+    if positive and any(v <= 0 for v in value):
+        _fail(label, field, "must be %d numbers > 0" % length)
+
+
+def _check_layout_rect(item: dict, where: str, label: str, scene_ids: set[int],
+                       seen_rects: set[int]) -> None:
+    unknown = sorted(set(item.keys()) - set(LAYOUT_RECT_KEYS))
+    if unknown:
+        _fail(label, where, "unknown key(s) %s (allowed: %s)"
+              % (", ".join(unknown), ", ".join(LAYOUT_RECT_KEYS)))
+    for key in LAYOUT_RECT_REQUIRED:
+        if key not in item:
+            _fail(label, "%s.%s" % (where, key), "missing required field")
+    for key in ("go", "rect_file_id"):
+        value = item[key]
+        if not _is_int(value):
+            _fail(label, "%s.%s" % (where, key), "must be an integer fileID")
+        if value not in scene_ids:
+            _fail(label, "%s.%s" % (where, key), "fileID %d not found in scene" % value)
+    rect_id = item["rect_file_id"]
+    if rect_id in seen_rects:
+        _fail(label, "%s.rect_file_id" % where,
+              "duplicate rect_file_id %d in state layout" % rect_id)
+    seen_rects.add(rect_id)
+    for key in ("anchorMin", "anchorMax", "anchoredPosition", "sizeDelta"):
+        if key in item:
+            _check_finite_list(item[key], 2, "%s.%s" % (where, key), label)
+    if "rotZ" in item:
+        rot = item["rotZ"]
+        if not _is_number(rot) or not math.isfinite(rot):
+            _fail(label, "%s.rotZ" % where, "must be a finite number")
+
+
+def _check_layout_sprite(item: dict, where: str, label: str, root: Path | None,
+                         scene_ids: set[int], seen_files: set[int]) -> None:
+    unknown = sorted(set(item.keys()) - set(LAYOUT_SPRITE_KEYS))
+    if unknown:
+        _fail(label, where, "unknown key(s) %s (allowed: %s)"
+              % (", ".join(unknown), ", ".join(LAYOUT_SPRITE_KEYS)))
+    for key in LAYOUT_SPRITE_KEYS:
+        if key not in item:
+            _fail(label, "%s.%s" % (where, key), "missing required field")
+    for key in ("go", "file_id"):
+        value = item[key]
+        if not _is_int(value):
+            _fail(label, "%s.%s" % (where, key), "must be an integer fileID")
+        if value not in scene_ids:
+            _fail(label, "%s.%s" % (where, key), "fileID %d not found in scene" % value)
+    file_id = item["file_id"]
+    if file_id in seen_files:
+        _fail(label, "%s.file_id" % where, "duplicate file_id %d in state layout" % file_id)
+    seen_files.add(file_id)
+    rel = item["sprite_path"]
+    field = "%s.sprite_path" % where
+    if not isinstance(rel, str) or not rel.strip():
+        _fail(label, field, "must be a non-empty path string")
+    posix = PurePosixPath(rel)
+    if posix.is_absolute() or ".." in posix.parts or posix.parts[:1] != ("Assets",):
+        _fail(label, field, "must be a relative path under Assets/ (%r)" % rel)
+    if root is not None and not (Path(root) / rel).is_file():
+        _fail(label, field, "file not found: %s" % rel)
+
+
+def _check_state_layout(layout: object, where: str, label: str, root: Path | None,
+                        scene_ids: set[int], prefab_mode: bool) -> None:
+    """v1.5: `capture.states[i].layout` (solo modo escena): scaler, letterbox, rects, sprites."""
+    if prefab_mode:
+        _fail(label, where, "layout solo se declara con target .unity (modo escena)")
+    if not isinstance(layout, dict):
+        _fail(label, where, "must be an object")
+    unknown = sorted(set(layout.keys()) - set(LAYOUT_KEYS))
+    if unknown:
+        _fail(label, where, "unknown key(s) %s (allowed: %s)"
+              % (", ".join(unknown), ", ".join(LAYOUT_KEYS)))
+    if not layout:
+        _fail(label, where, "must declare at least one of %s" % ", ".join(LAYOUT_KEYS))
+    if "scaler" in layout:
+        _check_finite_list(layout["scaler"], 2, "%s.scaler" % where, label, positive=True)
+    if "letterbox" in layout:
+        _check_finite_list(layout["letterbox"], 2, "%s.letterbox" % where, label, positive=True)
+    for group, checker in (("rects", _check_layout_rect), ("sprites", _check_layout_sprite)):
+        if group not in layout:
+            continue
+        items = layout[group]
+        if not isinstance(items, list) or not items:
+            _fail(label, "%s.%s" % (where, group), "must be a non-empty list")
+        seen: set[int] = set()
+        for pos, item in enumerate(items):
+            iwhere = "%s.%s[%d]" % (where, group, pos)
+            if not isinstance(item, dict):
+                _fail(label, iwhere, "must be an object")
+            if group == "rects":
+                checker(item, iwhere, label, scene_ids, seen)
+            else:
+                checker(item, iwhere, label, root, scene_ids, seen)
+
+
 def _check_capture(capture: dict, label: str, scene_ids: set[int],
                    prefab_mode: bool = False,
                    prefab_paths: dict[str, dict[str, int]] | None = None,
-                   piece_ids: set[str] | None = None) -> None:
+                   piece_ids: set[str] | None = None,
+                   root: Path | None = None) -> None:
     where = "capture"
     _req_str(capture, "fresh_dir", where, label)
     _req_str(capture, "baseline_dir", where, label)
@@ -650,6 +770,22 @@ def _check_capture(capture: dict, label: str, scene_ids: set[int],
                 for pos, value in enumerate(ids):
                     if not _is_int(value):
                         _fail(label, "%s.%s[%d]" % (swhere, key, pos), "must be an integer fileID")
+        # v1.5: `sizes` opcional (tamanos propios del estado) y `layout` opcional (solo modo
+        # escena). Va antes de `place` porque el modo prefab hace `continue` al final de `place`.
+        if "sizes" in state:
+            state_sizes = state["sizes"]
+            if not isinstance(state_sizes, list) or not state_sizes:
+                _fail(label, "%s.sizes" % swhere, "must be a non-empty list of WxH")
+            seen_sizes: set[str] = set()
+            for pos, value in enumerate(state_sizes):
+                if not isinstance(value, str) or not SIZE_RE.match(value):
+                    _fail(label, "%s.sizes[%d]" % (swhere, pos), "must be WxH")
+                if value in seen_sizes:
+                    _fail(label, "%s.sizes[%d]" % (swhere, pos), "duplicate size %r" % value)
+                seen_sizes.add(value)
+        if "layout" in state:
+            _check_state_layout(state["layout"], "%s.layout" % swhere, label, root, scene_ids,
+                                prefab_mode)
         # v1.2: `place` opcional (override de anchoredPosition en memoria). Ausente en v1.1.
         if "place" in state:
             place = state["place"]
@@ -878,13 +1014,13 @@ def validate_contract(data: object, label: str, screen: str | None = None,
         _check_invariants(invariants, label, prefab_mode=True, piece_ids=piece_ids,
                           scene_ids=scene_ids)
         _check_capture(capture, label, scene_ids, prefab_mode=True,
-                       prefab_paths=prefab_paths, piece_ids=piece_ids)
+                       prefab_paths=prefab_paths, piece_ids=piece_ids, root=root)
         _check_nodes(nodes, piece_ids, scene_ids, label, prefab_paths=prefab_paths,
                      extra_referenced=extra_referenced)
     else:
         _check_nodes(nodes, piece_ids, scene_ids, label, extra_referenced=extra_referenced)
         _check_invariants(invariants, label, piece_ids=piece_ids, scene_ids=scene_ids)
-        _check_capture(capture, label, scene_ids, piece_ids=piece_ids)
+        _check_capture(capture, label, scene_ids, piece_ids=piece_ids, root=root)
     return data
 
 

@@ -47,11 +47,13 @@ o `--baseline DIR`), por estado x tamano:
     CAPTURE-DIFF      contra el baseline: bad ratio (|delta| > pixel_tolerance en cualquier
                       canal, alfa incluido) > bad_ratio_max, o mean abs diff > mean_abs_max
     CAPTURE-PROBE     un probe del contrato (rect en unidades de canvas centradas -> pixel segun
-                      el escaler del contrato, `invariants.canvases[0].scaler = [refW, refH,
-                      match]`, default (900, 1900, 0) si `canvases` es []: s = W/refW (match 0),
-                      H/refH (match 1) o (W/refW)^(1-m)*(H/refH)^m; pixel = (W/2 + (x -/+ w/2)*s,
+                      el escaler del estado: `state.layout.scaler` si existe, si no el del contrato
+                      `invariants.canvases[0].scaler = [refW, refH, match]`, default
+                      (900, 1900, 0) si `canvases` es []: s = W/refW (match 0), H/refH (match 1)
+                      o (W/refW)^(1-m)*(H/refH)^m; pixel = (W/2 + (x -/+ w/2)*s,
                       H/2 - (y +/- h/2)*s); `state: both` se evalua en cada estado) no alcanza
-                      `min_fraction` con sus rangos RGB
+                      `min_fraction` con sus rangos RGB. Un estado con `sizes` propios itera esos
+                      tamanos en vez de `capture.sizes`
 
 Sin hashes de captura (DRL-4): la evidencia es tolerancia + probes. `--fresh`/`--baseline`
 requieren `--captures`.
@@ -67,6 +69,14 @@ Capacidades v1.4 (probes horizontales / aspect arbitrario): el mapeo de probes d
 se deriva del escaler del contrato (`invariants.canvases[0].scaler = [refW, refH, match]`;
 default `(900, 1900, 0)` cuando `canvases` es []); con escaler `[900, 1900, 0]` los boxes son
 identicos a v1.2/v1.3 (retrocompatible). C# sin cambios.
+
+Capacidades v1.5 (overrides de captura por estado): `capture.states[].sizes` opcional pisa
+`capture.sizes` para ese estado (el loop de `--captures` recorre los tamanos propios del estado y
+el total esperado es la suma); `capture.states[].layout.scaler = [W, H]` opcional fija el escaler
+de los probes de ese estado (`match` tomado del escaler del contrato, default 0); `layout.rects`
+/ `layout.sprites` / `layout.letterbox` son overrides de render en memoria que valida
+`screen_contract.py` y aplica `UiScreenCapture.cs` (aca no cambian el mapeo de probes). Estados
+sin `sizes`/`layout` se comportan igual que en v1.4.
 
 `--root` existe solo como hook de los selftests en `Temp/`; el default es la raiz del repo.
 No escribe nada. Solo stdlib + Pillow (sin PyYAML); reutiliza los helpers YAML de
@@ -1069,6 +1079,19 @@ def probe_scaler(contract: dict) -> tuple[float, float, float]:
     return (float(scaler[0]), float(scaler[1]), float(scaler[2]))
 
 
+def state_probe_scaler(contract: dict, state: dict) -> tuple[float, float, float]:
+    """v1.5: escaler de probes del estado = layout.scaler [W, H] si existe; si no, el del contrato.
+
+    `layout.scaler` sobreescribe solo la resolucion de referencia; el `match` sale del escaler del
+    contrato (`invariants.canvases[0].scaler[2]`, default 0).
+    """
+    layout = state.get("layout") if isinstance(state, dict) else None
+    if isinstance(layout, dict) and isinstance(layout.get("scaler"), list) and len(layout["scaler"]) == 2:
+        base = probe_scaler(contract)
+        return (float(layout["scaler"][0]), float(layout["scaler"][1]), base[2])
+    return probe_scaler(contract)
+
+
 def probe_box(probe: dict, width: int, height: int,
               scaler: tuple[float, float, float] = DEFAULT_SCALER) -> tuple[int, int, int, int] | None:
     """rect [x, y, w, h] en unidades de canvas centradas -> pixel (left, top, right, bottom).
@@ -1147,12 +1170,19 @@ def check_captures(contract: dict, root: Path, fresh_override: Path | None,
     bad_ratio_max = float(capture["diff"]["bad_ratio_max"])
     mean_abs_max = float(capture["diff"]["mean_abs_max"])
     probes = capture["probes"]
-    scaler = probe_scaler(contract)
     checked = 0
+    expected = 0
+    per_state_sizes = False
 
     for state in states:
         state_id = state["id"]
-        for size in sizes:
+        # v1.5: tamanos y escaler de probes propios del estado; sin override -> contrato (v1.4).
+        state_sizes = state.get("sizes") or sizes
+        if state.get("sizes"):
+            per_state_sizes = True
+        scaler = state_probe_scaler(contract, state)
+        expected += len(state_sizes)
+        for size in state_sizes:
             pair = parse_capture_size(size)
             if pair is None:
                 findings.append("CAPTURE-SIZE %s: capture size %r is not WxH" % (state_id, size))
@@ -1225,8 +1255,10 @@ def check_captures(contract: dict, root: Path, fresh_override: Path | None,
 
     info = {
         "checked": checked,
+        "expected": expected,
         "states": len(states),
         "sizes": len(sizes),
+        "per_state_sizes": per_state_sizes,
         "fresh": rel_display(fresh, root),
         "baseline": rel_display(baseline, root),
     }
@@ -1332,10 +1364,12 @@ def main(argv: list[str] | None = None) -> int:
     print("WIRING      %s" % ("skipped (--no-wiring)" if args.no_wiring else "checked"))
     if args.captures:
         captures = info["captures"]
-        print("CAPTURES    checked (%d/%d archivos | %d estado(s) x %d tamano(s) | fresh=%s | "
-              "baseline=%s)" % (captures["checked"], captures["states"] * captures["sizes"],
-                                captures["states"], captures["sizes"], captures["fresh"],
-                                captures["baseline"]))
+        layout_text = ("%d estado(s) x tamanos por estado" % captures["states"]
+                       if captures["per_state_sizes"]
+                       else "%d estado(s) x %d tamano(s)" % (captures["states"], captures["sizes"]))
+        print("CAPTURES    checked (%d/%d archivos | %s | fresh=%s | "
+              "baseline=%s)" % (captures["checked"], captures["expected"], layout_text,
+                                captures["fresh"], captures["baseline"]))
     else:
         print("CAPTURES    skipped (--captures)")
     for finding in findings:
