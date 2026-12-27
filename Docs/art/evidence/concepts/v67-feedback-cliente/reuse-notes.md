@@ -74,3 +74,89 @@
   configuracion 12 regeneradas byte-identicas (el modal tapa el menu).
 - Sintesis de aprobacion: mismo lenguaje visual que S2 (card magenta + pill), personaje del rig
   aprobado (U0), sin texto horneado nuevo, sin cambios de escena.
+
+---
+
+## Archivos S3b (2026-12-27)
+
+- `ui_gameoptions_card_single_01@2x.png` — approved @2x del composite (copia para la galeria).
+- `ui_gameoptions_card_multi_01@2x.png` — approved @2x del composite (copia para la galeria).
+- `gameoptions_before_900x1900.jpg` / `gameoptions_after_900x1900.jpg` — baseline S1a (bolas) vs
+  S3b (personajes) a 450x950.
+
+# S3b — personajes RobotTest en las cards de GameOptions (2026-12-27)
+
+- Fecha: 2026-12-27. Change `feedback-cliente`, slice S3b. Costo: **0 CU** (sin Layer ni IA).
+- Piezas `ui_gameoptions_card_single_01` (820x480, GUID `dce3614f-1f53-7a55-787f-78461d441392`) y
+  `ui_gameoptions_card_multi_01` (820x480, GUID `190a3235-7c89-eda4-6924-b17b80c9dd6b`):
+  `provenance.source` pasa de `svg` a `composite`; mismos id/px/GUID; la escena no cambia.
+  - CardSingle inputs: `Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01_base@2x.png`
+    (1640x960, sha256 `09333969329c65be059653dc753a3de7635891094e1ab636141bf9bb8f1733cd`, raster
+    Chrome headless de `Docs/art/ui/gameoptions/src/ui_gameoptions_card_single_01_base.svg`, card
+    magenta + highlight + blobs sin bolas) + `Docs/art/characters/robot_test/pose_wave.png`
+    (sha256 `b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e`).
+    Build `op: composite`, `to: [820, 480]`, layers: base `rect [0,0,820,480]` + pose_wave
+    `rect [298,64,225,300]` (centrado entre label y Play).
+  - CardMulti inputs: `Docs/art/ui/gameoptions/approved/ui_gameoptions_card_multi_01_base@2x.png`
+    (1640x960, sha256 `301c02fa9d0c7df4c38fbef7ba15ab14ed58cfbca3bfc6c6a7b9d05877678b17`, raster
+    Chrome headless de `..._card_multi_01_base.svg`, card plum + liquidos teal + badge VS sin
+    bolas) + `pose_wave.png` + `Docs/art/characters/robot_test/pose_cheer_mirror.png` (887x1182,
+    sha256 `b6c86c174db9209f66cdbce302eebfd007344aef5cfb9bdcebcff6c44a285a44`; pose `cheer_mirror`
+    en `Assets/Art/Characters/RobotTest/poses.json`: `inherits: cheer` + `mirror: true`).
+    Build `op: composite`, `to: [820, 480]`, layers: base `rect [0,0,820,480]` + pose_wave
+    `rect [142,84,195,260]` (robot A, izquierda) + pose_cheer_mirror `rect [482,84,195,260]`
+    (robot B, derecha); rects simetricos respecto de x=410 (badge VS al centro).
+  - Rects mayores que los nominales del design (`[335,115,150,200]`, `[230,115,150,200]`,
+    `[450,115,150,200]`): el canvas de la pose (887x1182) tiene 226/227 px vacios arriba/abajo y
+    el contenido mide 61.7% del alto; el rect nominal dejaba el personaje en ~123 px. Con los
+    rects finales el contenido mide ~185 px (single) / ~160 px (multi), con ~10-12 px de margen
+    al label y al Play.
+  - Approved @2x: `Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01@2x.png` 1640x960
+    sha256 `ac46aab69adff4fcdc13cf175444d395fcfcad54443aaa27712baa1ae48207c8`;
+    `..._card_multi_01@2x.png` sha256 `ca4d2f3a80469d606a796223e95419e13b9f2882e758e8be48595105832f42b3`
+    (mismas capas a 2x con `ui_screen_kit.op_composite`). Approval maintainer (auto-delegated)
+    2026-12-27; review_url este page.
+- Build: `build_screen.py --screen gameoptions --ack-sha ui_gameoptions_card_single_01
+  ui_gameoptions_card_multi_01` -> 4 writes (2 PNG + manifiesto + ledger); ledger autor
+  `composite`, fecha 2026-12-27; segunda corrida 0 writes.
+- Probes 9, 10, 13, 14 (canvas 900x1900 centrado, 10x10): 9 visor CardSingle `[4,338,10,10]`
+  mediana (85,118,145); 10 torso CardSingle `[12,285,10,10]` (143,169,190); 13 visor robot A
+  CardMulti `[-170,-178,10,10]` (85,118,145); 14 torso robot B CardMulti `[175,-224,10,10]`
+  (142,169,190); fraccion 1.000 en los 3 tamanos. Nota: A usa visor (no light head) porque la
+  corona clara no tiene mancha solida de 10x10.
+- Baselines: gameoptions 3 regeneradas (Unity 6000.3.10f1 batchmode sin `-nographics`, PASS 3/0,
+  exit 0); diff vs S1a: bad ratio 0.0420/0.0498/0.0409, mean abs 2.577/3.060/2.510, bbox
+  `204,577..683,1260` @1900 (solo interior de las 2 cards).
+- Sintesis de aprobacion: mismo lenguaje visual (cards existentes), personaje del rig aprobado
+  (U0), sin texto horneado nuevo, sin cambios de escena; prosa del contrato deja de decir "sin
+  personajes".
+
+# Cierre — verificacion 3.4 y Phase 4 (2026-12-27)
+
+- Gates tras S3b (todo local, sin builds de Unity):
+  - `check_screen.py --screen gameoptions --captures`: PASS 0 hallazgos (3/3 archivos, 16 probes x
+    3 tamanos).
+  - 17/17 pantallas en `check_screen.py` estatico: PASS 0 hallazgos.
+  - `--captures` en las 17 pantallas (frescas = baselines actuales copiadas a
+    `Temp/screen-captures/<s>/`): PASS 0 hallazgos en las 17; 2/3/12 baselines de mainmenu,
+    gameoptions y configuracion incluidas.
+  - `selftest_screen_kit.py`: PASS 43/43.
+  - `check_capture_diff.py --verify-manifest`: PASS 0 hallazgos.
+  - `check_typography_rollout.py`: 143 archivos, 126 TMP de juego, 126 en marca, 0 fuera de
+    marca, fallback OK -> PASS (exit 0).
+  - `check_character_rig.py Assets/Art/Characters/RobotTest`: PASS 0 hallazgos.
+  - `build_screen.py --screen gameoptions --dry-run`: 0 writes; mainmenu/configuracion dry-run:
+    0 writes; solo `--ack-sha` de las 2 cards reescribio PNG+manifiesto+ledger.
+  - Paridad pre-existente (sin cambios): `selftest_art_gates.py` 25 casos / 4 hallazgos;
+    `audit_art_manifest.py` VIOLACIONES 4 en 2 reglas + ORPHAN 25 + PX-ENTREGA-PENDING 6/6 +
+    PX-ENTREGA-TBD 2; `check_placeholders.py` 33 GENERATED / 3 bloqueadas / 2 hallazgos;
+    `check_placeholder_wiring.py` PASS 0 (PENDIENTE 1).
+- Smoke de consola (honesto): no hubo sesion Play interactiva (Editor cerrado, solo batchmode).
+  El batch de captura de `gameoptions` abrio `MainMenu.unity` con 0 excepciones y 0 avisos de
+  glifo faltante TMP en `Editor.log`; el fallback `LiberationSans SDF` esta configurado en
+  `TMP Settings.asset`; la revision visual de las capturas de las 17 pantallas (S1a/S1b/S1c/S2/
+  S3a/S3b) no muestra cajas de glifo faltante. Play mode con nombres de jugador con `# @ ^ { } ~`
+  sigue siendo el chequeo manual pendiente para el verify.
+- `git status`: WIP ajeno pre-existente NO tocado ni staged (`ProjectSettings/*`,
+  `Assets/Adaptive Performance/*`, `Assets/_Recovery*`, `tools/dev/`); el commit solo incluye
+  archivos de S3b/3.4 listados en apply-progress.

@@ -51,9 +51,9 @@
         820,
         480
       ],
-      "sha256": "aba4453975cd7e6e37ea25373c5c5f547efd993126c3cced4d4ca1a0d58d308e",
-      "source": "svg",
-      "source_sha256": "13d7bb758d664d4932e55f4bace6900183af6824b6c78825849519ce3cc5eda5"
+      "sha256": "36c8bed8164d7e08714c3579a65dbdbbdcb8be1a11ed386c7da6a324bf9ff305",
+      "source": "composite",
+      "source_sha256": "ca4d2f3a80469d606a796223e95419e13b9f2882e758e8be48595105832f42b3"
     },
     "ui_gameoptions_card_single_01": {
       "guid": "dce3614f-1f53-7a55-787f-78461d441392",
@@ -62,9 +62,9 @@
         820,
         480
       ],
-      "sha256": "4fbbaf6c2533ce554e1752c9a373c919339bae4ab6546f82b0be21e6ffd230a9",
-      "source": "svg",
-      "source_sha256": "fcf09d8aaf3c48e0736b424eed3a149e0410e07d639df73038125ddd6d3e62d3"
+      "sha256": "55a15b62cbc8e04626561a8858048ed04a1a01535e6b743e2a7e10d6dd44d1d5",
+      "source": "composite",
+      "source_sha256": "ac46aab69adff4fcdc13cf175444d395fcfcad54443aaa27712baa1ae48207c8"
     },
     "ui_gameoptions_title_01": {
       "guid": "eadfc693-8309-624f-e364-f5ab2a37574b",

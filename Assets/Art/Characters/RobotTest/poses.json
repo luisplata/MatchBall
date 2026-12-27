@@ -28,6 +28,11 @@
         "leg_l": -16,
         "leg_r": 4
       }
+    },
+    "cheer_mirror": {
+      "desc": "cheer reflejada horizontalmente (personaje derecho de CardMulti): hereda los huesos de cheer y aplica mirror",
+      "inherits": "cheer",
+      "mirror": true
     }
   }
 }

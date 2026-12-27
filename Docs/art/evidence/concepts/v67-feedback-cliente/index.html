@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchBallance - v67 feedback cliente: logo de marca como titulo de MainMenu</title>
+<title>MatchBallance - v67 feedback cliente: logo de marca como titulo de MainMenu y personajes RobotTest en las cards</title>
 <style>
   :root { --ink:#1A0E10; --plum:#46324F; --magenta:#EC1853; --teal:#1E9C9E; --orange:#F17B10; --bone:#C6BBBE; }
   * { box-sizing: border-box; }
@@ -26,8 +26,10 @@
 </style>
 </head>
 <body>
-  <h1>MatchBallance &mdash; feedback cliente: logo de marca como titulo y personaje en la card de MainMenu</h1>
-  <p class="lead">Slices <b>S2</b> (logo de marca como titulo) y <b>S3a</b> (personaje RobotTest en la card) del change <code>feedback-cliente</code> (2026-12-27). El titulo de
+  <h1>MatchBallance &mdash; feedback cliente: logo de marca, personajes RobotTest en las cards y tipografia de marca</h1>
+  <p class="lead">Slices <b>S2</b> (logo de marca como titulo), <b>S3a</b> (personaje RobotTest en la card de MainMenu) y
+  <b>S3b</b> (personajes RobotTest en las cards de GameOptions: <code>ui_gameoptions_card_single_01</code> y
+  <code>ui_gameoptions_card_multi_01</code>) del change <code>feedback-cliente</code> (2026-12-27). El titulo de
   MainMenu pasa a ser el <b>logo de marca</b> "MATCH BALLANCE" (match expuesto: MATCH naranja +
   BALL [bola] ANCE teal, contorno tinta, splash magenta y gotas), recortado del export de marca
   <code>Docs/art/brand/export/logo_primary_transparent_2200x1300.png</code>. Se retiran la placa
@@ -67,6 +69,28 @@
   <div class="grid">
     <figure class="phone"><a href="card_before_900x1900.jpg?v=67" target="_blank"><img src="card_before_900x1900.jpg?v=67" alt="MainMenu S2 con 3 bolas 900x1900"></a><figcaption><b>Antes (S2) &mdash; 900x1900</b>Card con 3 bolas decorativas (naranja/teal/magenta).</figcaption></figure>
     <figure class="phone"><a href="card_after_900x1900.jpg?v=67" target="_blank"><img src="card_after_900x1900.jpg?v=67" alt="MainMenu S3a con personaje RobotTest 900x1900"></a><figcaption><b>Despues (S3a) &mdash; 900x1900</b>RobotTest saludando de pie sobre la pill; tagline TMP legible; sin bolas.</figcaption></figure>
+  </div>
+
+  <h2>Personajes RobotTest en las cards de GameOptions &mdash; <code>ui_gameoptions_card_single_01</code> / <code>ui_gameoptions_card_multi_01</code> (S3b) <span class="tag ok">aprobado 2026-12-27</span></h2>
+  <p class="lead">Slice <b>S3b</b>: las cards de seleccion de modo dejan el medallon de bolas y pasan a
+  mostrar al <b>personaje RobotTest</b>. CardSingle: un personaje en pose <code>wave</code> centrado entre
+  el label "Single Player" y el Play. CardMulti: dos personajes &mdash; <code>wave</code> a la izquierda y
+  <code>cheer_mirror</code> a la derecha (<code>cheer</code> con <code>inherits</code> + <code>mirror</code>
+  en <code>poses.json</code>) &mdash; flanqueando el badge VS, rects simetricos respecto de x=410. Bases SVG
+  sin bolas (Chrome headless @2x 1640x960: magenta + highlight + blobs / plum + liquidos teal + badge VS) +
+  poses renderizadas con Pillow (<code>tools/art/render_character_pose.py</code>, <b>0 CU</b>) compuestas por
+  el builder (<code>build.op composite</code>: CardSingle <code>[298,64,225,300]</code>; CardMulti
+  <code>[142,84,195,260]</code> + <code>[482,84,195,260]</code>; mayores que los nominales del design porque
+  el canvas de la pose tiene 226/227 px vacios arriba/abajo). Mismos id/px/GUID; la escena no cambia.
+  Probes 9, 10, 13 y 14 pasan a visor / pecho de los personajes (fraccion 1.000 en los 3 tamanos). Prosa:
+  se quita "sin personajes"; los personajes son permitidos y todo texto sigue siendo TMP vivo.</p>
+  <div class="grid">
+    <figure class="wide"><a href="ui_gameoptions_card_single_01@2x.png?v=67" target="_blank"><img src="ui_gameoptions_card_single_01@2x.png?v=67" alt="ui_gameoptions_card_single_01 approved @2x con personaje RobotTest"></a><figcaption><b>ui_gameoptions_card_single_01 &mdash; approved @2x 1640x960 (entrega 820x480)</b>Preview del composite a 2x: card magenta sin bolas + pose <code>wave</code>. GUID <code>dce3614f-1f53-7a55-787f-78461d441392</code>.</figcaption></figure>
+    <figure class="wide"><a href="ui_gameoptions_card_multi_01@2x.png?v=67" target="_blank"><img src="ui_gameoptions_card_multi_01@2x.png?v=67" alt="ui_gameoptions_card_multi_01 approved @2x con dos personajes RobotTest"></a><figcaption><b>ui_gameoptions_card_multi_01 &mdash; approved @2x 1640x960 (entrega 820x480)</b>Preview del composite a 2x: card plum sin bolas (liquidos + badge VS) + pose <code>wave</code> (izq) + <code>cheer_mirror</code> (der). GUID <code>190a3235-7c89-eda4-6924-b17b80c9dd6b</code>.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <figure class="phone"><a href="gameoptions_before_900x1900.jpg?v=67" target="_blank"><img src="gameoptions_before_900x1900.jpg?v=67" alt="GameOptions antes S3b 900x1900"></a><figcaption><b>Antes (S1a) &mdash; 900x1900</b>CardSingle con medallon de 3 bolas; CardMulti con 2 bolas y badge VS.</figcaption></figure>
+    <figure class="phone"><a href="gameoptions_after_900x1900.jpg?v=67" target="_blank"><img src="gameoptions_after_900x1900.jpg?v=67" alt="GameOptions despues S3b 900x1900"></a><figcaption><b>Despues (S3b) &mdash; 900x1900</b>RobotTest en CardSingle; dos robots flanqueando el badge VS en CardMulti.</figcaption></figure>
   </div>
 
   <h2>Que cambio en S2</h2>

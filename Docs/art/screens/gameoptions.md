@@ -5,7 +5,11 @@ Pantalla **GameOptions** (seleccion de modo del flujo "jugar") — panel
 fijado por `mainmenu.md`) de `Assets/Scenes/MainMenu.unity`, reestilizada segun el concepto
 compuesto aprobado `Docs/art/evidence/concepts/v53/gameoptions_concept_900x1900.png` (wave
 v53: backdrop composite `bg1` + 7 piezas de este contrato + TMP vivos; lenguaje aprobado:
-placa ink + texto blanco, pills glossy, sin personajes y sin texto horneado en las imagenes).
+placa ink + texto blanco, pills glossy y sin texto horneado en las imagenes). S3b
+(feedback-cliente, 2026-12-27): las cards muestran al personaje RobotTest (render del rig
+por Pillow, 0 CU; pose `wave` en CardSingle; `wave` + `cheer` espejada en CardMulti, badge VS
+al centro) en lugar del medallon de bolas; los personajes son permitidos (prosa actualizada)
+y todo texto sigue siendo TMP vivo (sin texto horneado).
 El contrato es este documento: prosa para humanos + un unico bloque cercado json (abajo) que
 `build_screen.py` consume y que `check_screen.py` valida (v1.4: `show`/`hide` de cualquier GO
 no-root + `place` en memoria; escaler clasico 900x1900 match 0). El formato y las reglas
@@ -19,8 +23,9 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Assets/Art/UI/GameOptions/`. **7 piezas, 0 CU**: 1 backdrop composite (copia byte-identica
   de `Docs/art/ui/bg/bg1.jpg`, fondo aprobado de MainMenu, coherencia al llegar desde PLAY) +
   2 pills composite (copias byte-identicas de `Docs/art/ui/btn/norm/orange.png` y
-  `norm/teal.png`) + 4 SVG rasterizados @2x con Chrome headless (title plate 760x148, card
-  single 820x480, card multi 820x480, btn back 215x95). 7 nodos, 0 cambios de C# runtime, 0
+  `norm/teal.png`) + 2 SVG rasterizados @2x con Chrome headless (title plate 760x148, btn
+  back 215x95) + 2 cards composite (base SVG @2x sin bolas + personajes RobotTest renderizados
+  con Pillow, 0 CU; card single 820x480, card multi 820x480). 7 nodos, 0 cambios de C# runtime, 0
   archivos del kit, 0 llamadas Layer. **Sin P0**: se consume el Screen Kit v1.4 tal cual
   (selftest_screen_kit 43/43).
 - Tabla de piezas (GUID = md5 `darkvoid.screenkit/v1:gameoptions:<id>`):
@@ -29,8 +34,8 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
 |---|---|---|---|---|---|
 | `ui_gameoptions_backdrop_01` | 1080x1920 opaco | `approved/ui_gameoptions_backdrop_01.jpg` (copia de bg1.jpg 1088x1920) | `de8e44ec-966e-2a97-dd25-ea31571e4ccc` | `238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b` | `https://luisplata.github.io/MatchBall/v54/gameoptions_backdrop_preview.png` |
 | `ui_gameoptions_title_01` | 760x148 cutout | `approved/ui_gameoptions_title_01@2x.png` 1520x296 | `eadfc693-8309-624f-e364-f5ab2a37574b` | `82159b3578f05c11bd346a9f8b12ebc4e8d883d9092367bf9ef034c3970e4a9c` | `https://luisplata.github.io/MatchBall/v54/gameoptions_title_preview_2x.png` |
-| `ui_gameoptions_card_single_01` | 820x480 cutout | `approved/ui_gameoptions_card_single_01@2x.png` 1640x960 | `dce3614f-1f53-7a55-787f-78461d441392` | `fcf09d8aaf3c48e0736b424eed3a149e0410e07d639df73038125ddd6d3e62d3` | `https://luisplata.github.io/MatchBall/v54/gameoptions_card_single_preview_2x.png` |
-| `ui_gameoptions_card_multi_01` | 820x480 cutout | `approved/ui_gameoptions_card_multi_01@2x.png` 1640x960 | `190a3235-7c89-eda4-6924-b17b80c9dd6b` | `13d7bb758d664d4932e55f4bace6900183af6824b6c78825849519ce3cc5eda5` | `https://luisplata.github.io/MatchBall/v54/gameoptions_card_multi_preview_2x.png` |
+| `ui_gameoptions_card_single_01` | 820x480 cutout | `approved/ui_gameoptions_card_single_01@2x.png` 1640x960 (preview del composite) | `dce3614f-1f53-7a55-787f-78461d441392` | `ac46aab69adff4fcdc13cf175444d395fcfcad54443aaa27712baa1ae48207c8` | `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html` |
+| `ui_gameoptions_card_multi_01` | 820x480 cutout | `approved/ui_gameoptions_card_multi_01@2x.png` 1640x960 (preview del composite) | `190a3235-7c89-eda4-6924-b17b80c9dd6b` | `ca4d2f3a80469d606a796223e95419e13b9f2882e758e8be48595105832f42b3` | `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html` |
 | `ui_gameoptions_btn_play_single_01` | 340x143 cutout | `approved/ui_gameoptions_btn_play_single_01.png` (copia de norm/orange.png 500x210) | `ec2a80d1-61ef-41f8-38dd-c6f20ce48c6e` | `dd631abdabb0b313cde55c32d81eab635e7c0560e8f98e32861514f2c973b169` | `https://luisplata.github.io/MatchBall/v54/gameoptions_btn_play_single_preview.png` |
 | `ui_gameoptions_btn_play_multi_01` | 340x143 cutout | `approved/ui_gameoptions_btn_play_multi_01.png` (copia de norm/teal.png 500x210) | `80fdee4a-bcee-cd4d-ea6b-7530dc8f1e11` | `7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466` | `https://luisplata.github.io/MatchBall/v54/gameoptions_btn_play_multi_preview.png` |
 | `ui_gameoptions_btn_back_01` | 215x95 cutout | `approved/ui_gameoptions_btn_back_01@2x.png` 430x190 | `54bd2c22-de88-5c43-5c00-378c996778f9` | `7949c70069f32292dc4ea84e2c7443de706f255ece928e94ddd8b4bfc7679501` | `https://luisplata.github.io/MatchBall/v54/gameoptions_btn_back_preview_2x.png` |
@@ -45,28 +50,48 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `dd631abd...`) y `norm/teal.png` (`7671e333...`), 500x210; receta `fit stretch lanczos`
   500x210 -> 340x143 (el pill 340x143 se estira con el mismo aspecto relativo que usan los
   botones aprobados de MainMenu).
-- Fuentes SVG en `Docs/art/ui/gameoptions/src/` (`ui_gameoptions_title_01.svg` viewBox
-  760x148, `ui_gameoptions_card_single_01.svg` 820x480, `ui_gameoptions_card_multi_01.svg`
-  820x480, `ui_gameoptions_btn_back_01.svg` 215x95): sin `<text>` ni `<image>`, todo
-  paths/rects/circles/ellipses/polygon/gradientes/clips. Titulo: placa ink `#1B0F11` rx40 con
-  rim `#2A1A1E`, gloss blanco 5%, drips teal `#0FB0B8->#05A5A5` (highlight `#5CC9CC`) TL/TR y
-  naranja `#F58A2B->#F67613` (highlight `#FFB37A`) BL/BR con contorno ink 5u; zona central
-  libre para el TMP. CardSingle: sombra ink .35 blur 8, outer ink `#1A0E10` rx54, body
-  magenta `#DC2C5C->#CE1650->#980A34` rx48, highlight blanco .28, blobs `#8A0A30 .5`,
-  medallon de 3 bolas (naranja `#F17B10` r60, magenta `#EC0E4D` r56, teal `#09A9B0` r70
-  encima, strokes ink 5, gloss blanco .5). CardMulti: mismo footprint plum
-  `#5A3B5B->#432D46->#3C2742`, highlight blanco .16, liquidos teal `#0FB0B8->#05A5A5` TL/BR
-  con ink 5, 2 bolas (naranja r58, magenta r56) y badge VS (circulo ink `#1B0F11` r32, rim
-  bone `#E2D4CE` 4, rayo bone `#FBE6D3` con stroke ink 2.5, sin letras). ButtonBack: espejo
-  de `ui_store_btn_back_01` con flecha bone `#E2D4CE` apuntando a la IZQUIERDA (asta
-  x87..143 y42..53, chevron (97,27)-(73,47.5)-(97,68) stroke 11, sombra `#045F66` 3u),
-  cuerpo teal `#18BCC4->#09A1A6->#05777C`, gloss `#7ADBDB`, burbujas `#B6ECEC`, sombra base
-  `#046E74`. Rasters @2x con Google Chrome 159.0.8154.112 headless
-  (`--default-background-color=00000000`, `--force-device-scale-factor=1`): RGBA8, tamano
-  exacto 2x, 4 esquinas alpha 0, cobertura opaca 76.1% / 99.5% / 99.5% / 84.8% (>= 20%).
-- Aprobacion: `maintainer (auto-delegated)`, fecha **2026-12-20**, `state = approved` en cada
-  pieza; pagina de revision v54 (`https://luisplata.github.io/MatchBall/v54/index.html`) y
-  concepto v53 (`https://luisplata.github.io/MatchBall/v53/index.html`).
+- Fuentes SVG en `Docs/art/ui/gameoptions/src/`: v1 `ui_gameoptions_title_01.svg` (viewBox
+  760x148), `ui_gameoptions_card_single_01.svg` y `ui_gameoptions_card_multi_01.svg` (820x480,
+  con el medallon de bolas) y `ui_gameoptions_btn_back_01.svg` (215x95); S3b agrega las bases
+  sin bolas `ui_gameoptions_card_single_01_base.svg` y `ui_gameoptions_card_multi_01_base.svg`
+  (820x480). Todas sin `<text>` ni `<image>`, todo paths/rects/circles/ellipses/polygon/
+  gradientes/clips. Titulo: placa ink `#1B0F11` rx40 con rim `#2A1A1E`, gloss blanco 5%, drips
+  teal `#0FB0B8->#05A5A5` (highlight `#5CC9CC`) TL/TR y naranja `#F58A2B->#F67613`
+  (highlight `#FFB37A`) BL/BR con contorno ink 5u; zona central libre para el TMP.
+  CardSingle base: sombra ink .35 blur 8, outer ink `#1A0E10` rx54, body magenta
+  `#DC2C5C->#CE1650->#980A34` rx48, highlight blanco .28, blobs `#8A0A30 .5` (sin el medallon
+  de 3 bolas de la v1). CardMulti base: mismo footprint plum `#5A3B5B->#432D46->#3C2742`,
+  highlight blanco .16, liquidos teal `#0FB0B8->#05A5A5` TL/BR con ink 5 y badge VS (circulo
+  ink `#1B0F11` r32, rim bone `#E2D4CE` 4, rayo bone `#FBE6D3` con stroke ink 2.5, sin letras);
+  sin las 2 bolas de la v1. ButtonBack: espejo de `ui_store_btn_back_01` con flecha bone
+  `#E2D4CE` apuntando a la IZQUIERDA (asta x87..143 y42..53, chevron (97,27)-(73,47.5)-(97,68)
+  stroke 11, sombra `#045F66` 3u), cuerpo teal `#18BCC4->#09A1A6->#05777C`, gloss `#7ADBDB`,
+  burbujas `#B6ECEC`, sombra base `#046E74`. Rasters @2x con Google Chrome 159.0.8154.113
+  headless (`--default-background-color=00000000`, `--force-device-scale-factor=1`): RGBA8,
+  tamano exacto 2x, 4 esquinas alpha 0; cobertura opaca title 76.1%, cards base 99.5%, back
+  84.8% (>= 20%).
+- Cards composite `ui_gameoptions_card_single_01` / `ui_gameoptions_card_multi_01` (S3b,
+  feedback-cliente 2026-12-27): `provenance.source = composite`, `build.op = composite`,
+  inputs con sha real (base @2x `09333969...` / `301c02fa...` + poses), mismos id/px/GUID y
+  aprobacion `maintainer (auto-delegated)` 2026-12-27 (review_url v67). Personajes =
+  `Docs/art/characters/robot_test/pose_wave.png` (sha256 `b9ce7670...`) y
+  `pose_cheer_mirror.png` (sha256 `b6c86c17...`, pose `cheer` con `inherits` + `mirror` en
+  `Assets/Art/Characters/RobotTest/poses.json`; render Pillow 887x1182, 0 CU). CardSingle:
+  base `[0,0,820,480]` + `pose_wave` rect `[298,64,225,300]` (personaje centrado entre el
+  label y el Play). CardMulti: base `[0,0,820,480]` + `pose_wave` rect `[142,84,195,260]`
+  (robot A, izquierda) + `pose_cheer_mirror` rect `[482,84,195,260]` (robot B, derecha), badge
+  VS al centro; rects simetricos respecto de x=410. Los rects son mayores que los nominales
+  del design (`[335,115,150,200]` / `[230,115,150,200]` / `[450,115,150,200]`) porque el
+  canvas de la pose (887x1182) tiene 226/227 px vacios arriba/abajo: con ellos el personaje
+  visible queda en ~123 px de alto; con los rects finales el contenido mide ~185 px (single) /
+  ~160 px (multi), con ~10-12 px de margen al label y al pill Play. Approved @2x =
+  composicion de las mismas capas a 2x (1640x960) con `ui_screen_kit.op_composite`: shas
+  `ac46aab6...` (single) y `ca4d2f3a...` (multi).
+- Aprobacion: `maintainer (auto-delegated)`, fecha **2026-12-20** para las 5 piezas v1
+  (`state = approved`; pagina de revision v54 `https://luisplata.github.io/MatchBall/v54/index.html`
+  y concepto v53 `https://luisplata.github.io/MatchBall/v53/index.html`); las 2 cards composite
+  re-aprobadas **2026-12-27** (pagina v67
+  `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`).
 - Escena (parche P2a; 24 docs nuevos 2086*, 0 docs borrados): `2086000001-003` GO/RT
   `Backdrop` + `AspectRatioFitter` `2086000003` (EnvelopeParent 4, ratio 0.5625; el fitter va
   SOLO en el GO hijo `Backdrop`, nunca en `1145341976`/`1145341975`: en Unity
@@ -151,14 +176,19 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   1900 0). Ajustes P1a respecto de los nominales del design (todos con `why` en el JSON):
   probes 1-4 (backdrop: los rects nominales caen sobre swirls que cambian con el reescalado
   del fitter entre 1900/1600/1950; recolocados a mesetas estables medidas sobre bg1 simulado
-  a los 3 tamanos); probe 10 (bola naranja: rect 6u a la derecha, el nominal tocaba el
-  antialias del stroke ink -> 0.940); probe 16 (asta de flecha: rect 5u arriba a `y=-670`,
-  porque el nominal en `y=-675` invadia la sombra `#045F66` bajo el asta). Ajuste P3: probe 4
-  movido de `[432,-23,24,14]` (sim 0.914 al 1600; captura real 0.839 por el filtrado bilineal
-  de Unity en el borde del swirl) a la meseta solida `[350,0,24,12]` (1.000 en los 3
-  tamanos); el resto de los rects/rangos no cambio.
+  a los 3 tamanos); probe 16 (asta de flecha: rect 5u arriba a `y=-670`, porque el nominal en
+  `y=-675` invadia la sombra `#045F66` bajo el asta). Ajuste P3: probe 4 movido de
+  `[432,-23,24,14]` (sim 0.914 al 1600; captura real 0.839 por el filtrado bilineal de Unity
+  en el borde del swirl) a la meseta solida `[350,0,24,12]` (1.000 en los 3 tamanos); el resto
+  de los rects/rangos no cambio. Ajuste S3b (feedback-cliente 2026-12-27): los probes 9, 10,
+  13 y 14 pasan de las bolas del medallon a los personajes RobotTest — 9 visor del robot de
+  CardSingle (`pose_wave`), 10 pecho/torso de CardSingle, 13 visor del robot A de CardMulti
+  (`pose_wave`), 14 pecho/torso del robot B de CardMulti (`pose_cheer_mirror`); rects de
+  10x10 px de canvas centrados en zonas solidas medidas sobre el composite y confirmados en
+  las 3 baselines nuevas (fraccion 1.000 en los 3 tamanos).
 - Tabla de probes (16; rect canvas 900x1900 centrado `[x,y,w,h]`, estado `gameoptions`;
-  medianas y fracciones medidas en P3 sobre las 3 baselines de `Docs/art/verify/gameoptions/capture/`):
+  medianas y fracciones re-medidas en S1a/S3b sobre las 3 baselines actuales de
+  `Docs/art/verify/gameoptions/capture/`):
 
 | # | rect | objetivo | mediana RGB (1900/1600/1950) | rango RGB | fraccion (1900/1600/1950) |
 |---|---|---|---|---|---|
@@ -170,12 +200,12 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
 | 6 | `[-350, 692, 14, 10]` | title drip teal TL | (11,172,177) | `[[0, 95], [140, 220], [140, 225]]` | 1.000/1.000/1.000 |
 | 7 | `[-350, 596, 16, 10]` | title drip naranja BL | (246,118,19) | `[[205, 255], [80, 155], [0, 65]]` | 1.000/1.000/1.000 |
 | 8 | `[-352, 323, 24, 14]` | CardSingle body magenta | (209,26,82) | `[[175, 245], [0, 62], [50, 125]]` | 1.000/1.000/1.000 |
-| 9 | `[-12, 269, 24, 16]` | CardSingle bola teal | (9,169,176) | `[[0, 60], [135, 205], [140, 210]]` | 1.000/1.000/1.000 |
-| 10 | `[-116, 247, 24, 16]` | CardSingle bola naranja | (241,123,16) | `[[205, 255], [95, 155], [0, 60]]` | 1.000/1.000/1.000 |
+| 9 | `[4, 338, 10, 10]` | CardSingle robot visor (`pose_wave`) | (85,118,145) | `[[60, 110], [95, 145], [120, 170]]` | 1.000/1.000/1.000 |
+| 10 | `[12, 285, 10, 10]` | CardSingle robot pecho/torso (`pose_wave`) | (143,169,190) | `[[115, 165], [140, 195], [165, 215]]` | 1.000/1.000/1.000 |
 | 11 | `[-90, 96, 24, 12]` | Play single pill naranja | (235,99,8) | `[[205, 255], [70, 135], [0, 45]]` | 1.000/1.000/1.000 |
 | 12 | `[-352, -197, 24, 14]` | CardMulti body plum | (72,48,75) | `[[52, 95], [32, 68], [54, 98]]` | 1.000/1.000/1.000 |
-| 13 | `[-110, -258, 24, 16]` | CardMulti bola naranja | (241,123,16) | `[[205, 255], [95, 155], [0, 60]]` | 1.000/1.000/1.000 |
-| 14 | `[86, -259, 24, 16]` | CardMulti bola magenta | (236,14,77) | `[[200, 255], [0, 55], [45, 115]]` | 1.000/1.000/1.000 |
+| 13 | `[-170, -178, 10, 10]` | CardMulti robot A visor (izq, `pose_wave`) | (85,118,145) | `[[60, 110], [95, 145], [120, 170]]` | 1.000/1.000/1.000 |
+| 14 | `[175, -224, 10, 10]` | CardMulti robot B pecho/torso (der, `pose_cheer_mirror`) | (142,169,190) | `[[115, 165], [140, 195], [165, 215]]` | 1.000/1.000/1.000 |
 | 15 | `[-90, -414, 24, 12]` | Play multi pill teal | (14,155,157) | `[[0, 55], [125, 190], [125, 190]]` | 1.000/1.000/1.000 |
 | 16 | `[-12, -670, 14, 8]` | ButtonBack asta flecha bone | (227,213,206) | `[[185, 245], [175, 235], [170, 235]]` | 0.991/0.991/0.991 |
 
@@ -193,7 +223,10 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   (`Hide()` toca `SfxPanelClose`). (6) Badge VS sin probe (rayo de cobertura irregular):
   cubierto por revision visual + negativos. (7) Backdrop = reinterpretacion `bg1` (misma
   familia que MainMenu; mas denso que el fondo legacy `BG.jpeg`); 0 CU. (8) En edit mode las
-  cards no tienen contenido dinamico: las baselines muestran backdrop + chrome + TMP vivos.
+  cards muestran el chrome + los personajes RobotTest fijos (poses del rig, sin contenido
+  dinamico) + TMP vivos: las baselines son backdrop + chrome + personajes + TMP. (9) Los
+  probes 9/10/13/14 miden los personajes (visor / pecho); los negativos y la revision visual
+  cubren el resto del cuerpo (brazos, piernas, badge VS).
 - Prosa de referencia: `Docs/art/pipeline-ui-screens-v1.md`; evidencia de capturas en
   `Docs/art/verify/gameoptions/README.md` (P3) y wave `v55-verify`; presupuesto 0 CU
   (0/0/0), sin llamadas Layer.
@@ -359,13 +392,20 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/gameoptions/src/ui_gameoptions_card_single_01.svg",
-          "viewBox": "0 0 820 480"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01_base@2x.png",
+            "sha256": "09333969329c65be059653dc753a3de7635891094e1ab636141bf9bb8f1733cd"
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "sha256": "b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e"
+          }
+        ],
+        "recipe": "card base (SVG sin medallon de bolas: card magenta + highlight + blobs) rasterizado con Chrome headless @2x 1640x960 + personaje RobotTest pose_wave (887x1182, render Pillow de parts.json) compuesto en build.op composite: base rect [0,0,820,480], pose rect [298,64,225,300] (personaje centrado entre el label y el Play; el canvas de la pose tiene 226/227 px vacios arriba/abajo, por eso el rect es mayor que el nominal del design). Approved @2x = mismas capas a 2x (1640x960). 0 CU",
         "raster": {
-          "tool": "Google Chrome 159.0.8154.112 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
+          "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
             1640,
             960
@@ -377,21 +417,39 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01@2x.png",
-        "approved_sha256": "fcf09d8aaf3c48e0736b424eed3a149e0410e07d639df73038125ddd6d3e62d3",
+        "approved_sha256": "ac46aab69adff4fcdc13cf175444d395fcfcad54443aaa27712baa1ae48207c8",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-20",
-          "review_url": "https://luisplata.github.io/MatchBall/v54/gameoptions_card_single_preview_2x.png"
+          "date": "2026-12-27",
+          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
         }
       },
       "build": {
-        "op": "fit",
-        "fit": "cover",
-        "resample": "lanczos",
+        "op": "composite",
         "to": [
           820,
           480
+        ],
+        "layers": [
+          {
+            "path": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01_base@2x.png",
+            "rect": [
+              0,
+              0,
+              820,
+              480
+            ]
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "rect": [
+              298,
+              64,
+              225,
+              300
+            ]
+          }
         ]
       }
     },
@@ -419,13 +477,24 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/gameoptions/src/ui_gameoptions_card_multi_01.svg",
-          "viewBox": "0 0 820 480"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_multi_01_base@2x.png",
+            "sha256": "301c02fa9d0c7df4c38fbef7ba15ab14ed58cfbca3bfc6c6a7b9d05877678b17"
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "sha256": "b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e"
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_cheer_mirror.png",
+            "sha256": "b6c86c174db9209f66cdbce302eebfd007344aef5cfb9bdcebcff6c44a285a44"
+          }
+        ],
+        "recipe": "card base (SVG sin las 2 bolas, conserva liquidos teal y badge VS) rasterizado con Chrome headless @2x 1640x960 + dos personajes RobotTest compuestos en build.op composite: pose_wave (887x1182) rect [142,84,195,260] (izquierda) y pose_cheer_mirror (pose cheer con inherits + mirror, 887x1182) rect [482,84,195,260] (derecha, espejada); badge VS en el centro. Rects simetricos respecto del badge; el canvas de la pose tiene 226/227 px vacios arriba/abajo, por eso son mayores que los nominales del design. Approved @2x = mismas capas a 2x (1640x960). 0 CU",
         "raster": {
-          "tool": "Google Chrome 159.0.8154.112 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
+          "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
             1640,
             960
@@ -437,21 +506,48 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_multi_01@2x.png",
-        "approved_sha256": "13d7bb758d664d4932e55f4bace6900183af6824b6c78825849519ce3cc5eda5",
+        "approved_sha256": "ca4d2f3a80469d606a796223e95419e13b9f2882e758e8be48595105832f42b3",
         "approval": {
           "state": "approved",
           "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-20",
-          "review_url": "https://luisplata.github.io/MatchBall/v54/gameoptions_card_multi_preview_2x.png"
+          "date": "2026-12-27",
+          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
         }
       },
       "build": {
-        "op": "fit",
-        "fit": "cover",
-        "resample": "lanczos",
+        "op": "composite",
         "to": [
           820,
           480
+        ],
+        "layers": [
+          {
+            "path": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_multi_01_base@2x.png",
+            "rect": [
+              0,
+              0,
+              820,
+              480
+            ]
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "rect": [
+              142,
+              84,
+              195,
+              260
+            ]
+          },
+          {
+            "path": "Docs/art/characters/robot_test/pose_cheer_mirror.png",
+            "rect": [
+              482,
+              84,
+              195,
+              260
+            ]
+          }
         ]
       }
     },
@@ -1660,52 +1756,52 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "gameoptions",
         "rect": [
-          -12,
-          269,
-          24,
-          16
+          4,
+          338,
+          10,
+          10
         ],
         "rgb": [
           [
-            0,
-            60
+            60,
+            110
           ],
           [
-            135,
-            205
+            95,
+            145
           ],
           [
-            140,
-            210
+            120,
+            170
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardSingle bola teal #09A9B0 (encima): mediana (9,169,176); fraccion 1.000"
+        "why": "CardSingle personaje RobotTest pose_wave: visor azul-gris (svg 409,152,10,10); mediana (85,118,145); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola teal)"
       },
       {
         "state": "gameoptions",
         "rect": [
-          -116,
-          247,
-          24,
-          16
+          12,
+          285,
+          10,
+          10
         ],
         "rgb": [
           [
-            205,
-            255
+            115,
+            165
           ],
           [
-            95,
-            155
+            140,
+            195
           ],
           [
-            0,
-            60
+            165,
+            215
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardSingle bola naranja #F17B10: mediana (241,123,16); fraccion 1.000 P1a movio el rect 6u a la derecha (nominal [-122,247,24,16] tocaba el antialias del stroke ink de la bola: 0.940)."
+        "why": "CardSingle personaje RobotTest pose_wave: pecho/torso azul medio (svg 417,205,10,10); mediana (143,169,190); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola naranja)"
       },
       {
         "state": "gameoptions",
@@ -1760,52 +1856,52 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "gameoptions",
         "rect": [
-          -110,
-          -261,
-          24,
-          16
+          -170,
+          -178,
+          10,
+          10
         ],
         "rgb": [
           [
-            205,
-            255
+            60,
+            110
           ],
           [
             95,
-            155
+            145
           ],
           [
-            0,
-            60
+            120,
+            170
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardMulti bola naranja #F17B10: mediana (241,123,16); fraccion 1.000"
+        "why": "CardMulti personaje RobotTest A (izquierda, pose_wave): visor azul-gris (svg 235,158,10,10); mediana (85,118,145); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola naranja)"
       },
       {
         "state": "gameoptions",
         "rect": [
-          86,
-          -259,
-          24,
-          16
+          175,
+          -224,
+          10,
+          10
         ],
         "rgb": [
           [
-            200,
-            255
+            115,
+            165
           ],
           [
-            0,
-            55
+            140,
+            195
           ],
           [
-            45,
-            115
+            165,
+            215
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardMulti bola magenta #EC0E4D: mediana (236,14,77); fraccion 1.000"
+        "why": "CardMulti personaje RobotTest B (derecha, pose_cheer_mirror): pecho/torso azul medio (svg 580,204,10,10); mediana (142,169,190); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola magenta)"
       },
       {
         "state": "gameoptions",

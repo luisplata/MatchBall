@@ -70,7 +70,7 @@ fueron **byte-identicas** a los 3 baselines (`bad_ratio 0.0`, `mean_abs 0.0`,
 
 | Estado | Que muestra | Tamanos / baselines |
 |---|---|---|
-| `gameoptions` | Backdrop `bg1` full-bleed (fitter `EnvelopeParent 0.5625`: 1068.75x1900 / 900x1600 / 1096.875x1950), placa ink con drips teal/naranja `(0,640)` 760x148 + TMP "SELECT MODE" 49 regular blanco, CardSingle magenta `(0,255)` 820x480 + TMP "Single Player" 43 regular blanco + Play pill naranja `(0,-150)` 340x143 + TMP "Play" 46 regular ink, CardMulti plum `(0,-255)` 820x480 + TMP "Multiplayer local" 43 regular blanco + Play pill teal `(0,-150)` 340x143 + TMP "Play" 46 regular ink, ButtonBack teal `(0,-670)` 215x95 con flecha bone izquierda; menu oculto | `gameoptions_900x1900.png`, `gameoptions_900x1600.png`, `gameoptions_900x1950.png` |
+| `gameoptions` | Backdrop `bg1` full-bleed (fitter `EnvelopeParent 0.5625`: 1068.75x1900 / 900x1600 / 1096.875x1950), placa ink con drips teal/naranja `(0,640)` 760x148 + TMP "SELECT MODE" 49 regular blanco, CardSingle magenta `(0,255)` 820x480 **con personaje RobotTest** (`pose_wave`, S3b) + TMP "Single Player" 43 regular blanco + Play pill naranja `(0,-150)` 340x143 + TMP "Play" 46 regular ink, CardMulti plum `(0,-255)` 820x480 **con 2 personajes RobotTest** (`pose_wave` + `pose_cheer_mirror` espejada, badge VS al centro, S3b) + TMP "Multiplayer local" 43 regular blanco + Play pill teal `(0,-150)` 340x143 + TMP "Play" 46 regular ink, ButtonBack teal `(0,-670)` 215x95 con flecha bone izquierda; menu oculto | `gameoptions_900x1900.png`, `gameoptions_900x1600.png`, `gameoptions_900x1950.png` |
 
 A 900x1600 el backdrop encaja exacto (900x1600); a 900x1900 y 900x1950 el host del fitter
 mide 1068.75x1900 y 1096.875x1950 (full-bleed). El CanvasScaler es 900x1900 match 0: los 3
@@ -89,22 +89,23 @@ barras bone placeholder y centrada sin bandas en los 3 tamanos:
 - **Placa de titulo** `ui_gameoptions_title_01`: placa ink `#1B0F11` rx40 con rim `#2A1A1E`,
   gloss 5%, drips teal `#0FB0B8->#05A5A5` TL/TR y naranja `#F58A2B->#F67613` BL/BR con
   contorno ink 5u; TMP **"SELECT MODE"** 49pt MatchBallance Display SDF regular blanco centrado (unico literal nuevo).
-- **CardSingle** `ui_gameoptions_card_single_01`: card magenta `#DC2C5C->#CE1650->#980A34` rx48
-  con outer ink `#1A0E10`, highlight blanco .28, medallon de 3 bolas (naranja `#F17B10` r60,
-  magenta `#EC0E4D` r56, teal `#09A9B0` r70 encima, strokes ink 5, gloss blanco .5); TMP
+- **CardSingle** `ui_gameoptions_card_single_01` (S3b): card magenta `#DC2C5C->#CE1650->#980A34` rx48 con outer ink `#1A0E10`, highlight blanco .28, blobs `#8A0A30 .5` y el **personaje RobotTest** (`pose_wave` del rig cutout, 0 CU: cabeza clara, visor azul-gris con ojos cyan y sonrisa, torso azul medio, saluda con la mano derecha levantada) centrado entre el label y el Play (base SVG sin bolas + pose, composite 0 CU; ya no hay medallon de bolas); TMP
   "Single Player" 43 regular blanco; Play pill naranja (copia `norm/orange.png` estirada
   500x210 -> 340x143) con "Play" 46 regular ink `#1A0E10`.
-- **CardMulti** `ui_gameoptions_card_multi_01`: card plum `#5A3B5B->#432D46->#3C2742` rx48,
-  highlight blanco .16, liquidos teal TL/BR con ink 5, 2 bolas (naranja r58, magenta r56) y
-  badge VS (circulo ink `#1B0F11` r32, rim bone `#E2D4CE` 4, rayo bone `#FBE6D3`, sin letras);
+- **CardMulti** `ui_gameoptions_card_multi_01` (S3b): card plum `#5A3B5B->#432D46->#3C2742` rx48,
+  highlight blanco .16, liquidos teal TL/BR con ink 5, badge VS (circulo ink `#1B0F11` r32, rim
+  bone `#E2D4CE` 4, rayo bone `#FBE6D3`, sin letras) al centro y **2 personajes RobotTest**
+  (izquierda `pose_wave`, derecha `pose_cheer_mirror`: `cheer` con `inherits` + `mirror`, brazos
+  levantados y piernas separadas; 0 CU; ya no hay bolas);
   TMP "Multiplayer local" 43 regular blanco; Play pill teal (copia `norm/teal.png` 500x210 ->
   340x143) con "Play" 46 regular ink.
 - **ButtonBack** `ui_gameoptions_btn_back_01`: pill teal glossy `#18BCC4->#09A1A6->#05777C`,
   gloss `#7ADBDB` + burbujas `#B6ECEC`, sombra base `#046E74`, flecha bone `#E2D4CE`
   apuntando a la IZQUIERDA con sombra `#045F66` 3u.
-- **Sin arte legacy ni personajes**: `Container` `859516042` esta inactivo; en las capturas no
+- **Sin arte legacy**: `Container` `859516042` esta inactivo; en las capturas no
   hay `BG.jpeg`, `title.png` wordmark cian, `Button_UI.png`, `VS.png`, `group.png` ni sprites
-  de personajes. Tampoco se ve la card muerta "Play With Friends".
+  legacy de personajes. Tampoco se ve la card muerta "Play With Friends". Los unicos
+  personajes visibles son los RobotTest de las cards (S3b, 0 CU, render del rig).
 - **Concepto vs runtime (declarado)**: el concepto v53 y las capturas coinciden pieza a pieza;
   los TMP vivos reemplazan las barras placeholder. No hay estados dinamicos: el panel es
   estatico en edit mode (los handlers solo navegan al click).
@@ -115,12 +116,13 @@ Medidos en P1a sobre los rasters @2x y bg1 simulado a los 3 tamanos (con fitter 
 confirmados en P3 sobre las 3 baselines frescas. Ajustes P1a: probes 1-3 movidos de los rects
 nominales del design (caian sobre swirls que cambian con el reescalado del fitter entre
 1900/1600/1950) a mesetas estables de bg1; probe 4 movido de `[422,-5,12,10]` a
-`[432,-23,24,14]`; probe 10 movido 6u a la derecha (el nominal tocaba el antialias del stroke
-ink de la bola: 0.940); probe 16 movido 5u arriba a `y=-670` (el nominal en `y=-675` invadia
+`[432,-23,24,14]`; probe 16 movido 5u arriba a `y=-670` (el nominal en `y=-675` invadia
 la sombra `#045F66` bajo el asta: ~0.55). Ajuste P3: probe 4 movido de `[432,-23,24,14]` (sim
 0.914 al 1600; captura real 0.839 por el filtrado bilineal de Unity en el borde del swirl) a
-la meseta solida `[350,0,24,12]` (1.000 en los 3 tamanos). El resto de rects/rangos no cambio.
-Todas las fracciones en las 3 baselines superan 0.9 (minimo: P1 al 1600 = 0.938).
+la meseta solida `[350,0,24,12]` (1.000 en los 3 tamanos). Ajuste S3b (2026-12-27): probes
+9, 10, 13 y 14 pasan de las bolas del medallon a los personajes RobotTest (ver "S3b —
+personajes RobotTest en las cards"). Todas las fracciones en las 3 baselines actuales
+superan 0.90 (minimo: P1 al 1600 = 0.938; probes de personaje 1.000).
 
 | # | estado | rect | objetivo | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
 |---|---|---|---|---|---|
@@ -132,12 +134,12 @@ Todas las fracciones en las 3 baselines superan 0.9 (minimo: P1 al 1600 = 0.938)
 | 6 | gameoptions | [-350,692,14,10] | title drip teal TL | (11,172,177) | 1.000 / 1.000 / 1.000 |
 | 7 | gameoptions | [-350,596,16,10] | title drip naranja BL | (246,118,19) | 1.000 / 1.000 / 1.000 |
 | 8 | gameoptions | [-352,323,24,14] | CardSingle body magenta | (209,26,82) | 1.000 / 1.000 / 1.000 |
-| 9 | gameoptions | [-12,269,24,16] | CardSingle bola teal | (9,169,176) | 1.000 / 1.000 / 1.000 |
-| 10 | gameoptions | [-116,247,24,16] | CardSingle bola naranja | (241,123,16) | 1.000 / 1.000 / 1.000 |
+| 9 | gameoptions | [4,338,10,10] | CardSingle robot visor (`pose_wave`) | (85,118,145) | 1.000 / 1.000 / 1.000 |
+| 10 | gameoptions | [12,285,10,10] | CardSingle robot pecho/torso (`pose_wave`) | (143,169,190) | 1.000 / 1.000 / 1.000 |
 | 11 | gameoptions | [-90,96,24,12] | Play single pill naranja | (235,99,8) | 1.000 / 1.000 / 1.000 |
 | 12 | gameoptions | [-352,-197,24,14] | CardMulti body plum | (72,48,75) | 1.000 / 1.000 / 1.000 |
-| 13 | gameoptions | [-110,-261,24,16] | CardMulti bola naranja | (241,123,16) | 1.000 / 1.000 / 1.000 |
-| 14 | gameoptions | [86,-259,24,16] | CardMulti bola magenta | (236,14,77) | 1.000 / 1.000 / 1.000 |
+| 13 | gameoptions | [-170,-178,10,10] | CardMulti robot A visor (izq, `pose_wave`) | (85,118,145) | 1.000 / 1.000 / 1.000 |
+| 14 | gameoptions | [175,-224,10,10] | CardMulti robot B pecho/torso (der, `pose_cheer_mirror`) | (142,169,190) | 1.000 / 1.000 / 1.000 |
 | 15 | gameoptions | [-90,-414,24,12] | Play multi pill teal | (14,155,157) | 1.000 / 1.000 / 1.000 |
 | 16 | gameoptions | [-12,-670,14,8] | ButtonBack asta flecha bone | (227,213,206) | 0.991 / 0.991 / 0.991 |
 
@@ -169,6 +171,76 @@ PASS, minimo **0.938** (probe 1 a 900x1600). Medianas RGB y fracciones por taman
 
 Tamanos retuneados S1a (fontStyle 0, `m_fontAsset` + `m_sharedMaterial` de marca en
 `expected_fields`): SELECT MODE 49, Single Player 43, Multiplayer local 43, Play 46 (x2).
+
+### S3b — personajes RobotTest en las cards (2026-12-27)
+
+Change `feedback-cliente`, slice S3b: `ui_gameoptions_card_single_01` y
+`ui_gameoptions_card_multi_01` (820x480, mismos id/px/GUID `dce3614f-...` / `190a3235-...`)
+pasan de `source: svg` (cards con medallon de bolas) a `source: composite`:
+- Bases SVG sin bolas en `Docs/art/ui/gameoptions/src/`:
+  `ui_gameoptions_card_single_01_base.svg` (card magenta + highlight + blobs) y
+  `ui_gameoptions_card_multi_01_base.svg` (plum + liquidos teal + badge VS), rasterizadas @2x
+  con Chrome 159.0.8154.113 headless -> `approved/ui_gameoptions_card_single_01_base@2x.png`
+  (sha256 `09333969...`) y `..._multi_01_base@2x.png` (`301c02fa...`), 1640x960 RGBA8.
+- Poses del rig (`Docs/art/characters/robot_test/`): `pose_wave.png` (`b9ce7670...`) en las
+  dos cards y `pose_cheer_mirror.png` (`b6c86c17...`, nueva pose `cheer_mirror` en
+  `Assets/Art/Characters/RobotTest/poses.json`: `inherits: cheer` + `mirror: true`; render
+  Pillow deterministico, 0 CU) como robot derecho de CardMulti. `home`, `wave` y `cheer` no
+  cambiaron de bytes; la pose neutra sigue reproduciendo la evidencia del rig (max_abs 0).
+- Capas `build.op composite` a 820x480: CardSingle base `[0,0,820,480]` + `pose_wave`
+  `[298,64,225,300]`; CardMulti base `[0,0,820,480]` + `pose_wave` `[142,84,195,260]` +
+  `pose_cheer_mirror` `[482,84,195,260]`. Rects simetricos respecto de x=410 (badge VS al
+  centro). Son mayores que los nominales del design (`[335,115,150,200]` /
+  `[230,115,150,200]` / `[450,115,150,200]`): el canvas 887x1182 de la pose tiene 226/227 px
+  vacios arriba/abajo (el contenido mide 61.7% del alto), asi que con el rect nominal el
+  personaje quedaba en ~123 px; con los rects finales el contenido mide ~185 px (single) /
+  ~160 px (multi), centrado entre el label y el Play con ~10-12 px de margen.
+- Approved @2x = preview del composite a 1640x960 (`ui_screen_kit.op_composite` de las mismas
+  capas a 2x): `approved/ui_gameoptions_card_single_01@2x.png` sha256 `ac46aab6...`,
+  `approved/ui_gameoptions_card_multi_01@2x.png` sha256 `ca4d2f3a...`; aprobacion
+  `maintainer (auto-delegated)` 2026-12-27, review_url pagina v67.
+- `build_screen.py --screen gameoptions --ack-sha ui_gameoptions_card_single_01
+  ui_gameoptions_card_multi_01` -> 4 writes (2 PNG + manifiesto + ledger); filas de ledger
+  con `autor composite`, `fecha 2026-12-27`; segunda corrida 0 writes. La escena no cambio
+  (mismos sprites/GUIDs): 0 cambios de wiring.
+
+Baselines `gameoptions_900x{1900,1600,1950}.png` regeneradas con Unity 6000.3.10f1 batchmode
+(`BatchCaptureScreen -uiScreen gameoptions -uiScreenBaseline`, sin `-nographics`: PASS 3
+capturas / 0 fallos, exit 0) y volcadas a `Temp/screen-captures/gameoptions/`. Diff vs
+baselines previas (S1a): bad ratio 0.0420 / 0.0498 / 0.0409 y mean abs 2.577 / 3.060 / 2.510;
+bbox de pixeles cambiados `204,577..683,1260` @1900, `204,427..683,1110` @1600 y
+`204,602..683,1285` @1950 (solo el interior de las dos cards; cambio legitimo de arte,
+re-baselinado). Revision visual: en CardSingle el personaje lee bien (cabeza clara con cresta,
+visor azul-gris con ojos cyan y sonrisa, torso azul medio, brazos/guantes, botas), saluda con
+la mano derecha entre el label "Single Player" y el pill "Play" sin solaparlos; en CardMulti
+los dos personajes flanquean el badge VS (izquierda `wave`, derecha `cheer_mirror` con el otro
+brazo levantado y piernas abiertas), ambos legibles sobre el plum y simetricos respecto del
+badge; label "Multiplayer local" y "Play" sin cambios.
+
+Probes re-medidos sobre las 3 baselines nuevas (`min_fraction 0.9`): 16/16 PASS, minimo
+global **0.938** (probe 1 @1600); probes 9, 10, 13 y 14 **1.000** en los 3 tamanos. Rect nuevo
+de 10x10 px de canvas centrado en zonas solidas del composite, verificado con overlay sobre
+las capturas:
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | medido RGB min..max | fraccion 1900/1600/1950 |
+|---|---|---|---|---|---|
+| 9 | gameoptions | [4,338,10,10] | (85,118,145) | 84,117,144 .. 87,119,146 | 1.000/1.000/1.000 |
+| 10 | gameoptions | [12,285,10,10] | (143,169,190) | 140,168,187 .. 146,172,191 | 1.000/1.000/1.000 |
+| 13 | gameoptions | [-170,-178,10,10] | (85,118,145) | 78,106,130 .. 89,123,147 | 1.000/1.000/1.000 |
+| 14 | gameoptions | [175,-224,10,10] | (142,169,190) | 134,161,182 .. 144,171,192 | 1.000/1.000/1.000 |
+
+Objetivo: 9 = visor del robot de CardSingle (`pose_wave`, svg 409,152,10,10); 10 =
+pecho/torso del robot de CardSingle (svg 417,205,10,10); 13 = visor del robot A de CardMulti
+(izquierda, `pose_wave`, svg 235,158); 14 = pecho/torso del robot B de CardMulti (derecha,
+`pose_cheer_mirror`, svg 580,204). Rangos `rgb`: visor `[[60,110],[95,145],[120,170]]`
+(probes 9 y 13), torso `[[115,165],[140,195],[165,215]]` (probes 10 y 14). Nota: el design
+sugeria "robot A light head + robot B torso"; la corona clara de la cabeza no tiene una
+mancha solida de 10x10 (max ~9x8 px con highlight y contorno), por eso probe 13 usa el visor
+de A (parte de la cabeza, solido 14x14). Probes 1-8, 11, 12, 15 y 16 sin cambios.
+
+Gate: `python tools/art/check_screen.py --screen gameoptions --captures` PASS 0 hallazgos
+(3/3 archivos, 16 probes x 3 tamanos); `--screen gameoptions` estatico PASS; `build_screen.py
+--screen gameoptions --dry-run` 0 writes / manifiesto y ledger sin cambios.
 
 
 ## Probe edit-mode (Unity MCP, sin Play)
@@ -303,7 +375,7 @@ real no es ejecutable desatendido: se invoco `Login.StartGame()` (mismo callback
 - **Back pill sin SFX propio**: `Hide()` toca `SfxPanelClose`; sin `UiTapSfxMarker` ni
   `SfxControllerClick` en el boton nuevo.
 - **Badge VS sin probe** (cobertura irregular del rayo bone): cubierto por revision visual +
-  negativos; el probe 14 mide la bola magenta adyacente.
+  negativos; el probe 14 (S3b) mide el pecho del robot B adyacente.
 - **Reinterpretacion del backdrop**: `bg1` reusado byte a byte (0 CU, misma familia que
   MainMenu; mas denso que el `BG.jpeg` legacy). No se corrio Layer.
 - **UI modernizacion / cambio UX intencional**: el panel `1145341976` pasa a stretch y al
@@ -311,9 +383,9 @@ real no es ejecutable desatendido: se invoco `Login.StartGame()` (mismo callback
   tapa el menu y los pills SHOP/BALLPASS/SETTINGS (antes flotaban encima y eran clickeables).
   Se cierra con Back. Cerrado (`-2000`) el menu funciona igual. Store y GameOptions nunca
   abren a la vez.
-- **Edicion estatica**: en edit mode las baselines muestran backdrop + chrome + TMP vivos; no
-  hay estados dinamicos adicionales. Los probes asumen ancho de canvas 900 (`CanvasScaler`
-  900x1900 match 0).
+- **Edicion estatica**: en edit mode las baselines muestran backdrop + chrome + personajes
+  RobotTest fijos (S3b) + TMP vivos; no hay estados dinamicos adicionales. Los probes asumen
+  ancho de canvas 900 (`CanvasScaler` 900x1900 match 0).
 - **`powerUpsSelectionPanel`**: campo huerfano preexistente en YAML (`7700000201`, no existe
   en `MainMenu.unity` ni en la clase actual); se conserva intacto por YAML, no se resuelve ni
   se borra.
