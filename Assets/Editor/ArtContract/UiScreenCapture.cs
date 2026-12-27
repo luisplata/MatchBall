@@ -183,7 +183,11 @@ namespace DarkVoid.ArtContract
         public string[] hide;
         public UiScreenCapturePrefabPlace[] place;
         public string[] sizes;
-        /// <summary>v1.5: prohibido en modo prefab; se declara solo para rechazarlo con mensaje.</summary>
+        /// <summary>
+        /// v1.5: prohibido en modo prefab; se declara solo para rechazarlo con mensaje.
+        /// JsonUtility lo materializa no-null aunque el JSON no traiga `layout`: la presencia
+        /// se evalua con HasDeclaredLayout (miembros no-null), nunca con != null.
+        /// </summary>
         public UiScreenCaptureLayout layout;
     }
 
@@ -480,7 +484,7 @@ namespace DarkVoid.ArtContract
                     LayoutTouch layoutTouch = new LayoutTouch();
                     try
                     {
-                        if (state.layout != null
+                        if (HasDeclaredLayout(state.layout)
                             && !ApplyLayout(scene, gos, rects, images, state.layout, state.id,
                                 layoutTouch, out stateProblem))
                         {
@@ -862,7 +866,7 @@ namespace DarkVoid.ArtContract
                     problem = sizeProblem;
                     return false;
                 }
-                if (state.layout != null)
+                if (HasDeclaredLayout(state.layout))
                 {
                     problem = "capture.states[" + i
                         + "].layout solo se declara con target .unity (modo escena)";
@@ -1274,7 +1278,7 @@ namespace DarkVoid.ArtContract
                     problem = sizeProblem;
                     return false;
                 }
-                if (state.layout != null)
+                if (HasDeclaredLayout(state.layout))
                 {
                     string layoutProblem = ValidateLayoutSchema(state.layout,
                         "capture.states[" + i + "].layout", root);
@@ -1831,6 +1835,20 @@ namespace DarkVoid.ArtContract
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// v1.5: un `state.layout` declarado se detecta por sus miembros, no por != null:
+        /// JsonUtility materializa un objeto no-null para un campo [Serializable] ausente
+        /// (layoutNull=False aun sin clave `layout` en el contrato). Un objeto sin ningun
+        /// miembro (layout ausente o `{}`) no cuenta como layout; el schema estricto de
+        /// claves desconocidas / `{}` / pertenencia de fileIDs vive en Python (screen_contract.py).
+        /// </summary>
+        static bool HasDeclaredLayout(UiScreenCaptureLayout layout)
+        {
+            return layout != null
+                && (layout.scaler != null || layout.letterbox != null
+                    || layout.rects != null || layout.sprites != null);
         }
 
         /// <summary>v1.5: espeja el schema de `state.layout` (claves desconocidas: ver Python).</summary>
