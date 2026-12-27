@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "character": "robot_test",
+  "angle_convention": "grados por hueso; positivo = antihorario en pantalla (rotacion Z de Unity vista por camara); la rotacion se aplica sobre joint_canvas y se hereda a los huesos hijos",
+  "poses": {
+    "home": {
+      "desc": "neutra (T-pose del rig, 0 grados): reproduce Docs/art/evidence/character-rig-reassembled.png",
+      "bones": {}
+    },
+    "wave": {
+      "desc": "saluda: brazo derecho (pantalla) levantado con antebrazo extendido, brazo izquierdo relajado, leve inclinacion de cabeza",
+      "bones": {
+        "head": -6,
+        "arm_up_r": 44,
+        "arm_lo_r": 10,
+        "arm_up_l": 14,
+        "arm_lo_l": 16
+      }
+    },
+    "cheer": {
+      "desc": "festeja: brazo izquierdo (pantalla) levantado, brazo derecho bajo, pierna izquierda separada, cabeza inclinada",
+      "bones": {
+        "head": 6,
+        "arm_up_l": -34,
+        "arm_lo_l": -14,
+        "arm_up_r": -22,
+        "arm_lo_r": -10,
+        "leg_l": -16,
+        "leg_r": 4
+      }
+    }
+  }
+}

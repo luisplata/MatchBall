@@ -227,6 +227,16 @@ las 12 baselines (`min_fraction 0.9`): 84/84 PASS, minimo **0.990** (probes 1 @9
 en los 3 altos; probe 7 0.995), resto 1.000. `check_screen.py --screen configuracion
 --captures` PASS 0 hallazgos (12/12).
 
+### Re-medicion S3a — personaje RobotTest en la card de MainMenu (2026-12-27)
+
+Change `feedback-cliente`, slice S3a (`ui_mainmenu_card_01` pasa a composite base sin bolas +
+pose `wave` del rig RobotTest en MainMenu). Las 12 baselines de configuracion se regeneraron con
+Unity 6000.3.10f1 batchmode (`BatchCaptureScreen -uiScreen configuracion -uiScreenBaseline`, sin
+`-nographics`: exit 0) y salieron **byte-identicas** a las de S1a/S2 (0 cambiadas): el modal
+Configuration y su backdrop tapan el menu en los 4 estados. Contrato/probes sin cambios;
+`check_screen.py --screen configuracion --captures` PASS 0 hallazgos (12/12) contra las
+baselines regeneradas copiadas a `Temp/screen-captures/configuracion/`.
+
 
 ## Negativos (solo `Temp/`, restaurado; `git status` limpio)
 

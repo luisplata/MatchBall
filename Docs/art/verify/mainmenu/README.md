@@ -71,7 +71,7 @@ ScreenSpaceCamera, camara `180168347`, plane 100, sorting order 0; `CanvasScaler
 
 | Estado | show | hide | Que se ve |
 |---|---|---|---|
-| `menu` | `1765404667` (Canvas) | `[]` | Menu completo: BG full-bleed + logo de marca (titulo) + card + 4 botones + 5 labels TMP (S2) |
+| `menu` | `1765404667` (Canvas) | `[]` | Menu completo: BG full-bleed + logo de marca (titulo) + card con personaje RobotTest + 4 botones + 5 labels TMP (S2/S3a) |
 
 | Tamano | Rol | Archivos |
 |---|---|---|
@@ -99,9 +99,11 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
   centrado en `[0, 676.5]`. S2 reemplazo la placa oscura `#2A1524` (RGB ~39..48 / 18..25 /
   33..39) + label TMP "MATCH BALLANCE" (64 px, outline oscuro) por el logo; ver "S2 — logo de
   marca como titulo". Es la unica pieza con texto horneado del pipeline (excepcion declarada).
-- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) + 3
-  bolas (naranja 241,123,16; teal 9,169,176; magenta 236,14,77) con highlights y bordes oscuros, y
-  tagline "EQUILIBRA LAS BOLAS" blanco centrado sobre la pill oscura del pie de la card.
+- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) y
+  **personaje RobotTest** (S3a: pose `wave` del rig cutout, 0 CU; cabeza claro/visor teal/torso
+  azul medio, saludando de pie sobre la pill) en lugar de las 3 bolas v1 (naranja 241,123,16;
+  teal 9,169,176; magenta 236,14,77), con la tagline "EQUILIBRA LAS BOLAS" blanca centrada sobre
+  la pill oscura del pie de la card.
 - 4 botones glossy con su color de concepto y label TMP centrado: PLAY naranja (blanco outlined),
   SHOP teal (blanco outlined), BALLPASS magenta (blanco outlined), SETTINGS bone (fill oscuro
   `#1A0E10`, sin outline). Labels legibles y sin recorte; BALLPASS/SETTINGS ocupan casi todo el
@@ -247,6 +249,57 @@ Gate: `check_screen.py --screen mainmenu --captures` PASS 0 hallazgos (3/3) con 
 regeneradas copiadas a `Temp/screen-captures/mainmenu/`; `build_screen.py --screen mainmenu
 --dry-run` 0 writes; `configuracion` (12 baselines regeneradas, byte-identicas) PASS 0.
 
+### S3a — personaje RobotTest en la card (2026-12-27)
+
+Change `feedback-cliente`, slice S3a: `ui_mainmenu_card_01` (680x600, mismos id/px/GUID
+`dbb1744a-ff3d-f388-487a-4d36d6bd883b`) pasa de `source: svg` (card + 3 bolas) a
+`source: composite`: base SVG sin bolas `ui_mainmenu_card_01_base.svg` rasterizada @2x
+(`ui_mainmenu_card_01_base@2x.png` 1632x1440) + `Docs/art/characters/robot_test/pose_wave.png`
+(pose `wave` del rig `RobotTest`, 887x1182, render Pillow 0 CU con
+`tools/art/render_character_pose.py` desde `parts.json` + `poses.json`). Capas del build a
+680x600: base `[0,0,680,600]`, pose `[118,2,440,586]` (pies apoyados en el borde superior de la
+pill de tagline). Ya no quedan bolas circulares; la pose neutra (`home`) reproduce la
+evidencia `Docs/art/evidence/character-rig-reassembled.png` (max_abs 0, 0 px distintos). La
+escena no cambio (mismo Image `1667539688` / mismo sprite GUID), por eso no hay cambios de
+wiring; solo se re-baselineo la imagen de la card.
+
+Baselines `menu_900x{1900,1600,1950}.png` regeneradas con Unity 6000.3.10f1 batchmode
+(`BatchCaptureScreen -uiScreen mainmenu -uiScreenBaseline`, sin `-nographics`: PASS, exit 0) y
+volcadas a `Temp/screen-captures/mainmenu/`. Diff vs baselines S2: confinado al interior de la
+card (`bbox 248,505..650,877` a 1900; `248,355..650,727` a 1600; `248,530..650,902` a 1950);
+bad ratio 0.0464 / 0.0551 / 0.0452 y mean abs 2.851 / 3.385 / 2.778 (cambio legitimo de arte,
+re-baselinado). Revision visual: el personaje lee bien (cabeza claro con cresta, visor teal con
+ojos cyan y sonrisa, torso azul medio, brazos/guantes, botas), saluda con la mano derecha
+levantada junto a la cabeza, la otra mano baja a un costado, los pies apoyan en la pill;
+etiqueta "EQUILIBRA LAS BOLAS" legible sin solape; en los 3 altos la card queda centrada.
+
+Probes re-medidos sobre las 3 baselines nuevas (`min_fraction 0.9`): 10/10 PASS, minimo
+**1.000**. Probes 3-5 cambian de las 3 bolas al personaje: 3 = cresta/cabeza azul claro de la
+pose wave (`[-30, 405, 18, 18]`, medido RGB 191..200 / 211..218 / 225..237, mediana 196,215,230);
+4 = visor teal oscuro entre los ojos (`[0, 360, 20, 20]`, medido RGB 83..88 / 114..121 / 141..147,
+mediana 85,118,145); 5 = placa de pecho azul medio (`[-30, 254, 20, 20]`, medido RGB 131..147 /
+159..172 / 182..197, mediana 139,167,189). Rangos `rgb`: probe 3 R 172..220, G 191..239,
+B 206..254; probe 4 R 61..109, G 94..142, B 121..169; probe 5 R 115..163, G 143..191, B 165..213.
+Probes 1, 2, 6-10 sin cambios.
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | menu | [-62,744,40,14] | (242,123,18)/(242,123,18)/(242,123,18) | 1.000/1.000/1.000 |
+| 2 | menu | [-200,378.67,30,24] | (238,26,85)/(238,26,85)/(238,26,85) | 1.000/1.000/1.000 |
+| 3 | menu | [-30,405,18,18] | (196,215,230)/(196,215,230)/(196,215,230) | 1.000/1.000/1.000 |
+| 4 | menu | [0,360,20,20] | (85,118,145)/(85,118,145)/(85,118,145) | 1.000/1.000/1.000 |
+| 5 | menu | [-30,254,20,20] | (139,167,189)/(139,167,189)/(139,167,189) | 1.000/1.000/1.000 |
+| 6 | menu | [0,-87.17,80,12] | (243,132,30)/(243,132,30)/(243,132,30) | 1.000/1.000/1.000 |
+| 7 | menu | [0,-273.83,80,12] | (92,193,193)/(92,193,193)/(92,193,193) | 1.000/1.000/1.000 |
+| 8 | menu | [0,-464,80,12] | (230,94,141)/(230,94,141)/(230,94,141) | 1.000/1.000/1.000 |
+| 9 | menu | [0,-648.83,80,12] | (225,215,213)/(225,215,213)/(225,215,213) | 1.000/1.000/1.000 |
+| 10 | menu | [-370,140,20,40] | (53,18,42)/(44,15,35)/(53,18,42) | 1.000/1.000/1.000 |
+
+Gate: `check_screen.py --screen mainmenu --captures` PASS 0 hallazgos (3/3);
+`build_screen.py --screen mainmenu --ack-sha ui_mainmenu_card_01` 3 writes (PNG card, manifiesto,
+fila de ledger), segunda corrida 0 writes; `configuracion` (12 baselines regeneradas,
+byte-identicas: el modal tapa el menu) PASS 0.
+
 ## Que verifica el gate (`check_screen.py --captures`)
 
 Por estado x tamano (3 pares): `CAPTURE-MISSING` (falta fresco o baseline, naming cual),
@@ -339,9 +392,9 @@ roto no se "arregla" re-baselinando.
 - Placeholder wordmark no aplica (desde S2 el titulo es el logo de marca
   `ui_mainmenu_logo_01`, texto horneado de marca como excepcion declarada).
 - El diff por tolerancia deja pasar cambios localizados chicos (< 0.5% de pixeles con |delta| >
-  16 y mean abs <= 2.0): los probes cubren las regiones semanticas (placa, card, 3 bolas, 4
-  franjas de botones, fondo lateral); un cambio de arte fuera de esas regiones se juzga en review
-  de la captura.
+  16 y mean abs <= 2.0): los probes cubren las regiones semanticas (logo, card, personaje
+  RobotTest: cabeza/visor/torso, 4 franjas de botones, fondo lateral); un cambio de arte fuera de
+  esas regiones se juzga en review de la captura.
 - Los probes asumen ancho de canvas 900 (`CanvasScaler` 900x1900 match 0); si el contrato cambia
   el frame de authoring, hay que re-mapear rects.
 

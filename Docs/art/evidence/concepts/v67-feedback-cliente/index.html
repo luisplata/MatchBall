@@ -26,8 +26,8 @@
 </style>
 </head>
 <body>
-  <h1>MatchBallance &mdash; feedback cliente: logo de marca como titulo de MainMenu</h1>
-  <p class="lead">Slice <b>S2</b> del change <code>feedback-cliente</code> (2026-12-27). El titulo de
+  <h1>MatchBallance &mdash; feedback cliente: logo de marca como titulo y personaje en la card de MainMenu</h1>
+  <p class="lead">Slices <b>S2</b> (logo de marca como titulo) y <b>S3a</b> (personaje RobotTest en la card) del change <code>feedback-cliente</code> (2026-12-27). El titulo de
   MainMenu pasa a ser el <b>logo de marca</b> "MATCH BALLANCE" (match expuesto: MATCH naranja +
   BALL [bola] ANCE teal, contorno tinta, splash magenta y gotas), recortado del export de marca
   <code>Docs/art/brand/export/logo_primary_transparent_2200x1300.png</code>. Se retiran la placa
@@ -49,6 +49,24 @@
     <figure class="phone"><a href="mainmenu_after_900x1900.jpg?v=67" target="_blank"><img src="mainmenu_after_900x1900.jpg?v=67" alt="MainMenu despues S2 900x1900"></a><figcaption><b>Despues &mdash; 900x1900</b>Logo de marca como titulo; Card y 4 botones bajan 88 unidades; 5 labels TMP (tagline + botones).</figcaption></figure>
     <figure class="phone"><a href="mainmenu_after_900x1600.jpg?v=67" target="_blank"><img src="mainmenu_after_900x1600.jpg?v=67" alt="MainMenu despues S2 900x1600"></a><figcaption><b>Despues &mdash; 900x1600 (safe core)</b>Todo visible: logo arriba en y 799 (1 px del borde), SETTINGS abajo en -796.33 (3.7 px del borde), dentro de &plusmn;800.</figcaption></figure>
     <figure class="phone"><a href="mainmenu_after_900x1950.jpg?v=67" target="_blank"><img src="mainmenu_after_900x1950.jpg?v=67" alt="MainMenu despues S2 900x1950"></a><figcaption><b>Despues &mdash; 900x1950</b>Mismo centro y proporciones (canvas 900x1900 match 0).</figcaption></figure>
+  </div>
+
+  <h2>Personaje RobotTest en la card &mdash; <code>ui_mainmenu_card_01</code> (S3a) <span class="tag ok">aprobado 2026-12-27</span></h2>
+  <p class="lead">Slice <b>S3a</b>: la card de MainMenu deja las 3 bolas decorativas y pasa a mostrar al
+  <b>personaje RobotTest</b> (rig cutout <code>Assets/Art/Characters/RobotTest</code>) en la pose
+  <code>wave</code>, de pie sobre la pill de tagline. Base SVG sin bolas
+  (<code>ui_mainmenu_card_01_base.svg</code>, Chrome headless @2x 1632x1440) + pose renderizada con
+  Pillow (<code>tools/art/render_character_pose.py</code>, 887x1182, <b>0 CU</b>) compuestas por el
+  builder (<code>build.op composite</code>: base <code>[0,0,680,600]</code>, pose
+  <code>[118,2,440,586]</code>). Mismos id/px/GUID (<code>dbb1744a&hellip;</code>); la escena no cambia.
+  La pose neutra <code>home</code> reproduce la evidencia del rig pixel a pixel. Probes 3-5 pasan a
+  cabeza / visor / torso del personaje.</p>
+  <div class="grid">
+    <figure class="wide"><a href="ui_mainmenu_card_01@2x.png?v=67" target="_blank"><img src="ui_mainmenu_card_01@2x.png?v=67" alt="ui_mainmenu_card_01 approved @2x con personaje RobotTest"></a><figcaption><b>ui_mainmenu_card_01 &mdash; approved @2x 1360x1200 (entrega 680x600)</b>Preview del composite a 2x: card base sin bolas + pose <code>wave</code> sobre la pill. GUID <code>dbb1744a-ff3d-f388-487a-4d36d6bd883b</code>.</figcaption></figure>
+  </div>
+  <div class="grid">
+    <figure class="phone"><a href="card_before_900x1900.jpg?v=67" target="_blank"><img src="card_before_900x1900.jpg?v=67" alt="MainMenu S2 con 3 bolas 900x1900"></a><figcaption><b>Antes (S2) &mdash; 900x1900</b>Card con 3 bolas decorativas (naranja/teal/magenta).</figcaption></figure>
+    <figure class="phone"><a href="card_after_900x1900.jpg?v=67" target="_blank"><img src="card_after_900x1900.jpg?v=67" alt="MainMenu S3a con personaje RobotTest 900x1900"></a><figcaption><b>Despues (S3a) &mdash; 900x1900</b>RobotTest saludando de pie sobre la pill; tagline TMP legible; sin bolas.</figcaption></figure>
   </div>
 
   <h2>Que cambio en S2</h2>
