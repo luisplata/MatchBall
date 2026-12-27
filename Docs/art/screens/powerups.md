@@ -40,6 +40,13 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
   card plum #2D1A2B, bola 176x176, disco de seleccion Knob teal #6FC8C7 236x236, badge Knob
   ink 58x58 con contador "xN" 30pt, label strip bone 196x40. Sin piezas de este contrato en
   los prefabs (regla pieza<->nodo). **Los scripts y la logica de seleccion quedan intactos**.
+  S1c: los 3 TMP del selector (`PowerUpsSelectorPanel.prefab`: titulo `1106683360`, Confirm
+  `7700000203` "Listo", Cancel `7700000213` "Volver") y el contador `455658489810682547` "x6"
+  de `PowerUpSelector.prefab` pasan a la brand font **MatchBallance Display SDF**
+  (`m_fontAsset` `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+  `m_sharedMaterial` default de marca `{fileID: 2606188074476775290, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`), tamanos sin retune (46/46/46 y
+  30); el gemelo `PowerUpsSelectorPanelPortrait.prefab` recibe el mismo swap (ver lobby.md).
 - **0 cambios de C# runtime** (AD-15): el lock landscape del dispositivo es una **limitacion
   manual documentada**; `PvPPowerUpsScreen`, `ShowProfileInLobby`, `PowerUpsSelectionPanelView`,
   `PowerUpSelector` y `ShowPowerUpsInLobby` intactos. **0 archivos del kit**; la unica pieza de
@@ -199,10 +206,14 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   Avatares: Image `1313802271` (`PlayerAvatar` `80793527...`) y `740925879` (`NpcAvatar`
   `996c4027...`) conservados, `m_RaycastTarget 0`. TMPs `1619928936` ("Player") y `2019718525`
   ("Player 2"): `m_text` intacto, `m_RaycastTarget 0`, `m_fontColor` bone-light
-  `(0.9843137, 0.9019608, 0.827451, 1)` rgba `4226208767`.
+  `(0.9843137, 0.9019608, 0.827451, 1)` rgba `4226208767`; S1c: brand font MatchBallance
+  Display SDF (`m_fontAsset` `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type:
+  2}`, `m_sharedMaterial` default de marca `{fileID: 2606188074476775290, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`), tamanos SIN retune (36/36).
 - `Vs` TMP (`2108906708` / RT `2108906709` / TMP `2108906710`): RT anchors `.5`, pos
   `(0,20)`, sizeDelta `(200,50)`, pivot `.5`; `m_text "Vs"` intacto, `m_fontSize 80`,
-  `m_RaycastTarget 0`, `m_fontColor` bone-light rgba `4226208767`.
+  `m_RaycastTarget 0`, `m_fontColor` bone-light rgba `4226208767`; S1c: brand font
+  (`m_fontAsset` + `m_sharedMaterial` de marca, `m_fontStyle 0`), 80pt sin retune.
 - `VsBurst` (`1975300021`, hijo de `ShowProfile`, entre Scroll View y el TMP Vs): RT
   `1975300022` anchors `.5`, pos `(0,0)`, sizeDelta `(190,190)`, pivot `.5`; Image
   `1975300024` pieza burst (sin letras; el TMP "Vs" va encima).
@@ -240,7 +251,8 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
   0, ShowProfile RT full-stretch, GridLayout Horizontal / FixedColumnCount 2 / 700x400 / 50x150
   / MiddleCenter, paneles Image (pieza, type 0, preserveAspect 0, raycast 0), Scroll View Image
   enabled 0, Viewport RT full-stretch, avatares raycast 0 + sprites conservados, TMPs Player /
-  Player 2 / Vs (raycast 0, bone-light rgba 4226208767, Vs 80pt, RT (0,20) 200x50), rules,
+  Player 2 / Vs (raycast 0, bone-light rgba 4226208767, Vs 80pt, RT (0,20) 200x50; S1c: brand
+  font `m_fontAsset` + `m_sharedMaterial`), rules,
   y por cada nodo nuevo GO activo (layer 5, nombre), RT (father, anchors, pos, size, pivot) e
   Image (raycast 0, sprite, type 0, preserveAspect 1, color blanco).
 - Sin `sprite_fields` (todas las referencias de piezas son `nodes[].field = m_Sprite`).
@@ -1155,13 +1167,17 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
         "m_RaycastTarget": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
         "rgba": "4226208767",
-        "m_text": "Player"
+        "m_text": "Player",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2019718525": {
         "m_RaycastTarget": "0",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
         "rgba": "4226208767",
-        "m_text": "Player 2"
+        "m_text": "Player 2",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2108906709": {
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
@@ -1175,7 +1191,9 @@ y +-438.46): margen >= 21 vertical y >= 225 horizontal.
         "m_fontSize": "80",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
         "rgba": "4226208767",
-        "m_text": "Vs"
+        "m_text": "Vs",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1427324114": {
         "profileCanvasGroup": "{fileID: 333017795}"

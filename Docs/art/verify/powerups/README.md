@@ -109,6 +109,32 @@ hueco central (el rect nominal `[0,236,20,6]` caia fuera del arco y el lateral q
 los paneles en profile); el rim del panel se mide con 4u de ancho (el rect de 6u mezclaba ink);
 ambos se midieron sobre la compuesta antes de P2. Sin ajustes post-baseline.
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG de `powerups_profile`; `powerups_selector` x3 queda byte-identica:
+el interior del selector no se dibuja en edit-mode) tras el rollout tipografico S1c: los 3 TMP
+de `PvPPowerUps.unity` ("Player" `1619928936` 36pt, "Player 2" `2019718525` 36pt, "Vs"
+`2108906710` 80pt) pasan a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID:
+11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de
+marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+`m_fontStyle 0` ya era 0), tamanos SIN retune. Los prefabs ungated `PowerUpsSelectorPanel.prefab`
+(1106683360/7700000203/7700000213, 46pt) y `PowerUpSelector.prefab` (455658489810682547 "x6"
+30pt) reciben el mismo swap. `expected_fields` congela `m_fontAsset` + `m_sharedMaterial` de
+marca en los 3 TMP de escena. Re-medidos los 18 probes (54 evaluaciones: 14 "both" x 2 estados +
+4 solo profile, x 3 tamanos) sobre las 6 baselines: todos PASS; minimo **0.565** (probe 5 @
+1600x900, `min 0.45`); margen minimo +0.090 (probes 11/12 @1600x900 = 0.690 vs `min 0.60`).
+No-1.000: 5/6 = 0.590/0.565/0.581, 11/12 = 0.719/0.690/0.691, 13/14 = 0.625/0.667/0.625, 17
+(profile) = 0.750/1.000/0.750, 18 (profile) = 0.802/0.786/0.812; los demas 1.000.
+
+Gate: `check_screen.py --screen powerups --captures` -> `CAPTURES checked (6/6 archivos | 2
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (1900x900): "Player" 103x31 px (antes 97x32), "Player 2" 137x32 px (antes 126x32), "Vs"
+84x74 px dentro del RT 200x50 (antes 88x74; desborde vertical pre-existente del glifo "Vs"
+sobre el burst); el diff contra la baseline previa se limita a x 681..1229, y 421..478 en
+1900x900 (nombres + Vs; paneles, avatares, halo, placa y burst identicos). Sin recorte en los 3
+tamanos horizontales.
+
 ## Negativos (todos fallan como se espera; sandbox `Temp/powerups-neg/` con copia de
 contrato/manifiesto/escena/build/piezas, `--root` del gate; archivos reales intactos)
 

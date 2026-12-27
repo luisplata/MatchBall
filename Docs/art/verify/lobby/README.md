@@ -155,6 +155,29 @@ Afinado P3 sobre las baselines reales (sin tocar escena ni piezas) respecto del 
   los centros reales de avatar (-192.5/+195.5, 478.5); el nominal `[-+194,575,16,8]` daba
   0.297/0.312 bordeando el plasma.
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG de `lobby_profile`; `lobby_countdown` x3 queda byte-identica: no
+tiene TMPs) tras el rollout tipografico S1c: los 3 TMP de `Lobby.unity` ("Player"
+`1619928936` 44pt, "NPC" `2019718525` 44pt, "Vs" `2108906710` 80pt) pasan a `MatchBallance
+Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724,
+type: 2}`, `m_sharedMaterial` default de marca `{fileID: 2606188074476775290, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0` ya era 0), tamanos SIN retune
+(44/44/80). El prefab `PowerUpsSelectorPanelPortrait.prefab` (alpha 0, no dibujado en
+edit-mode) recibe el mismo swap en sus 3 TMP (46pt). `expected_fields` congela `m_fontAsset` +
+`m_sharedMaterial` de marca en los 3 TMP de escena. Re-medidos los 27 probes (81 evaluaciones:
+11 "both" x 2 estados + 5 solo profile, x 3 tamanos) sobre las 6 baselines (`min_fraction` por
+probe): todos PASS; minimo **0.738** (probes 7 y 18, `min 0.40`); no-1.000: 7/18 = 0.738, 25 =
+0.990, 26 = 0.979, 27 = 0.787; los demas 1.000. La tabla de P3 de arriba sigue vigente.
+
+Gate: `check_screen.py --screen lobby --captures` -> `CAPTURES checked (6/6 archivos | 2
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): "Player" 127x39 px (antes 119x40) y "NPC" 74x30 px (antes 86x30) centrados
+en las cards 336x520; "Vs" ocupa el centro del burst como antes; el diff contra la baseline
+previa se limita a x 192..688, y 613..678 (nombres + Vs; cards, avatares, halo, slider y pills
+identicos). Sin recorte en los 3 altos.
+
 ## Negativos (todos fallan como se espera; sandboxes `Temp/lobby-pve/neg` y `negcap` con
 `--root`; archivos reales intactos)
 

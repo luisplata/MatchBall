@@ -173,6 +173,24 @@ instrucciones.
 Diff frescas vs baselines: **9/9 con bad ratio 0.000000 y mean abs 0.0000** (capturas
 deterministas en el mismo Editor).
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (9 PNG = 3 estados x 3 tamanos) tras el rollout tipografico S1c: los 2
+TMP de `ExampleToPass.prefab` (`103594996713840311` "99" 36pt y `3999171409297778511` "New
+Text" 36pt) pasan a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000,
+guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca
+`{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle
+0` ya era 0), tamanos SIN retune. `expected_fields` congela `m_fontAsset` + `m_sharedMaterial`
+de marca en ambos. Re-medidos los 15 probes (45 evaluaciones: 6 locked + 6 claimable + 3
+claimed, x 3 tamanos): todos PASS con fraccion **1.000** en los 45 casos.
+
+Gate: `check_screen.py --screen ballpassreward --captures` -> `CAPTURES checked (9/9 archivos |
+3 estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): "99" 40x23 px (antes 36x24) centrado en el chip `Card` (cantidad con marca
+mas ancha); el diff contra la baseline previa se limita a x 92..133, y 826..852 (solo el "99";
+card, riel, check y fondo identicos) en los 3 estados. Sin recorte en los 3 altos.
+
 ## Negativos (copias en `Temp/ballpassreward-negatives/`, nunca versionados)
 
 Sandbox = copia en `Temp/` de contrato + manifiesto + ledger + approved/src + concept v15 +

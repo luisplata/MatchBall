@@ -251,7 +251,13 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   `2019718524` anchors `.5`, pos `(0, -50)`, sizeDelta `(300, 64)`, pivot `.5`; `m_text`
   intacto, `m_fontSize 44` (`m_fontSizeBase 44`), `m_RaycastTarget 0`, `m_fontColor` plum
   oscuro `{r: 0.1764706, g: 0.1019608, b: 0.1686275, a: 1}` (rgba `4281014829`; contraste
-  ~9:1 sobre el panel bone).
+  ~9:1 sobre el panel bone). S1c: los 3 TMP de la escena ("Player", "NPC", "Vs") pasan a la
+  brand font **MatchBallance Display SDF** (`m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+  2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`);
+  tamanos SIN retune (44/44/80): brand Regular iguala la altura de mayusculas de LiberationSans
+  Regular y suma ~2-6% de avance; los 3 entran en sus RTs (`Docs/art/verify/lobby/README.md`,
+  Re-medicion S1c).
 - `VsBurst` (`2084200021`, hijo de `ShowProfile`): RT `2084200022` anchors `.5`, pos `(0,320)`,
   sizeDelta `(190,190)`, pivot `.5`; Image `2084200024` pieza burst (sin letras). TMP `Vs`
   (`2108906708` / RT `2108906709` / TMP `2108906710`): RT anchors `.5`, pos `(0,320)`,
@@ -302,7 +308,9 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   stretch + `7700000300/301/302` con el guid Portrait en `m_SourcePrefab` y
   `m_CorrespondingSourceObject`). Congela scaler 900x1900 match 0, LetterBoxer 9/19, Canvas
   mode 1/camera/order, fitter 0.5625, sprites de las 11 piezas, anchors/pos/size de
-  Title/placa/halo/Scroll View/GridLayout/avatares/TMPs/VS/Slider/Fill/ReadyPill, 4 guids
+  Title/placa/halo/Scroll View/GridLayout/avatares/TMPs/VS/Slider/Fill/ReadyPill (S1c: los 3
+  TMP de escena `1619928936`/`2019718525`/`2108906710` con brand font `m_fontAsset` +
+  `m_sharedMaterial`), 4 guids
   prohibidos via `forbidden_guids_in_scene`, `sprite_fields` del fill (`m_Type 1`), estado de
   `Filter` m_Enabled 0 y campos de scripts.
 - `canvases`: `[{go 1077409266, order 1, camera 1031605171, plane 100, scaler [900, 1900, 0]}]`.
@@ -321,7 +329,10 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
 - Ediciones: (a) CanvasScaler `7700000004` `m_ReferenceResolution {x: 900, y: 1900}` (match 0);
   (b) Page fitter `6472131163903149296` `m_AspectRatio 0.47368422` (mode 3 FitInParent -> Page
   900x1900 / 757.9x1600 / 900x1900); (c) TMP titulo RT `1106683359` -> `(80, 710)` 540x90
-  (texto/font 46pt bone-light rgba 4226208767/raycast 0 intactos); (d) `PowerUpsSelector` RT
+  (texto/font 46pt bone-light rgba 4226208767/raycast 0 intactos; S1c: los 3 TMP del prefab
+  Portrait -titulo `1106683360`, Confirm `7700000203` "Listo", Cancel `7700000213` "Volver"-
+  pasan a la brand font con el mismo swap que el horizontal `PowerUpsSelectorPanel.prefab`,
+  `m_fontAsset`/`m_sharedMaterial` de marca y `m_fontStyle 0`, 46pt sin retune); (d) `PowerUpsSelector` RT
   `349218513` -> anchors `.5/.5`, pos `(0, -50)`, sizeDelta `(620, 760)`; su Image `349218515`
   sigue `m_Enabled 0`; CanvasGroup `349218514` intacto; (e) `Scroll View` `849817641` /
   `Viewport` `1271611697` stretch intactos; `Content` RT `1975291590` stretch-horizontal top
@@ -1803,7 +1814,9 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "m_fontSizeBase": "44",
         "m_fontColor": "{r: 0.1764706, g: 0.1019608, b: 0.1686275, a: 1}",
         "rgba": "4281014829",
-        "m_text": "Player"
+        "m_text": "Player",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2019718524": {
         "m_Father": "{fileID: 977945358}",
@@ -1819,7 +1832,9 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "m_fontSizeBase": "44",
         "m_fontColor": "{r: 0.1764706, g: 0.1019608, b: 0.1686275, a: 1}",
         "rgba": "4281014829",
-        "m_text": "NPC"
+        "m_text": "NPC",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "2108906709": {
         "m_Father": "{fileID: 333017794}",
@@ -1835,7 +1850,9 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "m_fontSizeBase": "80",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
         "rgba": "4226208767",
-        "m_text": "Vs"
+        "m_text": "Vs",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "214816618": {
         "m_Father": "{fileID: 1077409272}",

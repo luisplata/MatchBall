@@ -839,8 +839,8 @@ MonoBehaviour:
     izquierda, derecha, izquierda, derecha, izquierda, derecha. Tres o mas del mismo
     color se eliminan."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -979,8 +979,8 @@ MonoBehaviour:
     El tablero se desbordo. No pasa nada: volvemos a intentarlo
     desde este paso.'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1116,8 +1116,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Continuar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1603,8 +1603,8 @@ MonoBehaviour:
   m_text: "<b><size=125%>MANTEN\xC9 EL EQUILIBRIO</size></b>\n\nSi un lado se llena
     demasiado, se termina. Alterna los toques para que la balanza quede pareja."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1944,8 +1944,8 @@ MonoBehaviour:
   m_text: "<b><size=125%>SOLT\xC1 UNA BOLA</size></b>\n\nToca la zona izquierda o
     derecha del tablero para sacar una bola."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2233,8 +2233,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Saltar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2522,8 +2522,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DERECHA >
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2734,8 +2734,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: < IZQUIERDA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2946,8 +2946,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Si sigues as\xED, se reinicia el intento."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3087,8 +3087,8 @@ MonoBehaviour:
     Eso es todo: suelta bolas, junta
     3 o mas y manten el equilibrio. A jugar.'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3224,8 +3224,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Reintentar
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
+  m_sharedMaterial: {fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

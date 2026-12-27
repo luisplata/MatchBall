@@ -105,6 +105,12 @@ para humanos + un unico bloque cercado json (abajo). El formato y las reglas viv
   `build_screen.py --screen instrucciones` (12 PNG + 12 `.meta`).
 - Sin texto nuevo ni horneado: todos los textos son TMP vivos del prefab ("Saltar", "Continuar",
   "Reintentar", copy de pasos, "CASI...", labels de callout, Danger). Sin slots placeholder nuevos.
+  S1c: los 11 TMP del prefab pasan a la brand font **MatchBallance Display SDF** (`m_fontAsset`
+  `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial`
+  default de marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type:
+  2}`, `m_fontStyle 0`), tamanos sin retune (eran LiberationSans Regular): brand Regular iguala
+  la altura de mayusculas y suma ~2-6% de avance; copy con `<b><size=125%>` y auto-size siguen
+  entrando en la burbuja (ver `Docs/art/verify/instrucciones/README.md`, Re-medicion S1c).
 
 ## Nodos (13) y tabla de geometria
 
@@ -135,7 +141,7 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
 - `preserve_docs`: los **143 docs** del prefab (36 GameObject + 36 RectTransform + 39
   MonoBehaviour + 32 CanvasRenderer), verificados contra el YAML: cada componente pertenece a su GO
   y figura en su `m_Component`. No se agrega ni borra ningun doc ni id.
-- `expected_fields` (17 docs congelados): `TutorialOverlay` `7473347558362500881` (las 15
+- `expected_fields` (25 docs congelados): `TutorialOverlay` `7473347558362500881` (las 15
   referencias: dim, panel, tail, retryPanel, dropGroup, matchGroup, balanceGroup, closeGroup, dots,
   calloutLeft, calloutRight, dangerHint, skipButton, continueButton, retryButton); `TutorialController`
   `6464391718865314838` (overlay, `graphicsDelaySeconds 1.2`; el override 10 de `Game.unity` no se
@@ -144,11 +150,15 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
   SkipButton `2316709539209576461`=0; RT del label del Skip `7571668194425050307` anchors
   `(0,0)-(0.68,1)` pos/size 0 pivot 0.5; TMP Skip `5101611217129305673` "Saltar" 26 ink
   `(0.1019608, 0.054902, 0.0627451, 1)`, TMP Continue `5505395346481263857` "Continuar" 34 ink,
-  TMP Retry `5751925299225039398` "Reintentar" 34 ink; Tail Image `4003894568879202951`
+  TMP Retry `5751925299225039398` "Reintentar" 34 ink (los 3 con brand font `m_fontAsset` +
+  `m_sharedMaterial`, S1c); Tail Image `4003894568879202951`
   `m_Enabled 0`; los 3 Buttons `5447794708292514440`/`4086706853667476754`/`3227184629831050630`
   `m_Transition 1`, pressed/highlighted/selected/disabled `{fileID: 0}`, `m_Interactable 1`;
   `TutorialStepDots` `4010557344208999346` `doneColor a 0.8`, `activeColor a 1`,
-  `normalColor a 0.45`.
+  `normalColor a 0.45`. S1c agrega 8 docs TMP no-label del overlay (`1670832123521988866`,
+  `4780639137176974728`, `2153091831065623802`, `1178309143210082036`, `9059094029704804668`,
+  `6350722414042574695`, `7710000000000000004`, `5031446232257620399`: copy de pasos, "CASI",
+  callouts y cuerpo de Retry) con `m_fontAsset` + `m_sharedMaterial` de marca.
 - `sprite_fields`: `4010557344208999346` -> `doneSprite ui_instrucciones_dot_done_01`,
   `activeSprite ui_instrucciones_dot_active_01`, `normalSprite ui_instrucciones_dot_normal_01`
   (expandidos a `{fileID: 21300000, guid: <hex>, type: 3}` y evaluados como `INVARIANT-EXPECTED`,
@@ -1760,17 +1770,23 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
         "m_text": "Saltar",
         "m_fontSize": "26",
         "m_fontSizeBase": "26",
-        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}"
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "5505395346481263857": {
         "m_text": "Continuar",
         "m_fontSize": "34",
-        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}"
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "5751925299225039398": {
         "m_text": "Reintentar",
         "m_fontSize": "34",
-        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}"
+        "m_fontColor": "{r: 0.1019608, g: 0.054902, b: 0.0627451, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "4003894568879202951": {
         "m_Enabled": "0"
@@ -1803,6 +1819,38 @@ panel_retry + 1 danger_strip. Se implementan los 13 enumerados.)
         "doneColor": "{r: 1, g: 1, b: 1, a: 0.8}",
         "activeColor": "{r: 1, g: 1, b: 1, a: 1}",
         "normalColor": "{r: 1, g: 1, b: 1, a: 0.45}"
+      },
+      "1670832123521988866": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "4780639137176974728": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "2153091831065623802": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "1178309143210082036": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "9059094029704804668": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "6350722414042574695": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "7710000000000000004": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
+      },
+      "5031446232257620399": {
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       }
     },
     "sprite_fields": {

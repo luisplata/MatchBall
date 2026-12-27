@@ -166,6 +166,31 @@ Skip (anclado abajo-izq, su `y` depende de la altura). Rangos y `why` en el cont
 Diff frescas vs baselines: **12/12 con bad ratio 0.000000 y mean abs 0.0000** (capturas
 deterministas en el mismo Editor).
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (12 PNG = 4 estados x 3 tamanos) tras el rollout tipografico S1c: los 11
+TMP de `TutorialOverlay.prefab` pasan a `MatchBallance Display SDF` Regular (`m_fontAsset`
+`{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial`
+default de marca `{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type:
+2}`; `m_fontStyle 0` ya era 0), tamanos SIN retune (32 auto / 38 / 34 / 34 / 26 / 30 auto x4 /
+36 / 32 auto). `expected_fields` congela `m_fontAsset` + `m_sharedMaterial` de marca en los 3
+labels (Saltar/Continuar/Reintentar) y agrega los 8 TMP no-label (copy de pasos, "CASI",
+callouts, cuerpo de Retry y LISTO): 17 -> 25 docs. Re-medidos los 17 probes (51 evaluaciones:
+step_drop 7, step_balance 3, step_close 2, retry 5, x 3 tamanos): todos PASS; minimo **0.922**
+(probe 17, retry, `min 0.9`, margen +0.022); no-1.000: probe 1 @1600x900 = 0.979, 5 = 0.993,
+8/9 = 0.967, 16 = 0.959/0.958/0.962, 17 = 0.922; los demas 1.000.
+
+Gate: `check_screen.py --screen instrucciones --captures` -> `CAPTURES checked (12/12 archivos |
+4 estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900, borde interior derecho de la burbuja en x ~844): el bloque de texto de la
+burbuja llega como maximo a x 830 en `step_drop` (antes 831), 818 en `step_balance` (antes
+829), 804 en `step_close` (antes 786) y 786 en el cuerpo de `retry`; margen >= 14 px, sin
+recorte. Wraps conservados: "SOLTA UNA BOLA" 1 linea, "MANTENE EL EQUILIBRIO" 2 lineas,
+"LISTO" 1 linea; cuerpo de pasos 3/4/4 lineas y cuerpo de Retry 2 lineas; el hand de
+`CalloutRight` sigue tapando la misma zona del texto de `step_balance` que antes (layering
+pre-existente). "Continuar"/"Reintentar" 34 y "Saltar" 26 entran en sus botones/pill.
+
 ## Negativos (copias en `Temp/instrucciones-negatives/`, nunca versionados)
 
 Sandbox = copia en `Temp/` de contrato + manifiesto + ledger + approved/src + concept + backdrop

@@ -97,9 +97,13 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   terms `b1c4b036-e8fe-0545-e006-5d111c813687`.
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
   (`layer`/`svg`), `fecha` = 2026-12-17. Manifiesto: `Docs/art/screens/login.build.json`.
-- Unico texto de la pantalla: TMP vivo `791827993` "Login" (GO `791827991`), blanco, bold
-  (`m_fontStyle 1`), `fontSize 60`, centrado, material default LiberationSans SDF, sin outline;
-  solo cambia `m_fontSize`/`m_RaycastTarget 0` respecto del contrato Splash previo. Las barras
+- Unico texto de la pantalla: TMP vivo `791827993` "Login" (GO `791827991`), blanco, **MatchBallance
+  Display SDF** Regular (S1c: `m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+  2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`),
+  `fontSize 64` (era 60 bold falso; +6.7% conserva la extension visual porque brand Regular
+  rinde ~0.85-0.95x el ancho de LiberationSans SDF Bold con altura de mayusculas equivalente),
+  centrado, sin outline; las barras
   del plate y terms son placeholders graficos sin texto.
 - `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect = [x, y, w, h]` en
   unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
@@ -116,8 +120,9 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   aceptado (sin C# nuevo).
 - Disabled ColorTint del Button queda con los defaults (sin rediseño); legibilidad a revisar en
   el smoke de Play.
-- Tipografia LiberationSans SDF Bold (default TMP) en vez de la fuente del concepto; outline no
-  agregado (fallback material preset TMP si P3 muestra contraste pobre).
+- Tipografia: brand MatchBallance Display SDF Regular desde S1c (`m_fontStyle 0`, 64pt) en vez
+  de LiberationSans SDF Bold; outline no agregado (fallback material preset TMP si P3 muestra
+  contraste pobre).
 - Click del boton mantiene `Login.LoginGoogle` (sesion anonima de Unity Services via
   PlayerSession; sin PlayGames/Google API); label "Login" hardcodeado sin localizacion.
 
@@ -609,8 +614,8 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           1,
           1
         ],
-        "fontSize": 60,
-        "fontStyle": 1
+        "fontSize": 64,
+        "fontStyle": 0
       }
     },
     {
@@ -810,8 +815,11 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "m_RaycastTarget": "0",
         "m_HorizontalAlignment": "2",
         "m_VerticalAlignment": "512",
-        "m_fontSizeBase": "60",
-        "m_fontStyle": "1"
+        "m_fontSizeBase": "64",
+        "m_fontStyle": "0",
+        "m_fontSize": "64",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "1875000204": {
         "m_RaycastTarget": "0"

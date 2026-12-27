@@ -164,8 +164,12 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
   sizeDelta `(700,130)`, pivot `.5`; `m_text` **intacto** (`LOOKING` + linea nueva +
   `FOR RIVAL`); `m_fontSize 46`, `m_fontSizeBase 46`, `m_fontStyle 0`, `m_RaycastTarget 0`,
   `m_HorizontalAlignment 2`, `m_VerticalAlignment 512`, `m_fontColor {r: 0.9843137, g:
-  0.9019608, b: 0.827451, a: 1}` (bone-light), `m_fontColor32.rgba 4226208767`; fontAsset y
-  sharedMaterial intactos.
+  0.9019608, b: 0.827451, a: 1}` (bone-light), `m_fontColor32.rgba 4226208767`. S1c: brand font
+  **MatchBallance Display SDF** (`m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+  2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`);
+  tamano SIN retune (46pt): brand Regular iguala la altura de mayusculas de LiberationSans
+  Regular y suma ~2-6% de avance; las 2 lineas entran en el RT 700x130.
 - `Loading` (`492700433`): RT `492700434` anchors `.5`, pos `(0,0)`, sizeDelta `(230,230)`,
   pivot `.5`; Image `492700435` sprite `ui_matching_loader_01`, `m_RaycastTarget 0`; el script
   rota `loading_icon` (`492700435`) sobre z a 200 grados/s alrededor del centro del RT.
@@ -206,7 +210,8 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
 - `expected_fields`: valores exactos del YAML tras P2 (ver bloque json): scaler `{x: 900, y:
   1900}` match 0, LetterBoxer x9 y19, BG RT full-stretch + Image backdrop raycast 0 + fitter
   4/0.5625, Filter Image enabled 0, Panel RT, Loading RT 230x230 en `(0,0)` + Image loader, TMP RT
-  `(0,638)` 700x130 + texto/tamano/color/raycast/material, Title RT `(0,744)` 302x56 + Image
+  `(0,638)` 700x130 + texto/tamano/color/raycast/material (S1c: brand font `m_fontAsset` +
+  `m_sharedMaterial`), Title RT `(0,744)` 302x56 + Image
   GameTitle raycast 0, MatchingScene refs, y por cada nodo nuevo GO activo (layer 5, nombre), RT
   (father `42185617`, anchors, pos, size, pivot) e Image (raycast 0, sprite, type 0,
   preserveAspect 1, color blanco).
@@ -1111,7 +1116,8 @@ loader en `(0,0)`, pill en `-420..-264`, TMP 700x130 en `(0,638)` y Title 302x56
         "m_VerticalAlignment": "512",
         "m_fontColor": "{r: 0.9843137, g: 0.9019608, b: 0.827451, a: 1}",
         "rgba": "4226208767",
-        "m_sharedMaterial": "{fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}"
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "492700433": {
         "m_IsActive": "1"

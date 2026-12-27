@@ -100,7 +100,12 @@ json (abajo). El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.
   P2 con `build_screen.py --screen ballpassreward` (6 PNG + 6 `.meta`).
 - Sin texto nuevo ni horneado: los unicos textos visibles son TMP vivos del prefab (textLevel
   "99" y rewardText "New Text"/valores runtime). `rewardIcon` y `rewardText` son data runtime
-  (sprite Addressables y texto de valor) y se ocultan en captura.
+  (sprite Addressables y texto de valor) y se ocultan en captura. S1c: los 2 TMP del prefab
+  pasan a la brand font **MatchBallance Display SDF** (`m_fontAsset` `{fileID: 11400000, guid:
+  e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+  2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0`),
+  tamanos sin retune (36/36): brand Regular iguala la altura de mayusculas de LiberationSans
+  Regular y suma ~2-6% de avance; "99" sigue centrado en la card.
 
 ## Mapa de estados zero-C#
 
@@ -145,7 +150,8 @@ del prefab (`hierarchy_paths`) y se verifica en `load_contract`.
   Slider `4408108283814317238` (dir 0, min 0, max 1, value 1, FillRect/HandleRect/TargetGraphic);
   `Background` GO/RT/Image; `Fill Area` GO/RT (0.5,0.5) 320x14; `Fill` RT anchors 0..1 size 0
   e Image (type 1 Sliced, preserveAspect 0, raycast 0, blanca); `Handle` Image
-  `1818905002005330488` (`m_Enabled 0`); `textLevel` GO/RT/TMP ("99" 36 blanca).
+  `1818905002005330488` (`m_Enabled 0`); `textLevel` GO/RT/TMP ("99" 36 blanca); `rewardText`
+  TMP ("New Text" 36 blanca) - ambos con brand font `m_fontAsset` + `m_sharedMaterial`, S1c.
 - `sprite_fields`: `2274838533517890707` -> `m_Sprite ui_ballpassreward_rail_fill_01`.
 - `forbidden_guids_in_scene`: `ed2b35ab1ba9db746b58a772e9f3c4f8` (BG.jpeg legacy),
   `431a08dc86d2c2e4f8f0c10e05c3df07` (Separador_ballpass_levels.png) y
@@ -932,7 +938,9 @@ del prefab (`hierarchy_paths`) y se verifica en `load_contract`.
         "m_text": "New Text",
         "m_fontSize": "36",
         "m_fontSizeBase": "36",
-        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}"
+        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       },
       "4978362427823497309": {
         "m_AnchorMin": "{x: 0, y: 0}",
@@ -1024,7 +1032,9 @@ del prefab (`hierarchy_paths`) y se verifica en `load_contract`.
         "m_text": "99",
         "m_fontSize": "36",
         "m_fontSizeBase": "36",
-        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}"
+        "m_fontColor": "{r: 1, g: 1, b: 1, a: 1}",
+        "m_fontAsset": "{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}",
+        "m_sharedMaterial": "{fileID: 2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}"
       }
     },
     "sprite_fields": {

@@ -133,6 +133,25 @@ Cambios respecto del nominal de P1a: probes 1-3 rango + min; probe 4 rect/rango/
 rect + min; probe 9 rect + min; probe 8/10 min confirmados. Documentados en el contrato
 (§ Desviaciones).
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1c: el unico TMP de `Matching.unity`
+(`141010822`, "LOOKING\nFOR RIVAL" 46pt) pasa a `MatchBallance Display SDF` Regular
+(`m_fontAsset` `{fileID: 11400000, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`,
+`m_sharedMaterial` default de marca `{fileID: 2606188074476775290, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_fontStyle 0` ya era 0), tamano SIN retune.
+`expected_fields` congela `m_fontAsset` + `m_sharedMaterial` de marca. Re-medidos los 12 probes
+sobre las 3 baselines nuevas (`min_fraction` por probe): todos PASS; minimo **0.635** (probe 8,
+`min 0.55`, margen +0.085); no-1.000: probe 4 @1600x900 = 0.979, 8 = 0.635, 9 = 0.979, 10 =
+0.850; los demas 1.000.
+
+Gate: `check_screen.py --screen matching --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): bloque "LOOKING / FOR RIVAL" 228x84 px (antes 233x84) en el RT 700x130 en
+(0,638); el diff contra la baseline previa se limita a x 333..568, y 268..355 (solo el texto;
+logo, anillos, loader y pill identicos). Sin recorte en los 3 altos.
+
 ## Negativos (todos fallan como se espera; copias restauradas)
 
 ### Estaticos (P2; sandbox `Temp/matching-neg/` con `--root`, copia de contrato/manifiesto/ledger/

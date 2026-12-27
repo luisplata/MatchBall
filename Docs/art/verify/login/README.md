@@ -176,6 +176,29 @@ margen y siguen rechazando magenta, naranja, teal y bone del fondo. Los rects no
 cambia el arte o el layout, re-medir y re-tunear rangos/rects en el contrato (mismos `why` y
 semantica).
 
+### Re-medicion S1c — tipografia de marca (2026-12-27)
+
+Baselines regeneradas (3 PNG) tras el rollout tipografico S1c: el TMP `791827993` de `Login.unity`
+("Login") pasa a `MatchBallance Display SDF` Regular (`m_fontAsset` `{fileID: 11400000, guid:
+e8d387e46e6028b44be7d3f70cf99724, type: 2}`, `m_sharedMaterial` default de marca `{fileID:
+2606188074476775290, guid: e8d387e46e6028b44be7d3f70cf99724, type: 2}`), `m_fontStyle 1 -> 0` y
+retune `fontSize 60 -> 64` (+6.7%): era un label bold falso de LiberationSans SDF; brand Regular
+rinde ~0.85-0.95x su ancho con altura de mayusculas equivalente. `expected_fields` congela
+`m_fontAsset` + `m_sharedMaterial` de marca, `m_fontSize`/`m_fontSizeBase 64` y `m_fontStyle 0`;
+el label del nodo `Canvas/Image/Button` del contrato baja a `fontStyle 0`, `fontSize 64`.
+Re-medidos los 10 probes sobre las 3 baselines nuevas (`min_fraction 0.9`): todos PASS con
+fraccion **1.000** en los 30 casos (mismos valores que la tabla de arriba; el probe 7, franja
+izquierda del boton, sigue en (242,116,13) 1.000).
+
+Gate: `check_screen.py --screen login --captures` -> `CAPTURES checked (3/3 archivos | 1
+estado(s) x 3 tamano(s))`, `RESULTADO PASS (0 hallazgos)`, exit 0.
+
+Glifos (900x1900): "Login" blanco 151x51 px centrado en el boton 508x152 (antes 157x55 con
+LiberationSans SDF Bold 60); el diff contra la baseline previa se limita a x 371..529, y
+1414..1471 (solo el label; fondo, placa, dots, boton y terms identicos). Sin recorte en los 3
+altos. Las notas de arriba que describen "Login" como LiberationSans SDF Bold 60 son el estado
+previo a S1c.
+
 ## Que verifica el gate (`check_screen.py --captures`)
 
 Por estado x tamano (3 pares): `CAPTURE-MISSING` (falta fresco o baseline, naming cual),
