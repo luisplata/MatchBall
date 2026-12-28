@@ -19,6 +19,9 @@ using Random = UnityEngine.Random;
 
 public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData, IGlobalSessionService
 {
+    /// <summary>Single local store key: session identity, progress and audio settings live here.</summary>
+    private const string SessionKey = "playerSessionData";
+
     [SerializeField] private string environmentName;
     [SerializeField] private PowerUpsConfiguration powerUpsConfiguration;
     private PlayerSessionDataCustom _playerSessionData;
@@ -59,25 +62,94 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
         {
             // await Initialize();
 
-            // A brand-new session starts audible: volume 0 would mix to -80 dB (silence). The version
-            // marker keeps the legacy migration from treating this default as an absent record later.
-            _playerSessionData = new PlayerSessionDataCustom
-            {
-                volume = 1f,
-                isMute = false,
-                audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion
-            };
+            SeedSessionData();
             DontDestroyOnLoad(gameObject);
             _readyToSignIn = true;
             _powerUpsConfigurationInstance = Instantiate(powerUpsConfiguration);
         }
     }
 
-    private static void SingOut()
+    /// <summary>
+    /// Starts from audible defaults and, when a stored record exists, hydrates the audio fields from it
+    /// (legacy records are normalized through <see cref="AudioVolumeMath.Migrate"/>). The identity stays
+    /// blank until sign-in: a stored record without a playerId is only an audio carrier, never a session.
+    /// </summary>
+    private void SeedSessionData()
     {
-        if (!AuthenticationService.Instance.IsSignedIn) return;
-        AuthenticationService.Instance.SignOut();
-        //Debug.Log("User signed out.");
+        // A brand-new session starts audible: volume 0 would mix to -80 dB (silence). The version
+        // marker keeps the legacy migration from treating this default as an absent record later.
+        _playerSessionData = new PlayerSessionDataCustom
+        {
+            volume = 1f,
+            isMute = false,
+            audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion
+        };
+
+        if (TryReadStoredSession(out var stored))
+        {
+            ApplyStoredAudio(stored);
+        }
+    }
+
+    private static bool TryReadStoredSession(out PlayerSessionDataCustom data)
+    {
+        data = null;
+        var json = PlayerPrefs.GetString(SessionKey, string.Empty);
+        if (string.IsNullOrWhiteSpace(json)) return false;
+
+        try
+        {
+            data = JsonUtility.FromJson<PlayerSessionDataCustom>(json);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[Session] Ignoring unreadable stored session: {ex.Message}");
+            data = null;
+        }
+
+        return data != null;
+    }
+
+    private static bool HasIdentity(PlayerSessionDataCustom data)
+    {
+        return data != null && !string.IsNullOrWhiteSpace(data.playerId);
+    }
+
+    private static void WriteStoredSession(PlayerSessionDataCustom data)
+    {
+        if (data == null) return;
+        PlayerPrefs.SetString(SessionKey, JsonUtility.ToJson(data));
+        PlayerPrefs.Save();
+    }
+
+    private void PersistSession()
+    {
+        WriteStoredSession(_playerSessionData);
+    }
+
+    private void ApplyStoredAudio(PlayerSessionDataCustom stored)
+    {
+        if (stored == null || _playerSessionData == null) return;
+        var migration = AudioVolumeMath.Migrate(stored.audioSettingsVersion, stored.volume, stored.isMute);
+        _playerSessionData.volume = migration.volume;
+        _playerSessionData.isMute = migration.isMute;
+        _playerSessionData.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
+    }
+
+    private static void SafeSignOut()
+    {
+        try
+        {
+            // Unity Services stay uninitialized in this offline build: touching AuthenticationService
+            // before initialization throws and would mask the real sign-in error.
+            if (UnityServices.State != ServicesInitializationState.Initialized) return;
+            if (!AuthenticationService.Instance.IsSignedIn) return;
+            AuthenticationService.Instance.SignOut();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[Auth] Sign-out skipped: {ex.Message}");
+        }
     }
 
     public async UniTask Initialize()
@@ -149,7 +221,7 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
 
     public UniTask Logout()
     {
-        AuthenticationService.Instance.SignOut();
+        SafeSignOut();
         return UniTask.CompletedTask;
     }
 
@@ -204,34 +276,14 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
 
     private async UniTask<(bool, PlayerSessionDataCustom)> HasSavedSessionData()
     {
-        try
+        // Only a record with a non-blank playerId is a session. A missing, unreadable or identity-less
+        // record (for example the audio carrier written by SaveData before login) is never a session.
+        if (TryReadStoredSession(out var playerSessionData) && HasIdentity(playerSessionData))
         {
-            var playerSessionData =
-                JsonUtility.FromJson<PlayerSessionDataCustom>(PlayerPrefs.GetString("playerSessionData"));
-            if (playerSessionData == null)
-            {
-                return (false, null);
-            }
-
             return (true, playerSessionData);
-            // var keys = await CloudSaveService.Instance.Data.Player.ListAllKeysAsync();
-            // if (keys.Any(itemKey => itemKey.Key == "isCreated"))
-            // {
-            //     var datas = await CloudSaveService.Instance.Data.Player.LoadAllAsync();
-            //     foreach (var data in datas.Where(data => data.Key == "isCreated"))
-            //     {
-            //         _playerSessionData.isCreated = bool.TryParse(data.Value.ToString(), out var isCreated) && isCreated;
-            //         return true;
-            //     }
-            // }
-            //
-            // throw new Exception("Data not found");
         }
-        catch (Exception ex)
-        {
-            Debug.LogException(ex);
-            return (false, null);
-        }
+
+        return (false, null);
     }
 
     private async UniTask<bool> SignInAnonymouslyAsync(int maxRetries = 3)
@@ -287,20 +339,9 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
                 // ✅ Load saved session or create new one
                 if (await HasSavedSessionData() is (true, var savedSessionData))
                 {
-                    // var data = await CloudSaveService.Instance.Data.Player.LoadAllAsync();
-                    // _playerSessionData.LoadData(data);
-                    // Ensure loaded session has required identifiers. CloudSave may have been saved without
-                    // playerId or playerName (or they could be empty). In that case, fill with sensible
-                    // defaults and persist back to CloudSave so future runs are consistent.
-                    var dirty = false;
-                    if (string.IsNullOrWhiteSpace(_playerSessionData.playerId))
-                    {
-                        // _playerSessionData.playerId = AuthenticationService.Instance.PlayerId;
-                        _playerSessionData = savedSessionData;
-                        Debug.Log($"[Auth] Loaded session missing playerId, set to {_playerSessionData.playerId}");
-                        dirty = true;
-                    }
-
+                    // HasSavedSessionData only returns records with a non-blank playerId, so this is a
+                    // real session: load it and fill only what is missing.
+                    _playerSessionData = savedSessionData;
                     if (string.IsNullOrWhiteSpace(_playerSessionData.playerName))
                     {
                         int randomSuffix = Random.Range(1000, 9999);
@@ -308,19 +349,21 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
                         _playerSessionData.playerName = $"{baseName}_{randomSuffix}";
                         Debug.Log(
                             $"[Auth] Loaded session had empty playerName, assigned {_playerSessionData.playerName}");
-                        dirty = true;
-                    }
-
-                    if (dirty)
-                    {
-                        // Persist corrected values
-                        await UpdatePlayerData(_playerSessionData);
                     }
 
                     Debug.Log($"[Auth] Loaded existing session for {_playerSessionData.playerName}");
                 }
                 else
                 {
+                    // Whatever is stored here is not a session (missing, unreadable, or a pre-login audio
+                    // carrier with a blank playerId): carry its audio choice and create a new identity.
+                    // Non-audio fields of an identity-less record are deliberately not carried.
+                    TryReadStoredSession(out var storedSession);
+                    if (storedSession != null)
+                    {
+                        ApplyStoredAudio(storedSession);
+                    }
+
                     // _playerSessionData.playerId = AuthenticationService.Instance.PlayerId;
                     _playerSessionData.playerId = "Anonimus";
 
@@ -333,10 +376,10 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
                     _playerSessionData.playerPhotoUrl = "Anonymous";
                     _playerSessionData.isCreated = true;
                     _playerSessionData.cups = 0;
-                    _playerSessionData.language = "es";
-                    _playerSessionData.isMute = false;
-                    _playerSessionData.volume = 1;
-                    _playerSessionData.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
+                    _playerSessionData.language = string.IsNullOrWhiteSpace(storedSession?.language)
+                        ? "es"
+                        : storedSession.language;
+                    // Audio was seeded in Awake and carried from storage above: never reset it here.
 
                     Debug.Log($"[Auth] New anonymous session created: {_playerSessionData.playerName}");
                 }
@@ -358,6 +401,10 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
                 // ✅ Language setup
                 ServiceLocator.Instance.GetService<IMultiLanguageService>()
                     .ChangeLanguage(_playerSessionData.language);
+
+                // Self-heal: persist the validated (or freshly generated) record with its audio fields,
+                // regardless of whether AddPlayer persisted anything.
+                PersistSession();
 
                 Debug.Log("[Auth] Anonymous sign-in completed successfully.");
                 return true;
@@ -385,7 +432,7 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
             catch (Exception ex)
             {
                 Debug.LogError($"[Auth] Exception: {ex}");
-                AuthenticationService.Instance.SignOut();
+                SafeSignOut();
 
                 if (attempt >= maxRetries)
                 {
@@ -408,14 +455,39 @@ public class PlayerSession : MonoBehaviour, IPlayerSessionService, IStorageData,
     /// Legacy name: today this is purely local session persistence. The boot path
     /// (HasSavedSessionData) reads PlayerPrefs["playerSessionData"], so that local copy is the source
     /// of truth. Audio must work fully offline: no CloudSave, no network, no real await.
+    /// The key is ignored: only volume, isMute and audioSettingsVersion (from memory) are merged into
+    /// the stored JSON, so a stored session identity/progress is never overwritten and a player without
+    /// identity never gets one written for them.
     /// </summary>
     public UniTask SaveData(string key, object value)
     {
-        if (_playerSessionData != null)
+        if (_playerSessionData == null)
         {
-            PlayerPrefs.SetString("playerSessionData", JsonUtility.ToJson(_playerSessionData));
-            PlayerPrefs.Save();
+            return UniTask.CompletedTask;
         }
+
+        var hasMemoryIdentity = HasIdentity(_playerSessionData);
+        var hasStoredSession = TryReadStoredSession(out var stored) && HasIdentity(stored);
+        var hasStoredRecord = stored != null;
+
+        PlayerSessionDataCustom baseRecord;
+        if (hasMemoryIdentity)
+        {
+            // A loaded session owns its record; if the store lost it, memory is the full record to write.
+            baseRecord = hasStoredSession ? stored : _playerSessionData;
+        }
+        else
+        {
+            // Pre-login: keep whatever is stored (an audio carrier or a full session) and only merge audio.
+            baseRecord = hasStoredRecord ? stored : new PlayerSessionDataCustom();
+        }
+
+        baseRecord.volume = _playerSessionData.volume;
+        baseRecord.isMute = _playerSessionData.isMute;
+        baseRecord.audioSettingsVersion = _playerSessionData.audioSettingsVersion;
+
+        PlayerPrefs.SetString(SessionKey, JsonUtility.ToJson(baseRecord));
+        PlayerPrefs.Save();
 
         return UniTask.CompletedTask;
     }

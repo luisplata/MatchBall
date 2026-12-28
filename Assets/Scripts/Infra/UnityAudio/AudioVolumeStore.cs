@@ -81,8 +81,8 @@ namespace Infra.UnityAudio
             // The marker is written on every save: a stored volume now means "chosen", not "absent".
             player.audioSettingsVersion = AudioVolumeMath.CurrentSettingsVersion;
 
-            // SaveData persists the whole session JSON locally and ignores the key, so one call is
-            // enough for volume, mute and marker (design D2: one flush per save).
+            // SaveData merges only volume, mute and marker into the stored session JSON (it ignores the
+            // key and keeps any stored identity/progress), so one call is enough (design D2: one flush per save).
             await _storage.SaveData(VersionKey, (long)AudioVolumeMath.CurrentSettingsVersion);
         }
     }
