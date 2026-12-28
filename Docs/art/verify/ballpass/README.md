@@ -376,3 +376,10 @@ persistente) -> `MainMenu` activo -> click (`onClick.Invoke()`) del boton `Canva
   `playerBallPass` tras cerrar y reabrir el Editor, camino de error de `BallPassRules.Start`
   (solo inspeccionado por diff vacio), animacion de sliders muestreada solo en 2 instantes
   (uno en vuelo + estado final).
+
+### Actualizacion 2026-12-28 (logo del cliente MB)
+
+`ui_ballpass_title_01` 340x185 en `[0, 692]` (logo del cliente). Baselines
+`ballpass_900x{1900,1600,1950}.png` regeneradas; frescas byte-identicas; gate PASS. Probes 0-1
+retuneados: blanco `[53,677,20,10]` (254,254,254; 0.955) y naranja `[121,734,14,10]`
+(252,121,23; 0.921).

@@ -33,17 +33,6 @@
       "source": "svg",
       "source_sha256": "cc25c28786b0f73ee0e524236e4d4e166452e97d9a5770787ed0934d4279ce66"
     },
-    "ui_partida_powerup_ornament_01": {
-      "guid": "2ff6ed7e-dcaa-9b13-169c-bd68393445dc",
-      "output": "Assets/Art/UI/Partida/ui_partida_powerup_ornament_01.png",
-      "px": [
-        240,
-        240
-      ],
-      "sha256": "4e6af2aa5b6568cfd479bfa14b31fffb9b9dc4406e1d09cb8e49cefa7ec07d06",
-      "source": "svg",
-      "source_sha256": "36d8eb60a10aed34e1d45de0913e9ff450afab108688e2dc871c5865f553f27e"
-    },
     "ui_partida_star_badge_01": {
       "guid": "3df5bc30-567f-3b1d-49cc-ccd7a4f68e89",
       "output": "Assets/Art/UI/Partida/ui_partida_star_badge_01.png",

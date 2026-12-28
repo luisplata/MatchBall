@@ -37,12 +37,12 @@
       "guid": "96714d1d-3e60-f97e-2509-afbfe1587a38",
       "output": "Assets/Art/UI/Login/ui_login_plate_01.png",
       "px": [
-        573,
-        178
+        514,
+        280
       ],
-      "sha256": "edbe13947c1c301fdfc3ae348587a0b3d2854dd12ff6ab55cc4b1ecf8bb4a805",
-      "source": "svg",
-      "source_sha256": "f812f8ed59e7b14139a66724d9c191347f8bc76a081bac9907808394b5ae0c88"
+      "sha256": "10b5104b2fedb838f85bc5030d7cff736517b39b8cbc591845fead8a70fd6fc1",
+      "source": "composite",
+      "source_sha256": "84f9ef0bf46381c5c74209f6a1c6da073d49923eaf496fe0bb6bca1b833ad2d9"
     },
     "ui_login_terms_01": {
       "guid": "b1c4b036-e8fe-0545-e006-5d111c813687",

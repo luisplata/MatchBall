@@ -19367,7 +19367,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 10253.09, y: -14725.48}
+  m_AnchoredPosition: {x: 10253.09, y: -3700}
   m_SizeDelta: {x: 14705.35, y: 6379.86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1417645907
@@ -25542,7 +25542,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -10253.09, y: -14725.48}
+  m_AnchoredPosition: {x: -10253.09, y: -3700}
   m_SizeDelta: {x: 14705.35, y: 6379.86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1921406768
@@ -28919,7 +28919,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1877100102
 RectTransform:
   m_ObjectHideFlags: 0
@@ -29255,7 +29255,6 @@ MonoBehaviour:
   player1Hud: {fileID: 1921406767}
   player2Hud: {fileID: 1417645906}
   starBadge: {fileID: 1877100092}
-  ornament: {fileID: 1877100102}
   messagesPanel: {fileID: 2057460200}
   player1Root: {fileID: 1594678064}
   player2Root: {fileID: 413823416}

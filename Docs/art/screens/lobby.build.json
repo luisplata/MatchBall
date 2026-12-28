@@ -103,12 +103,12 @@
       "guid": "b4dde94e-0a55-7f45-736e-88cd1f63d5b6",
       "output": "Assets/Art/UI/Lobby/ui_lobby_title_plate_01.png",
       "px": [
-        840,
-        150
+        286,
+        156
       ],
-      "sha256": "d4078b27135090c8cc4ee75a567496350f0803b7a0ec0ed8535d73d979f440f0",
-      "source": "svg",
-      "source_sha256": "6cf7ba8831f37cdf15b360e2179444b75180cfc69348ac80367fa51baaf63796"
+      "sha256": "bee509bc06e616ffa4553c8d22603a0908464d3f1753776817a7973f37b2b44b",
+      "source": "composite",
+      "source_sha256": "f8f798d7cfdfb41ae5ecca6c234a3d99c88ac07199bd3934f99b33d0704be698"
     },
     "ui_lobby_vs_01": {
       "guid": "e8b01dba-7833-66f9-1dd6-2d8614e2028f",

@@ -413,6 +413,15 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
 - **Probes**: 16 (27 entradas), rects/rangos afinados contra baseline en P3 se documentan en
   `Docs/art/verify/lobby/README.md`.
 
+> **Actualizacion 2026-12-28 (arte del cliente MB).** `ui_lobby_title_plate_01` pasa de placa
+> 840x150 (con texto horneado) a 286x156 con el logo del cliente (approved @2x 572x312, build fit
+> cover 2:1); approval `cliente (MB)` 2026-12-28, revision v69-cliente-mb. Nodo TitlePlate en
+> `[0, 714]` `sizeDelta [286, 156]` (entre el safe top y las cards, que arrancan en y 623). El
+> GO legacy `Title` (`1080928503`, sprite `GameTitle`) se oculta (`m_IsActive 0`, agregado a
+> `inactive_gos`): duplicaba el wordmark viejo encimado. Probes de placa (3-5 / 14-16) pasan a
+> relleno blanco `[43,704,12,8]`, splash magenta `[-98,734,12,8]` y splash naranja
+> `[102,748,12,8]`. Baselines 6/6 re-generadas.
+
 ## Waves
 
 - **v48** (produccion vertical, `Docs/art/evidence/concepts/v48/`): 4 candidatos backdrop
@@ -506,8 +515,8 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
       "id": "ui_lobby_title_plate_01",
       "output": "Assets/Art/UI/Lobby/ui_lobby_title_plate_01.png",
       "px": [
-        840,
-        150
+        286,
+        156
       ],
       "alpha": "cutout",
       "sprite": {
@@ -526,30 +535,21 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/lobby/src/ui_lobby_title_plate_01.svg",
-          "viewBox": "0 0 840 150"
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.112 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            1680,
-            300
-          ],
-          "approved_px": [
-            1680,
-            300
-          ],
-          "scale": "2x"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/brand/export/logo_cliente_mb_recorte.png",
+            "sha256": "670deb5f3cb076f8298e552ce722e1048c43ddeacdf08d3a69e2ea30abee2ad2"
+          }
+        ],
+        "recipe": "client logo (MB/LOGO/1798487379172.png -> alpha-crop Docs/art/brand/export/logo_cliente_mb_recorte.png 2465x1343) resized lanczos al approved @2x 572x312; build fit cover 572x312 -> 286x156 (2:1 exacto). Reemplaza la placa 840x150 con texto horneado; el nodo TitlePlate queda en [0,714] con sizeDelta [286,156] (entre el safe top y las cards). Se oculta el Title legacy GameTitle (1080928503). 0 CU",
         "approved_piece": "Docs/art/ui/lobby/approved/ui_lobby_title_plate_01@2x.png",
-        "approved_sha256": "6cf7ba8831f37cdf15b360e2179444b75180cfc69348ac80367fa51baaf63796",
+        "approved_sha256": "f8f798d7cfdfb41ae5ecca6c234a3d99c88ac07199bd3934f99b33d0704be698",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-20",
-          "review_url": "https://luisplata.github.io/MatchBall/v48/lobby_title_plate_preview_2x.png"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -557,8 +557,8 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "fit": "cover",
         "resample": "lanczos",
         "to": [
-          840,
-          150
+          286,
+          156
         ]
       }
     },
@@ -1167,11 +1167,11 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         ],
         "pos": [
           0,
-          710
+          714
         ],
         "sizeDelta": [
-          840,
-          150
+          286,
+          156
         ],
         "pivot": [
           0.5,
@@ -1930,8 +1930,8 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
         "m_Father": "{fileID: 2128185474}",
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
         "m_AnchorMax": "{x: 0.5, y: 0.5}",
-        "m_AnchoredPosition": "{x: 0, y: 710}",
-        "m_SizeDelta": "{x: 840, y: 150}",
+        "m_AnchoredPosition": "{x: 0, y: 714}",
+        "m_SizeDelta": "{x: 286, y: 156}",
         "m_Pivot": "{x: 0.5, y: 0.5}"
       },
       "2084200004": {
@@ -2030,7 +2030,9 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
       }
     ],
     "tap_sfx_markers": [],
-    "inactive_gos": []
+    "inactive_gos": [
+      1080928503
+    ]
   },
   "capture": {
     "fresh_dir": "Temp/screen-captures/lobby",
@@ -2143,35 +2145,35 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
       {
         "state": "lobby_profile",
         "rect": [
-          -60,
-          758,
-          20,
+          43,
+          704,
+          12,
           8
         ],
         "rgb": [
           [
-            36,
-            70
+            200,
+            255
           ],
           [
-            20,
-            50
+            200,
+            255
           ],
           [
-            32,
-            64
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum + gloss)"
+        "why": "client MB brand logo white letter fill (TitlePlate) visible in lobby_profile state"
       },
       {
         "state": "lobby_profile",
         "rect": [
-          -369,
-          652,
-          14,
-          6
+          -98,
+          734,
+          12,
+          8
         ],
         "rgb": [
           [
@@ -2179,41 +2181,41 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
             255
           ],
           [
-            5,
-            45
+            10,
+            90
           ],
           [
-            60,
-            115
+            70,
+            150
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (interior rect x 8..66 y 127..139, fuera de mini-gloss)"
+        "why": "client MB brand logo magenta splash (TitlePlate) visible in lobby_profile state"
       },
       {
         "state": "lobby_profile",
         "rect": [
-          368,
-          652,
+          102,
+          748,
           12,
-          6
+          8
         ],
         "rgb": [
           [
+            200,
+            255
+          ],
+          [
+            90,
+            170
+          ],
+          [
             0,
-            40
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            145,
-            200
+            80
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (interior rect x 774..830 y 127..139, fuera de mini-gloss)"
+        "why": "client MB brand logo orange splash (TitlePlate) visible in lobby_profile state"
       },
       {
         "state": "lobby_profile",
@@ -2418,35 +2420,35 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
       {
         "state": "lobby_countdown",
         "rect": [
-          -60,
-          758,
-          20,
+          43,
+          704,
+          12,
           8
         ],
         "rgb": [
           [
-            36,
-            70
+            200,
+            255
           ],
           [
-            20,
-            50
+            200,
+            255
           ],
           [
-            32,
-            64
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa titulo cuerpo plano central | placa titulo cuerpo plano central (gradiente plum + gloss)"
+        "why": "client MB brand logo white letter fill (TitlePlate) visible in lobby_countdown state"
       },
       {
         "state": "lobby_countdown",
         "rect": [
-          -369,
-          652,
-          14,
-          6
+          -98,
+          734,
+          12,
+          8
         ],
         "rgb": [
           [
@@ -2454,41 +2456,41 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
             255
           ],
           [
-            5,
-            45
+            10,
+            90
           ],
           [
-            60,
-            115
+            70,
+            150
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa acento magenta esquina baja izq | placa acento magenta esquina baja izq (interior rect x 8..66 y 127..139, fuera de mini-gloss)"
+        "why": "client MB brand logo magenta splash (TitlePlate) visible in lobby_countdown state"
       },
       {
         "state": "lobby_countdown",
         "rect": [
-          368,
-          652,
+          102,
+          748,
           12,
-          6
+          8
         ],
         "rgb": [
           [
+            200,
+            255
+          ],
+          [
+            90,
+            170
+          ],
+          [
             0,
-            40
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            145,
-            200
+            80
           ]
         ],
         "min_fraction": 0.9,
-        "why": "placa acento teal esquina baja der | placa acento teal esquina baja der (interior rect x 774..830 y 127..139, fuera de mini-gloss)"
+        "why": "client MB brand logo orange splash (TitlePlate) visible in lobby_countdown state"
       },
       {
         "state": "lobby_countdown",

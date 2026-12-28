@@ -325,3 +325,11 @@ abierta desde disco (limpia, isDirty False), `PlayableDirector` del opening con
       rehabilitado) porque habia sesion/red; click fisico/touch/gamepad y SFX tap; vista en Game
       view en dispositivo real; login con Google real en build (aqui es sesion anonima Unity
       Services). Verificacion manual en dispositivo pendiente.
+
+### Actualizacion 2026-12-28 (logo del cliente MB)
+
+`ui_login_plate_01` ahora mide 514x280 (logo del cliente, approved @2x 1028x560) y el Title
+(`979641690`) va a `sizeDelta [514, 280]` en `[0, 548.5]`. Baselines `login_900x{1900,1600,1950}.png`
+regeneradas; frescas byte-identicas; gate PASS. Probes 0-2 retuneados: blanco `[-138,504,24,10]`
+(254,254,254; 1.000), naranja `[180,618,16,12]` (252,125,27; 1.000), teal `[7,509,16,12]`
+(27,187,194; 1.000).

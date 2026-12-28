@@ -18,9 +18,9 @@
         840,
         600
       ],
-      "sha256": "ac9be5736a4c1f36fabbee1518720b3533efb8f160fafb6af8b2e121145299c1",
-      "source": "svg",
-      "source_sha256": "3a5fa35a8d935966bddfd73dde3a841b264e7398f6f333225e1c3c6b4f730d10"
+      "sha256": "22d4ce1fd78e93fe5999cd530bfbd59a7af09e80765c97e0dd3bc3ba3dd58e04",
+      "source": "composite",
+      "source_sha256": "1abaee14ff3d495667662bad1251b24b67cdcb557d414d072dd39afc0190e5d0"
     }
   },
   "screen": "splash"

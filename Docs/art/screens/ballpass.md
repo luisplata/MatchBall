@@ -207,6 +207,13 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
     y 54.6..486.6 x -342.5..342.5, tabs y 496.6..595.6, title y 611.9..734.9 x -296.5..296.5) y
     ambos quedan dentro del safe core 900x1600.
 
+> **Actualizacion 2026-12-28 (arte del cliente MB).** `ui_ballpass_title_01` pasa de banner
+> placeholder 593x123 (barra bone) a 340x185 con el logo del cliente (approved @2x 680x370, build
+> fit cover 2:1); approval `cliente (MB)` 2026-12-28, revision v69-cliente-mb. Nodo Banner en
+> `[0, 692]` `sizeDelta [340, 185]` (sobre los tabs en y 546.1, dentro del safe top 800). Probes
+> 0-1 pasan a relleno blanco `[53,677,20,10]` y splash naranja `[121,734,14,10]`. Baselines 3/3
+> re-generadas.
+
 ## Bloque json (unico, maquina)
 
 ```json
@@ -292,8 +299,8 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
       "id": "ui_ballpass_title_01",
       "output": "Assets/Art/UI/BallPass/ui_ballpass_title_01.png",
       "px": [
-        593,
-        123
+        340,
+        185
       ],
       "alpha": "cutout",
       "sprite": {
@@ -312,39 +319,21 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/ballpass/src/ui_ballpass_title_01.svg",
-          "viewBox": "0 0 593 123",
-          "reference": [
-            "Docs/art/ui/login/src/ui_login_plate_01.svg",
-            "Docs/art/evidence/concepts/v15/ballpass.jpg"
-          ]
-        },
-        "slot": {
-          "name": "wordmark",
-          "recipe": "placeholder-bars-v1",
-          "note": "Una barra bone placeholder en la placa (ranura wordmark, sin texto inventado); el wordmark legal la reemplaza en el mismo piece id/path/px."
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.112 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            1186,
-            246
-          ],
-          "approved_px": [
-            1186,
-            246
-          ],
-          "scale": "2x"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/brand/export/logo_cliente_mb_recorte.png",
+            "sha256": "670deb5f3cb076f8298e552ce722e1048c43ddeacdf08d3a69e2ea30abee2ad2"
+          }
+        ],
+        "recipe": "client logo (MB/LOGO/1798487379172.png -> alpha-crop Docs/art/brand/export/logo_cliente_mb_recorte.png 2465x1343) resized lanczos al approved @2x 680x370; build fit cover 680x370 -> 340x185 (2:1 exacto). Reemplaza el banner placeholder 593x123; el nodo Banner sube a [0,692] con sizeDelta [340,185]. 0 CU",
         "approved_piece": "Docs/art/ui/ballpass/approved/ui_ballpass_title_01@2x.png",
-        "approved_sha256": "042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6",
+        "approved_sha256": "29bce2b2dd5d387c21fc4fa4645e6015166cffcd0135cb424128de7bc54d42d8",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-18",
-          "review_url": "https://luisplata.github.io/MatchBall/v22/ballpass_title_preview_2x.png"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -352,8 +341,8 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
         "fit": "cover",
         "resample": "lanczos",
         "to": [
-          593,
-          123
+          340,
+          185
         ]
       }
     },
@@ -824,11 +813,11 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "pos": [
           0,
-          673.4
+          692
         ],
         "sizeDelta": [
-          593,
-          123
+          340,
+          185
         ],
         "pivot": [
           0.5,
@@ -1031,8 +1020,8 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
       "349805666": {
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
         "m_AnchorMax": "{x: 0.5, y: 0.5}",
-        "m_AnchoredPosition": "{x: 0, y: 673.4}",
-        "m_SizeDelta": "{x: 593, y: 123}",
+        "m_AnchoredPosition": "{x: 0, y: 692}",
+        "m_SizeDelta": "{x: 340, y: 185}",
         "m_Pivot": "{x: 0.5, y: 0.5}"
       },
       "349805667": {
@@ -1274,52 +1263,52 @@ en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "ballpass",
         "rect": [
-          -248,
-          678,
-          24,
-          20
+          53,
+          677,
+          20,
+          10
         ],
         "rgb": [
           [
-            20,
-            70
+            200,
+            255
           ],
           [
-            8,
-            48
+            200,
+            255
           ],
           [
-            22,
-            68
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "cuerpo de la pill oscura del titulo a la izquierda de la barra bone (#27182B)"
+        "why": "client MB brand logo white letter fill (title) visible in ballpass state"
       },
       {
         "state": "ballpass",
         "rect": [
-          -120,
-          680.5,
-          80,
-          14
+          121,
+          734,
+          14,
+          10
         ],
         "rgb": [
           [
-            190,
-            248
+            200,
+            255
           ],
           [
-            172,
-            230
+            90,
+            170
           ],
           [
-            155,
-            218
+            0,
+            80
           ]
         ],
         "min_fraction": 0.9,
-        "why": "barra bone placeholder del wordmark dentro de la placa (#E2D0C2)"
+        "why": "client MB brand logo orange splash (title) visible in ballpass state"
       },
       {
         "state": "ballpass",

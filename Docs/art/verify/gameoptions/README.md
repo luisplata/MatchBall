@@ -434,3 +434,12 @@ real no es ejecutable desatendido: se invoco `Login.StartGame()` (mismo callback
 - `4445314` feat(ui): wire gameoptions mode select panel in MainMenu scene
 - P3a (este commit): docs(ui): add gameoptions capture gate baselines and readme
 - P3b: docs(ui): wave v55-verify gameoptions verification captures and play smoke
+
+### Actualizacion 2026-12-28 (mascota del cliente MB en las cards)
+
+`ui_gameoptions_card_single_01` y `ui_gameoptions_card_multi_01` (mismos 820x480/1640x960)
+reemplazan RobotTest por `mascota_recorte.png` (y su espejo horizontal en la card multi).
+Baselines `gameoptions_900x{1900,1600,1950}.png` regeneradas; frescas byte-identicas; gate PASS.
+Probes 8/9/12/13 retuneados: cabeza cyan `[-14,348,14,10]` (38,184,192; 1.000), panza
+`[17,256,12,8]` (123,211,214; 1.000), multi izq `[-176,-180,14,10]` (39,184,191; 1.000), multi
+der `[114,-122,14,10]` (80,52,82; 1.000).

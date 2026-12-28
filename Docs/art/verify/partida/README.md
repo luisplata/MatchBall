@@ -547,3 +547,16 @@ x 0 (centro -2.35) y P2 x 5.35 (centro +2.31), rot 0 (`pve-intro.png`, `pve-game
   `audit_art_manifest.py` 4 violaciones en 2 reglas (FORMAT-JPG 3 + MODE-TARGET 1), ORPHAN 25, PX
   6/6, TBD 2; `check_placeholders.py` 33 GENERATED / 3 bloqueadas / 2 hallazgos.
 - Sin cambios en `Assets/Scenes/*.unity`, otros contratos, `partida.build.json`, ledger ni arte.
+
+### Actualizacion 2026-12-28 (feedback cliente: HUD arriba, sin ornamento)
+
+- Placas HUD `Player (1)` (`1921406767`) y `Player (2)` (`1417645906`) suben de y -14725.48 a
+  **-3700** (~82 px del borde superior; la cola de bolas arranca en y~197 px en 900x1900 / ~166 px en 900x1600): en partida quedaban
+  sobre la cola de bolas. `expected_fields` actualizado. StarBadge no se mueve.
+- `PowerUpOrnament` (`1877100101`) eliminado de la vista: `m_IsActive 0` + `inactive_gos`;
+  pieza `ui_partida_powerup_ornament_01` fuera de contrato/manifiesto/ledger (PNG/.meta/src/
+  approved conservados sin referencias); rect fuera del layout `pvp`; probe 25 removido (25
+  probes); `LocalPvPLandscapeLayout` sin `ornament`/`OrnamentY`.
+- Baselines 6/6 regeneradas (`partida_*` 3 + `pvp_*` 3) en el Editor abierto; frescas
+  byte-identicas; gate PASS; probes restantes (backdrop partida, backdrop+placas pvp) sin
+  cambios en 1900x900/1600x900/1950x900.

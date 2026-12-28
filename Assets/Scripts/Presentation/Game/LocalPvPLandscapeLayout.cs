@@ -34,7 +34,6 @@ namespace Presentation.Game
         public const float HudBlockX = 21480.9f;
         public const float HudBlockY = 4615.2f;
         public const float StarBadgeY = -56f;
-        public const float OrnamentY = 140f;
 
         // Approved 1920x1080 backdrop (ui_pvpresult_backdrop_01) covering the 1900x900 frame at
         // 16:9 inside the 19:9 frame (Image.preserveAspect fits the 1900x1068.75 rect).
@@ -62,7 +61,6 @@ namespace Presentation.Game
         [SerializeField] private RectTransform player1Hud;
         [SerializeField] private RectTransform player2Hud;
         [SerializeField] private RectTransform starBadge;
-        [SerializeField] private RectTransform ornament;
 
         [Header("Messages")]
         [SerializeField] private RectTransform messagesPanel;
@@ -171,17 +169,6 @@ namespace Presentation.Game
             else
             {
                 Debug.LogError("[LocalPvPLandscapeLayout] starBadge is not wired; it keeps its portrait position.", this);
-            }
-
-            if (ornament != null)
-            {
-                ornament.anchorMin = new Vector2(0.5f, 0f);
-                ornament.anchorMax = new Vector2(0.5f, 0f);
-                ornament.anchoredPosition = new Vector2(0f, OrnamentY);
-            }
-            else
-            {
-                Debug.LogError("[LocalPvPLandscapeLayout] ornament is not wired; it keeps its portrait position.", this);
             }
         }
 

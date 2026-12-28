@@ -68,6 +68,16 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
   `[0, 10, 120, 50]` y fondo plum donde iria el boton `[95, -488, 40, 24]`; los 3 miden 1.000
   (RGB placa 28..32/15..18/20..26, wordmark 238..244/119..133/14..27, fondo 49..51/17..19/54..56).
 
+> **Actualizacion 2026-12-28 (arte del cliente MB).** `ui_splash_title_01` (840x600) pasa de
+> SVG placeholder (plato + blob naranja) a composite del logo del cliente:
+> `Docs/art/brand/export/logo_cliente_mb_recorte.png` (alpha-crop 2465x1343 del original
+> `logo_cliente_mb_2624x1534.png` = `MB/LOGO/1798487379172.png`) en rect `[20,82,800,436]`;
+> approved @2x 1680x1200 (logo `[40,164,1600,872]`), approval `cliente (MB)` 2026-12-28,
+> revision `https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html`. Nodo sin cambios.
+> Probes 2 y 3 pasan al relleno blanco de una letra (`[-129,-85,24,10]`) y al splash naranja
+> (`[280,98,24,16]`) del logo; probe 1 (fondo sin boton) sin cambios. Baselines 3/3
+> re-generadas. El SVG `ui_splash/src/ui_splash_title_01.svg` queda como insumo sin referencias.
+
 ## Bloque json (unico, maquina)
 
 ```json
@@ -172,44 +182,39 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/splash/src/ui_splash_title_01.svg",
-          "viewBox": "0 0 840 600"
-        },
-        "slot": {
-          "name": "wordmark",
-          "recipe": "blob-orange-v1",
-          "note": "Abstract orange blob placeholder accepted for this cycle; the legal wordmark replaces this slot at the same piece id/path/px. No invented text."
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.59 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            1680,
-            1200
-          ],
-          "approved_px": [
-            1680,
-            1200
-          ],
-          "scale": "2x"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/brand/export/logo_cliente_mb_recorte.png",
+            "sha256": "670deb5f3cb076f8298e552ce722e1048c43ddeacdf08d3a69e2ea30abee2ad2"
+          }
+        ],
+        "recipe": "client logo (MB/LOGO/1798487379172.png -> alpha-crop Docs/art/brand/export/logo_cliente_mb_recorte.png 2465x1343) compuesto sobre canvas transparente 840x600 en rect [20,82,800,436]; approved @2x = mismas capas a 2x (1680x1200, logo [40,164,1600,872]). 0 CU",
         "approved_piece": "Docs/art/ui/splash/approved/ui_splash_title_01@2x.png",
-        "approved_sha256": "3a5fa35a8d935966bddfd73dde3a841b264e7398f6f333225e1c3c6b4f730d10",
+        "approved_sha256": "1abaee14ff3d495667662bad1251b24b67cdcb557d414d072dd39afc0190e5d0",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-15",
-          "review_url": "https://luisplata.github.io/MatchBall/v16/splash_title_preview_2x.png"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
-        "op": "fit",
-        "fit": "cover",
-        "resample": "lanczos",
+        "op": "composite",
         "to": [
           840,
           600
+        ],
+        "layers": [
+          {
+            "path": "Docs/art/brand/export/logo_cliente_mb_recorte.png",
+            "rect": [
+              20,
+              82,
+              800,
+              436
+            ]
+          }
         ]
       }
     }
@@ -407,52 +412,52 @@ prosa para humanos + un unico bloque cercado json (abajo) que `build_screen.py` 
       {
         "state": "opening",
         "rect": [
-          -280,
-          -140,
-          50,
-          50
+          -129,
+          -85,
+          24,
+          10
         ],
         "rgb": [
           [
-            15,
-            85
+            200,
+            255
           ],
           [
-            10,
-            70
+            200,
+            255
           ],
           [
-            20,
-            100
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "dark plate present in opening state"
+        "why": "client MB brand logo white letter fill visible in opening state"
       },
       {
         "state": "opening",
         "rect": [
-          0,
-          10,
-          120,
-          50
+          280,
+          98,
+          24,
+          16
         ],
         "rgb": [
           [
-            190,
+            200,
             255
           ],
           [
-            90,
-            190
+            100,
+            180
           ],
           [
             0,
-            90
+            80
           ]
         ],
         "min_fraction": 0.9,
-        "why": "orange wordmark slot present in opening state"
+        "why": "client MB brand logo orange splash visible in opening state"
       }
     ]
   }

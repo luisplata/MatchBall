@@ -194,3 +194,11 @@ codigo, primero mirar la captura fresca: un layout roto no se "arregla" re-basel
   iria el boton); un cambio de arte fuera de esas regiones se juzga en review de la captura.
 - Los probes asumen ancho de canvas 900 (`CanvasScaler` 900x1900 match 0); si el contrato cambia
   el frame de authoring, hay que re-mapear rects.
+
+### Actualizacion 2026-12-28 (logo del cliente MB)
+
+`ui_splash_title_01` es el logo del cliente (`logo_cliente_mb_recorte.png` en rect [20,82,800,436]
+del canvas 840x600). Baselines `opening_900x{1900,1600,1950}.png` regeneradas con
+`UiScreenCapture.Capture("splash", true, null)` (Editor abierto, exit 0); frescas byte-identicas;
+gate PASS. Probes 2 y 3 retuneados: relleno blanco `[-129,-85,24,10]` (medido 253,253,253; 1.000)
+y splash naranja `[280,98,24,16]` (medido 252,123,23; 1.000); probe 1 sin cambios (1.000).

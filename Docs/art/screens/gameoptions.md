@@ -15,6 +15,15 @@ El contrato es este documento: prosa para humanos + un unico bloque cercado json
 no-root + `place` en memoria; escaler clasico 900x1900 match 0). El formato y las reglas
 viven en `Docs/art/pipeline-ui-screens-v1.md`.
 
+> **Actualizacion 2026-12-28 (arte del cliente MB).** Las cards de modo pasan de RobotTest a la
+> mascota del cliente: `ui_gameoptions_card_single_01` = base + `Docs/art/characters/cliente_mb/
+> mascota_recorte.png` en rect `[328,108,165,200]`; `ui_gameoptions_card_multi_01` = base +
+> mascota en `[161,112,157,190]` (izq) y `mascota_recorte_espejo.png` en `[501,112,157,190]`
+> (der, espejo horizontal), badge VS al centro. Approved @2x 1640x960, approval `cliente (MB)`
+> 2026-12-28, revision v69-cliente-mb. Probes 8/9 (CardSingle) y 12/13 (CardMulti) pasan a cabeza
+> cyan / panza cyan claro / cabeza cyan / capucha violeta de la mascota. Baselines 3/3
+> re-generadas.
+
 ## Que cubre
 
 - Escena: `Assets/Scenes/MainMenu.unity`. Canvas raiz `1765404667` (Canvas `1765404670`
@@ -399,11 +408,11 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
             "sha256": "09333969329c65be059653dc753a3de7635891094e1ab636141bf9bb8f1733cd"
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
-            "sha256": "b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e"
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
+            "sha256": "f4ea88fc1f14c4df9b5501606867ec4df16c4eb26c79f5dcc9c1864b61d701ce"
           }
         ],
-        "recipe": "card base (SVG sin medallon de bolas: card magenta + highlight + blobs) rasterizado con Chrome headless @2x 1640x960 + personaje RobotTest pose_wave (887x1182, render Pillow de parts.json) compuesto en build.op composite: base rect [0,0,820,480], pose rect [298,64,225,300] (personaje centrado entre el label y el Play; el canvas de la pose tiene 226/227 px vacios arriba/abajo, por eso el rect es mayor que el nominal del design). Approved @2x = mismas capas a 2x (1640x960). 0 CU",
+        "recipe": "card base (SVG sin medallon de bolas: card magenta + highlight + blobs) rasterizado con Chrome headless @2x 1640x960 + mascota del cliente MB (Docs/art/characters/cliente_mb/mascota_recorte.png, alpha-crop 1597x1939 de mascota_1986x1984.png) compuesto en build.op composite: base rect [0,0,820,480], mascota rect [328,108,165,200] (entre el label y el boton Play). Approved @2x = mismas capas a 2x (1640x960, mascota [656,216,330,400]). 0 CU",
         "raster": {
           "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
@@ -417,12 +426,12 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_single_01@2x.png",
-        "approved_sha256": "ac46aab69adff4fcdc13cf175444d395fcfcad54443aaa27712baa1ae48207c8",
+        "approved_sha256": "089791236a0ca0fe365248489e9c1ea55e12b868bdf86c4b046a093acb9b3556",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-27",
-          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -442,12 +451,12 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
             ]
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
             "rect": [
-              298,
-              64,
-              225,
-              300
+              328,
+              108,
+              165,
+              200
             ]
           }
         ]
@@ -484,15 +493,15 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
             "sha256": "301c02fa9d0c7df4c38fbef7ba15ab14ed58cfbca3bfc6c6a7b9d05877678b17"
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
-            "sha256": "b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e"
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
+            "sha256": "f4ea88fc1f14c4df9b5501606867ec4df16c4eb26c79f5dcc9c1864b61d701ce"
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_cheer_mirror.png",
-            "sha256": "b6c86c174db9209f66cdbce302eebfd007344aef5cfb9bdcebcff6c44a285a44"
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte_espejo.png",
+            "sha256": "12d730eb1be5dc45c8369e36247c2ba770c1091dc6362ecf007756ee17a68a8f"
           }
         ],
-        "recipe": "card base (SVG sin las 2 bolas, conserva liquidos teal y badge VS) rasterizado con Chrome headless @2x 1640x960 + dos personajes RobotTest compuestos en build.op composite: pose_wave (887x1182) rect [142,84,195,260] (izquierda) y pose_cheer_mirror (pose cheer con inherits + mirror, 887x1182) rect [482,84,195,260] (derecha, espejada); badge VS en el centro. Rects simetricos respecto del badge; el canvas de la pose tiene 226/227 px vacios arriba/abajo, por eso son mayores que los nominales del design. Approved @2x = mismas capas a 2x (1640x960). 0 CU",
+        "recipe": "card base (SVG sin las 2 bolas, conserva liquidos teal y badge VS) rasterizado con Chrome headless @2x 1640x960 + dos mascotas del cliente MB compuestas en build.op composite: mascota_recorte.png rect [161,112,157,190] (izquierda) y mascota_recorte_espejo.png (espejo horizontal) rect [501,112,157,190] (derecha); badge VS en el centro. Approved @2x = mismas capas a 2x (1640x960, [322,224,314,380] y [1002,224,314,380]). 0 CU",
         "raster": {
           "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
@@ -506,12 +515,12 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/gameoptions/approved/ui_gameoptions_card_multi_01@2x.png",
-        "approved_sha256": "ca4d2f3a80469d606a796223e95419e13b9f2882e758e8be48595105832f42b3",
+        "approved_sha256": "c4610e605ee1fda6ee99d0aa9cc986dabaf3adb7afdb7ac83a2acbbbec47128f",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-27",
-          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -531,21 +540,21 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
             ]
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
             "rect": [
-              142,
-              84,
-              195,
-              260
+              161,
+              112,
+              157,
+              190
             ]
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_cheer_mirror.png",
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte_espejo.png",
             "rect": [
-              482,
-              84,
-              195,
-              260
+              501,
+              112,
+              157,
+              190
             ]
           }
         ]
@@ -1756,52 +1765,52 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "gameoptions",
         "rect": [
-          4,
-          338,
-          10,
+          -14,
+          348,
+          14,
           10
         ],
         "rgb": [
           [
-            60,
-            110
+            15,
+            60
           ],
           [
-            95,
-            145
+            160,
+            210
           ],
           [
-            120,
-            170
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "CardSingle personaje RobotTest pose_wave: visor azul-gris (svg 409,152,10,10); mediana (85,118,145); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola teal)"
-      },
-      {
-        "state": "gameoptions",
-        "rect": [
-          12,
-          285,
-          10,
-          10
-        ],
-        "rgb": [
-          [
-            115,
-            165
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            165,
+            170,
             215
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardSingle personaje RobotTest pose_wave: pecho/torso azul medio (svg 417,205,10,10); mediana (143,169,190); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola naranja)"
+        "why": "client MB mascot cyan head on CardSingle (Single Player) in gameoptions state"
+      },
+      {
+        "state": "gameoptions",
+        "rect": [
+          17,
+          256,
+          12,
+          8
+        ],
+        "rgb": [
+          [
+            95,
+            150
+          ],
+          [
+            188,
+            235
+          ],
+          [
+            190,
+            235
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "client MB mascot light-cyan belly on CardSingle (Single Player) in gameoptions state"
       },
       {
         "state": "gameoptions",
@@ -1856,52 +1865,52 @@ viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "gameoptions",
         "rect": [
-          -170,
-          -178,
-          10,
+          -176,
+          -180,
+          14,
           10
         ],
         "rgb": [
           [
-            60,
-            110
+            15,
+            60
           ],
           [
-            95,
-            145
+            160,
+            210
           ],
           [
-            120,
-            170
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "CardMulti personaje RobotTest A (izquierda, pose_wave): visor azul-gris (svg 235,158,10,10); mediana (85,118,145); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola naranja)"
-      },
-      {
-        "state": "gameoptions",
-        "rect": [
-          175,
-          -224,
-          10,
-          10
-        ],
-        "rgb": [
-          [
-            115,
-            165
-          ],
-          [
-            140,
-            195
-          ],
-          [
-            165,
+            170,
             215
           ]
         ],
         "min_fraction": 0.9,
-        "why": "CardMulti personaje RobotTest B (derecha, pose_cheer_mirror): pecho/torso azul medio (svg 580,204,10,10); mediana (142,169,190); fraccion 1.000 en los 3 tamanos S3b (reemplaza la bola magenta)"
+        "why": "client MB mascot A (left, cyan head) on CardMulti (Multiplayer local) in gameoptions state"
+      },
+      {
+        "state": "gameoptions",
+        "rect": [
+          114,
+          -122,
+          14,
+          10
+        ],
+        "rgb": [
+          [
+            55,
+            110
+          ],
+          [
+            25,
+            75
+          ],
+          [
+            55,
+            110
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "client MB mascot B (right, purple hoodie) on CardMulti (Multiplayer local) in gameoptions state"
       },
       {
         "state": "gameoptions",

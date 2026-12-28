@@ -142,6 +142,14 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   88..98/8..12/77..84 (centro inferior) y sus rangos se ajustaron con margen (ver README
   `Docs/art/verify/login/README.md`).
 
+> **Actualizacion 2026-12-28 (arte del cliente MB).** `ui_login_plate_01` pasa de placa
+> placeholder 573x178 (dos barras bone) a 514x280 con el logo del cliente
+> (`Docs/art/brand/export/logo_cliente_mb_recorte.png` -> approved @2x 1028x560, build fit cover
+> 2:1); approval `cliente (MB)` 2026-12-28, revision v69-cliente-mb. El nodo Title (`979641690`)
+> mantiene centro `[0, 548.5]` y cambia `sizeDelta` a `[514, 280]` (escena + nodo + ef no aplica).
+> Probes 0-2 pasan a relleno blanco de una letra (`[-138,504,24,10]`), splash naranja
+> (`[180,618,16,12]`) y rayo teal de la A (`[7,509,16,12]`). Baselines 3/3 re-generadas.
+
 ## Bloque json (unico, maquina)
 
 ```json
@@ -227,8 +235,8 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       "id": "ui_login_plate_01",
       "output": "Assets/Art/UI/Login/ui_login_plate_01.png",
       "px": [
-        573,
-        178
+        514,
+        280
       ],
       "alpha": "cutout",
       "sprite": {
@@ -247,35 +255,21 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ]
       },
       "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/login/src/ui_login_plate_01.svg",
-          "viewBox": "0 0 573 178"
-        },
-        "slot": {
-          "name": "wordmark",
-          "recipe": "placeholder-bars-v1",
-          "note": "Dos barras bone placeholder en la placa (no texto inventado); el wordmark legal las reemplaza en el mismo piece id/path/px."
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.108 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            1146,
-            356
-          ],
-          "approved_px": [
-            1146,
-            356
-          ],
-          "scale": "2x"
-        },
+        "source": "composite",
+        "inputs": [
+          {
+            "path": "Docs/art/brand/export/logo_cliente_mb_recorte.png",
+            "sha256": "670deb5f3cb076f8298e552ce722e1048c43ddeacdf08d3a69e2ea30abee2ad2"
+          }
+        ],
+        "recipe": "client logo (MB/LOGO/1798487379172.png -> alpha-crop Docs/art/brand/export/logo_cliente_mb_recorte.png 2465x1343) resized lanczos al approved @2x 1028x560; build fit cover 1028x560 -> 514x280 (2:1 exacto). Reemplaza la placa placeholder (573x178, dos barras bone); el nodo Title pasa a sizeDelta [514,280] en el mismo centro [0,548.5]. 0 CU",
         "approved_piece": "Docs/art/ui/login/approved/ui_login_plate_01@2x.png",
-        "approved_sha256": "f812f8ed59e7b14139a66724d9c191347f8bc76a081bac9907808394b5ae0c88",
+        "approved_sha256": "84f9ef0bf46381c5c74209f6a1c6da073d49923eaf496fe0bb6bca1b833ad2d9",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-17",
-          "review_url": "https://luisplata.github.io/MatchBall/v20/login_plate_preview_2x.png"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -283,8 +277,8 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "fit": "cover",
         "resample": "lanczos",
         "to": [
-          573,
-          178
+          514,
+          280
         ]
       }
     },
@@ -546,8 +540,8 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           548.5
         ],
         "sizeDelta": [
-          573,
-          178
+          514,
+          280
         ],
         "pivot": [
           0.5,
@@ -857,77 +851,77 @@ reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "login",
         "rect": [
-          -255,
-          548.5,
+          -138,
+          504,
           24,
-          24
+          10
         ],
         "rgb": [
           [
-            15,
-            60
+            200,
+            255
           ],
           [
-            5,
-            40
+            200,
+            255
           ],
           [
-            10,
-            50
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "dark plate pill body at left end visible in login state"
+        "why": "client MB brand logo white letter fill visible in login state"
       },
       {
         "state": "login",
         "rect": [
-          -78.5,
-          548.5,
-          60,
-          14
+          180,
+          618,
+          16,
+          12
         ],
         "rgb": [
           [
-            175,
-            225
+            210,
+            255
           ],
           [
-            165,
-            215
+            90,
+            180
           ],
           [
-            165,
-            215
+            0,
+            80
           ]
         ],
         "min_fraction": 0.9,
-        "why": "left bone wordmark placeholder bar inside plate"
+        "why": "client MB brand logo orange splash inside the title area visible in login state"
       },
       {
         "state": "login",
         "rect": [
-          132,
-          548.5,
-          60,
-          14
+          7,
+          509,
+          16,
+          12
         ],
         "rgb": [
           [
-            175,
-            225
+            0,
+            70
           ],
           [
-            165,
-            215
+            130,
+            210
           ],
           [
-            165,
-            215
+            140,
+            220
           ]
         ],
         "min_fraction": 0.9,
-        "why": "right bone wordmark placeholder bar inside plate"
+        "why": "client MB brand logo teal lightning bolt (A of BALLANCE) visible in login state"
       },
       {
         "state": "login",

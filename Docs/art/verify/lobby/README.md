@@ -378,3 +378,11 @@ interstitial real de ads (stub del prelude).
 `lobby_countdown_900x1600.jpg`, `lobby_countdown_900x1950.jpg`, `lobby_play_profile.jpg`,
 `lobby_play_selector.jpg`, `lobby_play_selector_fill.jpg` (520x1098) + `index.html` +
 `reuse-notes.md`. Produccion: v48 (`Docs/art/evidence/concepts/v48/`).
+
+### Actualizacion 2026-12-28 (logo del cliente MB)
+
+`ui_lobby_title_plate_01` 286x156 en `[0, 714]` (logo del cliente); GO legacy `Title`
+`1080928503` (`GameTitle`) oculto (`inactive_gos`). Baselines de `lobby_profile` y
+`lobby_countdown` (6/6) regeneradas; frescas byte-identicas; gate PASS. Probes de placa
+retuneados en ambos estados: blanco `[43,704,12,8]` (254,255,254; 1.000), magenta
+`[-98,734,12,8]` (242,33,100; 1.000), naranja `[102,748,12,8]` (252,123,24; 0.938).

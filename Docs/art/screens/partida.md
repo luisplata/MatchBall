@@ -290,6 +290,16 @@ solape de un solo rect en los 3 tamanos (teal/plum de P1, gris/magenta de P2, se
 en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
 `Docs/art/verify/partida/README.md` (seccion "Estado `pvp`").
 
+> **Actualizacion 2026-12-28 (feedback del cliente).** (1) Las placas HUD `Player (1)` /
+> `Player (2)` (`1921406767` / `1417645906`) suben a `m_AnchoredPosition.y = -3700` (~82 px
+> desde el borde superior; deja ~14 px libres sobre la cola de bolas tambien en 900x1600): en partida quedaban sobre
+> la cola de bolas. ef de ambos RTs actualizado. (2) Se retira el ornamento power-up:
+> `PowerUpOrnament` (`1877100101`) queda `m_IsActive 0` y en `inactive_gos`; la pieza
+> `ui_partida_powerup_ornament_01` y su nodo salen del contrato, del manifiesto y del ledger
+> (PNG + `.meta` + src/approved se conservan sin referencias); se quita su rect del layout `pvp`
+> y su probe (ahora 25 probes); `LocalPvPLandscapeLayout` ya no tiene `ornament` ni `OrnamentY`.
+> (3) Baselines 6/6 regeneradas (partida 3 + pvp 3); probes restantes sin cambios.
+
 ## Limitaciones declaradas
 
 - **A1** captura solo chrome HUD + backdrop: tablero/bolas del concepto son ilustrativos y el
@@ -568,66 +578,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
           80
         ]
       }
-    },
-    {
-      "id": "ui_partida_powerup_ornament_01",
-      "output": "Assets/Art/UI/Partida/ui_partida_powerup_ornament_01.png",
-      "px": [
-        240,
-        240
-      ],
-      "alpha": "cutout",
-      "sprite": {
-        "mode": 1,
-        "ppu": 100,
-        "max_tex": 2048,
-        "pivot": [
-          0.5,
-          0.5
-        ],
-        "border": [
-          0,
-          0,
-          0,
-          0
-        ]
-      },
-      "provenance": {
-        "source": "svg",
-        "svg": {
-          "source": "Docs/art/ui/partida/src/ui_partida_powerup_ornament_01.svg",
-          "viewBox": "0 0 240 240"
-        },
-        "raster": {
-          "tool": "Google Chrome 159.0.8154.112 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
-          "viewport": [
-            480,
-            480
-          ],
-          "approved_px": [
-            480,
-            480
-          ],
-          "scale": "2x"
-        },
-        "approved_piece": "Docs/art/ui/partida/approved/ui_partida_powerup_ornament_01@2x.png",
-        "approved_sha256": "36d8eb60a10aed34e1d45de0913e9ff450afab108688e2dc871c5865f553f27e",
-        "approval": {
-          "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-19",
-          "review_url": "https://luisplata.github.io/MatchBall/v32/partida_powerup_ornament_preview_2x.png"
-        }
-      },
-      "build": {
-        "op": "fit",
-        "fit": "cover",
-        "resample": "lanczos",
-        "to": [
-          240,
-          240
-        ]
-      }
     }
   ],
   "nodes": [
@@ -776,44 +726,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
         "sizeDelta": [
           80,
           80
-        ],
-        "pivot": [
-          0.5,
-          0.5
-        ]
-      }
-    },
-    {
-      "piece": "ui_partida_powerup_ornament_01",
-      "go": 1877100101,
-      "path": "Canvas_UI_In_Game/PowerUpOrnament",
-      "component": "Image",
-      "file_id": 1877100104,
-      "field": "m_Sprite",
-      "file_id_ref": 21300000,
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "preserveAspect": 1,
-      "rect": {
-        "anchorMin": [
-          1,
-          0
-        ],
-        "anchorMax": [
-          1,
-          0
-        ],
-        "pos": [
-          -118.51,
-          275
-        ],
-        "sizeDelta": [
-          240,
-          240
         ],
         "pivot": [
           0.5,
@@ -993,7 +905,7 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
         "m_Father": "{fileID: 1665584348}",
         "m_AnchorMin": "{x: 0.5, y: 1}",
         "m_AnchorMax": "{x: 0.5, y: 1}",
-        "m_AnchoredPosition": "{x: -10253.09, y: -14725.48}",
+        "m_AnchoredPosition": "{x: -10253.09, y: -3700}",
         "m_SizeDelta": "{x: 14705.35, y: 6379.86}",
         "m_Pivot": "{x: 0.5, y: 0.5}"
       },
@@ -1001,7 +913,7 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
         "m_Father": "{fileID: 1665584348}",
         "m_AnchorMin": "{x: 0.5, y: 1}",
         "m_AnchorMax": "{x: 0.5, y: 1}",
-        "m_AnchoredPosition": "{x: 10253.09, y: -14725.48}",
+        "m_AnchoredPosition": "{x: 10253.09, y: -3700}",
         "m_SizeDelta": "{x: 14705.35, y: 6379.86}",
         "m_Pivot": "{x: 0.5, y: 0.5}"
       },
@@ -1154,9 +1066,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
       "1877100091": {
         "m_IsActive": "1"
       },
-      "1877100101": {
-        "m_IsActive": "1"
-      },
       "1877100072": {
         "m_Father": "{fileID: 557969157}",
         "m_AnchorMin": "{x: 0.5, y: 0.5}",
@@ -1196,20 +1105,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
       "1877100094": {
         "m_RaycastTarget": "0",
         "m_Sprite": "guid:3df5bc30567f3b1d49ccccd7a4f68e89",
-        "m_Type": "0",
-        "m_PreserveAspect": "1"
-      },
-      "1877100102": {
-        "m_Father": "{fileID: 1002574012}",
-        "m_AnchorMin": "{x: 1, y: 0}",
-        "m_AnchorMax": "{x: 1, y: 0}",
-        "m_AnchoredPosition": "{x: -118.51, y: 275}",
-        "m_SizeDelta": "{x: 240, y: 240}",
-        "m_Pivot": "{x: 0.5, y: 0.5}"
-      },
-      "1877100104": {
-        "m_RaycastTarget": "0",
-        "m_Sprite": "guid:2ff6ed7edcaa9b13169cbd68393445dc",
         "m_Type": "0",
         "m_PreserveAspect": "1"
       },
@@ -1260,13 +1155,14 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
     ],
     "tap_sfx_markers": [],
     "inactive_gos": [
+      664787916,
+      1267294489,
+      1796818361,
+      1877100101,
       9100000001,
       9100000011,
       9100000021,
-      9100000031,
-      664787916,
-      1796818361,
-      1267294489
+      9100000031
     ]
   },
   "capture": {
@@ -1364,22 +1260,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
               "anchoredPosition": [
                 0,
                 -56
-              ]
-            },
-            {
-              "go": 1877100101,
-              "rect_file_id": 1877100102,
-              "anchorMin": [
-                0.5,
-                0
-              ],
-              "anchorMax": [
-                0.5,
-                0
-              ],
-              "anchoredPosition": [
-                0,
-                140
               ]
             }
           ],
@@ -2023,31 +1903,6 @@ en cada baseline en su posicion real (`y` desplazada por `t`); tabla completa en
         ],
         "min_fraction": 0.9,
         "why": "pvp: placa P2 (Player (2) abajo-der, girada 180) bone, interior estable en los 3 tamanos (medido 224,213,209; 1.000)"
-      },
-      {
-        "state": "pvp",
-        "rect": [
-          0,
-          -348,
-          12,
-          8
-        ],
-        "rgb": [
-          [
-            214,
-            242
-          ],
-          [
-            178,
-            206
-          ],
-          [
-            166,
-            196
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "pvp: ornamento power-up (PowerUpOrnament abajo-centro) boton crema en los 3 tamanos (medido 228,192,181; 1.000)"
       }
     ]
   }

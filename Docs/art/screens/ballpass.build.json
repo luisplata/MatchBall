@@ -59,12 +59,12 @@
       "guid": "92d3c71a-5c6d-8927-088b-ed22f2690c27",
       "output": "Assets/Art/UI/BallPass/ui_ballpass_title_01.png",
       "px": [
-        593,
-        123
+        340,
+        185
       ],
-      "sha256": "b61f2c06953f5964785066e97176fe884bebad95f72f9e73f76de04ff5c14436",
-      "source": "svg",
-      "source_sha256": "042e2aa7a14d19059c2d9478e57cb0e76a98970b5b2a6c4fe2241b1cb809c8a6"
+      "sha256": "0ce63ce5f31efc6e7987fcfa042ebc54ae3f83bbdf8c71b85aa923f55e0ba9bb",
+      "source": "composite",
+      "source_sha256": "29bce2b2dd5d387c21fc4fa4645e6015166cffcd0135cb424128de7bc54d42d8"
     }
   },
   "screen": "ballpass"
