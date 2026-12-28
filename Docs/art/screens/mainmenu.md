@@ -19,21 +19,22 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   guia de 1/3 de ancho.
 - Piezas nuevas bajo `Assets/Art/UI/MainMenu/` (`art_dir: "MainMenu"`), presupuesto **0 CU**
   (`estimated_cu: 0`, `cap_cu: 0`, `spent_cu: 0`): 4 reusos byte-identicos de insumos del
-  concepto + 1 card compuesta (base SVG sin bolas + personaje RobotTest) + 1 logo de marca
-  derivado del export de marca. El builder baja el raster aprobado con LANCZOS al `px_entrega`
+  concepto + 1 card compuesta (base SVG sin bolas + mascota del cliente MB) + 1 logo del
+  cliente MB. El builder baja el raster aprobado con LANCZOS al `px_entrega`
   o compone las capas de un `build.op composite`; no rasteriza SVG ni dibuja arte.
   - `ui_mainmenu_bg_01.png` 1080x1920 opaco (copia de `Docs/art/ui/bg/bg1.jpg`, fit cover).
-  - `ui_mainmenu_logo_01.png` 556x245 cutout: **logo de marca "MATCH BALLANCE"** (lockup
-    `MATCH` naranja + `BALL` [bola] `ANCE` teal con contorno tinta y splash magenta) recortado
-    del export de marca `Docs/art/brand/export/logo_primary_transparent_2200x1300.png`
-    (alpha-crop + resize lanczos). **Unica pieza con texto horneado de todo el pipeline**
-    (excepcion declarada en `Docs/art/pipeline-ui-screens-v1.md`): el titulo ya no es texto
-    localizable.
-  - `ui_mainmenu_card_01.png` 680x600 cutout: **card + personaje RobotTest** (S3a). Base SVG
-    sin bolas (card magenta + highlight + pill, sin texto) rasterizada @2x + pose `wave` del
-    rig `Assets/Art/Characters/RobotTest` (render Pillow 0 CU de `parts.json`, `pose_wave.png`)
-    compuesta con `build.op composite`; el personaje saluda de pie sobre la pill de tagline.
-    Ya no quedan bolas circulares; el texto sigue siendo TMP vivo.
+  - `ui_mainmenu_logo_01.png` 448x245 cutout: **logo del cliente MB "MATCH BALLANCE"** (wordmark
+    blanco con contorno magenta/plum, rayo teal en la A y splash naranja/magenta; entregado en
+    `MB/LOGO/1798487379172.png`) copiado a
+    `Docs/art/brand/export/logo_cliente_mb_2624x1534.png` (alpha-crop + resize lanczos).
+    **Unica pieza con texto horneado de todo el pipeline** (excepcion declarada en
+    `Docs/art/pipeline-ui-screens-v1.md`): el titulo ya no es texto localizable.
+  - `ui_mainmenu_card_01.png` 680x600 cutout: **card + mascota del cliente MB** (2026-12-28).
+    Base SVG sin bolas (card magenta + highlight + pill, sin texto) rasterizada @2x + mascota
+    `Docs/art/characters/cliente_mb/mascota_recorte.png` (alpha-crop de
+    `mascota_1986x1984.png`, entregada en `MB/LOGO/1798487713716.png`) compuesta con
+    `build.op composite`; la mascota salta dentro de la card, sobre la pill de tagline. Ya no
+    quedan bolas circulares; el texto sigue siendo TMP vivo.
   - `ui_mainmenu_btn_play_01.png` 400x168, `ui_mainmenu_btn_shop_01.png` 400x175,
     `ui_mainmenu_btn_ballpass_01.png` 400x167, `ui_mainmenu_btn_settings_01.png` 400x175:
     copias byte-identicas de `Docs/art/ui/btn/norm/{orange,teal,magenta,bone}.png` con
@@ -77,17 +78,17 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
     viewport 1632x1440, wrapper HTML con `img` al tamano de viewport); identico a la card v1
     fuera de las bolas. Es insumo (`inputs`) y capa base del composite.
   - `ui_mainmenu_card_01@2x.png` 1360x1200 sha256
-    `089cd95eebefd428adcb3b0946bd47d2daad89c014a602adc65c146c5cb957d3`: **preview aprobada
-    @2x** del composite (mismas capas que el build a 2x: base `[0,0,1360,1200]` + pose wave
-    `[236,4,880,1172]`, compuesta con `ui_screen_kit.op_composite`). El build a 680x600 no lee
+    `774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1`: **preview aprobada
+    @2x** del composite (mismas capas que el build a 2x: base `[0,0,1360,1200]` + mascota
+    `[300,82,704,856]`, compuesta con `ui_screen_kit.op_composite`). El build a 680x600 no lee
     esos pixeles: compone `build.layers` y solo valida el sha del preview aprobado.
-  - `ui_mainmenu_logo_01@2x.png` 1112x490 sha256
-    `c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6`: derivado 100% del
-    logo de marca `Docs/art/brand/export/logo_primary_transparent_2200x1300.png` (sha256
-    `a077d952d5da74f82ad021407b84308f1067eb0fb12395d845c29d8621a0fd6b`, 2200x1300 RGBA, export
-    de `Docs/art/brand/src/logo_primary.svg`): recorte al bounding box del canal alfa
-    (50,263..2152,1190 -> 2102x927, aspecto 2.2675) + resize LANCZOS a 1112x490; el builder
-    baja 2:1 exacto (`fit cover`) a 556x245. 0 CU, sin generacion IA.
+  - `ui_mainmenu_logo_01@2x.png` 896x490 sha256
+    `cd2a2415b669dc19dceaa0fc8508802ab53abc1230f9050e50521a85306eb815`: derivado 100% del
+    logo del cliente MB `Docs/art/brand/export/logo_cliente_mb_2624x1534.png` (sha256
+    `bb58e5b1f7f4691d32c7ee28ebba76f03d24dbf917a65eb880b16a4993d49ac3`, 2624x1534 RGBA,
+    entregado en `MB/LOGO/1798487379172.png`): recorte al bounding box del canal alfa
+    (97,45..2562,1388 -> 2465x1343, aspecto 1.8354) + resize LANCZOS a 896x490; el builder
+    baja 2:1 exacto (`fit cover`) a 448x245. 0 CU, sin generacion IA.
   - La placa retirada `ui_mainmenu_title_01@2x.png` (1944x552) se conserva sin referencias.
 - Reusos: `ui_mainmenu_bg_01.jpg` = `Docs/art/ui/bg/bg1.jpg` sha
   `238e61942785554e9ddd7aa1e5335788c4d33f206fea17d06ded2d624911339b`; botones =
@@ -95,11 +96,13 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `norm/teal.png` `7671e3338bbbb77048d346e120ea8c3019707a7eb54d67d0b2a4f7f78aeec466`,
   `norm/magenta.png` `ee787bff5ef2cbb965d8c4581cd8290e4b9440adbd1aa04f232742ee7e6db75f`,
   `norm/bone.png` `54724c8cbdd385c8f299e6f96915523cd09832ce8d04f54a103f23cf5a0c9825`.
-- Aprobacion: maintainer con aprobacion delegada (`maintainer (auto-delegated)`): fecha
-  2026-12-17 para bg/botones (pagina de revision
-  `https://luisplata.github.io/MatchBall/v18/index.html`) y fecha 2026-12-27 para
-  `ui_mainmenu_logo_01` y `ui_mainmenu_card_01` (composite del personaje, S3a):
-  `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`. Cada pieza
+- Aprobacion: fecha 2026-12-17 para bg/botones, `maintainer (auto-delegated)`, pagina de
+  revision `https://luisplata.github.io/MatchBall/v18/index.html`. El logo
+  `ui_mainmenu_logo_01` y la card `ui_mainmenu_card_01` vigentes son arte entregada por el
+  **cliente (MB)** el 2026-12-28 (`approved_by: "cliente (MB)"`, pagina de revision
+  `https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html`); reemplazan las
+  versiones del 2026-12-27 (S2/S3a, `maintainer (auto-delegated)`,
+  `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`). Cada pieza
   registra `approval.state = approved`, `approved_by`, `date`, `review_url`, `approved_piece`
   y `approved_sha256`; los composites registran `inputs[{path,sha256}]` + `recipe` con sha
   reales verificados por el contrato. Costo 0 CU.
@@ -122,7 +125,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `.meta` se conserva.)
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
   (todo `composite`), `fecha` = 2026-12-17 (logo `ui_mainmenu_logo_01` y card
-  `ui_mainmenu_card_01`: 2026-12-27). La fila
+  `ui_mainmenu_card_01`: 2026-12-28, arte entregada por el cliente MB). La fila
   `ui_mainmenu_title_01.png` se quito del ledger en S2. Manifiesto:
   `Docs/art/screens/mainmenu.build.json`.
 - Labels TMP: 5 GOs nuevos hijos de Card y los 4 botones (el Title ya no tiene label); textos
@@ -159,12 +162,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
   `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes estan afinados contra los 3 baselines
   reales (tabla medida en `Docs/art/verify/mainmenu/README.md`): el probe 1 muestrea el
-  relleno naranja solido de las letras `MATCH` del logo (`[-62, 744, 40, 14]`, centro del
-  logo); el cuerpo magenta de la card (`[-200, 378.67, 30, 24]`); los probes 3-5 (S3a)
-  muestrean al personaje RobotTest de la pose `wave` sobre la card: cabeza/cresta azul claro
-  (`[-30, 405, 18, 18]`), visor teal oscuro entre los ojos (`[0, 360, 20, 20]`) y placa de
-  pecho azul medio (`[-30, 254, 20, 20]`), con `min_fraction 0.9` (fraccion medida 1.000 en
-  los 3 tamanos); las franjas de boton 6-9 se
+  relleno blanco de una letra del wordmark del logo del cliente (`[-182, 649, 24, 10]`); el
+  cuerpo magenta de la card (`[-200, 378.67, 30, 24]`); los probes 3-5 (2026-12-28) muestrean
+  a la mascota del cliente MB sobre la card: cabeza cyan (`[-40, 412, 20, 20]`), manga de la
+  capucha violeta (`[93, 323, 16, 16]`) y panza cyan claro (`[5, 255, 20, 20]`), con
+  `min_fraction 0.9` (fraccion medida 1.000 en los 3 tamanos); las franjas de boton 6-9 se
   ubican +60 unidades de canvas sobre el centro del boton (por encima de las mayusculas TMP
   centradas; BALLPASS en `y -464` dentro del cuerpo magenta); y el probe de fondo lateral
   oscuro (10) queda en el borde izquierdo (`[-370, 140, 20, 40]`), sin cambios.
@@ -193,13 +195,12 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   siendo TMP vivo; no se hornea ningun otro texto. El label TMP del Title ("MATCH BALLANCE") y
   la placa `ui_mainmenu_title_01` se retiraron.
 - El ancho de boton 400 (44.4%) sigue al concepto por encima de la guia de 1/3.
-- **Personaje en la card (S3a)**: `ui_mainmenu_card_01` es un composite de la base sin bolas
-  + `Docs/art/characters/robot_test/pose_wave.png` (pose `wave` del rig `RobotTest`, 887x1182)
-  en `rect [118, 2, 440, 586]` (pies apoyados en la pill de tagline; sin texto horneado). La
-  pose se renderiza a `0 CU` con `tools/art/render_character_pose.py` desde `parts.json` +
-  `Assets/Art/Characters/RobotTest/poses.json` (`home`/`wave`/`cheer`); `home` reproduce la
-  evidencia `Docs/art/evidence/character-rig-reassembled.png` pixel a pixel. El prefab
-  `robot_test.prefab` del rig no se usa en runtime: el menu solo muestra la imagen compuesta.
+- **Personaje en la card (2026-12-28, reemplaza a S3a)**: `ui_mainmenu_card_01` es un
+  composite de la base sin bolas + `Docs/art/characters/cliente_mb/mascota_recorte.png`
+  (1597x1939, alpha-crop de la mascota entregada por el cliente en `MB/LOGO/1798487713716.png`)
+  en `rect [150, 41, 352, 428]`, dentro de la card y con las patas sobre la pill de tagline
+  (sin texto horneado). Las poses RobotTest (`Docs/art/characters/robot_test/*`, S3a) quedan
+  como insumo sin referencias; el prefab `robot_test.prefab` nunca se uso en runtime.
 
 ## Captura
 
@@ -209,9 +210,9 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Docs/art/verify/mainmenu/capture/menu_<W>x<H>.png`; frescas en
   `Temp/screen-captures/mainmenu/`.
 - Tolerancias de diff iguales a Splash: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
-  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes 10 (relleno naranja del logo,
-  cuerpo magenta de card, personaje RobotTest: cabeza / visor / torso, 4 franjas superiores de
-  botones y fondo lateral oscuro), `min_fraction 0.9`.
+  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes 10 (relleno blanco del wordmark del
+  logo, cuerpo magenta de card, mascota del cliente MB: cabeza / manga de capucha / panza,
+  4 franjas superiores de botones y fondo lateral oscuro), `min_fraction 0.9`.
 
 ## Bloque json (unico, maquina)
 
@@ -296,7 +297,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       "id": "ui_mainmenu_logo_01",
       "output": "Assets/Art/UI/MainMenu/ui_mainmenu_logo_01.png",
       "px": [
-        556,
+        448,
         245
       ],
       "alpha": "cutout",
@@ -319,18 +320,18 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "source": "composite",
         "inputs": [
           {
-            "path": "Docs/art/brand/export/logo_primary_transparent_2200x1300.png",
-            "sha256": "a077d952d5da74f82ad021407b84308f1067eb0fb12395d845c29d8621a0fd6b"
+            "path": "Docs/art/brand/export/logo_cliente_mb_2624x1534.png",
+            "sha256": "bb58e5b1f7f4691d32c7ee28ebba76f03d24dbf917a65eb880b16a4993d49ac3"
           }
         ],
-        "recipe": "brand logo: alpha-crop of the brand export (bbox 50,263..2152,1190 -> 2102x927, aspect 2.2675) resized lanczos to approved @2x 1112x490; build fit cover 1112x490 -> 556x245 (exact 2:1 downscale, no crop). Baked-text exception: brand mark MATCH BALLANCE is part of the logo image; no TMP title",
+        "recipe": "client logo (MB/LOGO 1798487379172.png, entregado por el cliente el 2026-12-28): alpha-crop de Docs/art/brand/export/logo_cliente_mb_2624x1534.png (bbox 97,45..2562,1388 -> 2465x1343, aspect 1.8354) resized lanczos al approved @2x 896x490; build fit cover 896x490 -> 448x245 (downscale 2:1 exacto, sin crop). Excepcion de texto horneado: la marca MATCH BALLANCE es parte de la imagen del logo; MainMenu no tiene titulo TMP",
         "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_logo_01@2x.png",
-        "approved_sha256": "c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6",
+        "approved_sha256": "cd2a2415b669dc19dceaa0fc8508802ab53abc1230f9050e50521a85306eb815",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-27",
-          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -338,7 +339,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "fit": "cover",
         "resample": "lanczos",
         "to": [
-          556,
+          448,
           245
         ]
       }
@@ -374,11 +375,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
             "sha256": "d6147295b6fbb0a3a12fcd903fbac404b398f3eb824567a85ce035ef91de62e3"
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
-            "sha256": "b9ce76707ba437d2d17184c31721627a967d2f44216eaa91da7302316f3a9d8e"
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
+            "sha256": "f4ea88fc1f14c4df9b5501606867ec4df16c4eb26c79f5dcc9c1864b61d701ce"
           }
         ],
-        "recipe": "card base (SVG sin bolas: card magenta + highlight + pill) rasterizado con Chrome headless @2x 1632x1440 + personaje RobotTest pose_wave (887x1182, render Pillow de parts.json) compuesto en build.op composite: base rect [0,0,680,600], pose rect [118,2,440,586] (pies sobre la pill de tagline). Approved @2x = mismas capas a 2x (1360x1200). 0 CU",
+        "recipe": "card base (SVG sin bolas: card magenta + highlight + pill) rasterizado con Chrome headless @2x 1632x1440 + mascota del cliente MB (Docs/art/characters/cliente_mb/mascota_recorte.png, alpha-crop 1597x1939 de mascota_1986x1984.png) compuesto en build.op composite: base rect [0,0,680,600], mascota rect [150,41,352,428] (dentro de la card, pies sobre la pill de tagline). Approved @2x = mismas capas a 2x (1360x1200, mascota rect [300,82,704,856]). 0 CU",
         "raster": {
           "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
@@ -392,12 +393,12 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_card_01@2x.png",
-        "approved_sha256": "089cd95eebefd428adcb3b0946bd47d2daad89c014a602adc65c146c5cb957d3",
+        "approved_sha256": "774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1",
         "approval": {
           "state": "approved",
-          "approved_by": "maintainer (auto-delegated)",
-          "date": "2026-12-27",
-          "review_url": "https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html"
+          "approved_by": "cliente (MB)",
+          "date": "2026-12-28",
+          "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
       "build": {
@@ -417,12 +418,12 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
             ]
           },
           {
-            "path": "Docs/art/characters/robot_test/pose_wave.png",
+            "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
             "rect": [
-              118,
-              2,
-              440,
-              586
+              150,
+              41,
+              352,
+              428
             ]
           }
         ]
@@ -700,7 +701,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           676.5
         ],
         "sizeDelta": [
-          556,
+          448,
           245
         ],
         "pivot": [
@@ -1352,27 +1353,27 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "menu",
         "rect": [
-          -62,
-          744,
-          40,
-          14
+          -182,
+          649,
+          24,
+          10
         ],
         "rgb": [
           [
-            225,
+            200,
             255
           ],
           [
-            105,
-            141
+            200,
+            255
           ],
           [
-            0,
-            36
+            200,
+            255
           ]
         ],
         "min_fraction": 0.9,
-        "why": "brand logo orange MATCH letter fill visible in menu state"
+        "why": "brand logo white letter fill (client MB MATCH BALLANCE wordmark) visible in menu state"
       },
       {
         "state": "menu",
@@ -1402,77 +1403,77 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
       {
         "state": "menu",
         "rect": [
-          -30,
-          405,
-          18,
-          18
-        ],
-        "rgb": [
-          [
-            172,
-            220
-          ],
-          [
-            191,
-            239
-          ],
-          [
-            206,
-            254
-          ]
-        ],
-        "min_fraction": 0.9,
-        "why": "RobotTest character head (light-blue helmet/forehead of wave pose) on the card in menu state"
-      },
-      {
-        "state": "menu",
-        "rect": [
-          0,
-          360,
+          -40,
+          412,
           20,
           20
         ],
         "rgb": [
           [
-            61,
-            109
+            15,
+            60
           ],
           [
-            94,
-            142
+            160,
+            210
           ],
           [
-            121,
-            169
+            170,
+            215
           ]
         ],
         "min_fraction": 0.9,
-        "why": "RobotTest character visor (dark teal visor between the eyes of wave pose) on the card in menu state"
+        "why": "client MB mascot cyan head on the card in menu state"
       },
       {
         "state": "menu",
         "rect": [
-          -30,
-          254,
+          93,
+          323,
+          16,
+          16
+        ],
+        "rgb": [
+          [
+            65,
+            115
+          ],
+          [
+            25,
+            70
+          ],
+          [
+            78,
+            125
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "client MB mascot purple hoodie sleeve on the card in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          5,
+          255,
           20,
           20
         ],
         "rgb": [
           [
-            115,
-            163
+            95,
+            150
           ],
           [
-            143,
-            191
+            188,
+            235
           ],
           [
-            165,
-            213
+            190,
+            235
           ]
         ],
         "min_fraction": 0.9,
-        "why": "RobotTest character torso (mid-blue chest plate of wave pose) on the card in menu state"
+        "why": "client MB mascot light-cyan belly on the card in menu state"
       },
       {
         "state": "menu",

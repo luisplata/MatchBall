@@ -28,17 +28,21 @@ tocar el kit.
 > `ui_splash_btn_login_01` (asset `Assets/Art/UI/Splash/ui_splash_btn_login_01.png` conservado
 > sin referencias en la escena).
 
-> **Excepcion de texto horneado — logo de MainMenu (`feedback-cliente` S2, 2026-12-27).** La
-> pieza `ui_mainmenu_logo_01` (556x245, `provenance.source: composite` del export de marca
-> `Docs/art/brand/export/logo_primary_transparent_2200x1300.png`, 0 CU) es la **unica** pieza
-> de pantalla del pipeline que puede llevar texto horneado: el logo de marca "MATCH BALLANCE".
+> **Excepcion de texto horneado — logo de MainMenu (`feedback-cliente` S2, 2026-12-27;
+> arte del cliente MB, 2026-12-28).** La pieza `ui_mainmenu_logo_01` (448x245,
+> `provenance.source: composite` del logo del cliente
+> `Docs/art/brand/export/logo_cliente_mb_2624x1534.png`, 0 CU; antes 556x245 del export de
+> marca v67) es la **unica** pieza de pantalla del pipeline que puede llevar texto horneado:
+> el logo de marca "MATCH BALLANCE". El personaje de la card (`ui_mainmenu_card_01`) tambien
+> admite arte del cliente como insumo `composite` (0 CU).
 > Reemplaza a la placa `ui_mainmenu_title_01` y al label TMP "MATCH BALLANCE" (`1985000101`-
 > `1985000104`), que se retiraron de escena/contrato/manifiesto/ledger: MainMenu **no tiene
 > titulo localizable**. Todo el demas texto de MainMenu (tagline y labels de botones) y de
 > todas las demas pantallas sigue siendo TMP vivo; ninguna otra pieza puede declarar texto
 > horneado. La excepcion se registra tambien en `Docs/art/screens/mainmenu.md` (prosa +
 > `recipe` de la pieza). Revision:
-> `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`.
+> `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html` (v67) y
+> `https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html` (arte del cliente MB).
 
 ## Mapa de archivos
 

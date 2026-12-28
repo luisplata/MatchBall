@@ -94,16 +94,17 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
 
 - Fondo de blobs full-bleed (bg `ui_mainmenu_bg_01`, cover 1080x1920 con AspectRatioFitter
   EnvelopeParent 0.5625), sin oscurecimiento del filtro legacy ni chrome/counters/paneles.
-- Titulo = logo de marca `ui_mainmenu_logo_01` (556x245, 2x desde el approved @2x 1112x490):
-  "MATCH" naranja + "BALL" [bola] "ANCE" teal con contorno tinta, splash magenta y gotas,
-  centrado en `[0, 676.5]`. S2 reemplazo la placa oscura `#2A1524` (RGB ~39..48 / 18..25 /
-  33..39) + label TMP "MATCH BALLANCE" (64 px, outline oscuro) por el logo; ver "S2 — logo de
-  marca como titulo". Es la unica pieza con texto horneado del pipeline (excepcion declarada).
-- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) y
-  **personaje RobotTest** (S3a: pose `wave` del rig cutout, 0 CU; cabeza claro/visor teal/torso
-  azul medio, saludando de pie sobre la pill) en lugar de las 3 bolas v1 (naranja 241,123,16;
-  teal 9,169,176; magenta 236,14,77), con la tagline "EQUILIBRA LAS BOLAS" blanca centrada sobre
-  la pill oscura del pie de la card.
+- Titulo = logo del cliente MB `ui_mainmenu_logo_01` (448x245, 2x desde el approved @2x
+  896x490, 2026-12-28): wordmark "MATCH / BALLANCE" blanco con contorno magenta/plum, rayo teal
+  en la A y splash naranja/magenta, centrado en `[0, 676.5]`. Reemplazo al logo de marca v67
+  (556x245, "MATCH" naranja + "BALL" [bola] "ANCE" teal) y este a su vez a la placa oscura
+  `#2A1524` + label TMP "MATCH BALLANCE" de S2. Es la unica pieza con texto horneado del
+  pipeline (excepcion declarada).
+- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) y la
+  **mascota del cliente MB** (2026-12-28: personaje cyan con cuernos, capucha violeta y zapatillas,
+  saltando dentro de la card; reemplaza a la pose RobotTest `wave` de S3a y a las 3 bolas v1
+  naranja 241,123,16 / teal 9,169,176 / magenta 236,14,77), con la tagline "EQUILIBRA LAS
+  BOLAS" blanca centrada sobre la pill oscura del pie de la card.
 - 4 botones glossy con su color de concepto y label TMP centrado: PLAY naranja (blanco outlined),
   SHOP teal (blanco outlined), BALLPASS magenta (blanco outlined), SETTINGS bone (fill oscuro
   `#1A0E10`, sin outline). Labels legibles y sin recorte; BALLPASS/SETTINGS ocupan casi todo el
@@ -299,6 +300,63 @@ Gate: `check_screen.py --screen mainmenu --captures` PASS 0 hallazgos (3/3);
 `build_screen.py --screen mainmenu --ack-sha ui_mainmenu_card_01` 3 writes (PNG card, manifiesto,
 fila de ledger), segunda corrida 0 writes; `configuracion` (12 baselines regeneradas,
 byte-identicas: el modal tapa el menu) PASS 0.
+
+### Cliente MB - logo y personaje en MainMenu (2026-12-28)
+
+Arte entregada por el cliente en `MB/LOGO` (`1798487379172.png`, wordmark 2624x1534;
+`1798487713716.png`, mascota 1986x1984). Copias versionadas:
+`Docs/art/brand/export/logo_cliente_mb_2624x1534.png` (cruda),
+`Docs/art/characters/cliente_mb/mascota_1986x1984.png` (cruda) y
+`Docs/art/characters/cliente_mb/mascota_recorte.png` (alpha-crop 1597x1939).
+
+- `ui_mainmenu_logo_01` (mismo id/GUID `9b8c514c-...`) pasa de 556x245 a 448x245: alpha-crop
+  del logo del cliente (bbox 97,45..2562,1388 -> 2465x1343, aspecto 1.835) + resize LANCZOS al
+  approved @2x 896x490; el builder baja 2:1 exacto (`fit cover`) a 448x245. La escena solo
+  cambia el `sizeDelta` del Title (`98294574`: `[556, 245]` -> `[448, 245]`, mismo
+  `pos [0, 676.5]`): el borde superior sigue en y 799 (900x1600) y el inferior queda a ~12 px
+  de la card. Card y botones no se mueven.
+- `ui_mainmenu_card_01` (mismo id/GUID `dbb1744a-...`, 680x600, misma base
+  `ui_mainmenu_card_01_base@2x.png`) reemplaza la pose RobotTest `wave` por
+  `Docs/art/characters/cliente_mb/mascota_recorte.png` en `rect [150, 41, 352, 428]` (2x:
+  `[300, 82, 704, 856]`): la mascota queda dentro de la card (cuernos bajo el borde superior 40,
+  patas sobre la pill 473) sin tapar la tagline TMP.
+- Contrato: `Docs/art/screens/mainmenu.md` (px, inputs/sha, recipe, `approval.approved_by =
+  "cliente (MB)"`, fecha 2026-12-28, `review_url` v69, nodo Title `sizeDelta`, probes 1/3/4/5).
+  Manifiesto y ledger regenerados con `build_screen.py --screen mainmenu --ack-sha
+  ui_mainmenu_logo_01 ui_mainmenu_card_01` (4 writes; segunda corrida 0 writes).
+  `check_screen.py --screen mainmenu` PASS.
+
+Baselines `menu_900x{1900,1600,1950}.png` regeneradas en el Editor abierto (Unity 6000.3.10f1,
+escena activa `Game.unity` limpia, sin play mode) con `UiScreenCapture.Capture("mainmenu", true,
+null)` (exit 0); frescas con `Capture("mainmenu", false, null)`, byte-identicas a las baselines
+(gate PASS 0 hallazgos). Diff vs baselines S3a: confinado a logo + card (`bbox 172,151..728,877`
+a 1900; `172,1..728,727` a 1600; `172,176..728,902` a 1950); bad ratio 0.1034 / 0.1244 / 0.1008
+y mean abs 7.371 / 8.751 / 7.201 (cambio legitimo de arte, re-baselinado). Revision visual:
+wordmark legible en una linea con rayo teal y splash, sin placa ni TMP duplicado; mascota entera
+dentro de la card y tagline "EQUILIBRA LAS BOLAS" legible; botones y fondo sin cambios.
+
+Probes re-medidos sobre las 3 baselines (`min_fraction 0.9`): 10/10 PASS, minimo **0.9917**
+(probe 1). Probes 1, 3-5 cambiaron; 2 y 6-10 sin cambios.
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | menu | [-182,649,24,10] | (253,253,253)/(253,253,253)/(253,253,253) | 0.9917/0.9917/0.9917 |
+| 2 | menu | [-200,378.67,30,24] | (238,26,85)/(238,26,85)/(238,26,85) | 1.000/1.000/1.000 |
+| 3 | menu | [-40,412,20,20] | (38,183,191)/(38,183,191)/(38,183,191) | 1.000/1.000/1.000 |
+| 4 | menu | [93,323,16,16] | (90,46,101)/(90,46,101)/(90,46,101) | 1.000/1.000/1.000 |
+| 5 | menu | [5,255,20,20] | (122,211,214)/(122,211,214)/(122,211,214) | 1.000/1.000/1.000 |
+| 6 | menu | [0,-87.17,80,12] | (243,132,30)/(243,132,30)/(243,132,30) | 1.000/1.000/1.000 |
+| 7 | menu | [0,-273.83,80,12] | (92,193,193)/(92,193,193)/(92,193,193) | 1.000/1.000/1.000 |
+| 8 | menu | [0,-464,80,12] | (230,94,141)/(230,94,141)/(230,94,141) | 1.000/1.000/1.000 |
+| 9 | menu | [0,-648.83,80,12] | (225,215,213)/(225,215,213)/(225,215,213) | 1.000/1.000/1.000 |
+| 10 | menu | [-370,140,20,40] | (53,18,42)/(44,15,35)/(53,18,42) | 1.000/1.000/1.000 |
+
+Rangos `rgb` de los probes nuevos: probe 1 R 200..255, G 200..255, B 200..255 (relleno blanco
+de una letra del wordmark, medido 253,253,253; el pixel mas oscuro del rect es borde antialias
+91,70,99 que queda fuera de rango pero la fraccion 0.9917 supera el 0.9); probe 3 R 15..60,
+G 160..210, B 170..215 (cabeza cyan, medido 36..39/180..184/189..193); probe 4 R 65..115,
+G 25..70, B 78..125 (manga de capucha violeta, medido 88..91/44..48/99..102); probe 5 R 95..150,
+G 188..235, B 190..235 (panza cyan claro, medido 120..125/210..215/212..217).
 
 ## Que verifica el gate (`check_screen.py --captures`)
 

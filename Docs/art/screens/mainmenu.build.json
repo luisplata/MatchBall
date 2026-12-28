@@ -62,20 +62,20 @@
         680,
         600
       ],
-      "sha256": "de649df18f2dbcfd86069701b33d94a27a01837626716dd18091c4bff95ba2e1",
+      "sha256": "b0e34f892251d13b401926e88bfc502eecb19c1c8aa70846667e0fea89c50dc7",
       "source": "composite",
-      "source_sha256": "089cd95eebefd428adcb3b0946bd47d2daad89c014a602adc65c146c5cb957d3"
+      "source_sha256": "774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1"
     },
     "ui_mainmenu_logo_01": {
       "guid": "9b8c514c-e8df-9062-62bb-285e7c615786",
       "output": "Assets/Art/UI/MainMenu/ui_mainmenu_logo_01.png",
       "px": [
-        556,
+        448,
         245
       ],
-      "sha256": "52193127a7f1d6ff22efdcbf81bda47e4abfef7b3c22f5235d579b87410b597c",
+      "sha256": "3c9c26d24e28116df9f56b1113f3409a84f358d2640c39544aaa4b638f931156",
       "source": "composite",
-      "source_sha256": "c5787d3b99f54a00cf03606d7d3eaf2ede964324d036a8708f012b9b3f6a5cd6"
+      "source_sha256": "cd2a2415b669dc19dceaa0fc8508802ab53abc1230f9050e50521a85306eb815"
     }
   },
   "screen": "mainmenu"
