@@ -46,3 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zone: {fileID: 0}
   freezeSprite: {fileID: 21300000, guid: 558ffd990351d9b4896d1582e751ee57, type: 3}
+  shimmerFrames:
+  - {fileID: -7225971769613193219, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: -2160593988778554166, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: -7697247935349437590, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: -4834061338971232123, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: 8813983251048660754, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: -4867455478987966186, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: -7508658884819576571, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  - {fileID: 1575794415036616062, guid: 7094d8e81a4c69b4da39536f15898ceb, type: 3}
+  shimmerFps: 10

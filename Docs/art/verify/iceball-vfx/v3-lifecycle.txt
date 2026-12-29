@@ -1,0 +1,39 @@
+V3 start unscaled=10,090 timeScale=0 zones=0
+t=0,374 S4-fallback-frozen zones=1 | pos=(-5.90, 8.50, 0.00) rot=0,0 scale=1,0069/1,0069 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,13x10,31
+t=0,831 S4-fallback-unfrozen zones=0
+GC probe idle-no-overlay: valid=True frames=130 maxAllocPerFrame=320811 avgAllocPerFrame=24956
+GC probe pulse-only-no-shimmer: valid=True frames=125 maxAllocPerFrame=130396 avgAllocPerFrame=27456
+t=0,000 GC-baseline-clean zones=0
+t=0,024 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0000/1,0000 baseA=0,225 order=100 baseSprite=iceBall baseWorld=4,10x10,24 shA=0,202 shOrder=101 shSprite=freeze_shimmer_00 shLocal=2,000x2,000 shWorld=4,10x10,24
+t=0,105 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0007/1,0007 baseA=0,773 order=100 baseSprite=iceBall baseWorld=4,10x10,25 shA=0,695 shOrder=101 shSprite=freeze_shimmer_01 shLocal=2,000x2,000 shWorld=4,10x10,25
+t=0,193 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0022/1,0022 baseA=0,999 order=100 baseSprite=iceBall baseWorld=4,11x10,26 shA=0,899 shOrder=101 shSprite=freeze_shimmer_01 shLocal=2,000x2,000 shWorld=4,11x10,26
+t=0,206 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0025/1,0025 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,11x10,27 shA=0,900 shOrder=101 shSprite=freeze_shimmer_02 shLocal=2,000x2,000 shWorld=4,11x10,27
+t=0,301 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0050/1,0050 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,12x10,29 shA=0,900 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,12x10,29
+t=0,451 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0100/1,0100 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,14x10,34 shA=0,900 shOrder=101 shSprite=freeze_shimmer_04 shLocal=2,000x2,000 shWorld=4,14x10,34
+t=0,557 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0136/1,0136 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,16x10,38 shA=0,900 shOrder=101 shSprite=freeze_shimmer_05 shLocal=2,000x2,000 shWorld=4,16x10,38
+t=0,653 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0165/1,0165 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,17x10,41 shA=0,900 shOrder=101 shSprite=freeze_shimmer_06 shLocal=2,000x2,000 shWorld=4,17x10,41
+t=0,753 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0187/1,0187 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,18x10,43 shA=0,900 shOrder=101 shSprite=freeze_shimmer_07 shLocal=2,000x2,000 shWorld=4,18x10,43
+t=0,851 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0199/1,0199 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,18x10,44 shA=0,900 shOrder=101 shSprite=freeze_shimmer_00 shLocal=2,000x2,000 shWorld=4,18x10,44
+t=1,007 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0193/1,0193 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,18x10,44 shA=0,900 shOrder=101 shSprite=freeze_shimmer_02 shLocal=2,000x2,000 shWorld=4,18x10,44
+t=1,253 S1-sample zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0134/1,0134 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,15x10,38 shA=0,900 shOrder=101 shSprite=freeze_shimmer_04 shLocal=2,000x2,000 shWorld=4,15x10,38
+S1 summary: firstAlpha=0,225 maxAlpha=1,000 distinctFrames=8 [freeze_shimmer_00,freeze_shimmer_01,freeze_shimmer_02,freeze_shimmer_03,freeze_shimmer_04,freeze_shimmer_05,freeze_shimmer_06,freeze_shimmer_07] distinctScales=12 samples=12
+t=0,149 S3-fadeout-mid zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0134/1,0134 baseA=0,646 order=100 baseSprite=iceBall baseWorld=4,15x10,38 shA=0,582 shOrder=101 shSprite=freeze_shimmer_04 shLocal=2,000x2,000 shWorld=4,15x10,38
+t=0,542 S3-clean zones=0
+t=0,696 S5-double-unfreeze zones=0
+S5 exception=False
+t=0,303 S6-frozen zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0051/1,0051 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,12x10,29 shA=0,900 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,12x10,29
+t=0,322 S6-refreeze-while-frozen zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0000/1,0000 baseA=0,180 order=100 baseSprite=iceBall baseWorld=4,10x10,24 shA=0,162 shOrder=101 shSprite=freeze_shimmer_00 shLocal=2,000x2,000 shWorld=4,10x10,24
+t=0,687 S6-mid-fadeout zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0057/1,0057 baseA=0,940 order=100 baseSprite=iceBall baseWorld=4,12x10,30 shA=0,846 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,12x10,30
+t=0,706 S6-refreeze-mid-fadeout zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0000/1,0000 baseA=0,185 order=100 baseSprite=iceBall baseWorld=4,10x10,24 shA=0,167 shOrder=101 shSprite=freeze_shimmer_00 shLocal=2,000x2,000 shWorld=4,10x10,24
+t=1,063 S6-refrozen-full zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0074/1,0074 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,13x10,32 shA=0,900 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,13x10,32
+t=1,514 S6-clean zones=0
+t=0,352 S2-flipped-frozen zones=1 | pos=(0.50, -2.10, 0.00) rot=180,0 scale=1,0066/1,0066 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,13x10,31 shA=0,900 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,13x10,31
+t=0,671 S2-flipped-shimmer zones=1 | pos=(0.50, -2.10, 0.00) rot=180,0 scale=1,0169/1,0169 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,17x10,41 shA=0,900 shOrder=101 shSprite=freeze_shimmer_06 shLocal=2,000x2,000 shWorld=4,17x10,41
+t=1,122 S2-flipped-clean zones=0
+t=0,300 S7-frozen zones=1 | pos=(-2.33, -2.24, 0.00) rot=0,0 scale=1,0050/1,0050 baseA=1,000 order=100 baseSprite=iceBall baseWorld=4,12x10,29 shA=0,900 shOrder=101 shSprite=freeze_shimmer_03 shLocal=2,000x2,000 shWorld=4,12x10,29
+t=0,320 S7-after-component-destroy zones=0
+S7 DOTween playing tweens=0
+GC probe shimmer-master+frames: valid=True frames=122 maxAllocPerFrame=38136 avgAllocPerFrame=22758
+t=0,455 GC-clean zones=0
+V3 DOTween playing tweens end=0
+V3-DONE
