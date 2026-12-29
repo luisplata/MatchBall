@@ -296,16 +296,12 @@ namespace Presentation.Game
             }
 
             // Floor: static slab under the whole spill so the pan and balls land and bounce in view.
-            // At least the calibrated 26-unit portrait width, and wide enough to span the whole
-            // visible frame when the camera is wider (landscape local PvP: 42.22 units wide), so a
-            // spill under either board lands on the slab inside the frame.
-            float floorWidth = Mathf.Max(FloorWidth, frameRight - frameLeft + 4f);
             _floor = new GameObject("BalanceSpillFloor");
             if (owner != null) _floor.transform.SetParent(owner.transform, true);
             _floor.transform.localScale = Vector3.one;
             _floor.transform.position = new Vector3(0f, floorTop - FloorHeight * 0.5f, 0f);
             var floorCollider = _floor.AddComponent<BoxCollider2D>();
-            floorCollider.size = new Vector2(floorWidth, FloorHeight);
+            floorCollider.size = new Vector2(FloorWidth, FloorHeight);
             floorCollider.sharedMaterial = material;
 
             // Launch velocities go last: configuring colliders can make Physics2D resolve an

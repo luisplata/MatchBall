@@ -26,26 +26,6 @@ public sealed class PlayerBoardView : MonoBehaviour
     public RectTransform HudCluster => hudCluster;
 
     /// <summary>
-    /// Translates the whole board so its own vertical axis (the midpoint of its two ball columns)
-    /// lands on <paramref name="worldX"/>. Fails visible and leaves the root where it was when the
-    /// columns cannot be read. Call <see cref="ApplyOrientation"/> after this to flip the board in
-    /// place around the new centre.
-    /// </summary>
-    public void PlaceBoardCenterAt(float worldX)
-    {
-        if (!TryResolveBoardCenter(out var center))
-        {
-            Debug.LogError("[PlayerBoardView] cannot derive the board centre from the two ball columns; board not moved.");
-            return;
-        }
-
-        var delta = worldX - center;
-        var position = transform.position;
-        transform.position = new Vector3(position.x + delta, position.y, position.z);
-        Debug.Log($"[PlayerBoardView] board centre placed: centre={center:F2} delta={delta:F2} target={worldX:F2} root x={transform.position.x:F2}");
-    }
-
-    /// <summary>
     /// The one entry point that changes the board's orientation. <c>false</c> is the identity,
     /// which is what every other board in the project already assumes.
     /// </summary>

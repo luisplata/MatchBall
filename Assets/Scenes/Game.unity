@@ -20253,7 +20253,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1489016468}
   - component: {fileID: 1489016467}
-  - component: {fileID: 9100000044}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -20282,7 +20281,6 @@ MonoBehaviour:
   music: music_game
   director: {fileID: 1806038873}
   gameMode: {fileID: 393492714}
-  pvpLayout: {fileID: 9100000044}
 --- !u!4 &1489016468
 Transform:
   m_ObjectHideFlags: 0
@@ -21375,7 +21373,6 @@ GameObject:
   - component: {fileID: 1987654321}
   - component: {fileID: 9000000001}
   - component: {fileID: 9100000041}
-  - component: {fileID: 9100000043}
   m_Layer: 0
   m_Name: Player (1)
   m_TagString: Untagged
@@ -29214,48 +29211,3 @@ MonoBehaviour:
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 
---- !u!114 &9100000043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594678063}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b3c9d41f2ae4c6b8f0d5a1e9c2b7a63, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  balance: {fileID: 1049846897}
-  hudCluster: {fileID: 0}
-  screenSpaceStragglers: []
---- !u!114 &9100000044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1489016466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c2e9a4f7b8d4e1fa3c6d9e2b5f0a741, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  letterBoxer: {fileID: 519420034}
-  canvasScalers:
-  - {fileID: 873050378}
-  - {fileID: 1073092605}
-  - {fileID: 1002574010}
-  - {fileID: 1564453751}
-  backdropRect: {fileID: 193576575}
-  backdropImage: {fileID: 193576576}
-  pvpBackdrop: {fileID: 21300000, guid: 14032a721bda19b8e609db946b315ebf, type: 3}
-  introBackdropRect: {fileID: 9100001002}
-  introBackdropImage: {fileID: 9100001004}
-  player1Hud: {fileID: 1921406767}
-  player2Hud: {fileID: 1417645906}
-  starBadge: {fileID: 1877100092}
-  messagesPanel: {fileID: 2057460200}
-  player1Root: {fileID: 1594678064}
-  player2Root: {fileID: 413823416}
-  player2BoardView: {fileID: 413823418}
