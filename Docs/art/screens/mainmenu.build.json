@@ -62,9 +62,9 @@
         680,
         600
       ],
-      "sha256": "b0e34f892251d13b401926e88bfc502eecb19c1c8aa70846667e0fea89c50dc7",
+      "sha256": "add53f4ee4de5782e89113e184b2fa51e58569952a5a1a18faeede85d41c5808",
       "source": "composite",
-      "source_sha256": "774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1"
+      "source_sha256": "c836532106fc2a5c8a024f6cf938fc6eac0878439f54669f435052b4294ae149"
     },
     "ui_mainmenu_logo_01": {
       "guid": "9b8c514c-e8df-9062-62bb-285e7c615786",

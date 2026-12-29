@@ -19,7 +19,7 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   guia de 1/3 de ancho.
 - Piezas nuevas bajo `Assets/Art/UI/MainMenu/` (`art_dir: "MainMenu"`), presupuesto **0 CU**
   (`estimated_cu: 0`, `cap_cu: 0`, `spent_cu: 0`): 4 reusos byte-identicos de insumos del
-  concepto + 1 card compuesta (base SVG sin bolas + mascota del cliente MB) + 1 logo del
+  concepto + 1 card compuesta (base SVG solo pill de tagline + mascota del cliente MB) + 1 logo del
   cliente MB. El builder baja el raster aprobado con LANCZOS al `px_entrega`
   o compone las capas de un `build.op composite`; no rasteriza SVG ni dibuja arte.
   - `ui_mainmenu_bg_01.png` 1080x1920 opaco (copia de `Docs/art/ui/bg/bg1.jpg`, fit cover).
@@ -29,11 +29,14 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
     `Docs/art/brand/export/logo_cliente_mb_2624x1534.png` (alpha-crop + resize lanczos).
     **Unica pieza con texto horneado de todo el pipeline** (excepcion declarada en
     `Docs/art/pipeline-ui-screens-v1.md`): el titulo ya no es texto localizable.
-  - `ui_mainmenu_card_01.png` 680x600 cutout: **card + mascota del cliente MB** (2026-12-28).
-    Base SVG sin bolas (card magenta + highlight + pill, sin texto) rasterizada @2x + mascota
+  - `ui_mainmenu_card_01.png` 680x600 cutout: **mascota del cliente MB + pill de tagline**
+    (2026-12-29, sin placa magenta). Base SVG solo con la pill de tagline (sin placa magenta,
+    sin sombra ni highlight, sin texto) rasterizada @2x + mascota
     `Docs/art/characters/cliente_mb/mascota_recorte.png` (alpha-crop de
     `mascota_1986x1984.png`, entregada en `MB/LOGO/1798487713716.png`) compuesta con
-    `build.op composite`; la mascota salta dentro de la card, sobre la pill de tagline. Ya no
+    `build.op composite`; la mascota flota sobre el fondo del menu con las patas sobre la pill
+    de tagline. El 2026-12-29 se retiro la placa magenta (cuerpo con gradiente + sombra +
+    highlight) a pedido del cliente; se conservan la mascota, la pill y el label TMP. Ya no
     quedan bolas circulares; el texto sigue siendo TMP vivo.
   - `ui_mainmenu_btn_play_01.png` 400x168, `ui_mainmenu_btn_shop_01.png` 400x175,
     `ui_mainmenu_btn_ballpass_01.png` 400x167, `ui_mainmenu_btn_settings_01.png` 400x175:
@@ -64,21 +67,23 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 
 - Concepto de referencia: `Docs/art/ui/menu.svg`, sha256
   `cfc4736163dd4b1f8d3b5693d081ba2b7f2a084127fa1967510fcc45248ef098`.
-- Fuentes SVG en `Docs/art/ui/mainmenu/src/`: `ui_mainmenu_card_01_base.svg` (S3a; width 816,
-  height 720, viewBox `132 190 816 720`, `cardGrad` + `soft`, card magenta + highlight + pill
-  de tagline, **sin bolas ni `<text>`**); no contiene `<text>` (los textos son TMP en la
-  escena). Las fuentes retiradas `ui_mainmenu_card_01.svg` (con las 3 bolas v1) y
+- Fuentes SVG en `Docs/art/ui/mainmenu/src/`: `ui_mainmenu_card_01_base.svg` (2026-12-29;
+  width 816, height 720, viewBox `132 190 816 720`; **solo la pill de tagline**
+  `rect x235 y756 610x64 rx32 #1A0E10 40%`; sin `<defs>`, sin `cardGrad`/`soft`, sin placa
+  magenta, sombra ni highlight, **sin bolas ni `<text>`**); no contiene `<text>` (los textos
+  son TMP en la escena). Las fuentes retiradas `ui_mainmenu_card_01.svg` (con las 3 bolas v1) y
   `ui_mainmenu_title_01.svg` (width 972, height 276, viewBox `54 20 972 276`, filtro `soft`
   blur 10) se conservan sin referencias.
 - Rasters aprobados @2x en `Docs/art/ui/mainmenu/approved/`:
   - `ui_mainmenu_card_01_base@2x.png` 1632x1440 sha256
-    `d6147295b6fbb0a3a12fcd903fbac404b398f3eb824567a85ce035ef91de62e3`: raster de
+    `d78f8dbb9c2075f33b842c2ecb591f88dd8fc3f27468167adcb97964376fe1d5`: raster de
     `ui_mainmenu_card_01_base.svg` producido con Google Chrome 159.0.8154.113 headless
     (`--screenshot`, `--default-background-color=00000000`, `--force-device-scale-factor=1`,
-    viewport 1632x1440, wrapper HTML con `img` al tamano de viewport); identico a la card v1
-    fuera de las bolas. Es insumo (`inputs`) y capa base del composite.
+    viewport 1632x1440, wrapper HTML con `img` al tamano de viewport); contiene solo la pill
+    (bbox 206..1425 x 1132..1259, alfa max 102, resto transparente). Es insumo (`inputs`) y
+    capa base del composite.
   - `ui_mainmenu_card_01@2x.png` 1360x1200 sha256
-    `774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1`: **preview aprobada
+    `c836532106fc2a5c8a024f6cf938fc6eac0878439f54669f435052b4294ae149`: **preview aprobada
     @2x** del composite (mismas capas que el build a 2x: base `[0,0,1360,1200]` + mascota
     `[300,82,704,856]`, compuesta con `ui_screen_kit.op_composite`). El build a 680x600 no lee
     esos pixeles: compone `build.layers` y solo valida el sha del preview aprobado.
@@ -102,7 +107,10 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   **cliente (MB)** el 2026-12-28 (`approved_by: "cliente (MB)"`, pagina de revision
   `https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html`); reemplazan las
   versiones del 2026-12-27 (S2/S3a, `maintainer (auto-delegated)`,
-  `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`). Cada pieza
+  `https://luisplata.github.io/MatchBall/v67-feedback-cliente/index.html`). La card
+  `ui_mainmenu_card_01` se re-aprobo el 2026-12-29 (`date: "2026-12-29"`, mismo
+  `approved_by`/`review_url` v69 como referencia del arte del cliente) al retirarle la placa
+  magenta por feedback del cliente del 2026-12-29 (sin pagina de revision nueva). Cada pieza
   registra `approval.state = approved`, `approved_by`, `date`, `review_url`, `approved_piece`
   y `approved_sha256`; los composites registran `inputs[{path,sha256}]` + `recipe` con sha
   reales verificados por el contrato. Costo 0 CU.
@@ -124,8 +132,9 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   (La placa retirada `ui_mainmenu_title_01` tenia `7a7aebc4-89a6-1657-5018-2cc483510e0e`; su
   `.meta` se conserva.)
 - Ledger UI: `Docs/art/deliveries-ui-v1.csv` (`pieza,sha256,autor,fecha`), `autor` = source
-  (todo `composite`), `fecha` = 2026-12-17 (logo `ui_mainmenu_logo_01` y card
-  `ui_mainmenu_card_01`: 2026-12-28, arte entregada por el cliente MB). La fila
+  (todo `composite`), `fecha` = 2026-12-17 (logo `ui_mainmenu_logo_01`: 2026-12-28, arte
+  entregada por el cliente MB; card `ui_mainmenu_card_01`: 2026-12-29, arte del cliente MB
+  con la placa magenta retirada). La fila
   `ui_mainmenu_title_01.png` se quito del ledger en S2. Manifiesto:
   `Docs/art/screens/mainmenu.build.json`.
 - Labels TMP: 5 GOs nuevos hijos de Card y los 4 botones (el Title ya no tiene label); textos
@@ -160,16 +169,22 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   deshabilitado ni el onClick. Fijado via `expected_fields`.
 - `capture.probes` usa coordenadas del canvas 900x1900 centrado: `rect = [x, y, w, h]` en
   unidades de canvas (centro en 0,0, y hacia arriba); mapeo a pixel
-  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 10 probes estan afinados contra los 3 baselines
+  `(450 + x - w/2, H/2 - y - h/2, w, h)`. Los 11 probes estan afinados contra los 3 baselines
   reales (tabla medida en `Docs/art/verify/mainmenu/README.md`): el probe 1 muestrea el
   relleno blanco de una letra del wordmark del logo del cliente (`[-182, 649, 24, 10]`); el
-  cuerpo magenta de la card (`[-200, 378.67, 30, 24]`); los probes 3-5 (2026-12-28) muestrean
-  a la mascota del cliente MB sobre la card: cabeza cyan (`[-40, 412, 20, 20]`), manga de la
-  capucha violeta (`[93, 323, 16, 16]`) y panza cyan claro (`[5, 255, 20, 20]`), con
-  `min_fraction 0.9` (fraccion medida 1.000 en los 3 tamanos); las franjas de boton 6-9 se
-  ubican +60 unidades de canvas sobre el centro del boton (por encima de las mayusculas TMP
-  centradas; BALLPASS en `y -464` dentro del cuerpo magenta); y el probe de fondo lateral
-  oscuro (10) queda en el borde izquierdo (`[-370, 140, 20, 40]`), sin cambios.
+  probe 2 (`[-200, 378.67, 30, 24]`, mismo rect que antes) ya no muestrea el cuerpo magenta de
+  la card: desde 2026-12-29 la placa se retiro y ese rect cae sobre el fondo del menu (rango
+  R 0..175, G 0..60, B 0..115: cubre el fondo oscuro y el blob rosa que asoma a 900x1600, y
+  excluye el magenta viejo 238,26,85); los probes 3-5 (2026-12-28) muestrean a la mascota del
+  cliente MB: cabeza cyan (`[-40, 412, 20, 20]`), manga de la capucha violeta
+  (`[93, 323, 16, 16]`) y panza cyan claro (`[5, 255, 20, 20]`), con `min_fraction 0.9`
+  (fraccion medida 1.000 en los 3 tamanos); las franjas de boton 6-9 se ubican +60 unidades de
+  canvas sobre el centro del boton (por encima de las mayusculas TMP centradas; BALLPASS en
+  `y -464`); el probe de fondo lateral oscuro (10) queda en el borde izquierdo
+  (`[-370, 140, 20, 40]`), sin cambios; y el probe 11 (2026-12-29) muestrea la pill de
+  tagline a la derecha de la mascota (`[230, 55, 20, 12]`, barra oscura semi-transparente
+  `#1A0E10` al 40% sobre el fondo, medido 42,17,31), con `min_fraction 0.9` (1.000 en los 3
+  tamanos).
 
 ## Limitaciones temporales
 
@@ -201,6 +216,12 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   en `rect [150, 41, 352, 428]`, dentro de la card y con las patas sobre la pill de tagline
   (sin texto horneado). Las poses RobotTest (`Docs/art/characters/robot_test/*`, S3a) quedan
   como insumo sin referencias; el prefab `robot_test.prefab` nunca se uso en runtime.
+- **Placa magenta retirada (2026-12-29)**: por feedback del cliente, `ui_mainmenu_card_01`
+  pierde el cuadrado magenta (cuerpo con gradiente + sombra + highlight) de la base; la base
+  queda solo con la pill de tagline (mismo rect) y la mascota del cliente flota sobre el fondo
+  del menu con las patas sobre la pill. Misma pieza/id/px/GUID `dbb1744a-ff3d-f388-487a-4d36d6bd883b`,
+  mismo nodo Card `1667539686`/Image `1667539688` (680x600, `pos [0, 253.67]`), mismos probes
+  3-5 de la mascota; `MainMenu.unity` no se toca. Las cards de GameOptions no cambian.
 
 ## Captura
 
@@ -210,9 +231,10 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
   `Docs/art/verify/mainmenu/capture/menu_<W>x<H>.png`; frescas en
   `Temp/screen-captures/mainmenu/`.
 - Tolerancias de diff iguales a Splash: `pixel_tolerance 16`, `bad_ratio_max 0.005`,
-  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes 10 (relleno blanco del wordmark del
-  logo, cuerpo magenta de card, mascota del cliente MB: cabeza / manga de capucha / panza,
-  4 franjas superiores de botones y fondo lateral oscuro), `min_fraction 0.9`.
+  `mean_abs_max 2.0`; sin hashes de captura (DRL-4). Probes 11 (relleno blanco del wordmark del
+  logo, fondo del menu donde estaba la placa magenta, mascota del cliente MB: cabeza / manga de
+  capucha / panza, 4 franjas superiores de botones, fondo lateral oscuro y pill de tagline),
+  `min_fraction 0.9`.
 
 ## Bloque json (unico, maquina)
 
@@ -372,14 +394,14 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         "inputs": [
           {
             "path": "Docs/art/ui/mainmenu/approved/ui_mainmenu_card_01_base@2x.png",
-            "sha256": "d6147295b6fbb0a3a12fcd903fbac404b398f3eb824567a85ce035ef91de62e3"
+            "sha256": "d78f8dbb9c2075f33b842c2ecb591f88dd8fc3f27468167adcb97964376fe1d5"
           },
           {
             "path": "Docs/art/characters/cliente_mb/mascota_recorte.png",
             "sha256": "f4ea88fc1f14c4df9b5501606867ec4df16c4eb26c79f5dcc9c1864b61d701ce"
           }
         ],
-        "recipe": "card base (SVG sin bolas: card magenta + highlight + pill) rasterizado con Chrome headless @2x 1632x1440 + mascota del cliente MB (Docs/art/characters/cliente_mb/mascota_recorte.png, alpha-crop 1597x1939 de mascota_1986x1984.png) compuesto en build.op composite: base rect [0,0,680,600], mascota rect [150,41,352,428] (dentro de la card, pies sobre la pill de tagline). Approved @2x = mismas capas a 2x (1360x1200, mascota rect [300,82,704,856]). 0 CU",
+        "recipe": "card base (SVG solo pill de tagline, sin placa magenta ni sombra ni highlight; 2026-12-29) rasterizado con Chrome headless @2x 1632x1440 + mascota del cliente MB (Docs/art/characters/cliente_mb/mascota_recorte.png, alpha-crop 1597x1939 de mascota_1986x1984.png) compuesto en build.op composite: base rect [0,0,680,600], mascota rect [150,41,352,428] (flotando sobre el fondo del menu, patas sobre la pill de tagline). Approved @2x = mismas capas a 2x (1360x1200, mascota rect [300,82,704,856]). 0 CU",
         "raster": {
           "tool": "Google Chrome 159.0.8154.113 headless --screenshot (--default-background-color=00000000, --force-device-scale-factor=1)",
           "viewport": [
@@ -393,11 +415,11 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
           "scale": "2x"
         },
         "approved_piece": "Docs/art/ui/mainmenu/approved/ui_mainmenu_card_01@2x.png",
-        "approved_sha256": "774bbf7117cc69176e157bf520f2facdf5b0b1778acd5ada3dcf8f6b7901bad1",
+        "approved_sha256": "c836532106fc2a5c8a024f6cf938fc6eac0878439f54669f435052b4294ae149",
         "approval": {
           "state": "approved",
           "approved_by": "cliente (MB)",
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "review_url": "https://luisplata.github.io/MatchBall/v69-cliente-mb/index.html"
         }
       },
@@ -1385,20 +1407,20 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "rgb": [
           [
-            180,
-            255
+            0,
+            175
           ],
           [
             0,
-            90
+            60
           ],
           [
-            30,
-            130
+            0,
+            115
           ]
         ],
         "min_fraction": 0.9,
-        "why": "card magenta gradient body visible in menu state"
+        "why": "menu background where the magenta card plate used to be (no plate) in menu state"
       },
       {
         "state": "menu",
@@ -1599,6 +1621,31 @@ valida. El formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
         ],
         "min_fraction": 0.9,
         "why": "dark background side probe visible in menu state"
+      },
+      {
+        "state": "menu",
+        "rect": [
+          230,
+          55,
+          20,
+          12
+        ],
+        "rgb": [
+          [
+            30,
+            60
+          ],
+          [
+            5,
+            32
+          ],
+          [
+            20,
+            48
+          ]
+        ],
+        "min_fraction": 0.9,
+        "why": "tagline pill dark bar right of the mascot visible in menu state"
       }
     ]
   }

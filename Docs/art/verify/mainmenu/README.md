@@ -100,11 +100,12 @@ alfa != 255): fondo edge-to-edge sin barras ni costuras.
   (556x245, "MATCH" naranja + "BALL" [bola] "ANCE" teal) y este a su vez a la placa oscura
   `#2A1524` + label TMP "MATCH BALLANCE" de S2. Es la unica pieza con texto horneado del
   pipeline (excepcion declarada).
-- Card magenta con gradiente (medida ~RGB 237..239 / 22..29 / 83..88 en la zona superior) y la
-  **mascota del cliente MB** (2026-12-28: personaje cyan con cuernos, capucha violeta y zapatillas,
-  saltando dentro de la card; reemplaza a la pose RobotTest `wave` de S3a y a las 3 bolas v1
-  naranja 241,123,16 / teal 9,169,176 / magenta 236,14,77), con la tagline "EQUILIBRA LAS
-  BOLAS" blanca centrada sobre la pill oscura del pie de la card.
+- **Mascota del cliente MB** (2026-12-28: personaje cyan con cuernos, capucha violeta y
+  zapatillas; reemplaza a la pose RobotTest `wave` de S3a y a las 3 bolas v1 naranja 241,123,16
+  / teal 9,169,176 / magenta 236,14,77) **flotando sobre el fondo del menu** (2026-12-29: se
+  retiro la placa magenta con gradiente que estaba detras, medida ~RGB 237..239 / 22..29 /
+  83..88 en la zona superior), con la tagline "EQUILIBRA LAS BOLAS" blanca centrada sobre la
+  pill oscura semi-transparente del pie (`#1A0E10` al 40%).
 - 4 botones glossy con su color de concepto y label TMP centrado: PLAY naranja (blanco outlined),
   SHOP teal (blanco outlined), BALLPASS magenta (blanco outlined), SETTINGS bone (fill oscuro
   `#1A0E10`, sin outline). Labels legibles y sin recorte; BALLPASS/SETTINGS ocupan casi todo el
@@ -357,6 +358,51 @@ de una letra del wordmark, medido 253,253,253; el pixel mas oscuro del rect es b
 G 160..210, B 170..215 (cabeza cyan, medido 36..39/180..184/189..193); probe 4 R 65..115,
 G 25..70, B 78..125 (manga de capucha violeta, medido 88..91/44..48/99..102); probe 5 R 95..150,
 G 188..235, B 190..235 (panza cyan claro, medido 120..125/210..215/212..217).
+
+### Placa magenta retirada (2026-12-29)
+
+Change `menu-pvp-vertical`, PR1. Feedback del cliente: el "cuadrado" detras del personaje es
+la placa magenta de la card. `ui_mainmenu_card_01_base.svg` pasa a tener solo la pill de
+tagline (sin `<defs>`, sin `cardGrad`/`soft`, sin placa magenta, sombra ni highlight; mismo
+viewBox `132 190 816 720`); se rasteriza con Chrome headless @2x 1632x1440 (solo pill, bbox
+206..1425 x 1132..1259, alfa max 102) y se recompone el approved @2x 1360x1200 con la misma
+mascota en `[300,82,704,856]`. Build `--ack-sha ui_mainmenu_card_01` (3 writes: PNG card,
+`mainmenu.build.json`, fila `ui_mainmenu_card_01.png` del ledger; segunda corrida 0 writes).
+Misma pieza/id/px/GUID `dbb1744a-ff3d-f388-487a-4d36d6bd883b`; `MainMenu.unity` no cambia.
+
+Contrato `Docs/art/screens/mainmenu.md`: probe 2 (`[-200, 378.67, 30, 24]`, mismo rect) pasa de
+cuerpo magenta a fondo del menu; se agrega el probe 11 `[230, 55, 20, 12]` (pill de tagline a
+la derecha de la mascota). Total 11 probes.
+
+Baselines `menu_900x{1900,1600,1950}.png` regeneradas en el Editor abierto (Unity 6000.3.10f1,
+escena activa `BallPass.unity` limpia, sin play mode) con `UiScreenCapture.Capture("mainmenu",
+true, null)` (exit 0); frescas con `Capture("mainmenu", false, null)`, byte-identicas a las
+baselines (gate PASS 0 hallazgos). Revision visual: el cuadrado magenta desaparecio; la
+mascota queda flotando sobre el fondo de blobs con las patas apoyadas en la pill; la tagline
+"EQUILIBRA LAS BOLAS" se lee centrada sobre la pill; logo, botones y fondo sin cambios.
+
+Probes re-medidos sobre las 3 baselines (`min_fraction 0.9`): 11/11 PASS, minimo **0.9917**
+(probe 1). Probes 1, 3-10 sin cambios; 2 cambio de rango (fondo) y 11 es nuevo.
+
+| # | estado | rect | mediana RGB 1900/1600/1950 | fraccion 1900/1600/1950 |
+|---|---|---|---|---|
+| 1 | menu | [-182,649,24,10] | (253,253,253)/(253,253,253)/(253,253,253) | 0.9917/0.9917/0.9917 |
+| 2 | menu | [-200,378.67,30,24] | (53,18,42)/(44,13,36)/(53,18,42) | 1.000/1.000/1.000 |
+| 3 | menu | [-40,412,20,20] | (38,183,191)/(38,183,191)/(38,183,191) | 1.000/1.000/1.000 |
+| 4 | menu | [93,323,16,16] | (90,46,101)/(90,46,101)/(90,46,101) | 1.000/1.000/1.000 |
+| 5 | menu | [5,255,20,20] | (122,211,214)/(122,211,214)/(122,211,214) | 1.000/1.000/1.000 |
+| 6 | menu | [0,-87.17,80,12] | (243,132,30)/(243,132,30)/(243,132,30) | 1.000/1.000/1.000 |
+| 7 | menu | [0,-273.83,80,12] | (92,193,193)/(92,193,193)/(92,193,193) | 1.000/1.000/1.000 |
+| 8 | menu | [0,-464,80,12] | (230,94,141)/(230,94,141)/(230,94,141) | 1.000/1.000/1.000 |
+| 9 | menu | [0,-648.83,80,12] | (225,215,213)/(225,215,213)/(225,215,213) | 1.000/1.000/1.000 |
+| 10 | menu | [-370,140,20,40] | (53,18,42)/(44,15,35)/(53,18,42) | 1.000/1.000/1.000 |
+| 11 | menu | [230,55,20,12] | (42,17,31)/(42,17,31)/(42,17,31) | 1.000/1.000/1.000 |
+
+Rango `rgb` del probe 2: R 0..175, G 0..60, B 0..115. Medido: a 1900 R 43..111/G 3..22/B 38..64;
+a 1950 R 35..77/G 9..27/B 41..43; a 1600 el rect cae sobre el fondo oscuro (44,13,36) y una
+franja del blob rosa (R 149..164, G 18..47, B 91..103) -> el rango cubre ambos y excluye el
+magenta viejo de la placa (238,26,85). Rango del probe 11: R 30..60, G 5..32, B 20..48; medido
+pill `#1A0E10` al 40% sobre el fondo: 1900/1950 (42,17,31) exacto, 1600 (40..51, 15..26, 29..41).
 
 ## Que verifica el gate (`check_screen.py --captures`)
 
