@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - balanza: opciones de look (v71)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:34px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .pend { background:#7a5a12; color:#ffe9b0; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance &mdash; balanza: opciones de look (v71)</h1>
+  <p class="lead">Change <code>balanza-art</code> (2026-12-30), etapa P1: <b>4 opciones whole-look</b> generadas con Layer <code>seedream-5.5</code> batch 4 (prompt-only: la imagen de referencia del usuario no estaba disponible como archivo &rarr; <b>FALLBACK-PROMPT-ONLY</b>), <b>4 CU</b> (229.84963 &rarr; 225.84963). Look buscado: negro brillante con gotas y ne&oacute;n cian/magenta, cunas con 3 bolas glossy (naranja/teal/magenta), m&aacute;stil con pie de drip glow, fondo plum. <span class="tag pend">pendiente: elegir A/B/C/D</span> &middot; notas y ledger: <a href="notes.md">notes.md</a>.</p>
+
+  <h2>Opciones A/B/C/D (raws Layer, 1080x1920)</h2>
+  <div class="grid">
+    <figure class="wide"><a href="contact.png" target="_blank"><img src="contact.png" alt="Hoja de contacto 2x2 de las opciones A B C D"></a><figcaption><b>contact.png &mdash; hoja 2x2 (A arriba-izq, B arriba-der, C abajo-izq, D abajo-der)</b>Raws tal cual salieron de Layer (mismo prompt).</figcaption></figure>
+    <figure class="phone"><a href="mockup_A.png" target="_blank"><img src="mockup_A.png" alt="Mockup A sobre la partida"></a><figcaption><b>A &mdash; sobre la partida (900x1900)</b>Viga rectangular, drips en toda la viga, cunas cl&aacute;sicas, m&aacute;stil fino con pie gota. Compacta y sim&eacute;trica.</figcaption></figure>
+    <figure class="phone"><a href="mockup_B.png" target="_blank"><img src="mockup_B.png" alt="Mockup B sobre la partida"></a><figcaption><b>B &mdash; sobre la partida</b>Copas con pie y 4 bolas (2 naranjas), m&aacute;stil c&oacute;nico con base ancha drip glow. La m&aacute;s ornamentada.</figcaption></figure>
+    <figure class="phone"><a href="mockup_C.png" target="_blank"><img src="mockup_C.png" alt="Mockup C sobre la partida"></a><figcaption><b>C &mdash; sobre la partida</b>Viga placa plana con contorno ne&oacute;n, cunas cl&aacute;sicas, pie tipo charco rosa/naranja. La m&aacute;s gr&aacute;fica.</figcaption></figure>
+    <figure class="phone"><a href="mockup_D.png" target="_blank"><img src="mockup_D.png" alt="Mockup D sobre la partida"></a><figcaption><b>D &mdash; sobre la partida</b>Viga org&aacute;nica con gotas marcadas, cunas con borde ne&oacute;n, m&aacute;stil con aro de glow. La m&aacute;s l&iacute;quida.</figcaption></figure>
+  </div>
+
+  <h2>Raws individuales</h2>
+  <div class="grid">
+    <figure class="phone"><a href="raw_A.png" target="_blank"><img src="raw_A.png" alt="raw A"></a><figcaption><b>A</b>raw_A.png</figcaption></figure>
+    <figure class="phone"><a href="raw_B.png" target="_blank"><img src="raw_B.png" alt="raw B"></a><figcaption><b>B</b>raw_B.png</figcaption></figure>
+    <figure class="phone"><a href="raw_C.png" target="_blank"><img src="raw_C.png" alt="raw C"></a><figcaption><b>C</b>raw_C.png</figcaption></figure>
+    <figure class="phone"><a href="raw_D.png" target="_blank"><img src="raw_D.png" alt="raw D"></a><figcaption><b>D</b>raw_D.png</figcaption></figure>
+  </div>
+
+  <h2>Como leer los mockups</h2>
+  <p class="lead">Base real: <code>Docs/art/verify/partida/play-smoke/pve-game.png</code> (900x1900, PvE con tablero visible; la baseline <code>partida_900x1900.png</code> oculta el mundo). El arte placeholder viejo se borr&oacute; por interpolaci&oacute;n local y el raw elegido se peg&oacute; con su fondo plum recortado por color, escala <b>uniforme</b> (Lanczos) a 820 px de ancho = hueco real de la balanza (818 px entre pans), base en y=1870. Quedan manchas suaves de reconstrucci&oacute;n en el fondo cerca de los pans viejos / orbe IA; no son parte del arte. Herramienta 0 CU: <code>tools/art/balanza_art.py</code> (contact / mockup / selftest).</p>
+</body>
+</html>
