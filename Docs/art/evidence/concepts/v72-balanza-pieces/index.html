@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchBallance - balanza: piezas P2 (look v72 A)</title>
+<style>
+  :root { --ink:#1A0E10; --plum:#46324F; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:var(--bone); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  h2 { font-size:17px; margin:34px 0 2px; color:#fff; }
+  p.lead { margin:0 0 18px; color:#9c8fa3; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  figure { margin:0; background:var(--plum); border-radius:14px; overflow:hidden; border:2px solid #2a1f2f; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:9px 11px; font-size:13px; }
+  figcaption b { color:#fff; display:block; margin-bottom:2px; }
+  .wide { grid-column:1 / -1; }
+  figure.phone { max-width:280px; margin:0 auto; }
+  figure.phone img { max-width:280px; margin:0 auto; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .ok { background:#0c4a4e; color:#bdf3f5; }
+  .warn { background:#7a5a12; color:#ffe9b0; }
+</style>
+</head>
+<body>
+  <h1>MatchBallance &mdash; balanza: piezas P2 (look v72 A, 2D flat cartoon)</h1>
+  <p class="lead">Change <code>balanza-art</code>, slice <b>S2 P2</b> (2026-12-31): piezas armadas a partir del look aprobado <b>v72 A</b> (ver <a href="../v72-balanza-options/index.html">v72-balanza-options</a>). Layer <code>seedream-5.5</code> con <code>transparency:true</code> y <b>raw_A como referencia de estilo</b> (weight 0.85), 5 batches de 2 im&aacute;genes = <b>14.0 CU</b> (acumulado change 22.0 de tope 24; saldo 207.84963). Post-proceso Pillow 0 CU (<code>tools/art/balanza_pieces.py</code>): recortes/escala <b>uniforme</b>, sin estirar. La columna final es un <b>redraw Pillow 0 CU</b> con la paleta de raw_A (los batches de columna salieron 1:7, no 1:16). Notas, prompts verbatim, ledger y shas: <a href="notes.md">notes.md</a>.</p>
+
+  <h2>Prueba de piezas y mockup</h2>
+  <div class="grid">
+    <figure class="wide"><a href="proof_pieces.png" target="_blank"><img src="proof_pieces.png" alt="Hoja de prueba de las piezas P2"></a><figcaption><b>proof_pieces.png &mdash; cada pieza a tamano nativo + zoom</b>Pan 223x109, columna 64x1024, varilla 9x134, viga 512x128 (repetida al largo real 2.4 u con marcas rojas de costura) y m&aacute;stil 768x64 (pie en U=1) a escala de juego.</figcaption></figure>
+    <figure class="phone"><a href="mockup_p2_rest.png" target="_blank"><img src="mockup_p2_rest.png" alt="Mockup P2 sobre la partida en reposo"></a><figcaption><b>mockup_p2_rest.png &mdash; 900x1900 sobre la partida real</b>Las 2 sub-balanzas armadas a escala de juego (95 px/u): columnas oscuras con borde teal, panes-cuenco, viga con gotas, varillas. El pie del m&aacute;stil queda fuera de cuadro en reposo (geometr&iacute;a real del rig).</figcaption></figure>
+    <figure class="phone"><a href="mockup_p2_assembled.png" target="_blank"><img src="mockup_p2_assembled.png" alt="Unidad armada completa a escala de juego"></a><figcaption><b>mockup_p2_assembled.png &mdash; unidad completa a escala de juego</b>Columna 10.97 u, viga 2.4 u, panes 1.56 u, m&aacute;stil 3 u con pie magenta/naranja.</figcaption></figure>
+  </div>
+
+  <h2>Raws Layer (picks marcados)</h2>
+  <div class="grid">
+    <figure><a href="raw_pan_A.png" target="_blank"><img src="raw_pan_A.png" alt="raw pan A"></a><figcaption><b>PAN A &mdash; PICK</b>1440x1440 RGBA, cuenco vac&iacute;o teal/magenta. <span class="tag ok">usado</span></figcaption></figure>
+    <figure><a href="raw_pan_B.png" target="_blank"><img src="raw_pan_B.png" alt="raw pan B"></a><figcaption><b>PAN B</b>Cuenco m&aacute;s profundo y angosto; descartado.</figcaption></figure>
+    <figure><a href="raw_beam_B.png" target="_blank"><img src="raw_beam_B.png" alt="raw beam B"></a><figcaption><b>VIGA B &mdash; PICK</b>1920x480 RGBA, barra de borde a borde sin topes. <span class="tag ok">usado</span></figcaption></figure>
+    <figure><a href="raw_beam_A.png" target="_blank"><img src="raw_beam_A.png" alt="raw beam A"></a><figcaption><b>VIGA A</b>Con topes redondeados en los extremos; descartado.</figcaption></figure>
+    <figure><a href="raw_mast_A.png" target="_blank"><img src="raw_mast_A.png" alt="raw mast A"></a><figcaption><b>M&Aacute;STIL A &mdash; PICK</b>3840x320 RGBA, palo + charco magenta/naranja. <span class="tag ok">usado</span></figcaption></figure>
+    <figure><a href="raw_mast_B.png" target="_blank"><img src="raw_mast_B.png" alt="raw mast B"></a><figcaption><b>M&Aacute;STIL B</b>Tubo con tope-ellipse a la izquierda; descartado.</figcaption></figure>
+    <figure><a href="raw_column_B.png" target="_blank"><img src="raw_column_B.png" alt="raw column B"></a><figcaption><b>COLUMNA B</b>1:6.6, no 1:16; la banda central quedaba gris y sin contorno. <span class="tag warn">no usado</span></figcaption></figure>
+    <figure><a href="raw_column_C.png" target="_blank"><img src="raw_column_C.png" alt="raw column C"></a><figcaption><b>COLUMNA C (retry)</b>1:7.2 con contorno completo; no llega a 1:16. Se usa redraw Pillow. <span class="tag warn">no usado</span></figcaption></figure>
+  </div>
+
+  <h2>C&oacute;mo se lee</h2>
+  <p class="lead">Escala de juego medida en la captura real (<code>play-smoke/pve-game.png</code>, 900x1900): 95 px/u, columnas en x=225.5 y x=672 con tope en y=603, vigas a y=1790 (2.4 u = 228 px), panes 148x72 px, m&aacute;stil 3 u hacia abajo. Tira de viga: 512x128 = 4:1 (0.88 u x 0.22 u, material _MainTex/_BaseMap scale.x 1.136364, textureMode Tile). Tira de m&aacute;stil: 768x64 = 12:1 (3 u x 0.25 u, Stretch, pie en U=1). El wiring en Game.unity y la calibraci&oacute;n en Play son de P3.</p>
+</body>
+</html>
