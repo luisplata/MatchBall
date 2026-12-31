@@ -66,7 +66,7 @@ formato y las reglas viven en `Docs/art/pipeline-ui-screens-v1.md`.
 | Capa | Que vive ahi | Por que |
 |---|---|---|
 | Escena `Lobby.unity` | backdrop Layer + AspectRatioFitter, `Title` (logo `GameTitle`) + `TitlePlate`, `RowHalo`, `ShowProfile` (cards 336x520, avatares plasma 224x224, TMPs "Player"/"NPC", `VsBurst` + TMP "Vs"), `Slider` (rail + fill + Handle off), `ReadyPill` | GOs de escena direccionables por `show/hide` del kit y declarables como `nodes`; capturables con `camera.Render()` (ScreenSpaceCamera) |
-| Prefab `PowerUpsSelectorPanelPortrait.prefab` | TMP titulo "Elegi tus power-ups" (46pt bone-light) sobre la placa, bloque 2x2 de tiles runtime 240x330, pills Listo/Volver inactivas | variante vertical propia de Lobby (PvE); el horizontal `PowerUpsSelectorPanel.prefab` sigue siendo el de PvP (`PvPPowerUps.unity`) sin cambios. Sus internos no son docs de escena ni capturables en edit-mode |
+| Prefab `PowerUpsSelectorPanelPortrait.prefab` | TMP titulo "Elegi tus power-ups" (32pt bone-light) debajo de la placa, bloque 2x2 de tiles runtime 240x330, pills Listo/Volver inactivas | variante vertical propia de Lobby (PvE); el horizontal `PowerUpsSelectorPanel.prefab` sigue siendo el de PvP (`PvPPowerUps.unity`) sin cambios. Sus internos no son docs de escena ni capturables en edit-mode |
 
 ## Piezas (11) y GUIDs
 
@@ -219,8 +219,8 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   `m_PreserveAspect 1`; cae en la zona plana logo de la placa (local x -395..-205).
 - `TitlePlate` (`2084200001`, hijo de `Filter`, antes de `ShowProfile`): RT `2084200002`
   anchors `.5`, pos `(0, 710)`, sizeDelta `(840, 150)`, pivot `.5`; Image `2084200004` pieza
-  placa. El TMP titulo del prefab Portrait (540x90 en (80,710)) cae en la zona plana TMP px
-  230..770.
+  placa. El TMP titulo del prefab Portrait (540x90, 32pt en (0, 615)) queda debajo de la placa
+  (ver `Docs/art/verify/lobby-titulo/`): ya no cae sobre el logo.
 - `RowHalo` (`2084200011`, hijo de `Filter`, primero): RT `2084200012` anchors `.5`, pos
   `(0, 70)`, sizeDelta `(820, 1100)`, pivot `.5`; Image `2084200014` pieza halo. Activo en
   ambas fases (cubre zona cards y bloque selector).
@@ -328,11 +328,18 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   root `m_Name: PowerUpsSelectorPanelPortrait`.
 - Ediciones: (a) CanvasScaler `7700000004` `m_ReferenceResolution {x: 900, y: 1900}` (match 0);
   (b) Page fitter `6472131163903149296` `m_AspectRatio 0.47368422` (mode 3 FitInParent -> Page
-  900x1900 / 757.9x1600 / 900x1900); (c) TMP titulo RT `1106683359` -> `(80, 710)` 540x90
-  (texto/font 46pt bone-light rgba 4226208767/raycast 0 intactos; S1c: los 3 TMP del prefab
+  900x1900 / 757.9x1600 / 900x1900); (c) TMP titulo RT `1106683359` -> **`(0, 615)` 540x90,
+  32pt** (lobby-titulo 2026-12-31: `m_fontSize`/`m_fontSizeBase` 46 -> 32, sizeDelta sin cambio;
+  texto/font brand bone-light rgba 4226208767/raycast 0/alineacion Center-Middle intactos.
+  Motivo: la placa del cliente ocupa y 636..792 y el arco teal exterior del halo tiene su tope
+  solido en y 588 al centro -> banda libre de solo 48u; el titulo a 46pt tenia tinta 41.4u
+  (y 686..728, x -133..292) y pisaba el logo; a 32pt la tinta mide 293x27u (y 599..626,
+  x -147..146; prediccion 299x28.8u), ancho ~= placa 286, margenes 10.0u a la placa y 11.0u al arco: lee como
+  logo + subtitulo. Evidencia Play: `Docs/art/verify/lobby-titulo/`). S1c: los 3 TMP del prefab
   Portrait -titulo `1106683360`, Confirm `7700000203` "Listo", Cancel `7700000213` "Volver"-
   pasan a la brand font con el mismo swap que el horizontal `PowerUpsSelectorPanel.prefab`,
-  `m_fontAsset`/`m_sharedMaterial` de marca y `m_fontStyle 0`, 46pt sin retune); (d) `PowerUpsSelector` RT
+  `m_fontAsset`/`m_sharedMaterial` de marca y `m_fontStyle 0`; Confirm/Cancel siguen a 46pt
+  (inactivos en Lobby) sin retune); (d) `PowerUpsSelector` RT
   `349218513` -> anchors `.5/.5`, pos `(0, -50)`, sizeDelta `(620, 760)`; su Image `349218515`
   sigue `m_Enabled 0`; CanvasGroup `349218514` intacto; (e) `Scroll View` `849817641` /
   `Viewport` `1271611697` stretch intactos; `Content` RT `1975291590` stretch-horizontal top
@@ -421,6 +428,19 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
 > `inactive_gos`): duplicaba el wordmark viejo encimado. Probes de placa (3-5 / 14-16) pasan a
 > relleno blanco `[43,704,12,8]`, splash magenta `[-98,734,12,8]` y splash naranja
 > `[102,748,12,8]`. Baselines 6/6 re-generadas.
+
+> **Actualizacion 2026-12-31 (lobby-titulo — el titulo del selector no pisa el logo).** En la
+> fase de power-ups del Lobby portrait el TMP titulo "Elegí tus power-ups"
+> (`PowerUpsSelectorPanelPortrait.prefab`, TMP `1106683360`) se imprimia sobre la placa del
+> cliente (`TitlePlate`, y 636..792). Se corrige solo en el prefab: RT `1106683359`
+> `(80, 710)` -> **`(0, 615)`** y TMP `1106683360` `m_fontSize`/`m_fontSizeBase` 46 -> **32**
+> (sizeDelta 540x90, texto, brand font/material, bone-light, alineacion y raycast intactos;
+> Confirm/Cancel siguen 46pt). La banda libre entre la placa (636) y el tope solido del arco
+> teal exterior (588 al centro) es de 48u, asi que 32pt (tinta medida 293x27u, y 599..626, x
+> -147..146; margenes 10.0u / 11.0u) reemplaza el 46pt (tinta 41.4u, y 686..728) que no
+> entraba. 0 C#, `Lobby.unity` y el prefab horizontal sin tocar, 6/6 baselines
+> byte-identicas. Evidencia Play antes/despues y mediciones:
+> `Docs/art/verify/lobby-titulo/README.md`.
 
 ## Waves
 

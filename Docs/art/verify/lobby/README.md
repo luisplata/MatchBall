@@ -245,7 +245,8 @@ identicos). Sin recorte en los 3 altos.
 `AssetDatabase.LoadAssetAtPath` sobre `PowerUpsSelectorPanelPortrait.prefab` (sin abrir escena;
 `missing=0`): root `PowerUpsSelectorPanelPortrait`; CanvasScaler 900x1900 match 0
 ScaleWithScreenSize; CanvasGroup alpha 0; Page FitInParent ratio 0.47368422; TMP titulo
-"Elegí tus power-ups" 46pt en (80,710) 540x90 raycast false; `PowerUpsSelector` (0,-50)
+"Elegí tus power-ups" **32pt en (0,615) 540x90** raycast false (lobby-titulo 2026-12-31; antes
+46pt en (80,710)); `PowerUpsSelector` (0,-50)
 620x760; `ScrollRect` vertical=true horizontal=false content=Content; `Content` anchors
 (0,1)-(1,1) pivot (0,1); `GridLayoutGroup` Horizontal/MiddleCenter FixedColumnCount count 2,
 cell 240x330 spacing 30x30 padding 0; `ConfirmButton` inactivo (225,-448) 340x110 con Button;
@@ -271,7 +272,9 @@ Observado (tiempo real `Time.realtimeSinceStartup`):
 - **Selector** (`02_selector.png`, t=74.87 congelado): `ShowProfile` inactivo alpha 0.00,
   selector alpha **1.00**, `slider.value = 0.588`, `Fill` anchorMax.x 0.588 (329.4u). En
   runtime: Canvas RT 900x1900, **Page 900x1900** (== canvas), TMP "Elegí tus power-ups" 46pt
-  en (80,710) 540x90 sobre la placa, **4 tiles** 240x330 en bloque **2x2** (Content 620x690;
+  en (80,710) 540x90 sobre la placa (captura de P2a; el 2026-12-31 `lobby-titulo` lo pasa a
+  **32pt en (0,615) debajo de la placa**, ver `Docs/art/verify/lobby-titulo/`), **4 tiles**
+  240x330 en bloque **2x2** (Content 620x690;
   `anchoredPosition` en Content (175,-165) / (445,-165) / (175,-525) / (445,-525)) con
   contadores **x3 / x3 / x3 / x2** (cubos/bolas de gameplay), `Button` activo en los 4 tiles;
   `ConfirmButton` / `CancelButton` inactivos (`activeInHierarchy=False`); halo, placa+logo y
@@ -310,6 +313,10 @@ interstitial real de ads (stub del prelude).
   0 serializado, Confirm/Cancel inactivos y 0 tiles en edit-mode; las baselines cubren
   backdrop, placa+logo, halo, perfil/VS, rail/fill y ready pill. El selector Portrait se
   verifico por invariantes/probe del prefab + smoke Play con capturas.
+- **Internos del prefab sin gate**: el contrato de escena no lee valores dentro de
+  `PowerUpsSelectorPanelPortrait.prefab`; la colocacion del titulo (32pt en (0,615)) se
+  verifico por probe edit-mode + captura Play antes/despues en
+  `Docs/art/verify/lobby-titulo/` (no hay gate automatico de esos campos; declarado).
 - **Selector Portrait ungated**: el contrato de escena no declara nodos dentro del prefab
   (`targetPrefabId != 0`); `PowerUpsSelectorPanelPortrait.prefab` no tiene contrato de prefab
   propio (precedente powerups). Su estructura queda congelada por `expected_fields` (guids en
