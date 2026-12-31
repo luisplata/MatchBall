@@ -197,3 +197,13 @@ bloqueadas / 36 filas / 2 hallazgos (ajeno, `game_board_zone_veil_01.png`) (= ba
 
 **Commit fix round:** `fix(balance): keep the beam strip upright on the flipped PvP board` — ver sha en
 `apply-progress` #5110.
+
+## 7. Follow-up `balanza-divisor` (2026-12-31)
+
+Tras P3, el cliente reportó que "cambiaron las 2 barras menos la del medio": las columnas `SplitBalance` sí
+se restylearon, pero la barra central (`SlipScreen`, otro objeto) seguía con el `Square` blanco builtin a
+(0.1, 14.82). El change `balanza-divisor` la pasa a `Assets/Sprites/Balance/balance_divider_01.png` (64×1408,
+mismo perfil/paleta que la columna, sin pie naranja) con escala uniforme 1.052557 (0.6736×14.82 u) y recalibra
+la sombra hija de P1 a (0.950066, 1.041921). Las capturas `p1-rest.png` y `p2-rest-pvp-flipped-final.png` de
+este directorio quedan como **antes** (línea blanca x 445..454) para el before/after. Evidencia nueva:
+`Docs/art/verify/balanza-divisor/README.md`. Sin cambios de C# ni de este slice.

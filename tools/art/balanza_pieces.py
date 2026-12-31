@@ -12,6 +12,12 @@ produce los archivos que P3 cablea en Game.unity:
         Recorta la columna (bbox alfa). Si a 1024 de alto el ancho opaco supera 62 px
         recorta la banda central del vastago (crop, no estira); resize uniforme a
         alto 1024 y centrada en un lienzo 64x1024 transparente.
+    divider OUT
+        Redraw Pillow 0 CU del divisor central del tablero (change balanza-divisor):
+        balance_divider_01.png 64x1408 RGBA, mismo perfil horizontal y paleta que
+        balance_column_01 (contorno ink, cuerpo #393645, teal #30D4E3 a la izquierda,
+        brillo #6D6E7D, sombra #2B2330), extremos redondeados, SIN pie naranja/magenta.
+        En escena: localScale uniforme 14.82/14.08 = 1.052557 -> 0.6736 x 14.82 u.
     beam RAW OUT
         Recorta la tira (bbox alfa), elige una ventana 4:1 deslizandola para minimizar
         el salto del borde, resize uniforme a 512x128 y, si el borde izquierdo/derecho
@@ -52,6 +58,8 @@ Stretch mapee 1:1 sin distorsion (misma cuenta 1:12 que el design, eje correcto)
 Uso:
     python tools/art/balanza_pieces.py pan RAW OUT
     python tools/art/balanza_pieces.py column RAW OUT
+    python tools/art/balanza_pieces.py column-redraw OUT
+    python tools/art/balanza_pieces.py divider OUT
     python tools/art/balanza_pieces.py beam RAW OUT
     python tools/art/balanza_pieces.py mast RAW OUT
     python tools/art/balanza_pieces.py rod MAST OUT
@@ -76,6 +84,9 @@ PAN_MARGIN = 4
 COLUMN_SIZE = (64, 1024)  # balance_column_01.png (1:16)
 COLUMN_MAX_W = 62  # ancho opaco maximo a 1024 de alto (0.62 u x 1.0713 = 0.66 u)
 COLUMN_MIN_W = 36
+DIVIDER_SIZE = (64, 1408)  # balance_divider_01.png (1:22, 0.64 x 14.08 u @ PPU100)
+DIVIDER_MAX_W = 62  # mismo perfil horizontal que la columna (60 px opacos)
+DIVIDER_MIN_W = 56
 BEAM_SIZE = (512, 128)  # balance_beam_strip.png (U x V, 4:1); 1 tile = 0.88 u x 0.22 u
 BEAM_ASPECT = 4
 SEAM_TOL = 10.0  # diff media premultiplicada RGBA entre col 0 y col W-1 (0..255)
@@ -339,6 +350,77 @@ def redraw_column(out):
     cx = (fb[0] + fb[2] - 1) / 2.0
     return {"mode": "pillow-redraw", "opaque_bbox": fb, "opaque_w": fb[2] - fb[0],
             "opaque_h": fb[3] - fb[1], "center_dx": cx - (COLUMN_SIZE[0] - 1) / 2.0}
+
+
+def _warm_px(p):
+    """Pixel calido-naranja/magenta (mismo criterio que el pie del mastil en extract_rod)."""
+    r, g, b, a = p
+    return a >= 128 and r >= 170 and r - g >= 55 and b <= 205
+
+
+def _teal_px(p):
+    r, g, b, a = p
+    return a >= 128 and g >= 150 and b >= 180 and r <= 120
+
+
+def divider_stats(im):
+    """Metricas del divisor: tamano, bbox opaco, teal, cuerpo oscuro y ausencia de pie."""
+    im = im.convert("RGBA")
+    fb = bbox_at(im, 128)
+    px = im.load()
+    w, h = im.size
+    mid = h // 2
+    teal = sum(1 for x in range(w) if _teal_px(px[x, mid]))
+    warm = 0
+    dark = 0
+    for y in range(h):
+        for x in range(w):
+            p = px[x, y]
+            if _warm_px(p):
+                warm += 1
+            if p[3] >= 128 and abs(p[0] - 57) <= 14 and abs(p[1] - 54) <= 14 and abs(p[2] - 69) <= 14:
+                dark += 1
+    return {
+        "size": list(im.size), "opaque_bbox": fb,
+        "opaque_w": fb[2] - fb[0], "opaque_h": fb[3] - fb[1],
+        "teal_px_mid_row": teal, "warm_px": warm, "body_px": dark,
+        "center_dx": (fb[0] + fb[2] - 1) / 2.0 - (w - 1) / 2.0,
+    }
+
+
+def redraw_divider(out):
+    """Divisor central 64x1408 dibujado en Pillow (0 CU) con la paleta exacta de raw_A.
+
+    Change balanza-divisor: mismo perfil horizontal que redraw_column (contorno ink de
+    4 px, teal 6 px a la izquierda, brillo 4 px, cuerpo #393645, sombra 3 px a la
+    derecha, contorno ink de 4 px), extremos redondeados (radio ink 14 px / interior
+    10 px) y SIN pie magenta/naranja (el divisor no es una columna). Se dibuja a 4x y
+    se baja con Lanczos. Determinista.
+    """
+    ss = 4
+    w, h = DIVIDER_SIZE[0] * ss, DIVIDER_SIZE[1] * ss
+    pal = COLUMN_PALETTE
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lx, rx = 2 * ss, w - 2 * ss - 1  # 60 px opacos de 64
+    d.rounded_rectangle((lx, 0, rx, h - 1), radius=14 * ss, fill=pal["ink"])
+    inner = Image.new("L", (w, h), 0)
+    di = ImageDraw.Draw(inner)
+    di.rounded_rectangle((lx + 4 * ss, 4 * ss, rx - 4 * ss, h - 1 - 4 * ss), radius=10 * ss, fill=255)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(layer)
+    dl.rectangle((lx + 4 * ss, 4 * ss, rx - 4 * ss, h - 1 - 4 * ss), fill=pal["body"])
+    dl.rectangle((lx + 4 * ss, 4 * ss, lx + 10 * ss, h - 1 - 4 * ss), fill=pal["teal"])
+    dl.rectangle((lx + 10 * ss, 4 * ss, lx + 14 * ss, h - 1 - 4 * ss), fill=pal["highlight"])
+    dl.rectangle((rx - 13 * ss, 4 * ss, rx - 4 * ss, h - 1 - 4 * ss), fill=pal["shade"])
+    from PIL import ImageChops
+    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), inner))
+    img.alpha_composite(layer)
+    out_im = img.resize(DIVIDER_SIZE, Image.LANCZOS)
+    save_png(out_im, out)
+    st = divider_stats(out_im)
+    st["mode"] = "pillow-redraw"
+    return st
 
 
 def box_w(b):
@@ -827,6 +909,23 @@ def _selftest():
     redraw_column(rcol2)
     assert sha256_file(rcol) == sha256_file(rcol2), "column-redraw no determinista"
 
+    # divisor central (balanza-divisor): 64x1408, opaco 60x1408, teal a la izquierda,
+    # cuerpo oscuro, sin pie magenta/naranja, determinista
+    div = os.path.join(tmp, "divider.png")
+    dinfo = redraw_divider(div)
+    dim = Image.open(div)
+    assert dim.size == DIVIDER_SIZE and dim.mode == "RGBA", dim.size
+    assert DIVIDER_MIN_W <= dinfo["opaque_w"] <= DIVIDER_MAX_W, dinfo
+    assert dinfo["opaque_h"] == DIVIDER_SIZE[1], dinfo
+    assert abs(dinfo["center_dx"]) <= 1.0, dinfo
+    assert dinfo["teal_px_mid_row"] >= 3, dinfo
+    assert dinfo["body_px"] > 20000, dinfo
+    assert dinfo["warm_px"] == 0, "divider no debe tener pie naranja/magenta: %s" % dinfo
+    assert dim.getpixel((2, 2))[3] == 0, "esquina del divider debe ser transparente"
+    div2 = os.path.join(tmp, "divider2.png")
+    redraw_divider(div2)
+    assert sha256_file(div) == sha256_file(div2), "divider no determinista"
+
     # viga: tira 1920x480 con bandas verticales de color (borde NO coincide)
     bw = Image.new("RGBA", (1920, 480), (0, 0, 0, 0))
     d = ImageDraw.Draw(bw)
@@ -886,6 +985,7 @@ def _selftest():
     assert mk.size == (900, 1900), mk.size
     print("selftest PASS")
     print("  pan:", info["center_dx"], "column:", cinfo["opaque_w"], cinfo["center_dx"])
+    print("  divider:", dinfo["opaque_w"], "x", dinfo["opaque_h"], "teal", dinfo["teal_px_mid_row"], "warm", dinfo["warm_px"])
     print("  beam seam before/after:", binfo["seam_mean_before"], binfo["seam_mean_after"], "fixed", binfo["fixed"])
     print("  mast u0/tail cov:", minfo["u0_coverage"], minfo["foot_tail_coverage"], "rod bbox", rinfo["opaque_bbox"])
     print("  check ok:", rep["ok"])
@@ -908,6 +1008,14 @@ def _main(argv):
         info = redraw_column(argv[2])
         print("column-redraw", argv[2], info, sha256_file(argv[2]))
         return 0 if (COLUMN_MIN_W <= info["opaque_w"] <= COLUMN_MAX_W and abs(info["center_dx"]) <= 1.0) else 1
+    if cmd == "divider":
+        info = redraw_divider(argv[2])
+        print("divider", argv[2], info, sha256_file(argv[2]))
+        ok = (DIVIDER_MIN_W <= info["opaque_w"] <= DIVIDER_MAX_W
+              and info["opaque_h"] == DIVIDER_SIZE[1]
+              and abs(info["center_dx"]) <= 1.0
+              and info["teal_px_mid_row"] >= 3 and info["warm_px"] == 0)
+        return 0 if ok else 1
     if cmd == "beam":
         info = extract_beam(argv[2], argv[3])
         print("beam", argv[3], info, sha256_file(argv[3]))
