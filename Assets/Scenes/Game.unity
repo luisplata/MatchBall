@@ -639,7 +639,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0c1d1b8d82416584d992ed5d7693e9fd, type: 2}
+  - {fileID: 2100000, guid: 8bfa5ef01e5ecaecc401ee6bad830db6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -673,7 +673,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.08
+        value: 0.22
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -716,8 +716,8 @@ LineRenderer:
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
-    textureScale: {x: 1, y: 1}
+    textureMode: 1
+    textureScale: {x: 1, y: -1}
     shadowBias: 0.5
     generateLightingData: 0
   m_UseWorldSpace: 1
@@ -1396,7 +1396,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0c1d1b8d82416584d992ed5d7693e9fd, type: 2}
+  - {fileID: 2100000, guid: e5f082d3886db937374cd5a921fbf315, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1430,7 +1430,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.08
+        value: 0.25
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5256,7 +5256,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0c1d1b8d82416584d992ed5d7693e9fd, type: 2}
+  - {fileID: 2100000, guid: 8bfa5ef01e5ecaecc401ee6bad830db6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5290,7 +5290,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.08
+        value: 0.22
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5333,8 +5333,8 @@ LineRenderer:
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
-    textureScale: {x: 1, y: 1}
+    textureMode: 1
+    textureScale: {x: 1, y: -1}
     shadowBias: 0.5
     generateLightingData: 0
   m_UseWorldSpace: 1
@@ -7800,7 +7800,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 0.074, z: 1}
+  m_LocalScale: {x: 0.9334, y: 0.7577, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2024756315}
@@ -18762,7 +18762,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0c1d1b8d82416584d992ed5d7693e9fd, type: 2}
+  - {fileID: 2100000, guid: e5f082d3886db937374cd5a921fbf315, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18796,7 +18796,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.08
+        value: 0.25
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -21082,7 +21082,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 0.074, z: 1}
+  m_LocalScale: {x: 0.9334, y: 0.7577, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2113839500}
@@ -26785,7 +26785,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.34, y: -1.8289, z: 0}
-  m_LocalScale: {x: 0.099999994, y: 10.969999, z: 1}
+  m_LocalScale: {x: 1.0713, y: 1.0713, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 468850662}
@@ -26840,7 +26840,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ad9e7062bde50ffafe8314f4fababaf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -28021,7 +28021,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3, y: -1.8289, z: 0}
-  m_LocalScale: {x: 0.1, y: 10.97, z: 1}
+  m_LocalScale: {x: 1.0713, y: 1.0713, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1564846703}
@@ -28076,7 +28076,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ad9e7062bde50ffafe8314f4fababaf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
