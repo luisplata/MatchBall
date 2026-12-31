@@ -218,9 +218,10 @@ y `-742..785` (ready pill `-690-52`; rail `-580-28`; cards `370+-260`; VS `320+-
   `1080928505` conserva `GameTitle` (`da6c5630...`) con `m_RaycastTarget 0`,
   `m_PreserveAspect 1`; cae en la zona plana logo de la placa (local x -395..-205).
 - `TitlePlate` (`2084200001`, hijo de `Filter`, antes de `ShowProfile`): RT `2084200002`
-  anchors `.5`, pos `(0, 710)`, sizeDelta `(840, 150)`, pivot `.5`; Image `2084200004` pieza
-  placa. El TMP titulo del prefab Portrait (540x90, 32pt en (0, 615)) queda debajo de la placa
-  (ver `Docs/art/verify/lobby-titulo/`): ya no cae sobre el logo.
+  anchors `.5`, pos `(0, 714)`, sizeDelta `(286, 156)`, pivot `.5` (placa con el logo cliente,
+  y 636..792); Image `2084200004` pieza placa. El TMP titulo del prefab Portrait (540x90, 32pt
+  en (0, 615)) queda debajo de la placa (ver `Docs/art/verify/lobby-titulo/`): ya no cae sobre
+  el logo.
 - `RowHalo` (`2084200011`, hijo de `Filter`, primero): RT `2084200012` anchors `.5`, pos
   `(0, 70)`, sizeDelta `(820, 1100)`, pivot `.5`; Image `2084200014` pieza halo. Activo en
   ambas fases (cubre zona cards y bloque selector).
