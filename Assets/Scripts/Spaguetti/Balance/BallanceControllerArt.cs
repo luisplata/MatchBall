@@ -52,6 +52,10 @@ public class BallanceControllerArt : MonoBehaviour
 
         lineOfBallance.SetPosition(0, leftBase.position);
         lineOfBallance.SetPosition(1, rightBase.position);
+        // La tira de la viga tiene el teal en V=1 y las gotas magenta hacia V=0. Unity deriva la V del
+        // sentido p0->p1, así que el tablero local PvP (raíz girada 180°, p0 a la derecha en pantalla)
+        // necesita el signo opuesto para seguir mostrando el borde teal arriba.
+        lineOfBallance.textureScale = new Vector2(1f, rightBase.position.x < leftBase.position.x ? 1f : -1f);
         var mitad = GetCenterByTwoPoints(leftBase.position, rightBase.position);
         // Point the stem away from the play area along the board's own up axis: the second
         // board is rotated 180 degrees, so the world -Y constant used to draw into the board.
