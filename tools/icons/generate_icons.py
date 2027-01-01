@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Genera los PNG de icono de launcher Android (y el de la ficha de Play) desde la marca.
+"""Genera los PNG de icono de launcher Android (y el de la ficha de Play) desde los masters.
 
-Marca vectorial: ``Docs/art/brand/src/*.svg`` (generador ``tools/art/brand/build_brand_assets.py``:
-Wordmark C + 1.a M elegidos por el cliente, con los glifos de MatchBallance Display v1.1),
-rasterizada con Chrome headless a masters 1024x1024 en ``Docs/art/brand/export/``:
+Arte del icono = **mascota M del cliente**: PNG crudo 1024x1024 RGBA
+``Docs/art/brand/src/app_icon_cliente_1024.png``, compuesto por
+``tools/icons/build_client_icon_masters.py`` (Pillow, sin Chrome/SVG) sobre el fondo plum.
+Masters 1024x1024 en ``Docs/art/brand/export/``:
 
-* ``icon_background_1024.png`` — capa 0 adaptativa: fondo plum + glow magenta (RGB, full-bleed).
-* ``icon_foreground_1024.png`` — capa 1 adaptativa: M del monograma + gotas (RGBA, solo el arte).
-* ``app_icon_1024.png``        — icono completo compuesto (RGB: fondo + gotas + M).
+* ``icon_background_1024.png`` — capa 0 adaptativa: fondo plum + glow magenta (RGB, full-bleed; sin tocar).
+* ``icon_foreground_1024.png`` — capa 1 adaptativa: mascota M (RGBA, escala 0.500 en la safe zone).
+* ``app_icon_1024.png``        — icono completo compuesto (RGB: fondo + mascota, bbox al 90% del alto).
 
 Este script solo remuestrea los masters con LANCZOS en un paso (no redibuja):
 
@@ -17,8 +18,9 @@ Este script solo remuestrea los masters con LANCZOS en un paso (no redibuja):
 * ``Assets/Art/AppIcon/app_icon_round.png``       192x192 RGB
 * ``Docs/release/assets/store-icon-512.png``      512x512 RGBA (alpha 255; ficha de Play)
 
-La capa 0 NO lleva la M (en Android 12+ se anima la capa 1 sobre la 0 y se veria duplicada).
-El foreground vive dentro de la safe zone adaptativa (circulo 66/108 del canvas).
+La capa 0 NO lleva la mascota (en Android 12+ se anima la capa 1 sobre la 0 y se veria duplicada).
+El foreground (mascota M) vive dentro de la safe zone adaptativa (circulo 66/108 del canvas):
+radio maximo ~126.6 px en 432 (limite 132), ~10.55% opaco (umbral 5%).
 
 Uso:
     python tools/icons/generate_icons.py            # escribe los 5 PNG
@@ -51,12 +53,14 @@ MASTER_SIZE = (1024, 1024)
 # Paleta de marca (literal, no muestreada).
 BRAND_PLUM = (70, 50, 79)       # #46324F: color dominante esperado de la capa 0
 BRAND_PLUM_TOLERANCE = 20       # el fondo es gradiente + glow: se admite holgura por canal
-BRAND_ORANGE = (241, 123, 16)   # #F17B10: la M no puede aparecer en la capa 0
+BRAND_ORANGE = (241, 123, 16)   # #F17B10: la mascota no puede aparecer en la capa 0
 BRAND_HOT_MAX_RATIO = 0.005     # pixeles calidos (r>170 o g>120) permitidos en el fondo
 
 SAFE_ZONE_DIAMETER_RATIO = 66.0 / 108.0  # 0.6111: safe zone adaptativa sobre canvas 108dp
 ADAPTIVE_CLEAR_MIN_RATIO = 0.02
-ADAPTIVE_OPAQUE_MIN_RATIO = 0.10
+# La mascota M mide ~10.55% opaco en 432 (medido por este script): el umbral de 5% deja
+# ~5.5 pp de margen; clear>=2% + radio/centro/bbox siguen detectando capas rotas.
+ADAPTIVE_OPAQUE_MIN_RATIO = 0.05
 
 ADAPTIVE_CANVAS = 432
 LEGACY_CANVAS = 192
@@ -96,7 +100,7 @@ def load_masters() -> tuple[Image.Image, Image.Image, Image.Image]:
 
 
 def hot_ratio(im: Image.Image) -> float:
-    """Fraccion de pixeles calidos (naranja/magenta de la M): r>170 o g>120."""
+    """Fraccion de pixeles calidos (naranja/magenta de la mascota M): r>170 o g>120."""
     rgb = im.convert("RGB")
     total = rgb.width * rgb.height
     hot = 0
@@ -119,7 +123,7 @@ def validate_background(bg: Image.Image, verbose: bool) -> None:
     if hot > BRAND_HOT_MAX_RATIO:
         raise ArtworkError(
             "el master de fondo tiene %.2f%% de pixeles calidos (max %.2f%%): la capa 0 no puede "
-            "llevar la M ni gotas (van en el foreground)" % (100.0 * hot, 100.0 * BRAND_HOT_MAX_RATIO)
+            "llevar la mascota ni gotas (van en el foreground)" % (100.0 * hot, 100.0 * BRAND_HOT_MAX_RATIO)
         )
     dom = dominant_color(bg)
     delta = max(abs(dom[i] - BRAND_PLUM[i]) for i in range(3))
@@ -183,7 +187,7 @@ def validate_foreground(fg432: Image.Image, verbose: bool) -> None:
         failures.append("radio maximo %.2f > safe zone %.2f (canvas %d)"
                         % (m["max_radius"], safe_diameter / 2.0, canvas))
     # La diagonal del bbox es informativa: la safe zone adaptativa es radial (circulo 66/108)
-    # y una M ocupa las esquinas del bbox sin llenarlas; lo que manda es max_radius.
+    # y la mascota M ocupa las esquinas del bbox sin llenarlas; lo que manda es max_radius.
     if abs(m["center_offset"][0]) > 2 or abs(m["center_offset"][1]) > 2:
         failures.append("centro desviado %.2f, %.2f px (tolerancia 2)" % m["center_offset"])
     if m["clear_ratio"] < ADAPTIVE_CLEAR_MIN_RATIO:

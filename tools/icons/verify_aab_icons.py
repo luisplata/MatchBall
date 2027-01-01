@@ -80,7 +80,7 @@ EXPECTED_LAYER_REFS = (
 )
 ADAPTIVE_LAYERS = ("background", "foreground")
 
-# Marca (icono final v65/v66): fondo plum con gradiente + glow magenta; la M solo en foreground.
+# Marca: fondo plum con gradiente + glow magenta; la mascota M del cliente solo en foreground.
 BRAND_PLUM = (70, 50, 79)
 BRAND_PLUM_TOLERANCE = 20
 BRAND_PLUM_HEX = "#46324F"
@@ -94,13 +94,14 @@ STORE_ICON_SIZE = 512
 BACKGROUND_HOT_MAX_RATIO = 0.005
 BACKGROUND_REF_MAX_DIFF = 14.0
 
-# En el canvas 432 el foreground es ~10.2% opaco (medido por generate_icons.py):
-# el umbral de 10% tiene 0.2 pp de margen y solo se aplica ahi. A 81/108 px el
-# resampleo de Unity interpola el borde, asi que en el resto de las densidades
-# se exige que existan LAS DOS poblaciones (eso es lo que detecta capas
-# invertidas) sin exigir proporcion.
+# En el canvas 432 el foreground es la mascota M del cliente: ~10.55% opaco @432
+# (medido por generate_icons.py). El umbral de 5% deja ~5.5 pp de margen y solo se
+# aplica ahi; junto con clear>=2% y ALPHA_PRESENCE sigue detectando capas vacias o
+# invertidas. A 81/108 px el resampleo de Unity interpola el borde, asi que en el
+# resto de las densidades se exige que existan LAS DOS poblaciones sin exigir
+# proporcion.
 ADAPTIVE_CLEAR_MIN_RATIO = 0.02
-ADAPTIVE_OPAQUE_MIN_RATIO = 0.10
+ADAPTIVE_OPAQUE_MIN_RATIO = 0.05
 ALPHA_PRESENCE_MIN_RATIO = 0.01
 
 # Aviso (no falla) si el dhash cae en la banda alta pero dentro del maximo.

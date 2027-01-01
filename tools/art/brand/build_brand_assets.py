@@ -7,6 +7,14 @@ naranja arriba + "BALL" [bola] "ANCE" teal abajo, sobre splash magenta) y del Mo
 Usa los contornos de la fuente propia MatchBallance Display (tools/art/typography/build_typography.py)
 para que logo y tipografia sean el mismo sistema. Todo vectorial, 0 CU.
 
+NOTA (change icono-cliente, 2027-01-01): los SVG del icono de app (app_icon_1024.svg,
+app_icon_512.svg, app_icon_rounded_512.svg, icon_foreground_1024.svg, app_icon_bg_1024.svg)
+son HISTORICOS (v66, monograma viejo). El icono vigente es la mascota M del cliente y se
+construye con tools/icons/build_client_icon_masters.py desde el PNG crudo
+Docs/art/brand/src/app_icon_cliente_1024.png + export/icon_background_1024.png; generate_icons.py
+NO lee estos SVG. El logo/monograma si siguen siendo vectoriales y vigentes. No re-generar
+los exports del icono desde estos SVG.
+
 Uso (desde la raiz del repo):
     python tools/art/brand/build_brand_assets.py src      # escribe Docs/art/brand/src/*.svg
     (rasterizado: ver Docs/art/brand/README.md; Chrome headless -> Docs/art/brand/export/*.png)

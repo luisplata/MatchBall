@@ -8,22 +8,24 @@ GitHub Release junto con el tag. La subida a Play Console es manual.
 
 ## Icono
 
-El ícono del launcher y el de la ficha salen de la **misma marca vectorial** (`Docs/art/brand/src/*.svg`,
-generador `tools/art/brand/build_brand_assets.py`): el Wordmark C y el monograma M (la 1.ª M elegida
-por el cliente) armados con la tipografía propia `MatchBallance Display v1.1`. Los SVG se rasterizan
-con Chrome headless a masters 1024 en `Docs/art/brand/export/` y `tools/icons/generate_icons.py`
-solo los remuestrea con LANCZOS (no redibuja). Si launcher y ficha divergen, Play rechaza la app por
+El ícono del launcher y el de la ficha salen de la **mascota M del cliente**: el PNG crudo
+1024×1024 RGBA `Docs/art/brand/src/app_icon_cliente_1024.png` (entrega del cliente, versión
+byte a byte del original) compuesto sobre el fondo plum `Docs/art/brand/export/icon_background_1024.png`
+por `tools/icons/build_client_icon_masters.py` (Pillow, determinista; sin Chrome/SVG). El builder
+limpia el fringe (`alpha < 16 → 0`, RGB 0 bajo alpha 0), reescala **premultiplicado** (LANCZOS) y
+escribe los masters 1024 en `Docs/art/brand/export/`. `tools/icons/generate_icons.py` solo los
+remuestrea con LANCZOS (no redibuja). Si launcher y ficha divergen, Play rechaza la app por
 identidad de marca. Reglas duras:
 
 | Asset | Tamaño / modo | Dónde termina |
 |---|---|---|
-| `Assets/Art/AppIcon/app_icon_background.png` | 432×432 RGB, fondo plum de marca **full-bleed y opaco** (gradiente `#56395E→#46324F→#221222` + glow magenta; **sin la M ni gotas**: 0 px calidos) | Adaptive, capa **0** (6 slots) |
-| `Assets/Art/AppIcon/app_icon_foreground.png` | 432×432 RGBA (solo la **M** del monograma + gotas; alpha) | Adaptive, capa **1** (6 slots) |
-| `Assets/Art/AppIcon/app_icon_legacy.png` | 192×192 RGB (icono compuesto: fondo + M + gotas) | Legacy (6 slots) |
+| `Assets/Art/AppIcon/app_icon_background.png` | 432×432 RGB, fondo plum de marca **full-bleed y opaco** (gradiente `#56395E→#46324F→#221222` + glow magenta; **sin la mascota ni gotas**: 0 px calidos) | Adaptive, capa **0** (6 slots) |
+| `Assets/Art/AppIcon/app_icon_foreground.png` | 432×432 RGBA (**mascota M** del cliente en la safe zone, alpha; radio máx 126.6 ≤ 132) | Adaptive, capa **1** (6 slots) |
+| `Assets/Art/AppIcon/app_icon_legacy.png` | 192×192 RGB (icono compuesto full-bleed: fondo + mascota al ~90% de alto) | Legacy (6 slots) |
 | `Assets/Art/AppIcon/app_icon_round.png` | 192×192 RGB (mismo compuesto) | Round (6 slots) |
 | `Docs/release/assets/store-icon-512.png` | 512×512 RGBA (alpha 255; mismo compuesto) | Ficha de Play (default **y todas las locales**) |
 
-La capa 0 **no lleva la M**: si el monograma está también ahí, Android 12+ lo duplica, porque anima
+La capa 0 **no lleva la mascota**: si el arte está también ahí, Android 12+ lo duplica, porque anima
 la capa 1 (parallax y escala) sobre la capa 0. Se verifica con un comando:
 
 ```bash
@@ -32,15 +34,23 @@ python -c "from PIL import Image; im=Image.open('Assets/Art/AppIcon/app_icon_bac
 ```
 
 El foreground vive dentro de la **safe zone adaptativa** (círculo 66/108 del canvas: radio máximo
-≤ 132 px en 432) y el generador lo valida junto con el centrado y los ratios de alpha (≥10% opaco).
+≤ 132 px en 432) y el generador lo valida junto con el centrado y los ratios de alpha
+(**≥ 5% opaco (~10.5% el ícono mascota)**; transparente ≥ 2%). El umbral bajó de 10% a 5% porque la
+mascota mide ~10.55% opaco @432 (antes el monograma medía ~16.6%): 5% deja ~5.5 pp de margen y,
+junto con transparente ≥ 2%, radio, centro y bbox, sigue detectando capas vacías o invertidas.
 
-**Masters** (`Docs/art/brand/export/`): `icon_background_1024.png` (fondo plum, capa 0),
-`icon_foreground_1024.png` (M + gotas RGBA, capa 1), `app_icon_1024.png` (compuesto para
-legacy/round/ficha). Los produce `tools/art/brand/build_brand_assets.py` + Chrome headless.
+**Masters** (`Docs/art/brand/export/`): `icon_background_1024.png` (fondo plum, capa 0, **no se
+toca**), `icon_foreground_1024.png` (mascota RGBA a escala 0.500, capa 1),
+`app_icon_1024.png` (compuesto full-bleed, bbox de contenido al 90% del alto: márgenes ~5%),
+`app_icon_512.png` (cuadrado), `app_icon_rounded_512.png` (radio 116 @512, supersample 4×),
+`icon_mascot_transparent_1024.png` (cutout). Los produce `tools/icons/build_client_icon_masters.py`
+desde el crudo del cliente + el fondo; los SVG de ícono v66 (`src/app_icon_*.svg`,
+`icon_foreground_1024.svg`, `app_icon_bg_1024.svg`) quedan **históricos** y ya no alimentan el pipeline.
 
 **Generador**:
 
 ```bash
+python tools/icons/build_client_icon_masters.py --check   # exit 1 si un master no coincide con el crudo
 python tools/icons/generate_icons.py --check      # exit 1 si un PNG no coincide en píxeles
 python tools/icons/generate_icons.py              # regenera los 5 PNG
 python tools/icons/generate_icons.py --manifest   # sha256 de los 5
@@ -194,9 +204,9 @@ de un ícono cacheado no prueba nada y el revisor lo nota.
 se adjuntan):
 
 > The launcher icon now comes from a single artwork committed to our repository and applied by the
-> build: a dark plum background (#46324F gradient with a soft magenta glow) with an orange-to-magenta
-> rounded monogram "M" and small droplets, no text. The store listing icon and the on-device icon are
-> the same composition, as the attached screenshots show side by side.
+> build: our client's mascot "M" (teal mascot with magenta/orange horns, alpha cutout) centred on a
+> dark plum background (#46324F gradient with a soft magenta glow), no text. The store listing icon
+> and the on-device icon are the same composition, as the attached screenshots show side by side.
 >
 > Build vX.Y.Z (versionCode N) is live on the production track; the listing was updated in every
 > locale before the upload.

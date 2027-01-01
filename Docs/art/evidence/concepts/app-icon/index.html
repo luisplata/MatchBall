@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchBallance — App Icon (recursos para descargar)</title>
+<title>MatchBallance — Ícono oficial (mascota M del cliente)</title>
 <style>
   :root{
     --ink:#1A0E10; --plum:#46324F; --plum2:#2a1620; --orange:#F17B10; --magenta:#EC0E4D; --teal:#09A9B0; --bone:#C6BBBE;
@@ -19,6 +19,7 @@
   h1{margin:0 0 6px;font-size:28px;letter-spacing:.5px;color:#fff}
   .sub{margin:0;color:var(--bone);opacity:.85}
   .badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--orange),var(--magenta))}
+  .date{display:inline-block;margin-left:8px;font-size:12px;opacity:.7}
 
   .hero{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:24px;margin-bottom:22px}
   .hero .big{display:flex;justify-content:center}
@@ -55,20 +56,20 @@
 <div class="wrap">
 
   <header>
-    <h1>MatchBallance — App Icon</h1>
+    <h1>MatchBallance — Ícono oficial (mascota M del cliente)</h1>
     <p class="sub">Ícono oficial de la aplicación · recursos listos para descargar</p>
-    <span class="badge">512 × 512 · Play Store listing ready</span>
+    <span class="badge">512 × 512 · Play Store ready</span><span class="date">2027-01-01</span>
   </header>
 
   <section class="hero">
     <div class="big">
-      <img src="app_icon_512.png" alt="MatchBallance app icon 512x512">
+      <img src="app_icon_512.png?v=73" alt="MatchBallance app icon 512x512 — mascota M del cliente">
     </div>
     <div>
-      <h2>Ícono final 512×512</h2>
-      <p>Monograma "M" en degradado naranja→magenta sobre fondo plum oscuro. Es el ícono de la ficha de Google Play (<code>store-icon-512.png</code>) y el que alimenta el pipeline de launcher icons (legacy + adaptive foreground/background) que valida el CI en cada AAB.</p>
-      <a class="btn" href="store-icon-512.png" download>⬇ Descargar ícono Play 512×512 <small>(PNG)</small></a>
-      <a class="btn ghost" href="src/app_icon_512.svg" download>SVG</a>
+      <h2>Ícono final 512×512 — mascota M del cliente</h2>
+      <p>La mascota M del cliente (mascota teal con cuernos magenta/naranja, recorte transparente) sobre el fondo plum de marca con glow magenta. Es el ícono de la ficha de Google Play (<code>store-icon-512.png</code>) y el que alimenta el pipeline de launcher icons (legacy + capas adaptativas foreground/background) que valida el CI en cada AAB.</p>
+      <a class="btn" href="store-icon-512.png?v=73" download>⬇ Descargar ícono Play 512×512 <small>(PNG 32-bit)</small></a>
+      <a class="btn ghost" href="app_icon_1024.png?v=73" download>Master 1024 PNG</a>
     </div>
   </section>
 
@@ -76,62 +77,56 @@
   <div class="grid">
 
     <div class="card">
-      <div class="prev"><img src="app_icon_512.png" alt="512 cuadrado"></div>
+      <div class="prev"><img src="app_icon_512.png?v=73" alt="512 cuadrado"></div>
       <h3>512×512 · cuadrado</h3>
-      <p class="meta">PNG RGB · 512×512 · fondo completo (sin transparencia).</p>
+      <p class="meta">PNG RGB · 512×512 · compuesto full-bleed (sin transparencia).</p>
       <div class="dl">
-        <a class="primary" href="app_icon_512.png" download>PNG</a>
-        <a href="src/app_icon_512.svg" download>SVG</a>
+        <a class="primary" href="app_icon_512.png?v=73" download>PNG</a>
       </div>
     </div>
 
     <div class="card">
-      <div class="prev"><img src="app_icon_rounded_512.png" alt="512 redondeado"></div>
+      <div class="prev"><img src="app_icon_rounded_512.png?v=73" alt="512 redondeado"></div>
       <h3>512×512 · redondeado</h3>
-      <p class="meta">PNG RGBA · 512×512 · esquinas redondeadas con transparencia.</p>
+      <p class="meta">PNG RGBA · 512×512 · esquinas redondeadas (radio 116 px) con transparencia.</p>
       <div class="dl">
-        <a class="primary" href="app_icon_rounded_512.png" download>PNG</a>
-        <a href="src/app_icon_rounded_512.svg" download>SVG</a>
+        <a class="primary" href="app_icon_rounded_512.png?v=73" download>PNG</a>
       </div>
     </div>
 
     <div class="card">
-      <div class="prev"><img src="app_icon_1024.png" alt="1024"></div>
+      <div class="prev"><img src="app_icon_1024.png?v=73" alt="1024 master"></div>
       <h3>1024×1024 · master</h3>
-      <p class="meta">PNG RGB · 1024×1024 · master de alta resolución.</p>
+      <p class="meta">PNG RGB · 1024×1024 · master de alta resolución (mascota al ~90% del alto).</p>
       <div class="dl">
-        <a class="primary" href="app_icon_1024.png" download>PNG</a>
-        <a href="src/app_icon_1024.svg" download>SVG</a>
+        <a class="primary" href="app_icon_1024.png?v=73" download>PNG</a>
       </div>
     </div>
 
     <div class="card">
-      <div class="prev"><img src="icon_foreground_1024.png" alt="foreground adaptativo"></div>
-      <h3>Adaptive · foreground</h3>
-      <p class="meta">PNG RGBA · 1024×1024 · capa frontal (monograma) para ícono adaptativo Android.</p>
+      <div class="prev"><img src="icon_foreground_1024.png?v=73" alt="foreground adaptativo — mascota M"></div>
+      <h3>Adaptive · foreground (capa 1)</h3>
+      <p class="meta">PNG RGBA · 1024×1024 · mascota M dentro de la safe zone (radio máx 297.9 ≤ 312.9).</p>
       <div class="dl">
-        <a class="primary" href="icon_foreground_1024.png" download>PNG</a>
-        <a href="src/icon_foreground_1024.svg" download>SVG</a>
+        <a class="primary" href="icon_foreground_1024.png?v=73" download>PNG</a>
       </div>
     </div>
 
     <div class="card">
-      <div class="prev"><img src="icon_background_1024.png" alt="background adaptativo"></div>
-      <h3>Adaptive · background</h3>
-      <p class="meta">PNG RGB · 1024×1024 · capa de fondo del ícono adaptativo.</p>
+      <div class="prev"><img src="icon_background_1024.png?v=73" alt="background adaptativo — fondo plum"></div>
+      <h3>Adaptive · background (capa 0)</h3>
+      <p class="meta">PNG RGB · 1024×1024 · fondo plum + glow, sin la mascota (full-bleed).</p>
       <div class="dl">
-        <a class="primary" href="icon_background_1024.png" download>PNG</a>
-        <a href="src/app_icon_bg_1024.svg" download>SVG</a>
+        <a class="primary" href="icon_background_1024.png?v=73" download>PNG</a>
       </div>
     </div>
 
     <div class="card">
-      <div class="prev"><img src="monogram_transparent_1024.png" alt="monograma transparente"></div>
-      <h3>Monograma · transparente</h3>
-      <p class="meta">PNG RGBA · 1024×1024 · solo la "M", sin fondo (para composiciones).</p>
+      <div class="prev"><img src="icon_mascot_transparent_1024.png?v=73" alt="mascota M transparente"></div>
+      <h3>Mascota · transparente</h3>
+      <p class="meta">PNG RGBA · 1024×1024 · solo la mascota M, sin fondo (cutout para composiciones).</p>
       <div class="dl">
-        <a class="primary" href="monogram_transparent_1024.png" download>PNG</a>
-        <a href="src/monogram_1024.svg" download>SVG</a>
+        <a class="primary" href="icon_mascot_transparent_1024.png?v=73" download>PNG</a>
       </div>
     </div>
 
@@ -139,14 +134,16 @@
 
   <h2 class="sec">Especificaciones</h2>
   <div class="specs">
-    <div><strong>Ficha de Google Play (ícono):</strong> <code>store-icon-512.png</code> · 512×512 · PNG 32-bit (RGBA).</div>
-    <div><strong>Launcher Android (dentro del AAB):</strong> legacy 192×192 + adaptive foreground/background 432×432, con <em>safe zone</em> de 66dp. Generados determinísticamente por <code>tools/icons/generate_icons.py</code> y verificados por el CI en cada release (<code>Verify launcher icons in AAB</code>).</div>
+    <div><strong>Ficha de Google Play (ícono):</strong> <code>store-icon-512.png</code> · 512×512 · PNG 32-bit (RGBA, alpha 255). Mismo compuesto que el ícono instalado.</div>
+    <div><strong>Launcher Android (dentro del AAB):</strong> legacy/round 192×192 + adaptive foreground/background 432×432, con <em>safe zone</em> de 66dp (radio ≤ 132 px en 432; la mascota mide 126.6 px). Generados determinísticamente por <code>tools/icons/generate_icons.py</code> desde los masters del builder <code>tools/icons/build_client_icon_masters.py</code>, y verificados por el CI en cada release (<code>Verify launcher icons in AAB</code>).</div>
+    <div><strong>Capas adaptativas:</strong> capa 0 = fondo plum full-bleed sin la mascota (0 px calientes); capa 1 = mascota M a escala 0.500, ~10.8% opaco en 1024 (~10.55% en 432, umbral ≥ 5%), transparente ~88.9%.</div>
+    <div><strong>Compuesto:</strong> fondo + mascota con el bbox de contenido al 90% del alto (escala 1.046; márgenes ~5%: 55/51/54/51 px en 1024). Se ve completo en la máscara rounded-square de Play; el círculo inscrito recorta ~5.7% del arte.</div>
+    <div><strong>Fuente:</strong> PNG crudo del cliente <code>Docs/art/brand/src/app_icon_cliente_1024.png</code> (1024×1024 RGBA) + fondo <code>icon_background_1024.png</code>. Limpieza de fringe (<code>alpha &lt; 16 → 0</code>) y reescalado premultiplicado LANCZOS.</div>
     <div><strong>Paleta:</strong> ink <code>#1A0E10</code> · plum <code>#46324F</code> · orange <code>#F17B10</code> · magenta <code>#EC0E4D</code> · teal <code>#09A9B0</code> · bone <code>#C6BBBE</code>.</div>
-    <div><strong>Fuentes vectoriales:</strong> incluidos los SVG (<code>src/</code>) para reexportar a cualquier tamaño sin pérdida.</div>
-    <div><strong>Nota:</strong> este ícono corresponde a la identidad de marca MatchBallance (monograma "M"); el logo con la mascota del cliente se usa dentro del juego y en la ficha como logo, no como ícono de la app.</div>
+    <div><strong>Nota:</strong> el logo/wordmark y el monograma "M" de marca siguen existiendo como identidad separada (logo de la ficha, splash, pantallas); no se usan como ícono de la app. Los SVG viejos del icono son históricos.</div>
   </div>
 
-  <footer>MatchBallance · DarkVoid · página de descarga del ícono</footer>
+  <footer>MatchBallance · DarkVoid · página de descarga del ícono · 2027-01-01</footer>
 </div>
 </body>
 </html>
