@@ -146,6 +146,10 @@ gh workflow run Android.yml --ref main -f target=aab -f bump=patch
 
 `bump` acepta `patch` | `minor` | `major`. El tag se crea con formato `vX.Y.Z`.
 
+> Nota (2027-01-01): `v0.3.6` quedó publicado sobre `8fbab52` con el ícono viejo (monograma
+> vectorial). El ícono de la mascota M del cliente entró en `d80632e`; el primer AAB con el
+> ícono nuevo es `v0.3.7` — no reutilizar `v0.3.6`.
+
 Qué produce:
 
 | Artefacto | Dónde |

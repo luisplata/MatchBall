@@ -94,7 +94,7 @@ def _load_png(path: Path, size: tuple[int, int], mode: str, label: str) -> Image
     with Image.open(path) as im:
         im.load()
         if im.size != size:
-            raise ArtworkError("%s mide %dx%d, se esperaba %dx%d (%s)" % (label, im.size + size))
+            raise ArtworkError("%s mide %dx%d, se esperaba %dx%d" % (label, im.size + size))
         if im.mode != mode:
             raise ArtworkError("%s esta en modo %s, se esperaba %s" % (label, im.mode, mode))
         return im.copy()
